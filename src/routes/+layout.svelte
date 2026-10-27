@@ -4,7 +4,6 @@
 	import { page } from '$app/state';
 	import { locales, localizeHref } from '#lib/paraglide/runtime.js';
 	import './layout.css';
-	import favicon from '#lib/assets/favicon.svg';
 	import egg from '#lib/assets/icons/egg.png?enhanced';
 	import discord from '#lib/assets/icons/discord.png?enhanced';
 	import github from '#lib/assets/icons/github.png?enhanced';
@@ -24,7 +23,9 @@
 </script>
 
 <svelte:head>
-	<link rel="icon" href={favicon} />
+	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+	<link rel="icon" type="image/png" sizes="64x64" href="/favicon-32x32.png" />
+	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180x180.png" />
 </svelte:head>
 
 <header class="flex items-center justify-between border-b px-4 py-3">
