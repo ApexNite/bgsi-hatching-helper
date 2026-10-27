@@ -2,7 +2,7 @@
 	import type { Path } from '$app/types';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import { locales, localizeHref } from '#lib/paraglide/runtime.js';
+	import { getLocale, locales, localizeHref } from '#lib/paraglide/runtime.js';
 	import './layout.css';
 	import egg from '#lib/assets/icons/egg.png?enhanced';
 	import discord from '#lib/assets/icons/discord.png?enhanced';
@@ -13,6 +13,10 @@
 	import { Button } from '#lib/components/ui/button/index.js';
 
 	let { children }: LayoutProps = $props();
+
+	const ogLocale = {
+		en: 'en_US'
+	} as const;
 
 	const navItems = [
 		{ label: m.hatching_calculator(), href: '/' },
@@ -27,6 +31,13 @@
 	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
 	<link rel="icon" type="image/png" sizes="64x64" href="/favicon-32x32.png" />
 	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180x180.png" />
+	<meta property="og:title" content={m.page_title()} />
+	<meta property="og:description" content={m.page_description()} />
+	<meta property="og:type" content="website" />
+	<meta property="og:url" content={page.url.href} />
+	<meta property="og:image" content="https://hatchinghelper.com/og-image.png" />
+	<meta property="og:locale" content={ogLocale[getLocale()]} />
+	<meta property="og:locale:alternate" content="en_US" />
 </svelte:head>
 
 <header class="flex items-center justify-between border-b px-4 py-3">

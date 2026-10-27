@@ -1,6 +1,7 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
 	"page_title": "Hatching Helper - BGSI Hatching Calculator",
+	"page_description": "Interactive BGSI hatching calculator. Instantly see your hatching odds and time for Bubble Gum Simulator Infinity.",
 	"hatching_helper": "Hatching Helper",
 	"bgsi": "Bubble Gum Simulator Infinity",
 	"hatching_calculator": "Hatching Calculator",
