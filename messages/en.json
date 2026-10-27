@@ -10,5 +10,22 @@
 	"bounties": "Bounties",
 	"egg_icon": "Egg Icon",
 	"discord": "Discord",
-	"github": "Github"
+	"github": "Github",
+	"hatching_settings": "Hatching Settings",
+	"calculated": "Calculated",
+	"manual": "Manual",
+	"egg_selection": "Egg Selection",
+	"manual_stats": "Manual Stats",
+	"boosts": "Boosts",
+	"progress": "Progress",
+	"enchants": "Enchants",
+	"events": "Events",
+	"potions": "Potions",
+	"runes": "Runes",
+	"environment": "Environment",
+	"milestones": "Milestones",
+	"mastery": "Mastery",
+	"leveled_buffs": "Leveled Buffs",
+	"fragments": "Fragments",
+	"paid": "Paid"
 }
