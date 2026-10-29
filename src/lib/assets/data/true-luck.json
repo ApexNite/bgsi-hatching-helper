@@ -1,0 +1,12 @@
+[
+	{
+		"id": "true-luck",
+		"name": "True Luck",
+		"pets": {
+			"rarities": ["legendary", "secret"],
+			"excludeTags": ["void"]
+		},
+		"stacking": "multiply",
+		"appliesToInjected": false
+	}
+]

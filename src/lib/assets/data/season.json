@@ -1,0 +1,45 @@
+[
+	{
+		"id": "infinite-season",
+		"name": "Infinite Season",
+		"count": {
+			"max": 1750,
+			"label": "Season XP (stars)"
+		},
+		"effects": [
+			{
+				"stat": "luck",
+				"stage": "add",
+				"eggs": "all",
+				"value": {
+					"lerp": {
+						"from": [0, 0],
+						"to": [1750, 5]
+					}
+				}
+			},
+			{
+				"stat": "hatchSpeed",
+				"stage": "add",
+				"eggs": "all",
+				"value": {
+					"lerp": {
+						"from": [0, 0],
+						"to": [1750, 0.25]
+					}
+				}
+			},
+			{
+				"stat": "celestialLuck",
+				"stage": "add",
+				"eggs": "all",
+				"value": {
+					"lerp": {
+						"from": [0, 0],
+						"to": [1750, 1.5]
+					}
+				}
+			}
+		]
+	}
+]

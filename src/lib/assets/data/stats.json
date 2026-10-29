@@ -1,0 +1,175 @@
+[
+	{
+		"id": "luck",
+		"name": "Luck",
+		"initial": 1,
+		"stages": [
+			{
+				"id": "add",
+				"op": "add"
+			},
+			{
+				"id": "group",
+				"op": "multiplyBySum",
+				"initial": 0,
+				"applyIfGreaterThan": 1
+			},
+			{
+				"id": "postAdd",
+				"op": "add"
+			},
+			{
+				"id": "multiply",
+				"op": "multiply"
+			}
+		]
+	},
+	{
+		"id": "secretLuck",
+		"name": "Secret Luck",
+		"initial": 1,
+		"stages": [
+			{
+				"id": "add",
+				"op": "add"
+			},
+			{
+				"id": "multiply",
+				"op": "multiply"
+			}
+		]
+	},
+	{
+		"id": "infinityLuck",
+		"name": "Infinity Luck",
+		"initial": 1,
+		"stages": [
+			{
+				"id": "ultraMultiply",
+				"op": "multiply"
+			},
+			{
+				"id": "add",
+				"op": "add"
+			},
+			{
+				"id": "multiply",
+				"op": "multiply"
+			}
+		]
+	},
+	{
+		"id": "voidLuck",
+		"name": "Void Luck",
+		"initial": 1,
+		"stages": [
+			{
+				"id": "add",
+				"op": "add"
+			}
+		]
+	},
+	{
+		"id": "celestialLuck",
+		"name": "Celestial Luck",
+		"initial": 1,
+		"stages": [
+			{
+				"id": "add",
+				"op": "add"
+			}
+		]
+	},
+	{
+		"id": "shinyChance",
+		"name": "Shiny Chance",
+		"initial": 1,
+		"scale": 0.025,
+		"stages": [
+			{
+				"id": "add",
+				"op": "add"
+			},
+			{
+				"id": "multiply",
+				"op": "multiply"
+			}
+		]
+	},
+	{
+		"id": "mythicChance",
+		"name": "Mythic Chance",
+		"initial": 1,
+		"scale": 0.01,
+		"stages": [
+			{
+				"id": "add",
+				"op": "add"
+			},
+			{
+				"id": "multiply",
+				"op": "multiply"
+			},
+			{
+				"id": "divide",
+				"op": "divide"
+			}
+		]
+	},
+	{
+		"id": "xlChance",
+		"name": "XL Chance multiplier",
+		"initial": 1,
+		"stages": [
+			{
+				"id": "divisor",
+				"op": "divideBySum",
+				"initial": 1
+			},
+			{
+				"id": "superBoost",
+				"op": "multiplyBySum",
+				"initial": 1
+			},
+			{
+				"id": "multiply",
+				"op": "multiply"
+			}
+		]
+	},
+	{
+		"id": "superChance",
+		"name": "Super Legendary Chance",
+		"initial": 1,
+		"scale": 0.001,
+		"stages": [
+			{
+				"id": "multiply",
+				"op": "multiply"
+			}
+		]
+	},
+	{
+		"id": "hatchSpeed",
+		"name": "Hatch Speed",
+		"initial": 1,
+		"stages": [
+			{
+				"id": "add",
+				"op": "add"
+			},
+			{
+				"id": "elixirMultiply",
+				"op": "multiply"
+			},
+			{
+				"id": "postAdd",
+				"op": "add"
+			},
+			{
+				"id": "multiply",
+				"op": "multiply"
+			}
+		]
+	}
+]

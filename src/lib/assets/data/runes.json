@@ -1,0 +1,66 @@
+[
+	{
+		"id": "luck-rune",
+		"name": "Luck Rune",
+		"levels": [
+			{
+				"id": "i",
+				"name": "Luck I"
+			},
+			{
+				"id": "ii",
+				"name": "Luck II"
+			},
+			{
+				"id": "iii",
+				"name": "Luck III"
+			}
+		],
+		"effects": [
+			{
+				"stat": "luck",
+				"stage": "add",
+				"eggs": "all",
+				"value": {
+					"byLevel": {
+						"i": 0.2,
+						"ii": 0.5,
+						"iii": 1
+					}
+				}
+			}
+		]
+	},
+	{
+		"id": "secret-rune",
+		"name": "Secret Rune",
+		"levels": [
+			{
+				"id": "i",
+				"name": "Secret I"
+			},
+			{
+				"id": "ii",
+				"name": "Secret II"
+			},
+			{
+				"id": "iii",
+				"name": "Secret III"
+			}
+		],
+		"effects": [
+			{
+				"stat": "secretLuck",
+				"stage": "add",
+				"eggs": "all",
+				"value": {
+					"byLevel": {
+						"i": 0.05,
+						"ii": 0.1,
+						"iii": 0.25
+					}
+				}
+			}
+		]
+	}
+]

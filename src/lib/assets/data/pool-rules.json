@@ -1,0 +1,58 @@
+[
+	{
+		"id": "epic-luck",
+		"name": "Epic luck (capped at 4x, taken from common/unique/rare)",
+		"stat": "luck",
+		"cap": 4,
+		"pets": {
+			"rarities": ["epic"]
+		},
+		"redistributeTo": {
+			"rarities": ["common", "unique", "rare"]
+		}
+	},
+	{
+		"id": "legendary-secret-luck",
+		"name": "Luck",
+		"stat": "luck",
+		"pets": {
+			"rarities": ["legendary", "secret"]
+		}
+	},
+	{
+		"id": "secret-luck",
+		"name": "Secret luck",
+		"stat": "secretLuck",
+		"applyIfGreaterThan": 1,
+		"pets": {
+			"rarities": ["secret"]
+		}
+	},
+	{
+		"id": "infinity-luck",
+		"name": "Infinity luck",
+		"stat": "infinityLuck",
+		"applyIfGreaterThan": 1,
+		"pets": {
+			"tags": ["infinity"]
+		}
+	},
+	{
+		"id": "void-luck",
+		"name": "Void luck",
+		"stat": "voidLuck",
+		"applyIfGreaterThan": 1,
+		"pets": {
+			"tags": ["void"]
+		}
+	},
+	{
+		"id": "celestial-luck",
+		"name": "Celestial luck",
+		"stat": "celestialLuck",
+		"applyIfGreaterThan": 1,
+		"pets": {
+			"tags": ["celestial"]
+		}
+	}
+]

@@ -1,0 +1,314 @@
+[
+	{
+		"id": "infinity-elixir",
+		"name": "Infinity Elixir",
+		"notes": "Secret luck x2 is inferred from the debug menu; client GetSecretLuck omits it.",
+		"effects": [
+			{
+				"stat": "luck",
+				"stage": "group",
+				"eggs": "all",
+				"value": 2
+			},
+			{
+				"stat": "secretLuck",
+				"stage": "multiply",
+				"eggs": "all",
+				"value": 2
+			},
+			{
+				"stat": "shinyChance",
+				"stage": "multiply",
+				"eggs": "all",
+				"value": 2
+			},
+			{
+				"stat": "mythicChance",
+				"stage": "multiply",
+				"eggs": "all",
+				"value": 2
+			},
+			{
+				"stat": "mythicChance",
+				"stage": "divide",
+				"eggs": "all",
+				"value": 2,
+				"when": {
+					"sourcesActive": ["secret-elixir"]
+				}
+			},
+			{
+				"stat": "hatchSpeed",
+				"stage": "elixirMultiply",
+				"eggs": "all",
+				"value": 2
+			}
+		]
+	},
+	{
+		"id": "secret-elixir",
+		"name": "Secret Elixir",
+		"effects": [
+			{
+				"stat": "secretLuck",
+				"stage": "multiply",
+				"eggs": "all",
+				"value": 2
+			},
+			{
+				"stat": "mythicChance",
+				"stage": "divide",
+				"eggs": "all",
+				"value": 5
+			}
+		]
+	},
+	{
+		"id": "super-secret-elixir",
+		"name": "Super Secret Elixir",
+		"overrides": ["secret-elixir"],
+		"effects": [
+			{
+				"stat": "secretLuck",
+				"stage": "multiply",
+				"eggs": "all",
+				"value": 2
+			},
+			{
+				"stat": "mythicChance",
+				"stage": "divide",
+				"eggs": "all",
+				"value": 2
+			}
+		]
+	},
+	{
+		"id": "star-elixir",
+		"name": "Star Elixir",
+		"effects": [
+			{
+				"stat": "luck",
+				"stage": "add",
+				"eggs": {
+					"tags": ["star-elixir"]
+				},
+				"value": 1
+			},
+			{
+				"stat": "shinyChance",
+				"stage": "add",
+				"eggs": {
+					"tags": ["star-elixir"]
+				},
+				"value": 1
+			},
+			{
+				"stat": "mythicChance",
+				"stage": "add",
+				"eggs": {
+					"tags": ["star-elixir"]
+				},
+				"value": 1
+			}
+		]
+	},
+	{
+		"id": "ultra-infinity-elixir",
+		"name": "Ultra Infinity Elixir",
+		"effects": [
+			{
+				"stat": "infinityLuck",
+				"stage": "ultraMultiply",
+				"eggs": {
+					"tags": ["ultra-infinity"]
+				},
+				"value": 1.5
+			}
+		]
+	},
+	{
+		"id": "super-infinity-elixir",
+		"name": "Super Infinity Elixir",
+		"effects": [
+			{
+				"stat": "infinityLuck",
+				"stage": "multiply",
+				"eggs": "all",
+				"value": 2
+			}
+		]
+	},
+	{
+		"id": "super-legendary-elixir",
+		"name": "Super Legendary Elixir",
+		"effects": [
+			{
+				"stat": "superChance",
+				"stage": "multiply",
+				"eggs": "all",
+				"value": 2
+			}
+		]
+	},
+	{
+		"id": "super-xl-elixir",
+		"name": "Super XL Elixir",
+		"effects": [
+			{
+				"stat": "xlChance",
+				"stage": "multiply",
+				"eggs": "all",
+				"value": 1.5
+			}
+		]
+	},
+	{
+		"id": "rift-elixir",
+		"name": "Rift Elixir",
+		"levels": [
+			{
+				"id": "i",
+				"name": "Rift Elixir I"
+			},
+			{
+				"id": "ii",
+				"name": "Rift Elixir II"
+			},
+			{
+				"id": "iii",
+				"name": "Rift Elixir III"
+			},
+			{
+				"id": "iv",
+				"name": "Rift Elixir IV"
+			}
+		],
+		"effects": [
+			{
+				"stat": "luck",
+				"stage": "add",
+				"eggs": {
+					"tags": ["rift-potion"]
+				},
+				"value": {
+					"byLevel": {
+						"i": 0.75,
+						"ii": 1,
+						"iii": 1.5,
+						"iv": 2.5
+					}
+				}
+			},
+			{
+				"stat": "shinyChance",
+				"stage": "add",
+				"eggs": {
+					"tags": ["rift-potion"]
+				},
+				"value": {
+					"byLevel": {
+						"i": 0.25,
+						"ii": 0.5,
+						"iii": 0.75,
+						"iv": 1.5
+					}
+				}
+			},
+			{
+				"stat": "mythicChance",
+				"stage": "add",
+				"eggs": {
+					"tags": ["rift-potion"]
+				},
+				"value": {
+					"byLevel": {
+						"i": 0.25,
+						"ii": 0.5,
+						"iii": 0.75,
+						"iv": 1.5
+					}
+				}
+			}
+		]
+	},
+	{
+		"id": "sinister-elixir",
+		"name": "Sinister Elixir",
+		"levels": [
+			{
+				"id": "i",
+				"name": "Sinister Elixir I"
+			},
+			{
+				"id": "ii",
+				"name": "Sinister Elixir II"
+			},
+			{
+				"id": "iii",
+				"name": "Sinister Elixir III"
+			},
+			{
+				"id": "iv",
+				"name": "Sinister Elixir IV"
+			}
+		],
+		"effects": [
+			{
+				"stat": "luck",
+				"stage": "add",
+				"eggs": {
+					"tags": ["halloween26"]
+				},
+				"value": {
+					"byLevel": {
+						"i": 0.75,
+						"ii": 1,
+						"iii": 1.5,
+						"iv": 2.5
+					}
+				}
+			},
+			{
+				"stat": "shinyChance",
+				"stage": "add",
+				"eggs": {
+					"tags": ["halloween26"]
+				},
+				"value": {
+					"byLevel": {
+						"i": 0.25,
+						"ii": 0.5,
+						"iii": 0.75,
+						"iv": 1.5
+					}
+				}
+			},
+			{
+				"stat": "mythicChance",
+				"stage": "add",
+				"eggs": {
+					"tags": ["halloween26"]
+				},
+				"value": {
+					"byLevel": {
+						"i": 0.25,
+						"ii": 0.5,
+						"iii": 0.75,
+						"iv": 1.5
+					}
+				}
+			}
+		]
+	},
+	{
+		"id": "sinister-infinity-elixir",
+		"name": "Sinister Infinity Elixir",
+		"scales": [
+			{
+				"source": "sinister-elixir",
+				"factor": 1.5
+			}
+		],
+		"effects": []
+	}
+]

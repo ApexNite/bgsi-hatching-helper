@@ -1,0 +1,26 @@
+[
+	{
+		"id": "double-luck-gamepass",
+		"name": "Double Luck",
+		"effects": [
+			{
+				"stat": "luck",
+				"stage": "group",
+				"eggs": "all",
+				"value": 2
+			}
+		]
+	},
+	{
+		"id": "fast-hatch-gamepass",
+		"name": "Fast Hatch",
+		"effects": [
+			{
+				"stat": "hatchSpeed",
+				"stage": "postAdd",
+				"eggs": "all",
+				"value": 0.5
+			}
+		]
+	}
+]

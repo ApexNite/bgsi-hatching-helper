@@ -1,0 +1,252 @@
+[
+	{
+		"id": "super-luck",
+		"name": "Luck Boost",
+		"family": "luck",
+		"weight": 20,
+		"effect": {
+			"stat": "luck",
+			"value": 100,
+			"unit": "percent"
+		}
+	},
+	{
+		"id": "super-luck-plus",
+		"name": "Luck Boost+",
+		"family": "luck",
+		"weight": 5,
+		"effect": {
+			"stat": "luck",
+			"value": 200,
+			"unit": "percent"
+		}
+	},
+	{
+		"id": "super-burst",
+		"name": "Burst Blessing",
+		"family": "burst",
+		"weight": 45,
+		"effect": {
+			"stat": "burst",
+			"value": {
+				"every": 100,
+				"multiplier": 10
+			},
+			"unit": "periodic"
+		}
+	},
+	{
+		"id": "super-burst-plus",
+		"name": "Burst Blessing+",
+		"family": "burst",
+		"weight": 20,
+		"effect": {
+			"stat": "burst",
+			"value": {
+				"every": 75,
+				"multiplier": 15
+			},
+			"unit": "periodic"
+		}
+	},
+	{
+		"id": "super-shiny",
+		"name": "Shiny Blessing",
+		"family": "shiny",
+		"weight": 10,
+		"effect": {
+			"stat": "shinyChance",
+			"value": 10,
+			"unit": "percent"
+		}
+	},
+	{
+		"id": "super-shiny-plus",
+		"name": "Shiny Blessing+",
+		"family": "shiny",
+		"weight": 4,
+		"effect": {
+			"stat": "shinyChance",
+			"value": 15,
+			"unit": "percent"
+		}
+	},
+	{
+		"id": "super-speed",
+		"name": "Hatch Blessing",
+		"family": "speed",
+		"weight": 10,
+		"effect": {
+			"stat": "hatchSpeed",
+			"value": 75,
+			"unit": "percent"
+		}
+	},
+	{
+		"id": "super-speed-plus",
+		"name": "Hatch Blessing+",
+		"family": "speed",
+		"weight": 4,
+		"effect": {
+			"stat": "hatchSpeed",
+			"value": 100,
+			"unit": "percent"
+		}
+	},
+	{
+		"id": "super-bubble",
+		"name": "Bubble Machine",
+		"family": "bubble",
+		"weight": 5,
+		"effect": {
+			"stat": "teamBubbles",
+			"value": 150,
+			"unit": "percent"
+		}
+	},
+	{
+		"id": "super-bubble-plus",
+		"name": "Bubble Machine+",
+		"family": "bubble",
+		"weight": 2,
+		"effect": {
+			"stat": "teamBubbles",
+			"value": 250,
+			"unit": "percent"
+		}
+	},
+	{
+		"id": "super-mythic",
+		"name": "Mythic Blessing",
+		"family": "mythic",
+		"weight": 7.5,
+		"effect": {
+			"stat": "mythicChance",
+			"value": 10,
+			"unit": "percent"
+		}
+	},
+	{
+		"id": "super-mythic-plus",
+		"name": "Mythic Blessing+",
+		"family": "mythic",
+		"weight": 2.5,
+		"effect": {
+			"stat": "mythicChance",
+			"value": 15,
+			"unit": "percent"
+		}
+	},
+	{
+		"id": "super-infinity",
+		"name": "Infinity Blessing",
+		"family": "infinity",
+		"weight": 2,
+		"effect": {
+			"stat": "infinityLuck",
+			"value": 7.5,
+			"unit": "percent"
+		}
+	},
+	{
+		"id": "super-infinity-plus",
+		"name": "Infinity Blessing+",
+		"family": "infinity",
+		"weight": 0.5,
+		"effect": {
+			"stat": "infinityLuck",
+			"value": 15,
+			"unit": "percent"
+		}
+	},
+	{
+		"id": "super-bubble-speed",
+		"name": "Faster Bubbling",
+		"family": "bubble-speed",
+		"weight": 5,
+		"effect": {
+			"stat": "bubbleSpeed",
+			"value": 10,
+			"unit": "percent"
+		}
+	},
+	{
+		"id": "super-bubble-speed-plus",
+		"name": "Faster Bubbling+",
+		"family": "bubble-speed",
+		"weight": 2,
+		"effect": {
+			"stat": "bubbleSpeed",
+			"value": 20,
+			"unit": "percent"
+		}
+	},
+	{
+		"id": "super-void",
+		"name": "Void Luck",
+		"family": "void",
+		"weight": 2,
+		"effect": {
+			"stat": "voidLuck",
+			"value": 10,
+			"unit": "percent"
+		}
+	},
+	{
+		"id": "super-void-plus",
+		"name": "Void Luck+",
+		"family": "void",
+		"weight": 0.5,
+		"effect": {
+			"stat": "voidLuck",
+			"value": 25,
+			"unit": "percent"
+		}
+	},
+	{
+		"id": "super-xl",
+		"name": "XL Luck",
+		"family": "xl",
+		"weight": 5,
+		"effect": {
+			"stat": "xlChance",
+			"value": 10,
+			"unit": "percent"
+		}
+	},
+	{
+		"id": "super-xl-plus",
+		"name": "XL Luck+",
+		"family": "xl",
+		"weight": 1,
+		"effect": {
+			"stat": "xlChance",
+			"value": 25,
+			"unit": "percent"
+		}
+	},
+	{
+		"id": "super-duplication",
+		"name": "Duplication",
+		"family": "duplication",
+		"weight": 0.5,
+		"effect": {
+			"stat": "secretDuplication",
+			"value": 2.5,
+			"unit": "raw"
+		},
+		"notes": "Applied server-side"
+	},
+	{
+		"id": "super-duplication-plus",
+		"name": "Duplication+",
+		"family": "duplication",
+		"weight": 0.1,
+		"effect": {
+			"stat": "secretDuplication",
+			"value": 10,
+			"unit": "raw"
+		},
+		"notes": "Applied server-side"
+	}
+]

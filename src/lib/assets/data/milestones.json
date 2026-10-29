@@ -1,0 +1,365 @@
+[
+	{
+		"id": "hatching-milestone",
+		"name": "Hatching",
+		"levels": [
+			{
+				"id": "bronze-i",
+				"name": "Bronze I"
+			},
+			{
+				"id": "bronze-ii",
+				"name": "Bronze II"
+			},
+			{
+				"id": "bronze-iii",
+				"name": "Bronze III"
+			},
+			{
+				"id": "silver-i",
+				"name": "Silver I"
+			},
+			{
+				"id": "silver-ii",
+				"name": "Silver II"
+			},
+			{
+				"id": "silver-iii",
+				"name": "Silver III"
+			},
+			{
+				"id": "gold-i",
+				"name": "Gold I"
+			},
+			{
+				"id": "gold-ii",
+				"name": "Gold II"
+			},
+			{
+				"id": "gold-iii",
+				"name": "Gold III"
+			},
+			{
+				"id": "platinum-i",
+				"name": "Platinum I"
+			},
+			{
+				"id": "super-i",
+				"name": "Super I"
+			},
+			{
+				"id": "ultimate-i",
+				"name": "Ultimate I"
+			},
+			{
+				"id": "infinity-i",
+				"name": "Infinity I"
+			},
+			{
+				"id": "omega-i",
+				"name": "Omega I"
+			},
+			{
+				"id": "omega-ii",
+				"name": "Omega II"
+			},
+			{
+				"id": "omega-iii",
+				"name": "Omega III"
+			}
+		],
+		"effects": [
+			{
+				"stat": "luck",
+				"stage": "add",
+				"eggs": "all",
+				"value": {
+					"byLevel": {
+						"bronze-i": 0.05,
+						"bronze-ii": 0.05,
+						"bronze-iii": 0.1,
+						"silver-i": 0.15,
+						"silver-ii": 0.2,
+						"silver-iii": 0.25,
+						"gold-i": 0.35,
+						"gold-ii": 0.5,
+						"gold-iii": 0.75,
+						"platinum-i": 1.5,
+						"super-i": 1.75,
+						"ultimate-i": 2.25,
+						"infinity-i": 3,
+						"omega-i": 3.5,
+						"omega-ii": 4,
+						"omega-iii": 4.5
+					}
+				}
+			},
+			{
+				"stat": "hatchSpeed",
+				"stage": "postAdd",
+				"eggs": "all",
+				"value": {
+					"byLevel": {
+						"bronze-ii": 0.05,
+						"bronze-iii": 0.05,
+						"silver-i": 0.1,
+						"silver-ii": 0.15,
+						"silver-iii": 0.15,
+						"gold-i": 0.2,
+						"gold-ii": 0.25,
+						"gold-iii": 0.3,
+						"platinum-i": 0.35,
+						"super-i": 0.4,
+						"ultimate-i": 0.5,
+						"infinity-i": 0.75,
+						"omega-i": 1,
+						"omega-ii": 1.25,
+						"omega-iii": 1.4
+					}
+				}
+			}
+		]
+	},
+	{
+		"id": "secret-pets-milestone",
+		"name": "Secret Pets",
+		"notes": "The game defines Shiny/Mythic buffs here, but the client never reads them. Possible Bug.",
+		"levels": [
+			{
+				"id": "bronze-i",
+				"name": "Bronze I"
+			},
+			{
+				"id": "silver-i",
+				"name": "Silver I"
+			},
+			{
+				"id": "gold-i",
+				"name": "Gold I"
+			},
+			{
+				"id": "platinum-i",
+				"name": "Platinum I"
+			},
+			{
+				"id": "super-i",
+				"name": "Super I"
+			},
+			{
+				"id": "ultimate-i",
+				"name": "Ultimate I"
+			},
+			{
+				"id": "infinity-i",
+				"name": "Infinity I"
+			},
+			{
+				"id": "omega-i",
+				"name": "Omega I"
+			},
+			{
+				"id": "omega-ii",
+				"name": "Omega II"
+			},
+			{
+				"id": "omega-iii",
+				"name": "Omega III"
+			}
+		],
+		"effects": [
+			{
+				"stat": "luck",
+				"stage": "add",
+				"eggs": "all",
+				"value": {
+					"byLevel": {
+						"bronze-i": 0.5,
+						"silver-i": 0.75,
+						"gold-i": 1,
+						"platinum-i": 1.25,
+						"super-i": 1.5,
+						"ultimate-i": 2,
+						"infinity-i": 2.5,
+						"omega-i": 2.75,
+						"omega-ii": 3,
+						"omega-iii": 3.5
+					}
+				}
+			},
+			{
+				"stat": "secretLuck",
+				"stage": "add",
+				"eggs": "all",
+				"value": {
+					"byLevel": {
+						"bronze-i": 0.01,
+						"silver-i": 0.015,
+						"gold-i": 0.02,
+						"platinum-i": 0.025,
+						"super-i": 0.03,
+						"ultimate-i": 0.035,
+						"infinity-i": 0.05,
+						"omega-i": 0.05,
+						"omega-ii": 0.075,
+						"omega-iii": 0.1
+					}
+				}
+			}
+		]
+	},
+	{
+		"id": "world-eggs-milestone",
+		"name": "World Eggs",
+		"notes": "XLChance is added to the XL divisor, lowering XL chance. Possible Bug.",
+		"levels": [
+			{
+				"id": "bronze-i",
+				"name": "Bronze I"
+			},
+			{
+				"id": "silver-i",
+				"name": "Silver I"
+			},
+			{
+				"id": "gold-i",
+				"name": "Gold I"
+			},
+			{
+				"id": "platinum-i",
+				"name": "Platinum I"
+			},
+			{
+				"id": "super-i",
+				"name": "Super I"
+			},
+			{
+				"id": "ultimate-i",
+				"name": "Ultimate I"
+			},
+			{
+				"id": "infinity-i",
+				"name": "Infinity I"
+			},
+			{
+				"id": "omega-i",
+				"name": "Omega I"
+			},
+			{
+				"id": "omega-ii",
+				"name": "Omega II"
+			},
+			{
+				"id": "omega-iii",
+				"name": "Omega III"
+			}
+		],
+		"effects": [
+			{
+				"stat": "luck",
+				"stage": "add",
+				"eggs": "all",
+				"value": {
+					"byLevel": {
+						"bronze-i": 0.1,
+						"silver-i": 0.2,
+						"gold-i": 0.3,
+						"platinum-i": 0.4,
+						"super-i": 0.5,
+						"ultimate-i": 0.65,
+						"infinity-i": 0.8,
+						"omega-i": 1,
+						"omega-ii": 1.5,
+						"omega-iii": 1.75
+					}
+				}
+			},
+			{
+				"stat": "xlChance",
+				"stage": "divisor",
+				"eggs": "all",
+				"value": {
+					"byLevel": {
+						"omega-i": 0.005,
+						"omega-ii": 0.01,
+						"omega-iii": 0.015
+					}
+				}
+			}
+		]
+	},
+	{
+		"id": "halloween-milestone",
+		"name": "Halloween",
+		"levels": [
+			{
+				"id": "bronze-i",
+				"name": "Bronze I"
+			},
+			{
+				"id": "silver-i",
+				"name": "Silver I"
+			},
+			{
+				"id": "gold-i",
+				"name": "Gold I"
+			},
+			{
+				"id": "platinum-i",
+				"name": "Platinum I"
+			},
+			{
+				"id": "super-i",
+				"name": "Super I"
+			},
+			{
+				"id": "ultimate-i",
+				"name": "Ultimate I"
+			},
+			{
+				"id": "infinity-i",
+				"name": "Infinity I"
+			},
+			{
+				"id": "omega-i",
+				"name": "Omega I"
+			}
+		],
+		"effects": [
+			{
+				"stat": "luck",
+				"stage": "add",
+				"eggs": {
+					"tags": ["halloween26"]
+				},
+				"value": {
+					"byLevel": {
+						"bronze-i": 0.1,
+						"silver-i": 0.25,
+						"gold-i": 0.5,
+						"platinum-i": 0.75,
+						"super-i": 1,
+						"ultimate-i": 1.5,
+						"infinity-i": 2,
+						"omega-i": 2.5
+					}
+				}
+			},
+			{
+				"stat": "secretLuck",
+				"stage": "multiply",
+				"eggs": {
+					"tags": ["halloween26"]
+				},
+				"value": {
+					"byLevel": {
+						"platinum-i": 1.01,
+						"super-i": 1.02,
+						"ultimate-i": 1.03,
+						"infinity-i": 1.05,
+						"omega-i": 1.075
+					}
+				}
+			}
+		]
+	}
+]

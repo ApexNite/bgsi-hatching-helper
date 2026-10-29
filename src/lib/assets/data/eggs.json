@@ -1,0 +1,1164 @@
+[
+	{
+		"id": "infinity-egg",
+		"name": "Infinity Egg",
+		"tags": [],
+		"pets": [],
+		"infinity": {
+			"rarities": [
+				{
+					"rarity": "common",
+					"chance": 0.6
+				},
+				{
+					"rarity": "unique",
+					"chance": 0.2
+				},
+				{
+					"rarity": "rare",
+					"chance": 0.13
+				},
+				{
+					"rarity": "epic",
+					"chance": 0.065
+				},
+				{
+					"rarity": "legendary",
+					"chance": 0.005
+				},
+				{
+					"rarity": "secret",
+					"chance": 2.5e-8
+				}
+			],
+			"rarityRules": ["legendary-secret-luck"]
+		}
+	},
+	{
+		"id": "common-egg",
+		"name": "Common Egg",
+		"world": "the-overworld",
+		"tags": ["permanent-shrine"],
+		"infinityPool": "the-overworld",
+		"pets": [
+			{
+				"id": "doggy",
+				"chance": 0.4
+			},
+			{
+				"id": "kitty",
+				"chance": 0.3
+			},
+			{
+				"id": "bunny",
+				"chance": 0.25
+			},
+			{
+				"id": "bear",
+				"chance": 0.05
+			},
+			{
+				"id": "king-doggy",
+				"chance": 1e-8
+			},
+			{
+				"id": "timberdoodle",
+				"chance": 1e-10
+			}
+		]
+	},
+	{
+		"id": "spotted-egg",
+		"name": "Spotted Egg",
+		"world": "the-overworld",
+		"tags": [],
+		"infinityPool": "the-overworld",
+		"pets": [
+			{
+				"id": "mouse",
+				"chance": 0.4
+			},
+			{
+				"id": "wolf",
+				"chance": 0.25
+			},
+			{
+				"id": "fox",
+				"chance": 0.2
+			},
+			{
+				"id": "polar-bear",
+				"chance": 0.1
+			},
+			{
+				"id": "panda",
+				"chance": 0.05
+			}
+		]
+	},
+	{
+		"id": "iceshard-egg",
+		"name": "Iceshard Egg",
+		"world": "the-overworld",
+		"tags": [],
+		"infinityPool": "the-overworld",
+		"pets": [
+			{
+				"id": "ice-kitty",
+				"chance": 0.3
+			},
+			{
+				"id": "deer",
+				"chance": 0.25
+			},
+			{
+				"id": "ice-wolf",
+				"chance": 0.2
+			},
+			{
+				"id": "piggy",
+				"chance": 0.14
+			},
+			{
+				"id": "ice-deer",
+				"chance": 0.08
+			},
+			{
+				"id": "ice-dragon",
+				"chance": 0.03
+			}
+		]
+	},
+	{
+		"id": "spikey-egg",
+		"name": "Spikey Egg",
+		"world": "the-overworld",
+		"tags": ["riftable"],
+		"infinityPool": "the-overworld",
+		"pets": [
+			{
+				"id": "golem",
+				"chance": 0.3
+			},
+			{
+				"id": "dinosaur",
+				"chance": 0.3
+			},
+			{
+				"id": "ruby-golem",
+				"chance": 0.2
+			},
+			{
+				"id": "dragon",
+				"chance": 0.12
+			},
+			{
+				"id": "dark-dragon",
+				"chance": 0.065
+			},
+			{
+				"id": "emerald-golem",
+				"chance": 0.005
+			}
+		]
+	},
+	{
+		"id": "magma-egg",
+		"name": "Magma Egg",
+		"world": "the-overworld",
+		"tags": ["riftable"],
+		"infinityPool": "the-overworld",
+		"pets": [
+			{
+				"id": "magma-doggy",
+				"chance": 0.45
+			},
+			{
+				"id": "magma-deer",
+				"chance": 0.305
+			},
+			{
+				"id": "magma-fox",
+				"chance": 0.15
+			},
+			{
+				"id": "magma-bear",
+				"chance": 0.07
+			},
+			{
+				"id": "demon",
+				"chance": 0.022
+			},
+			{
+				"id": "inferno-dragon",
+				"chance": 0.0025
+			}
+		]
+	},
+	{
+		"id": "crystal-egg",
+		"name": "Crystal Egg",
+		"world": "the-overworld",
+		"tags": ["riftable"],
+		"infinityPool": "the-overworld",
+		"pets": [
+			{
+				"id": "cave-bat",
+				"chance": 0.6
+			},
+			{
+				"id": "dark-bat",
+				"chance": 0.299
+			},
+			{
+				"id": "angel",
+				"chance": 0.07
+			},
+			{
+				"id": "emerald-bat",
+				"chance": 0.022
+			},
+			{
+				"id": "unicorn",
+				"chance": 0.0025
+			},
+			{
+				"id": "flying-pig",
+				"chance": 0.001
+			}
+		]
+	},
+	{
+		"id": "lunar-egg",
+		"name": "Lunar Egg",
+		"world": "the-overworld",
+		"tags": ["riftable"],
+		"infinityPool": "the-overworld",
+		"pets": [
+			{
+				"id": "space-mouse",
+				"chance": 0.6
+			},
+			{
+				"id": "space-bull",
+				"chance": 0.299
+			},
+			{
+				"id": "lunar-fox",
+				"chance": 0.07
+			},
+			{
+				"id": "lunarcorn",
+				"chance": 0.022
+			},
+			{
+				"id": "lunar-serpent",
+				"chance": 0.0025
+			},
+			{
+				"id": "electra",
+				"chance": 0.001
+			}
+		]
+	},
+	{
+		"id": "void-egg",
+		"name": "Void Egg",
+		"world": "the-overworld",
+		"tags": ["riftable"],
+		"infinityPool": "the-overworld",
+		"pets": [
+			{
+				"id": "void-kitty",
+				"chance": 0.65
+			},
+			{
+				"id": "void-bat",
+				"chance": 0.319
+			},
+			{
+				"id": "void-demon",
+				"chance": 0.022
+			},
+			{
+				"id": "dark-phoenix",
+				"chance": 0.0005
+			},
+			{
+				"id": "neon-elemental",
+				"chance": 0.0002
+			},
+			{
+				"id": "nullvoid",
+				"chance": 7.5e-7
+			}
+		]
+	},
+	{
+		"id": "hell-egg",
+		"name": "Hell Egg",
+		"world": "the-overworld",
+		"tags": ["riftable"],
+		"infinityPool": "the-overworld",
+		"pets": [
+			{
+				"id": "hell-piggy",
+				"chance": 0.6
+			},
+			{
+				"id": "hell-dragon",
+				"chance": 0.299
+			},
+			{
+				"id": "hell-crawler",
+				"chance": 0.07
+			},
+			{
+				"id": "inferno-demon",
+				"chance": 0.022
+			},
+			{
+				"id": "inferno-cube",
+				"chance": 0.00025
+			},
+			{
+				"id": "virus",
+				"chance": 0.00002
+			}
+		]
+	},
+	{
+		"id": "nightmare-egg",
+		"name": "Nightmare Egg",
+		"world": "the-overworld",
+		"tags": ["riftable", "permanent-shrine", "xl-rotation"],
+		"infinityPool": "the-overworld",
+		"pets": [
+			{
+				"id": "demon-doggy",
+				"chance": 0.6
+			},
+			{
+				"id": "skeletal-deer",
+				"chance": 0.299
+			},
+			{
+				"id": "night-crawler",
+				"chance": 0.07
+			},
+			{
+				"id": "hell-bat",
+				"chance": 0.0225
+			},
+			{
+				"id": "green-hydra",
+				"chance": 0.00004
+			},
+			{
+				"id": "demonic-hydra",
+				"chance": 0.00001
+			},
+			{
+				"id": "the-overlord",
+				"chance": 2e-8
+			},
+			{
+				"id": "nightmare-monster",
+				"chance": 2e-11
+			}
+		]
+	},
+	{
+		"id": "rainbow-egg",
+		"name": "Rainbow Egg",
+		"world": "the-overworld",
+		"tags": ["riftable", "permanent-shrine", "xl-rotation"],
+		"infinityPool": "the-overworld",
+		"pets": [
+			{
+				"id": "red-golem",
+				"chance": 0.6
+			},
+			{
+				"id": "orange-deer",
+				"chance": 0.299
+			},
+			{
+				"id": "yellow-fox",
+				"chance": 0.07
+			},
+			{
+				"id": "green-angel",
+				"chance": 0.022
+			},
+			{
+				"id": "hexarium",
+				"chance": 0.00001
+			},
+			{
+				"id": "rainbow-shock",
+				"chance": 0.000005
+			},
+			{
+				"id": "vantaknight",
+				"chance": 1e-11
+			},
+			{
+				"id": "ultraperegrine",
+				"chance": 1e-11
+			}
+		]
+	},
+	{
+		"id": "showman-egg",
+		"name": "Showman Egg",
+		"world": "minigame-paradise",
+		"tags": [],
+		"infinityPool": "minigame-paradise",
+		"pets": [
+			{
+				"id": "game-doggy",
+				"chance": 0.55
+			},
+			{
+				"id": "gamer-boi",
+				"chance": 0.4
+			},
+			{
+				"id": "queen-of-hearts",
+				"chance": 0.05
+			}
+		]
+	},
+	{
+		"id": "mining-egg",
+		"name": "Mining Egg",
+		"world": "minigame-paradise",
+		"tags": ["riftable", "permanent-shrine"],
+		"infinityPool": "minigame-paradise",
+		"pets": [
+			{
+				"id": "mining-doggy",
+				"chance": 0.6
+			},
+			{
+				"id": "mining-bat",
+				"chance": 0.3
+			},
+			{
+				"id": "cave-mole",
+				"chance": 0.07
+			},
+			{
+				"id": "ore-golem",
+				"chance": 0.03
+			},
+			{
+				"id": "crystal-unicorn",
+				"chance": 0.005
+			},
+			{
+				"id": "stone-gargoyle",
+				"chance": 0.00005
+			},
+			{
+				"id": "giant-cave-mole",
+				"chance": 2e-9
+			}
+		]
+	},
+	{
+		"id": "cyber-egg",
+		"name": "Cyber Egg",
+		"world": "minigame-paradise",
+		"tags": ["riftable", "permanent-shrine"],
+		"infinityPool": "minigame-paradise",
+		"pets": [
+			{
+				"id": "robo-kitty",
+				"chance": 0.64
+			},
+			{
+				"id": "martian-kitty",
+				"chance": 0.3
+			},
+			{
+				"id": "cyber-wolf",
+				"chance": 0.03
+			},
+			{
+				"id": "cyborg-phoenix",
+				"chance": 0.0004
+			},
+			{
+				"id": "space-invader",
+				"chance": 0.00004
+			},
+			{
+				"id": "bionic-shard",
+				"chance": 0.0000015
+			},
+			{
+				"id": "mech-robot",
+				"chance": 1.5e-8
+			}
+		]
+	},
+	{
+		"id": "neon-egg",
+		"name": "Neon Egg",
+		"world": "minigame-paradise",
+		"tags": ["riftable", "permanent-shrine", "xl-rotation"],
+		"infinityPool": "minigame-paradise",
+		"pets": [
+			{
+				"id": "neon-doggy",
+				"chance": 0.64
+			},
+			{
+				"id": "hologram-dragon",
+				"chance": 0.3
+			},
+			{
+				"id": "disco-ball",
+				"chance": 0.03
+			},
+			{
+				"id": "neon-wyvern",
+				"chance": 0.0003
+			},
+			{
+				"id": "neon-wire-eye",
+				"chance": 0.000015
+			},
+			{
+				"id": "equalizer",
+				"chance": 7.5e-7
+			},
+			{
+				"id": "hyperwave-kitty",
+				"chance": 8e-9
+			}
+		]
+	},
+	{
+		"id": "dice-egg",
+		"name": "Dice Egg",
+		"tags": [],
+		"pets": [
+			{
+				"id": "dice-doggy",
+				"chance": 0.65
+			},
+			{
+				"id": "dice-deer",
+				"chance": 0.3
+			},
+			{
+				"id": "cute-dice",
+				"chance": 0.04
+			},
+			{
+				"id": "dice-stack",
+				"chance": 0.00005
+			},
+			{
+				"id": "8-blast",
+				"chance": 0.00001
+			},
+			{
+				"id": "exotic-seal",
+				"chance": 1.5e-7
+			},
+			{
+				"id": "pet-cards",
+				"chance": 2e-9
+			},
+			{
+				"id": "heart-of-the-game",
+				"chance": 4e-11
+			},
+			{
+				"id": "the-ringmaster",
+				"chance": 2e-11
+			}
+		]
+	},
+	{
+		"id": "icy-egg",
+		"name": "Icy Egg",
+		"world": "seven-seas",
+		"tags": ["permanent-shrine"],
+		"infinityPool": "seven-seas",
+		"pets": [
+			{
+				"id": "snow-fox",
+				"chance": 0.64
+			},
+			{
+				"id": "penguin",
+				"chance": 0.3
+			},
+			{
+				"id": "ice-bear",
+				"chance": 0.03
+			},
+			{
+				"id": "marshmallow",
+				"chance": 0.0005
+			},
+			{
+				"id": "minty-serpent",
+				"chance": 0.000015
+			},
+			{
+				"id": "ice-winged-hydra",
+				"chance": 0.0000012
+			},
+			{
+				"id": "giant-pearl",
+				"chance": 8e-9
+			}
+		]
+	},
+	{
+		"id": "vine-egg",
+		"name": "Vine Egg",
+		"world": "seven-seas",
+		"tags": ["permanent-shrine"],
+		"infinityPool": "seven-seas",
+		"pets": [
+			{
+				"id": "vine-kitty",
+				"chance": 0.64
+			},
+			{
+				"id": "vine-dinosaur",
+				"chance": 0.3
+			},
+			{
+				"id": "vine-deer",
+				"chance": 0.03
+			},
+			{
+				"id": "thorn-dragon",
+				"chance": 0.00025
+			},
+			{
+				"id": "flower-pot",
+				"chance": 0.00001
+			},
+			{
+				"id": "lovely-lotus",
+				"chance": 5e-7
+			},
+			{
+				"id": "earth-champion",
+				"chance": 2e-9
+			},
+			{
+				"id": "dark-champion",
+				"chance": 2e-9
+			},
+			{
+				"id": "fire-champion",
+				"chance": 2e-9
+			},
+			{
+				"id": "sky-champion",
+				"chance": 2e-9
+			},
+			{
+				"id": "water-champion",
+				"chance": 2e-9
+			}
+		]
+	},
+	{
+		"id": "lava-egg",
+		"name": "Lava Egg",
+		"world": "seven-seas",
+		"tags": ["permanent-shrine"],
+		"infinityPool": "seven-seas",
+		"pets": [
+			{
+				"id": "lava-golem",
+				"chance": 0.64
+			},
+			{
+				"id": "lava-bat",
+				"chance": 0.3
+			},
+			{
+				"id": "lava-imp",
+				"chance": 0.03
+			},
+			{
+				"id": "magma-cube",
+				"chance": 0.00025
+			},
+			{
+				"id": "night-dweller",
+				"chance": 0.00001
+			},
+			{
+				"id": "fire-king",
+				"chance": 7.5e-7
+			},
+			{
+				"id": "hellshard",
+				"chance": 1e-9
+			}
+		]
+	},
+	{
+		"id": "atlantis-egg",
+		"name": "Atlantis Egg",
+		"world": "seven-seas",
+		"tags": ["permanent-shrine", "xl-rotation"],
+		"infinityPool": "seven-seas",
+		"pets": [
+			{
+				"id": "shark",
+				"chance": 0.64
+			},
+			{
+				"id": "crab",
+				"chance": 0.3
+			},
+			{
+				"id": "octopus",
+				"chance": 0.03
+			},
+			{
+				"id": "angler-fish",
+				"chance": 0.00025
+			},
+			{
+				"id": "jellyfish",
+				"chance": 0.000005
+			},
+			{
+				"id": "atlantis-guardian",
+				"chance": 5e-7
+			},
+			{
+				"id": "tidal-god",
+				"chance": 4e-9
+			}
+		]
+	},
+	{
+		"id": "classic-egg",
+		"name": "Classic Egg",
+		"world": "seven-seas",
+		"tags": ["permanent-shrine", "xl-rotation"],
+		"infinityPool": "seven-seas",
+		"pets": [
+			{
+				"id": "classic-doggy",
+				"chance": 0.64
+			},
+			{
+				"id": "classic-kitty",
+				"chance": 0.3
+			},
+			{
+				"id": "classic-dragon",
+				"chance": 0.03
+			},
+			{
+				"id": "classic-unicorn",
+				"chance": 0.00025
+			},
+			{
+				"id": "classic-dominus",
+				"chance": 0.000005
+			},
+			{
+				"id": "classic-noob",
+				"chance": 5e-7
+			},
+			{
+				"id": "classic-overlord",
+				"chance": 1e-8
+			}
+		]
+	},
+	{
+		"id": "secret-egg",
+		"name": "Secret Egg",
+		"tags": [],
+		"infinityPool": "the-overworld",
+		"pets": [
+			{
+				"id": "round-spitty",
+				"chance": 1
+			},
+			{
+				"id": "gigantic-spitty",
+				"chance": 2.5e-11
+			}
+		]
+	},
+	{
+		"id": "doodle-egg",
+		"name": "Doodle Egg",
+		"tags": ["riftable", "rift-potion"],
+		"pets": [
+			{
+				"id": "doodle-doggy",
+				"chance": 0.65
+			},
+			{
+				"id": "doodle-kitty",
+				"chance": 0.3
+			},
+			{
+				"id": "doodle-dragon",
+				"chance": 0.00001
+			},
+			{
+				"id": "doodle-elemental",
+				"chance": 5e-7
+			},
+			{
+				"id": "doodlevoid",
+				"chance": 4e-9
+			},
+			{
+				"id": "doodle-leviathan",
+				"chance": 4e-11
+			},
+			{
+				"id": "the-doodlementor",
+				"chance": 1.5e-11
+			},
+			{
+				"id": "doodle-shard",
+				"chance": 8e-11
+			}
+		]
+	},
+	{
+		"id": "dark-rift-egg",
+		"name": "Dark Rift Egg",
+		"tags": ["riftable", "rift-potion", "xl-rotation"],
+		"pets": [
+			{
+				"id": "dark-rift-doggy",
+				"chance": 0.65
+			},
+			{
+				"id": "dark-rift-kitty",
+				"chance": 0.3
+			},
+			{
+				"id": "dark-rift-bunny",
+				"chance": 0.04
+			},
+			{
+				"id": "shadow-mantle",
+				"chance": 0.000001
+			},
+			{
+				"id": "dark-rift-imp",
+				"chance": 2.5e-7
+			},
+			{
+				"id": "dark-deatheater",
+				"chance": 4e-9
+			},
+			{
+				"id": "angel-of-death",
+				"chance": 5e-10
+			}
+		]
+	},
+	{
+		"id": "corrupt-dark-rift-egg",
+		"name": "Corrupt Dark Rift Egg",
+		"tags": ["riftable", "rift-potion", "xl-rotation"],
+		"pets": [
+			{
+				"id": "dark-rift-doggy",
+				"chance": 0.65
+			},
+			{
+				"id": "dark-rift-kitty",
+				"chance": 0.3
+			},
+			{
+				"id": "dark-rift-bunny",
+				"chance": 0.04
+			},
+			{
+				"id": "shadow-mantle",
+				"chance": 0.000001
+			},
+			{
+				"id": "dark-rift-imp",
+				"chance": 2.5e-7
+			},
+			{
+				"id": "corrupted-dark-deatheater",
+				"chance": 4e-9
+			},
+			{
+				"id": "corrupted-angel-of-death",
+				"chance": 5e-10
+			}
+		]
+	},
+	{
+		"id": "skelly-egg",
+		"name": "Skelly Egg",
+		"tags": ["halloween26", "ultra-infinity"],
+		"pets": [
+			{
+				"id": "skelly-doggy",
+				"chance": 0.65
+			},
+			{
+				"id": "skelly-kitty",
+				"chance": 0.3
+			},
+			{
+				"id": "skelly-bunny",
+				"chance": 0.04
+			},
+			{
+				"id": "durrkin",
+				"chance": 2e-8
+			},
+			{
+				"id": "void-sinister-lord",
+				"chance": 4e-13
+			}
+		]
+	},
+	{
+		"id": "vampire-egg",
+		"name": "Vampire Egg",
+		"tags": ["halloween26", "ultra-infinity", "xl-rotation"],
+		"pets": [
+			{
+				"id": "vampire-mouse",
+				"chance": 0.65
+			},
+			{
+				"id": "vampire-wolf",
+				"chance": 0.3
+			},
+			{
+				"id": "vampire-panda",
+				"chance": 0.04
+			},
+			{
+				"id": "vampire-shock",
+				"chance": 0.00001
+			},
+			{
+				"id": "vampires-goblet",
+				"chance": 5e-10
+			},
+			{
+				"id": "vampires-pendant",
+				"chance": 4e-11
+			},
+			{
+				"id": "void-sinister-lord",
+				"chance": 4e-13
+			}
+		]
+	},
+	{
+		"id": "creaking-egg",
+		"name": "Creaking Egg",
+		"tags": ["halloween26", "ultra-infinity", "star-elixir", "xl-rotation"],
+		"pets": [
+			{
+				"id": "moon-kitty",
+				"chance": 0.65
+			},
+			{
+				"id": "moon-bunny",
+				"chance": 0.3
+			},
+			{
+				"id": "ghost-skull",
+				"chance": 0.04
+			},
+			{
+				"id": "shadow-phoenix",
+				"chance": 0.000015
+			},
+			{
+				"id": "shadow-squire",
+				"chance": 2e-7
+			},
+			{
+				"id": "unholy-bell",
+				"chance": 8e-10
+			},
+			{
+				"id": "balemoon-nevermare",
+				"chance": 4e-11
+			},
+			{
+				"id": "sinister-lord-20",
+				"chance": 6e-13
+			},
+			{
+				"id": "void-sinister-lord",
+				"chance": 4e-13
+			}
+		],
+		"states": [
+			{
+				"id": "4x-luck",
+				"name": "4x Luck",
+				"gameName": "4x Luck Creaking Egg",
+				"notes": "Unholy Bell is only 3x. Possible bug.",
+				"tags": ["halloween26", "ultra-infinity", "star-elixir"],
+				"matchesEggId": false,
+				"pets": [
+					{
+						"id": "moon-kitty",
+						"chance": 0.65
+					},
+					{
+						"id": "moon-bunny",
+						"chance": 0.3
+					},
+					{
+						"id": "ghost-skull",
+						"chance": 0.04
+					},
+					{
+						"id": "shadow-phoenix",
+						"chance": 0.00006
+					},
+					{
+						"id": "shadow-squire",
+						"chance": 8e-7
+					},
+					{
+						"id": "unholy-bell",
+						"chance": 2.4e-9
+					},
+					{
+						"id": "balemoon-nevermare",
+						"chance": 1.6e-10
+					},
+					{
+						"id": "sinister-lord-20",
+						"chance": 2.4e-12
+					},
+					{
+						"id": "void-sinister-lord",
+						"chance": 4e-13
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "luminant-egg",
+		"name": "Luminant Egg",
+		"tags": ["halloween26", "ultra-infinity", "star-elixir", "xl-rotation"],
+		"pets": [
+			{
+				"id": "luminant-doggy",
+				"chance": 0.65
+			},
+			{
+				"id": "luminant-kitty",
+				"chance": 0.3
+			},
+			{
+				"id": "luminant-cube",
+				"chance": 0.04
+			},
+			{
+				"id": "luminant-kitsune",
+				"chance": 0.00001
+			},
+			{
+				"id": "luminant-guardian",
+				"chance": 1.5e-7
+			},
+			{
+				"id": "luminant-shard",
+				"chance": 4e-10
+			},
+			{
+				"id": "effulgency",
+				"chance": 1.25e-11
+			},
+			{
+				"id": "pentagram-shard",
+				"chance": 2e-11
+			},
+			{
+				"id": "vampire-skull",
+				"chance": 2e-11
+			},
+			{
+				"id": "spectral-ghosdeeri",
+				"chance": 1.25e-11
+			},
+			{
+				"id": "radiant-skull",
+				"chance": 1e-12
+			},
+			{
+				"id": "the-luminance",
+				"chance": 4e-13
+			},
+			{
+				"id": "void-sinister-lord",
+				"chance": 4e-13
+			},
+			{
+				"id": "god-of-the-eternal-void",
+				"chance": 2e-13
+			}
+		]
+	},
+	{
+		"id": "admin-shadow-egg",
+		"name": "Admin Shadow Egg",
+		"tags": ["riftable", "xl-always"],
+		"pets": [
+			{
+				"id": "shadow-doggy",
+				"chance": 0.65
+			},
+			{
+				"id": "shadow-kitty",
+				"chance": 0.3
+			},
+			{
+				"id": "shadow-serpent",
+				"chance": 0.000002
+			},
+			{
+				"id": "shadow-hydra",
+				"chance": 0.0000012
+			},
+			{
+				"id": "the-darkenedlord",
+				"chance": 4e-9
+			},
+			{
+				"id": "darkened-skull",
+				"chance": 2.5e-11
+			},
+			{
+				"id": "darkened-shard",
+				"chance": 2e-12
+			}
+		]
+	}
+]

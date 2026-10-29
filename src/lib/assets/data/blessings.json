@@ -1,0 +1,58 @@
+[
+	{
+		"id": "bubble-shrine-blessing",
+		"name": "Bubble Shrine blessing",
+		"count": {
+			"max": 50,
+			"label": "Shrine level"
+		},
+		"effects": [
+			{
+				"stat": "luck",
+				"stage": "add",
+				"eggs": "all",
+				"minCount": 1,
+				"value": {
+					"lerp": {
+						"from": [1, 1.15],
+						"to": [50, 2.5]
+					}
+				}
+			},
+			{
+				"stat": "hatchSpeed",
+				"stage": "postAdd",
+				"eggs": "all",
+				"minCount": 20,
+				"value": {
+					"lerp": {
+						"from": [20, 0.05],
+						"to": [50, 0.25]
+					}
+				}
+			}
+		]
+	},
+	{
+		"id": "dreamer-shrine-blessing",
+		"name": "Dreamer Shrine blessing",
+		"count": {
+			"max": 50,
+			"label": "Shrine level"
+		},
+		"effects": [
+			{
+				"stat": "secretLuck",
+				"stage": "multiply",
+				"eggs": "all",
+				"minCount": 10,
+				"value": {
+					"lerp": {
+						"from": [10, 1.02],
+						"to": [50, 1.5]
+					}
+				}
+			}
+		]
+	}
+]

@@ -1,0 +1,158 @@
+[
+	{
+		"id": "lucky-potion",
+		"name": "Lucky Potion",
+		"levels": [
+			{
+				"id": "i",
+				"name": "Lucky I"
+			},
+			{
+				"id": "ii",
+				"name": "Lucky II"
+			},
+			{
+				"id": "iii",
+				"name": "Lucky III"
+			},
+			{
+				"id": "iv",
+				"name": "Lucky IV"
+			},
+			{
+				"id": "v",
+				"name": "Lucky V"
+			},
+			{
+				"id": "evolved",
+				"name": "Lucky Evolved"
+			},
+			{
+				"id": "infinity",
+				"name": "Lucky Infinity"
+			}
+		],
+		"effects": [
+			{
+				"stat": "luck",
+				"stage": "add",
+				"eggs": "all",
+				"value": {
+					"byLevel": {
+						"i": 0.1,
+						"ii": 0.2,
+						"iii": 0.3,
+						"iv": 0.65,
+						"v": 1.5,
+						"evolved": 4,
+						"infinity": 6
+					}
+				}
+			}
+		]
+	},
+	{
+		"id": "mythic-potion",
+		"name": "Mythic Potion",
+		"levels": [
+			{
+				"id": "i",
+				"name": "Mythic I"
+			},
+			{
+				"id": "ii",
+				"name": "Mythic II"
+			},
+			{
+				"id": "iii",
+				"name": "Mythic III"
+			},
+			{
+				"id": "iv",
+				"name": "Mythic IV"
+			},
+			{
+				"id": "v",
+				"name": "Mythic V"
+			},
+			{
+				"id": "evolved",
+				"name": "Mythic Evolved"
+			},
+			{
+				"id": "infinity",
+				"name": "Mythic Infinity"
+			}
+		],
+		"effects": [
+			{
+				"stat": "mythicChance",
+				"stage": "add",
+				"eggs": "all",
+				"value": {
+					"byLevel": {
+						"i": 0.1,
+						"ii": 0.2,
+						"iii": 0.3,
+						"iv": 0.75,
+						"v": 1.5,
+						"evolved": 2.5,
+						"infinity": 3.75
+					}
+				}
+			}
+		]
+	},
+	{
+		"id": "speed-potion",
+		"name": "Speed Potion",
+		"levels": [
+			{
+				"id": "i",
+				"name": "Speed I"
+			},
+			{
+				"id": "ii",
+				"name": "Speed II"
+			},
+			{
+				"id": "iii",
+				"name": "Speed III"
+			},
+			{
+				"id": "iv",
+				"name": "Speed IV"
+			},
+			{
+				"id": "v",
+				"name": "Speed V"
+			},
+			{
+				"id": "evolved",
+				"name": "Speed Evolved"
+			},
+			{
+				"id": "infinity",
+				"name": "Speed Infinity"
+			}
+		],
+		"effects": [
+			{
+				"stat": "hatchSpeed",
+				"stage": "add",
+				"eggs": "all",
+				"value": {
+					"byLevel": {
+						"i": 0.1,
+						"ii": 0.15,
+						"iii": 0.2,
+						"iv": 0.25,
+						"v": 0.4,
+						"evolved": 1,
+						"infinity": 1.25
+					}
+				}
+			}
+		]
+	}
+]

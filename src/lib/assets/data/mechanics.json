@@ -1,0 +1,52 @@
+{
+	"hatch": {
+		"baseSeconds": 4.5
+	},
+	"periodic": [
+		{
+			"id": "burst-blessing",
+			"name": "Burst Blessing",
+			"every": 100,
+			"trigger": "batch",
+			"affects": "oneEgg",
+			"when": {
+				"sourcesActive": ["super-burst"]
+			},
+			"effect": {
+				"type": "multiplyStat",
+				"stat": "luck",
+				"value": 10
+			}
+		},
+		{
+			"id": "burst-blessing-plus",
+			"name": "Burst Blessing+",
+			"every": 75,
+			"trigger": "batch",
+			"affects": "oneEgg",
+			"when": {
+				"sourcesActive": ["super-burst-plus"]
+			},
+			"effect": {
+				"type": "multiplyStat",
+				"stat": "luck",
+				"value": 15
+			}
+		},
+		{
+			"id": "golden-egg",
+			"name": "Golden Egg",
+			"every": 75,
+			"trigger": "egg",
+			"when": {
+				"minLevels": {
+					"pets-mastery": "level-4"
+				}
+			},
+			"effect": {
+				"type": "guaranteeVariant",
+				"variant": "shiny"
+			}
+		}
+	]
+}

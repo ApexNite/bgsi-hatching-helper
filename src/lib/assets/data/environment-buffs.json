@@ -1,0 +1,34 @@
+[
+	{
+		"id": "board-game",
+		"name": "Board Game +250%",
+		"effects": [
+			{
+				"stat": "luck",
+				"stage": "postAdd",
+				"eggs": "all",
+				"value": 2.5
+			}
+		]
+	},
+	{
+		"id": "luminant-hatchers",
+		"name": "Luminant Egg hatchers",
+		"count": {
+			"max": 50,
+			"label": "Players hatching"
+		},
+		"effects": [
+			{
+				"stat": "luck",
+				"stage": "add",
+				"eggs": {
+					"ids": ["luminant-egg"]
+				},
+				"value": {
+					"perCount": 0.00025
+				}
+			}
+		]
+	}
+]

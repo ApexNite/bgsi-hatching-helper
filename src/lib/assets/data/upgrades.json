@@ -1,0 +1,176 @@
+[
+	{
+		"id": "halloween-luck-upgrade",
+		"name": "Halloween Luck",
+		"levels": [
+			{
+				"id": "level-1",
+				"name": "Level 1"
+			},
+			{
+				"id": "level-2",
+				"name": "Level 2"
+			},
+			{
+				"id": "level-3",
+				"name": "Level 3"
+			},
+			{
+				"id": "level-4",
+				"name": "Level 4"
+			},
+			{
+				"id": "level-5",
+				"name": "Level 5"
+			},
+			{
+				"id": "level-6",
+				"name": "Level 6"
+			},
+			{
+				"id": "level-7",
+				"name": "Level 7"
+			},
+			{
+				"id": "level-8",
+				"name": "Level 8"
+			}
+		],
+		"effects": [
+			{
+				"stat": "luck",
+				"stage": "add",
+				"eggs": {
+					"tags": ["halloween26"]
+				},
+				"value": {
+					"byLevel": {
+						"level-1": 0.025,
+						"level-2": 0.05,
+						"level-3": 0.1,
+						"level-4": 0.2,
+						"level-5": 0.25,
+						"level-6": 0.4,
+						"level-7": 0.5,
+						"level-8": 0.6
+					}
+				}
+			}
+		]
+	},
+	{
+		"id": "halloween-secret-luck-upgrade",
+		"name": "Halloween Secret Luck",
+		"notes": "Assumed to multiply secret luck on Halloween eggs.",
+		"levels": [
+			{
+				"id": "level-1",
+				"name": "Level 1"
+			},
+			{
+				"id": "level-2",
+				"name": "Level 2"
+			},
+			{
+				"id": "level-3",
+				"name": "Level 3"
+			},
+			{
+				"id": "level-4",
+				"name": "Level 4"
+			},
+			{
+				"id": "level-5",
+				"name": "Level 5"
+			},
+			{
+				"id": "level-6",
+				"name": "Level 6"
+			},
+			{
+				"id": "level-7",
+				"name": "Level 7"
+			}
+		],
+		"effects": [
+			{
+				"stat": "secretLuck",
+				"stage": "multiply",
+				"eggs": {
+					"tags": ["halloween26"]
+				},
+				"value": {
+					"byLevel": {
+						"level-1": 1.05,
+						"level-2": 1.1,
+						"level-3": 1.15,
+						"level-4": 1.2,
+						"level-5": 1.25,
+						"level-6": 1.5,
+						"level-7": 1.75
+					}
+				}
+			}
+		]
+	},
+	{
+		"id": "halloween-infinity-luck-upgrade",
+		"name": "Halloween Infinity Luck",
+		"notes": "Assumed to multiply the Ultra Infinity luck on Halloween eggs.",
+		"levels": [
+			{
+				"id": "level-1",
+				"name": "Level 1"
+			},
+			{
+				"id": "level-2",
+				"name": "Level 2"
+			},
+			{
+				"id": "level-3",
+				"name": "Level 3"
+			},
+			{
+				"id": "level-4",
+				"name": "Level 4"
+			},
+			{
+				"id": "level-5",
+				"name": "Level 5"
+			},
+			{
+				"id": "level-6",
+				"name": "Level 6"
+			},
+			{
+				"id": "level-7",
+				"name": "Level 7"
+			},
+			{
+				"id": "level-8",
+				"name": "Level 8"
+			}
+		],
+		"effects": [
+			{
+				"stat": "infinityLuck",
+				"stage": "ultraMultiply",
+				"eggs": {
+					"tags": ["halloween26"]
+				},
+				"value": {
+					"byLevel": {
+						"level-1": 1.025,
+						"level-2": 1.05,
+						"level-3": 1.075,
+						"level-4": 1.1,
+						"level-5": 1.125,
+						"level-6": 1.2,
+						"level-7": 1.25,
+						"level-8": 1.3
+					}
+				}
+			}
+		]
+	}
+]

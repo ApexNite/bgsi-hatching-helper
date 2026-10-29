@@ -1,0 +1,89 @@
+[
+	{
+		"id": "shiny",
+		"name": "Shiny",
+		"chanceStat": "shinyChance",
+		"eligible": "all",
+		"requires": {
+			"minLevels": {
+				"pets-mastery": "level-2"
+			}
+		}
+	},
+	{
+		"id": "mythic",
+		"name": "Mythic",
+		"chanceStat": "mythicChance",
+		"eligible": {
+			"rarities": ["legendary", "secret"],
+			"excludeTags": ["no-mythic"]
+		},
+		"requires": {
+			"minLevels": {
+				"pets-mastery": "level-6"
+			}
+		},
+		"overrides": [
+			{
+				"id": "ignored-mythics",
+				"name": "IgnoredMythics",
+				"pets": {
+					"tags": ["ignored-mythics"]
+				},
+				"chance": 0.01,
+				"ignoresRequires": true
+			}
+		]
+	},
+	{
+		"id": "xl",
+		"name": "XL",
+		"chanceStat": "xlChance",
+		"baseByRarity": {
+			"common": 0.000002,
+			"unique": 0.00000285714285714,
+			"rare": 0.0000133333333333,
+			"epic": 0.00004,
+			"legendary": 0.0005,
+			"secret": 0.004
+		},
+		"eligible": "all",
+		"optIn": true,
+		"availability": [
+			{
+				"id": "global-event",
+				"name": "XL global event",
+				"when": {
+					"sourcesActive": ["xl-global-event"]
+				}
+			},
+			{
+				"id": "always",
+				"name": "Always XL egg",
+				"when": {
+					"eggs": {
+						"tags": ["xl-always"]
+					}
+				}
+			},
+			{
+				"id": "daily-rotation",
+				"name": "Daily XL rotation",
+				"when": {
+					"eggs": {
+						"tags": ["xl-rotation"]
+					}
+				}
+			}
+		]
+	},
+	{
+		"id": "super",
+		"name": "Super",
+		"chanceStat": "superChance",
+		"eligible": {
+			"rarities": ["legendary"],
+			"maxBaseChance": 9.0909e-7
+		}
+	}
+]

@@ -1,0 +1,46 @@
+[
+	{
+		"id": "daily-perks",
+		"name": "Daily perks",
+		"levels": [
+			{
+				"id": "free",
+				"name": "Free"
+			},
+			{
+				"id": "premium",
+				"name": "Premium"
+			}
+		],
+		"effects": [
+			{
+				"stat": "luck",
+				"stage": "add",
+				"eggs": "all",
+				"when": {
+					"weekdays": [6]
+				},
+				"value": {
+					"byLevel": {
+						"free": 2,
+						"premium": 3.5
+					}
+				}
+			},
+			{
+				"stat": "hatchSpeed",
+				"stage": "postAdd",
+				"eggs": "all",
+				"when": {
+					"weekdays": [2]
+				},
+				"value": {
+					"byLevel": {
+						"free": 0.15,
+						"premium": 0.3
+					}
+				}
+			}
+		]
+	}
+]

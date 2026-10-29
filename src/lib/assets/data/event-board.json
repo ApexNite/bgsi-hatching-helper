@@ -1,0 +1,119 @@
+[
+	{
+		"id": "luck-special-event",
+		"name": "Luck Event",
+		"effects": [
+			{
+				"stat": "luck",
+				"stage": "group",
+				"eggs": "all",
+				"value": 0.25
+			}
+		]
+	},
+	{
+		"id": "secret-special-event",
+		"name": "Secret Event",
+		"effects": [
+			{
+				"stat": "secretLuck",
+				"stage": "add",
+				"eggs": "all",
+				"value": 0.25
+			}
+		]
+	},
+	{
+		"id": "shiny-special-event",
+		"name": "Shiny Event",
+		"effects": [
+			{
+				"stat": "shinyChance",
+				"stage": "add",
+				"eggs": "all",
+				"value": 0.25
+			}
+		]
+	},
+	{
+		"id": "mythic-special-event",
+		"name": "Mythic Event",
+		"effects": [
+			{
+				"stat": "mythicChance",
+				"stage": "add",
+				"eggs": "all",
+				"value": 0.5
+			}
+		]
+	},
+	{
+		"id": "infinity-special-event",
+		"name": "Infinity Event",
+		"effects": [
+			{
+				"stat": "infinityLuck",
+				"stage": "add",
+				"eggs": "all",
+				"value": 0.5
+			}
+		]
+	},
+	{
+		"id": "xl-special-event",
+		"name": "XL Event",
+		"notes": "Adds 0.25 to the XL divisor, lowering XL chance; possible bug.",
+		"effects": [
+			{
+				"stat": "xlChance",
+				"stage": "divisor",
+				"eggs": "all",
+				"value": 0.25
+			}
+		]
+	},
+	{
+		"id": "600m-special-event",
+		"name": "600M Special",
+		"effects": [
+			{
+				"stat": "secretLuck",
+				"stage": "add",
+				"eggs": "all",
+				"value": 0.5
+			},
+			{
+				"stat": "infinityLuck",
+				"stage": "add",
+				"eggs": "all",
+				"value": 0.5
+			}
+		]
+	},
+	{
+		"id": "celestial-special-event",
+		"name": "Celestial Event",
+		"notes": "Client code never reads this event; value taken from the x1.25 card.",
+		"effects": [
+			{
+				"stat": "celestialLuck",
+				"stage": "add",
+				"eggs": "all",
+				"value": 0.25
+			}
+		]
+	},
+	{
+		"id": "super-palooza",
+		"name": "Super Palooza",
+		"notes": "Client code never reads this event; value taken from the x2 card.",
+		"effects": [
+			{
+				"stat": "superChance",
+				"stage": "multiply",
+				"eggs": "all",
+				"value": 2
+			}
+		]
+	}
+]

@@ -1,0 +1,95 @@
+[
+	{
+		"id": "green-fragment",
+		"name": "Green Fragment",
+		"count": {
+			"max": 250,
+			"label": "Fragments"
+		},
+		"effects": [
+			{
+				"stat": "luck",
+				"stage": "group",
+				"eggs": "all",
+				"value": {
+					"perCount": 0.03
+				}
+			}
+		]
+	},
+	{
+		"id": "blue-fragment",
+		"name": "Blue Fragment",
+		"count": {
+			"max": 250,
+			"label": "Fragments"
+		},
+		"effects": [
+			{
+				"stat": "hatchSpeed",
+				"stage": "postAdd",
+				"eggs": "all",
+				"value": {
+					"perCount": 0.0075
+				}
+			}
+		]
+	},
+	{
+		"id": "purple-fragment",
+		"name": "Purple Fragment",
+		"count": {
+			"max": 250,
+			"label": "Fragments"
+		},
+		"effects": [
+			{
+				"stat": "secretLuck",
+				"stage": "add",
+				"eggs": "all",
+				"value": {
+					"perCount": 0.0008
+				}
+			}
+		]
+	},
+	{
+		"id": "rainbow-fragment",
+		"name": "Rainbow Fragment",
+		"count": {
+			"max": 250,
+			"label": "Fragments"
+		},
+		"effects": [
+			{
+				"stat": "infinityLuck",
+				"stage": "add",
+				"eggs": "all",
+				"value": {
+					"perCount": 0.0008
+				}
+			}
+		]
+	},
+	{
+		"id": "fragment-set-bonus",
+		"name": "All fragments completed",
+		"automatic": true,
+		"effects": [
+			{
+				"stat": "luck",
+				"stage": "multiply",
+				"eggs": "all",
+				"value": 1.25,
+				"when": {
+					"minCounts": {
+						"green-fragment": 250,
+						"blue-fragment": 250,
+						"purple-fragment": 250,
+						"rainbow-fragment": 250
+					}
+				}
+			}
+		]
+	}
+]

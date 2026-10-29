@@ -1,0 +1,58 @@
+{
+	"pets": [
+		{
+			"id": "infinity",
+			"description": "Boosted by the infinityLuck stat (pool rule \"infinity-luck\")."
+		},
+		{
+			"id": "void",
+			"description": "Boosted by the voidLuck stat (pool rule \"void-luck\")."
+		},
+		{
+			"id": "celestial",
+			"description": "Boosted by the celestialLuck stat (pool rule \"celestial-luck\")."
+		},
+		{
+			"id": "no-mythic",
+			"description": "Legendary/secret pet without Mythic."
+		},
+		{
+			"id": "ignored-mythics",
+			"description": "Constants.IgnoredMythics (mythic variant override)."
+		}
+	],
+	"eggs": [
+		{
+			"id": "riftable",
+			"description": "Can spawn as a rift; rift luck applies."
+		},
+		{
+			"id": "rift-potion",
+			"description": "Constants.RiftEggs: Rift Elixirs apply."
+		},
+		{
+			"id": "halloween26",
+			"description": "Constants.Halloween26Eggs: Sinister Elixirs, Halloween upgrades and milestone apply."
+		},
+		{
+			"id": "ultra-infinity",
+			"description": "Constants.ULTRAINFEGGS: Ultra Infinity Elixir applies."
+		},
+		{
+			"id": "star-elixir",
+			"description": "Constants.StarElixirEggs: Star Elixir applies."
+		},
+		{
+			"id": "permanent-shrine",
+			"description": "Can be chosen as the Permanent Shrine egg."
+		},
+		{
+			"id": "xl-rotation",
+			"description": "Constants.XLEggs: may be a daily XL egg."
+		},
+		{
+			"id": "xl-always",
+			"description": "XL always available (admin eggs / AlwaysAllowXL)."
+		}
+	]
+}

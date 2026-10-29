@@ -1,0 +1,338 @@
+[
+	{
+		"id": "high-roller",
+		"name": "High Roller",
+		"count": {
+			"max": 20,
+			"label": "Pets with this enchant"
+		},
+		"effects": [
+			{
+				"stat": "luck",
+				"stage": "add",
+				"eggs": "all",
+				"value": {
+					"perCount": 0.1
+				}
+			}
+		]
+	},
+	{
+		"id": "ultra-roller",
+		"name": "Ultra Roller",
+		"count": {
+			"max": 20,
+			"label": "Pets with this enchant"
+		},
+		"effects": [
+			{
+				"stat": "luck",
+				"stage": "add",
+				"eggs": "all",
+				"value": {
+					"perCount": 0.2
+				}
+			}
+		]
+	},
+	{
+		"id": "secret-hunter",
+		"name": "Secret Hunter",
+		"count": {
+			"max": 20,
+			"label": "Pets with this enchant"
+		},
+		"effects": [
+			{
+				"stat": "secretLuck",
+				"stage": "add",
+				"eggs": "all",
+				"value": {
+					"perCount": 0.05
+				}
+			}
+		]
+	},
+	{
+		"id": "shiny-seeker",
+		"name": "Shiny Seeker",
+		"count": {
+			"max": 20,
+			"label": "Pets with this enchant"
+		},
+		"effects": [
+			{
+				"stat": "shinyChance",
+				"stage": "add",
+				"eggs": "all",
+				"value": {
+					"perCount": 0.01
+				}
+			}
+		]
+	},
+	{
+		"id": "super-luck",
+		"name": "Luck Boost",
+		"count": {
+			"max": 20,
+			"label": "Pets with this enchant"
+		},
+		"effects": [
+			{
+				"stat": "luck",
+				"stage": "group",
+				"eggs": "all",
+				"value": {
+					"perCount": 1
+				}
+			}
+		]
+	},
+	{
+		"id": "super-luck-plus",
+		"name": "Luck Boost+",
+		"count": {
+			"max": 20,
+			"label": "Pets with this enchant"
+		},
+		"effects": [
+			{
+				"stat": "luck",
+				"stage": "group",
+				"eggs": "all",
+				"value": {
+					"perCount": 2
+				}
+			}
+		]
+	},
+	{
+		"id": "super-speed",
+		"name": "Hatch Blessing",
+		"count": {
+			"max": 20,
+			"label": "Pets with this enchant"
+		},
+		"effects": [
+			{
+				"stat": "hatchSpeed",
+				"stage": "postAdd",
+				"eggs": "all",
+				"value": {
+					"perCount": 0.75
+				}
+			}
+		]
+	},
+	{
+		"id": "super-speed-plus",
+		"name": "Hatch Blessing+",
+		"count": {
+			"max": 20,
+			"label": "Pets with this enchant"
+		},
+		"effects": [
+			{
+				"stat": "hatchSpeed",
+				"stage": "postAdd",
+				"eggs": "all",
+				"value": {
+					"perCount": 1
+				}
+			}
+		]
+	},
+	{
+		"id": "super-shiny",
+		"name": "Shiny Blessing",
+		"count": {
+			"max": 20,
+			"label": "Pets with this enchant"
+		},
+		"effects": [
+			{
+				"stat": "shinyChance",
+				"stage": "add",
+				"eggs": "all",
+				"value": {
+					"perCount": 0.1
+				}
+			}
+		]
+	},
+	{
+		"id": "super-shiny-plus",
+		"name": "Shiny Blessing+",
+		"count": {
+			"max": 20,
+			"label": "Pets with this enchant"
+		},
+		"effects": [
+			{
+				"stat": "shinyChance",
+				"stage": "add",
+				"eggs": "all",
+				"value": {
+					"perCount": 0.15
+				}
+			}
+		]
+	},
+	{
+		"id": "super-mythic",
+		"name": "Mythic Blessing",
+		"count": {
+			"max": 20,
+			"label": "Pets with this enchant"
+		},
+		"effects": [
+			{
+				"stat": "mythicChance",
+				"stage": "add",
+				"eggs": "all",
+				"value": {
+					"perCount": 0.1
+				}
+			}
+		]
+	},
+	{
+		"id": "super-mythic-plus",
+		"name": "Mythic Blessing+",
+		"count": {
+			"max": 20,
+			"label": "Pets with this enchant"
+		},
+		"effects": [
+			{
+				"stat": "mythicChance",
+				"stage": "add",
+				"eggs": "all",
+				"value": {
+					"perCount": 0.15
+				}
+			}
+		]
+	},
+	{
+		"id": "super-infinity",
+		"name": "Infinity Blessing",
+		"count": {
+			"max": 20,
+			"label": "Pets with this enchant"
+		},
+		"effects": [
+			{
+				"stat": "infinityLuck",
+				"stage": "add",
+				"eggs": "all",
+				"value": {
+					"perCount": 0.075
+				}
+			}
+		]
+	},
+	{
+		"id": "super-infinity-plus",
+		"name": "Infinity Blessing+",
+		"count": {
+			"max": 20,
+			"label": "Pets with this enchant"
+		},
+		"effects": [
+			{
+				"stat": "infinityLuck",
+				"stage": "add",
+				"eggs": "all",
+				"value": {
+					"perCount": 0.15
+				}
+			}
+		]
+	},
+	{
+		"id": "super-void",
+		"name": "Void Luck",
+		"count": {
+			"max": 20,
+			"label": "Pets with this enchant"
+		},
+		"effects": [
+			{
+				"stat": "voidLuck",
+				"stage": "add",
+				"eggs": "all",
+				"value": {
+					"perCount": 0.1
+				}
+			}
+		]
+	},
+	{
+		"id": "super-void-plus",
+		"name": "Void Luck+",
+		"count": {
+			"max": 20,
+			"label": "Pets with this enchant"
+		},
+		"effects": [
+			{
+				"stat": "voidLuck",
+				"stage": "add",
+				"eggs": "all",
+				"value": {
+					"perCount": 0.25
+				}
+			}
+		]
+	},
+	{
+		"id": "super-xl",
+		"name": "XL Luck",
+		"count": {
+			"max": 20,
+			"label": "Pets with this enchant"
+		},
+		"effects": [
+			{
+				"stat": "xlChance",
+				"stage": "superBoost",
+				"eggs": "all",
+				"value": {
+					"perCount": 0.1
+				}
+			}
+		]
+	},
+	{
+		"id": "super-xl-plus",
+		"name": "XL Luck+",
+		"count": {
+			"max": 20,
+			"label": "Pets with this enchant"
+		},
+		"effects": [
+			{
+				"stat": "xlChance",
+				"stage": "superBoost",
+				"eggs": "all",
+				"value": {
+					"perCount": 0.25
+				}
+			}
+		]
+	},
+	{
+		"id": "super-burst",
+		"name": "Burst Blessing",
+		"notes": "Effect lives in mechanics.json.",
+		"effects": []
+	},
+	{
+		"id": "super-burst-plus",
+		"name": "Burst Blessing+",
+		"notes": "Effect lives in mechanics.json.",
+		"effects": []
+	}
+]

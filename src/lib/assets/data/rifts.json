@@ -1,0 +1,51 @@
+[
+	{
+		"id": "rift",
+		"name": "Rift",
+		"levels": [
+			{
+				"id": "2x",
+				"name": "2x"
+			},
+			{
+				"id": "5x",
+				"name": "5x"
+			},
+			{
+				"id": "10x",
+				"name": "10x"
+			},
+			{
+				"id": "15x",
+				"name": "15x"
+			},
+			{
+				"id": "20x",
+				"name": "20x"
+			},
+			{
+				"id": "25x",
+				"name": "25x"
+			}
+		],
+		"effects": [
+			{
+				"stat": "luck",
+				"stage": "postAdd",
+				"eggs": {
+					"tags": ["riftable"]
+				},
+				"value": {
+					"byLevel": {
+						"2x": 2,
+						"5x": 5,
+						"10x": 10,
+						"15x": 15,
+						"20x": 20,
+						"25x": 25
+					}
+				}
+			}
+		]
+	}
+]

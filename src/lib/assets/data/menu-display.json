@@ -1,0 +1,37 @@
+{
+	"fallbackWorld": "the-overworld",
+	"lines": [
+		{
+			"id": "luck",
+			"stat": "luck",
+			"excludeStages": ["postAdd"],
+			"format": { "type": "percentAboveOne", "rounding": "floor" }
+		},
+		{
+			"id": "infinityLuck",
+			"stat": "infinityLuck",
+			"eggByWorld": { "the-overworld": "creaking-egg" },
+			"format": { "type": "multiplier", "decimals": 2 }
+		},
+		{
+			"id": "secretLuck",
+			"stat": "secretLuck",
+			"format": { "type": "multiplier", "decimals": 3, "trimZeros": true }
+		},
+		{
+			"id": "shinyChance",
+			"stat": "shinyChance",
+			"format": { "type": "oneIn" }
+		},
+		{
+			"id": "mythicChance",
+			"stat": "mythicChance",
+			"format": { "type": "oneIn" }
+		},
+		{
+			"id": "hatchSpeed",
+			"stat": "hatchSpeed",
+			"format": { "type": "percent", "rounding": "round" }
+		}
+	]
+}

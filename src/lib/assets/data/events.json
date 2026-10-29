@@ -1,0 +1,79 @@
+[
+	{
+		"id": "lucky-global-event",
+		"name": "Lucky",
+		"effects": [
+			{
+				"stat": "luck",
+				"stage": "group",
+				"eggs": "all",
+				"value": 2
+			}
+		]
+	},
+	{
+		"id": "secret-global-event",
+		"name": "Secret Chance",
+		"effects": [
+			{
+				"stat": "secretLuck",
+				"stage": "multiply",
+				"eggs": "all",
+				"value": 2
+			}
+		]
+	},
+	{
+		"id": "infinity-global-event",
+		"name": "Infinity",
+		"effects": [
+			{
+				"stat": "infinityLuck",
+				"stage": "multiply",
+				"eggs": "all",
+				"value": 2
+			}
+		]
+	},
+	{
+		"id": "mythic-global-event",
+		"name": "Mythic",
+		"effects": [
+			{
+				"stat": "mythicChance",
+				"stage": "add",
+				"eggs": "all",
+				"value": 0.25
+			}
+		]
+	},
+	{
+		"id": "shiny-global-event",
+		"name": "Shiny",
+		"effects": [
+			{
+				"stat": "shinyChance",
+				"stage": "add",
+				"eggs": "all",
+				"value": 0.25
+			}
+		]
+	},
+	{
+		"id": "hatching-global-event",
+		"name": "Fast Hatch",
+		"effects": [
+			{
+				"stat": "hatchSpeed",
+				"stage": "postAdd",
+				"eggs": "all",
+				"value": 2
+			}
+		]
+	},
+	{
+		"id": "xl-global-event",
+		"name": "XL",
+		"effects": []
+	}
+]

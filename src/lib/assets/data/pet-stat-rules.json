@@ -1,0 +1,22 @@
+{
+	"variantMultiplier": {
+		"base": 1,
+		"add": {
+			"shiny": 0.5,
+			"mythic": 0.75,
+			"maxLevel": 0.35
+		},
+		"multiply": {
+			"xl": 2.5
+		}
+	},
+	"enchants": {
+		"teamUp": {
+			"team-up": [5, 10, 15, 20, 25],
+			"determination": [50]
+		},
+		"looter": [5, 10, 25, 35, 50],
+		"bubbler": [5, 10, 25, 35, 50]
+	},
+	"teamBubbleSuperEnchants": ["super-bubble", "super-bubble-plus"]
+}
