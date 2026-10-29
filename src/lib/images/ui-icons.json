@@ -1,0 +1,23 @@
+{
+	"logo": "icons/eggs",
+	"discord": "icons/ui/discord",
+	"github": "icons/ui/github",
+	"egg-selection": "icons/eggs",
+	"manual-stats": "icons/index",
+	"events": "icons/daily-perks",
+	"potions": "items/potions/lucky-evolved",
+	"runes": "items/runes/luck-i",
+	"environment": "icons/rift",
+	"milestones": "icons/milestones",
+	"mastery": "icons/pets-mastery",
+	"leveled-buffs": "icons/luckier-together",
+	"fragments": "items/fragments/rainbow-fragment",
+	"paid": "icons/double-luck-gamepass",
+	"enchants": "icons/super-star",
+	"golden-egg": "icons/lucky-egg",
+	"shiny-mythic": "icons/shiny-mythic",
+	"seashell": "icons/seashell",
+	"timer": "icons/timer",
+	"pet-placeholder": "icons/placeholders/pet-placeholder",
+	"icon-placeholder": "icons/placeholders/icon-placeholder"
+}

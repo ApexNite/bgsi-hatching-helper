@@ -1,0 +1,108 @@
+{
+	"board-game": "icons/dice",
+	"lucky-global-event": "icons/luck",
+	"secret-global-event": "icons/secret-luck",
+	"infinity-global-event": "icons/infinity-luck",
+	"mythic-global-event": "icons/mythic",
+	"shiny-global-event": "icons/shiny",
+	"hatching-global-event": "icons/eggs",
+	"xl-global-event": "icons/xl",
+	"luck-special-event": "icons/luck",
+	"secret-special-event": "icons/secret-luck",
+	"infinity-special-event": "icons/infinity-luck",
+	"mythic-special-event": "icons/mythic",
+	"shiny-special-event": "icons/shiny",
+	"xl-special-event": "icons/xl",
+	"celestial-special-event": "icons/celestial-luck",
+	"super-palooza": "icons/super-star",
+	"double-luck-gamepass": "icons/double-luck-gamepass",
+	"fast-hatch-gamepass": "icons/fast-hatch-gamepass",
+	"pets-mastery": "icons/pets-mastery",
+	"lucky-streak": "icons/lucky-streak",
+	"guild-perks": "icons/guild",
+	"hatching-milestone": "icons/multi-egg",
+	"secret-pets-milestone": "icons/secret-pets",
+	"world-eggs-milestone": "eggs/rainbow-egg",
+	"halloween-milestone": "icons/candycorn",
+	"lucky-potion": {
+		"default": "items/potions/lucky-evolved",
+		"levels": {
+			"i": "items/potions/lucky-i",
+			"ii": "items/potions/lucky-ii",
+			"iii": "items/potions/lucky-iii",
+			"iv": "items/potions/lucky-iv",
+			"v": "items/potions/lucky-v",
+			"evolved": "items/potions/lucky-evolved",
+			"infinity": "items/potions/lucky-infinity"
+		}
+	},
+	"mythic-potion": {
+		"default": "items/potions/mythic-evolved",
+		"levels": {
+			"i": "items/potions/mythic-i",
+			"ii": "items/potions/mythic-ii",
+			"iii": "items/potions/mythic-iii",
+			"iv": "items/potions/mythic-iv",
+			"v": "items/potions/mythic-v",
+			"evolved": "items/potions/mythic-evolved",
+			"infinity": "items/potions/mythic-infinity"
+		}
+	},
+	"speed-potion": {
+		"default": "items/potions/speed-evolved",
+		"levels": {
+			"i": "items/potions/speed-i",
+			"ii": "items/potions/speed-ii",
+			"iii": "items/potions/speed-iii",
+			"iv": "items/potions/speed-iv",
+			"v": "items/potions/speed-v",
+			"evolved": "items/potions/speed-evolved",
+			"infinity": "items/potions/speed-infinity"
+		}
+	},
+	"luck-rune": {
+		"default": "items/runes/luck-i",
+		"levels": {
+			"i": "items/runes/luck-i",
+			"ii": "items/runes/luck-ii",
+			"iii": "items/runes/luck-iii"
+		}
+	},
+	"secret-rune": {
+		"default": "items/runes/secret-i",
+		"levels": {
+			"i": "items/runes/secret-i",
+			"ii": "items/runes/secret-ii",
+			"iii": "items/runes/secret-iii"
+		}
+	},
+	"infinity-elixir": "items/elixirs/infinity-elixir",
+	"secret-elixir": "items/elixirs/secret-elixir",
+	"super-secret-elixir": "items/elixirs/super-secret-elixir",
+	"star-elixir": "items/elixirs/star-elixir",
+	"ultra-infinity-elixir": "items/elixirs/ultra-infinity-elixir",
+	"super-infinity-elixir": "items/elixirs/super-infinity-elixir",
+	"super-legendary-elixir": "items/elixirs/super-legendary-elixir",
+	"super-xl-elixir": "items/elixirs/super-xl-elixir",
+	"rift-elixir": "items/elixirs/rift-elixir-iv",
+	"sinister-elixir": "items/elixirs/sinister-elixir-iv",
+	"sinister-infinity-elixir": "items/elixirs/sinister-infinity-elixir",
+	"green-fragment": "items/fragments/green-fragment",
+	"blue-fragment": "items/fragments/blue-fragment",
+	"purple-fragment": "items/fragments/purple-fragment",
+	"rainbow-fragment": "items/fragments/rainbow-fragment",
+	"halloween-luck-upgrade": "icons/luck",
+	"halloween-secret-luck-upgrade": "icons/secret-pet-luck",
+	"halloween-infinity-luck-upgrade": "icons/infinity-luck",
+	"bubble-shrine-blessing": "icons/bubble-shrine",
+	"dreamer-shrine-blessing": "icons/dreamer-blessing",
+	"infinite-season": "icons/season-stars",
+	"daily-perks": "icons/daily-perks",
+	"index-the-overworld": "icons/worlds/the-overworld",
+	"shiny-index-the-overworld": "icons/worlds/the-overworld",
+	"index-minigame-paradise": "icons/worlds/minigame-paradise",
+	"shiny-index-minigame-paradise": "icons/worlds/minigame-paradise",
+	"index-seven-seas": "icons/worlds/seven-seas",
+	"shiny-index-seven-seas": "icons/worlds/seven-seas",
+	"rift": "icons/rift"
+}
