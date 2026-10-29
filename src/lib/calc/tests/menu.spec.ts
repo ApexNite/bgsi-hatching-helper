@@ -1,0 +1,131 @@
+import { describe, expect, it } from 'vitest';
+import {
+	calculateMenuDisplay,
+	createEngine,
+	formatMenuValue,
+	loadGameData,
+	menuInputToStat,
+	menuWorld,
+	type Selection
+} from '../index';
+
+const engine = createEngine(loadGameData());
+const DATE = new Date('2026-10-21T12:00:00Z');
+
+function menu(sources: Selection['sources'], egg?: string, extra: Selection = {}, world?: string) {
+	const lines = calculateMenuDisplay(engine, { date: DATE, ...extra, sources }, { egg, world });
+	return Object.fromEntries(lines.map((l) => [l.id, l.text]));
+}
+
+function main(statId: string, sources: Selection['sources'], egg?: string, extra: Selection = {}) {
+	return engine.evaluateStat(statId, { date: DATE, ...extra, sources }, { egg }).value;
+}
+
+describe('debug menu display', () => {
+	it('shows base values with no buffs', () => {
+		expect(menu({}, 'common-egg')).toEqual({
+			luck: '+0%',
+			infinityLuck: '1.00x',
+			secretLuck: '1x',
+			shinyChance: '1 / 40',
+			mythicChance: '1 / 100',
+			hatchSpeed: '100%'
+		});
+	});
+
+	it('evaluates event eggs as if the player were in The Overworld', () => {
+		const sources = { 'index-the-overworld': true };
+		expect(menuWorld(engine, {}, { egg: 'skelly-egg' })).toBe('the-overworld');
+		expect(main('luck', sources, 'skelly-egg')).toBe(1);
+		expect(menu(sources, 'skelly-egg').luck).toBe('+50%');
+	});
+
+	it('hides egg-targeted buffs that the real roll applies', () => {
+		const sources = { 'sinister-elixir': { level: 'iv' } };
+		expect(main('luck', sources, 'skelly-egg')).toBeCloseTo(3.5);
+		expect(menu(sources, 'skelly-egg').luck).toBe('+0%');
+	});
+
+	it('never includes rift luck', () => {
+		const sources = { rift: { level: '10x' } };
+		expect(main('luck', sources, 'rainbow-egg')).toBeCloseTo(11);
+		expect(menu(sources, 'rainbow-egg').luck).toBe('+0%');
+	});
+
+	it("uses the world egg's world, the Infinity Egg's selected world, or an explicit world", () => {
+		const sources = { 'index-minigame-paradise': true, 'index-seven-seas': true };
+		expect(menu(sources, 'showman-egg').luck).toBe('+50%');
+		expect(menu(sources, 'common-egg').luck).toBe('+0%');
+		expect(menu(sources, 'infinity-egg', { infinityWorld: 'seven-seas' }).luck).toBe('+50%');
+		expect(menu(sources, 'common-egg', {}, 'seven-seas').luck).toBe('+50%');
+	});
+
+	it('evaluates infinity luck as the Creaking Egg only in The Overworld', () => {
+		const sources = { 'ultra-infinity-elixir': true };
+		expect(menu(sources, 'common-egg').infinityLuck).toBe('1.50x');
+		expect(menu(sources, 'skelly-egg').infinityLuck).toBe('1.50x');
+		expect(menu(sources, 'showman-egg').infinityLuck).toBe('1.00x');
+		const lines = calculateMenuDisplay(engine, { date: DATE, sources }, { egg: 'common-egg' });
+		expect(lines.find((l) => l.id === 'infinityLuck')!.egg).toBe('creaking-egg');
+	});
+
+	it('shows the Infinity Elixir doubling every line it affects', () => {
+		expect(menu({ 'infinity-elixir': true }, 'common-egg')).toEqual({
+			luck: '+100%',
+			infinityLuck: '1.00x',
+			secretLuck: '2x',
+			shinyChance: '1 / 20',
+			mythicChance: '1 / 50',
+			hatchSpeed: '200%'
+		});
+	});
+
+	it('ignores manual stats', () => {
+		expect(menu({}, 'common-egg', { manualStats: { luck: 5 } }).luck).toBe('+0%');
+	});
+});
+
+describe('menu formatting', () => {
+	it('matches the game formats', () => {
+		expect(formatMenuValue({ type: 'multiplier', decimals: 3, trimZeros: true }, 1.25).text).toBe(
+			'1.25x'
+		);
+		expect(formatMenuValue({ type: 'multiplier', decimals: 3, trimZeros: true }, 2).text).toBe(
+			'2x'
+		);
+		expect(formatMenuValue({ type: 'oneIn' }, 3, 0.025).text).toBe('1 / 13');
+		expect(formatMenuValue({ type: 'percent', rounding: 'round' }, 15).text).toBe('1,500%');
+		expect(formatMenuValue({ type: 'percentAboveOne', rounding: 'floor' }, 1.239).value).toBe(23);
+	});
+});
+
+describe('manual stats', () => {
+	const lines = loadGameData().menuDisplay.lines;
+	const line = (id: string) => lines.find((l) => l.id === id)!;
+
+	it('converts menu readings into stat values', () => {
+		expect(menuInputToStat(line('luck'), 250)).toBe(3.5);
+		expect(menuInputToStat(line('shinyChance'), 20)).toBe(0.05);
+		expect(menuInputToStat(line('hatchSpeed'), 150)).toBe(1.5);
+	});
+
+	it('replaces computed stats but keeps stages hidden from the menu', () => {
+		const manual: Selection = { manualStats: { luck: 3.5, shinyChance: 0.05 } };
+		const rift = { rift: { level: '10x' } };
+		expect(main('luck', rift, 'rainbow-egg', manual)).toBeCloseTo(13.5);
+		expect(main('luck', rift, 'common-egg', manual)).toBeCloseTo(3.5);
+		expect(main('shinyChance', { 'infinity-elixir': true }, 'common-egg', manual)).toBe(0.05);
+	});
+
+	it('drives pet chances like the equivalent computed luck', () => {
+		const viaSource = engine.calculateEgg('common-egg', {
+			date: DATE,
+			sources: { 'index-the-overworld': true }
+		});
+		const viaManual = engine.calculateEgg('common-egg', {
+			date: DATE,
+			manualStats: { luck: 1.5 }
+		});
+		viaSource.pets.forEach((p, i) => expect(viaManual.pets[i].chance).toBeCloseTo(p.chance, 12));
+	});
+});
