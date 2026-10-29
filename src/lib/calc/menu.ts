@@ -1,0 +1,101 @@
+import type { Engine } from './engine';
+import type { EggDef, MenuFormat, MenuLineDef, Selection } from './types';
+
+export interface MenuLineResult {
+	id: string;
+	stat: string;
+	value: number;
+	text: string;
+	world: string;
+	egg?: string;
+}
+
+export interface MenuContext {
+	egg?: string;
+	world?: string;
+}
+
+export function menuWorld(engine: Engine, selection: Selection, context: MenuContext = {}): string {
+	if (context.world) return context.world;
+	const menu = engine.data.menuDisplay;
+	const egg = context.egg ? engine.data.eggs.find((e) => e.id === context.egg) : undefined;
+	if (context.egg && !egg) throw new Error(`Unknown egg "${context.egg}"`);
+	if (egg?.world) return egg.world;
+	if (egg?.infinity && selection.infinityWorld) return selection.infinityWorld;
+	return menu.fallbackWorld;
+}
+
+function percentBase(scale: number): number {
+	return Number((scale * 100).toPrecision(12));
+}
+
+function round(value: number, rounding: 'floor' | 'round'): number {
+	return rounding === 'floor' ? Math.floor(value) : Math.round(value);
+}
+
+export function formatMenuValue(
+	format: MenuFormat,
+	multiplier: number,
+	scale = 1
+): { value: number; text: string } {
+	switch (format.type) {
+		case 'percentAboveOne': {
+			const value = round((multiplier * scale - 1) * 100, format.rounding);
+			return { value, text: `+${value}%` };
+		}
+		case 'multiplier': {
+			let text = (multiplier * scale).toFixed(format.decimals);
+			if (format.trimZeros) text = text.replace(/0+$/, '').replace(/\.$/, '');
+			return { value: Number(text), text: `${text}x` };
+		}
+		case 'oneIn': {
+			const value = Math.floor(100 / (percentBase(scale) * multiplier));
+			return { value, text: `1 / ${value}` };
+		}
+		case 'percent': {
+			const value = round(multiplier * scale * 100, format.rounding);
+			return { value, text: `${value.toLocaleString('en-US')}%` };
+		}
+	}
+}
+
+export function calculateMenuDisplay(
+	engine: Engine,
+	selection: Selection,
+	context: MenuContext = {}
+): MenuLineResult[] {
+	const { data } = engine;
+	const world = menuWorld(engine, selection, context);
+	const gameSelection: Selection = { ...selection, manualStats: undefined };
+	const worldOnly: EggDef = { id: '', name: '', world, tags: [], pets: [] };
+
+	return data.menuDisplay.lines.map((line) => {
+		const eggId = line.eggByWorld?.[world];
+		const egg = eggId ? data.eggs.find((e) => e.id === eggId) : worldOnly;
+		const stat = data.stats.find((s) => s.id === line.stat)!;
+		const { value: multiplier } = engine.evaluateStatForEggDef(line.stat, gameSelection, egg, {
+			excludeStages: line.excludeStages,
+			unscaled: true
+		});
+		return {
+			id: line.id,
+			stat: line.stat,
+			...formatMenuValue(line.format, multiplier, stat.scale),
+			world,
+			...(eggId ? { egg: eggId } : {})
+		};
+	});
+}
+
+export function menuInputToStat(line: MenuLineDef, input: number): number {
+	switch (line.format.type) {
+		case 'percentAboveOne':
+			return 1 + input / 100;
+		case 'multiplier':
+			return input;
+		case 'oneIn':
+			return 1 / input;
+		case 'percent':
+			return input / 100;
+	}
+}

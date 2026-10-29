@@ -1,0 +1,383 @@
+import {
+	checkCondition,
+	effectiveEgg,
+	matchEgg,
+	matchPet,
+	resolveSlots,
+	resolveSources,
+	utcDateString
+} from './context';
+import type { EvalContext, PetContext } from './context';
+import { applyGuarantee, batchStates, type PeriodicState } from './periodic';
+import { evaluateStat, type EvaluateOptions } from './stats';
+import type {
+	CalculateView,
+	EggDef,
+	EggResult,
+	GameData,
+	PetDef,
+	PetResult,
+	PoolRuleDef,
+	Rarity,
+	Selection,
+	StatDef,
+	StatResult,
+	VariantInfo
+} from './types';
+
+interface Entry {
+	pet: PetContext;
+	weight: number;
+	trueLuck: number;
+	def?: PetDef;
+	injectedBy?: string;
+	exempt: Set<string>;
+}
+
+export interface Engine {
+	data: GameData;
+	evaluateStat(
+		statId: string,
+		selection: Selection,
+		context?: { egg?: string; state?: string; pet?: string }
+	): StatResult;
+	evaluateStatForEggDef(
+		statId: string,
+		selection: Selection,
+		egg: EggDef | undefined,
+		options?: EvaluateOptions
+	): StatResult;
+	activeSources(selection: Selection): string[];
+	calculateEgg(eggId: string, selection: Selection, view?: CalculateView): EggResult;
+	eggsPerSecond(selection: Selection, eggId?: string): number;
+}
+
+export function variantCombos(ids: string[]): string[][] {
+	const out: string[][] = [];
+	for (let mask = 1; mask < 1 << ids.length; mask++) {
+		out.push(ids.filter((_, i) => mask & (1 << i)));
+	}
+	return out;
+}
+
+export function createEngine(data: GameData): Engine {
+	const pets = new Map(data.pets.map((p) => [p.id, p]));
+	const eggs = new Map(data.eggs.map((e) => [e.id, e]));
+	const stats = new Map(data.stats.map((s) => [s.id, s]));
+	const rules = new Map(data.poolRules.map((r) => [r.id, r]));
+
+	const getStat = (id: string): StatDef => {
+		const stat = stats.get(id);
+		if (!stat) throw new Error(`Unknown stat "${id}"`);
+		return stat;
+	};
+	const getEgg = (id: string): EggDef => {
+		const egg = eggs.get(id);
+		if (!egg) throw new Error(`Unknown egg "${id}"`);
+		return egg;
+	};
+
+	const manualKeepStages: Record<string, string[]> = {};
+	for (const line of data.menuDisplay.lines) {
+		(manualKeepStages[line.stat] ??= []).push(...(line.excludeStages ?? []));
+	}
+
+	function baseContext(selection: Selection, egg?: EggDef): EvalContext {
+		return {
+			selection,
+			active: resolveSources(data, selection),
+			slots: resolveSlots(data, selection),
+			date: selection.date ?? new Date(),
+			egg,
+			manualKeepStages
+		};
+	}
+
+	const petContext = (def: PetDef, baseChance: number): PetContext => ({
+		id: def.id,
+		rarity: def.rarity,
+		tags: def.tags,
+		baseChance
+	});
+
+	function trueLuckFactor(pet: PetContext, injected: boolean, amounts: Record<string, number>) {
+		let product = 1;
+		let sum = 0;
+		for (const type of data.trueLuck) {
+			const amount = amounts[type.id];
+			if (amount === undefined || amount === 1) continue;
+			if (injected && !type.appliesToInjected) continue;
+			if (!matchPet(type.pets, pet)) continue;
+			if (type.stacking === 'multiply') product *= amount;
+			else sum += amount - 1;
+		}
+		return product * (1 + sum);
+	}
+
+	function entryFor(def: PetDef, chance: number, extra: Partial<Entry> = {}): Entry {
+		return {
+			pet: petContext(def, chance),
+			weight: chance,
+			trueLuck: 1,
+			def,
+			exempt: new Set(),
+			...extra
+		};
+	}
+
+	function regularEntries(egg: EggDef, ctx: EvalContext, view: CalculateView): Entry[] {
+		const entries: Entry[] = egg.pets.map((e) => entryFor(pets.get(e.id)!, e.chance));
+		const weekday = ctx.date.getUTCDay();
+		const date = utcDateString(ctx.date);
+		for (const inj of data.injections) {
+			for (const entry of inj.schedule) {
+				if (entry.date !== undefined ? entry.date !== date : entry.weekday !== weekday) continue;
+				if (!matchEgg(entry.eggs, ctx)) continue;
+				if (entries.some((e) => e.pet.id === entry.pet)) continue;
+				const injected = inj.pets.find((p) => p.id === entry.pet)!;
+				entries.push(
+					entryFor(pets.get(injected.id)!, injected.chance, {
+						injectedBy: inj.id,
+						exempt: new Set([...(inj.exemptFrom ?? []), ...(injected.exemptFrom ?? [])])
+					})
+				);
+			}
+		}
+		const amounts = view.trueLuck ?? {};
+		for (const e of entries) {
+			e.trueLuck = trueLuckFactor(e.pet, e.injectedBy !== undefined, amounts);
+			e.weight = e.pet.baseChance * e.trueLuck;
+		}
+		return entries;
+	}
+
+	function ruleStats(ruleList: PoolRuleDef[], entries: Entry[], ctx: EvalContext): number[][] {
+		const cache = new Map<string, number>();
+		return ruleList.map((rule) =>
+			entries.map((entry) => {
+				if (entry.exempt.has(rule.id) || !matchPet(rule.pets, entry.pet)) return NaN;
+				const key = `${rule.stat}|${entry.pet.id}|${entry.pet.rarity}|${entry.pet.baseChance}`;
+				let value = cache.get(key);
+				if (value === undefined) {
+					value = evaluateStat(getStat(rule.stat), { ...ctx, pet: entry.pet }).value;
+					cache.set(key, value);
+				}
+				return value;
+			})
+		);
+	}
+
+	function applyRules(
+		ruleList: PoolRuleDef[],
+		entries: Entry[],
+		statValues: number[][],
+		multipliers: Record<string, number>
+	): number[] {
+		let chances = entries.map((e) => e.weight);
+		ruleList.forEach((rule, r) => {
+			const next = [...chances];
+			let increase = 0;
+			entries.forEach((_, i) => {
+				const raw = statValues[r][i];
+				if (Number.isNaN(raw)) return;
+				let m = raw * (multipliers[rule.stat] ?? 1);
+				if (rule.cap !== undefined) m = Math.min(rule.cap, m);
+				if (rule.applyIfGreaterThan !== undefined && !(m > rule.applyIfGreaterThan)) return;
+				next[i] = chances[i] * m;
+				increase += next[i] - chances[i];
+			});
+			if (rule.redistributeTo && increase > 0) {
+				const targets = entries
+					.map((e, i) =>
+						Number.isNaN(statValues[r][i]) && matchPet(rule.redistributeTo!, e.pet) ? i : -1
+					)
+					.filter((i) => i >= 0);
+				for (const i of targets) next[i] = Math.max(0, next[i] - increase / targets.length);
+			}
+			chances = next;
+		});
+		const total = chances.reduce((a, b) => a + b, 0);
+		return total > 0 ? chances.map((c) => c / total) : chances;
+	}
+
+	function infinityPool(egg: EggDef, ctx: EvalContext, states: PeriodicState[]) {
+		const world = ctx.selection.infinityWorld;
+		if (!world) throw new Error(`Egg "${egg.id}" needs selection.infinityWorld`);
+		const weights = new Map<string, number>();
+		for (const source of data.eggs) {
+			if (source.infinityPool !== world) continue;
+			for (const e of source.pets) weights.set(e.id, (weights.get(e.id) ?? 0) + e.chance);
+		}
+		const byRarity = new Map<Rarity, { def: PetDef; weight: number }[]>();
+		for (const [id, weight] of weights) {
+			const def = pets.get(id)!;
+			byRarity.set(def.rarity, [...(byRarity.get(def.rarity) ?? []), { def, weight }]);
+		}
+		const rows = egg.infinity!.rarities.filter((r) => byRarity.has(r.rarity));
+		const rowTotal = rows.reduce((a, r) => a + r.chance, 0);
+		const rowEntries: Entry[] = rows.map((r) => ({
+			pet: { id: '', rarity: r.rarity, tags: [], baseChance: r.chance / rowTotal },
+			weight: r.chance / rowTotal,
+			trueLuck: 1,
+			exempt: new Set()
+		}));
+		const ruleList = egg.infinity!.rarityRules.map((id) => rules.get(id)!);
+		const statValues = ruleList.length ? ruleStats(ruleList, rowEntries, ctx) : [];
+
+		const entries: Entry[] = [];
+		const perState: number[][] = states.map(() => []);
+		rows.forEach((row, r) => {
+			const group = byRarity.get(row.rarity)!;
+			const groupTotal = group.reduce((a, p) => a + p.weight, 0);
+			for (const { def, weight } of group) {
+				entries.push(entryFor(def, (rowEntries[r].pet.baseChance * weight) / groupTotal));
+			}
+		});
+		states.forEach((state, s) => {
+			const rowChances = applyRules(ruleList, rowEntries, statValues, state.multipliers);
+			rows.forEach((row, r) => {
+				const group = byRarity.get(row.rarity)!;
+				const groupTotal = group.reduce((a, p) => a + p.weight, 0);
+				for (const { weight } of group) perState[s].push((rowChances[r] * weight) / groupTotal);
+			});
+		});
+		return { entries, perState };
+	}
+
+	function calculateEgg(eggId: string, selection: Selection, view: CalculateView = {}): EggResult {
+		const parent = getEgg(eggId);
+		const egg = effectiveEgg(parent, view.state);
+		const ctx = baseContext(selection, egg);
+		if (egg.infinity && view.trueLuck && Object.values(view.trueLuck).some((a) => a !== 1))
+			throw new Error('True Luck is not supported on Infinity Eggs');
+		const activePeriodic = data.mechanics.periodic.filter((p) => checkCondition(p.when, ctx));
+		const states = batchStates(activePeriodic, selection.eggsPerHatch ?? 1);
+
+		let entries: Entry[];
+		let perState: number[][];
+		if (egg.infinity) {
+			({ entries, perState } = infinityPool(egg, ctx, states));
+		} else {
+			entries = regularEntries(egg, ctx, view);
+			const statValues = ruleStats(data.poolRules, entries, ctx);
+			perState = states.map((s) => applyRules(data.poolRules, entries, statValues, s.multipliers));
+		}
+
+		const variantIds = data.variants.map((v) => v.id);
+		const combos = variantCombos(variantIds);
+		const guarantees = activePeriodic.filter((p) => p.effect.type === 'guaranteeVariant');
+
+		const enabled = data.variants.map((v) => !v.optIn || view.variants?.[v.id] === true);
+		const variantInfo: Record<string, VariantInfo> = {};
+		data.variants.forEach((v, k) => {
+			variantInfo[v.id] = {
+				enabled: enabled[k],
+				availableBy: (v.availability ?? [])
+					.filter((a) => checkCondition(a.when, ctx))
+					.map((a) => a.id)
+			};
+		});
+
+		const petResults: PetResult[] = entries.map((entry, i) => {
+			const pctx: EvalContext = { ...ctx, pet: entry.pet };
+			const overrides: Record<string, string> = {};
+			const fixed = new Set<number>();
+			const available = data.variants.map((v, k) => {
+				if (!enabled[k]) return false;
+				if (v.eligible !== 'all' && !matchPet(v.eligible, entry.pet)) return false;
+				const override = v.overrides?.find((o) => matchPet(o.pets, entry.pet));
+				if (override) {
+					if (!override.ignoresRequires && !checkCondition(v.requires, pctx)) return false;
+					overrides[v.id] = override.id;
+					fixed.add(k);
+					return true;
+				}
+				return checkCondition(v.requires, pctx);
+			});
+			const baseVariant = data.variants.map((v, k) => {
+				if (!available[k]) return 0;
+				if (fixed.has(k)) return v.overrides!.find((o) => o.id === overrides[v.id])!.chance;
+				const rarityBase = v.baseByRarity ? (v.baseByRarity[entry.pet.rarity] ?? 0) : 1;
+				return evaluateStat(getStat(v.chanceStat), pctx).value * rarityBase;
+			});
+
+			let chance = 0;
+			const comboTotals = new Map<string, number>(combos.map((c) => [c.join('-'), 0]));
+			states.forEach((state, s) => {
+				const p = perState[s][i] * state.weight;
+				chance += p;
+				const vc = data.variants.map((v, k) => {
+					const m = fixed.has(k) ? 1 : (state.multipliers[v.chanceStat] ?? 1);
+					let c = Math.min(1, Math.max(0, baseVariant[k] * m));
+					for (const g of guarantees) {
+						if (g.effect.type === 'guaranteeVariant' && g.effect.variant === v.id && available[k]) {
+							c = applyGuarantee(c, g.every);
+						}
+					}
+					return c;
+				});
+				for (const combo of combos) {
+					const key = combo.join('-');
+					const product = combo.reduce((acc, id) => acc * vc[variantIds.indexOf(id)], 1);
+					comboTotals.set(key, comboTotals.get(key)! + p * product);
+				}
+			});
+
+			const variantChances: Record<string, number> = {};
+			for (const id of variantIds)
+				variantChances[id] = chance > 0 ? comboTotals.get(id)! / chance : 0;
+			const def = entry.def!;
+			return {
+				id: def.id,
+				name: def.name,
+				rarity: def.rarity,
+				tags: def.tags,
+				baseChance: entry.pet.baseChance,
+				...(entry.injectedBy ? { injectedBy: entry.injectedBy } : {}),
+				chance,
+				variantChances,
+				combos: Object.fromEntries(comboTotals),
+				...(Object.keys(overrides).length ? { variantOverrides: overrides } : {}),
+				trueLuck: entry.trueLuck
+			};
+		});
+
+		const eggStats: Record<string, number> = {};
+		for (const stat of data.stats) eggStats[stat.id] = evaluateStat(stat, ctx).value;
+		return {
+			egg: parent.id,
+			...(view.state !== undefined ? { state: view.state } : {}),
+			variants: variantInfo,
+			stats: eggStats,
+			pets: petResults,
+			states
+		};
+	}
+
+	return {
+		data,
+		evaluateStat(statId, selection, context = {}) {
+			const egg = context.egg ? effectiveEgg(getEgg(context.egg), context.state) : undefined;
+			const ctx = baseContext(selection, egg);
+			if (context.pet) {
+				const def = pets.get(context.pet);
+				if (!def) throw new Error(`Unknown pet "${context.pet}"`);
+				const baseChance = egg?.pets.find((e) => e.id === def.id)?.chance ?? NaN;
+				ctx.pet = petContext(def, baseChance);
+			}
+			return evaluateStat(getStat(statId), ctx);
+		},
+		evaluateStatForEggDef(statId, selection, egg, options) {
+			return evaluateStat(getStat(statId), baseContext(selection, egg), options);
+		},
+		activeSources(selection) {
+			return [...resolveSources(data, selection).keys()];
+		},
+		calculateEgg,
+		eggsPerSecond(selection, eggId) {
+			const ctx = baseContext(selection, eggId ? getEgg(eggId) : undefined);
+			const speed = evaluateStat(getStat('hatchSpeed'), ctx).value;
+			return (speed * (selection.eggsPerHatch ?? 1)) / data.mechanics.hatch.baseSeconds;
+		}
+	};
+}
