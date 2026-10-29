@@ -1,12 +1,10 @@
 <script lang="ts">
 	import type { Path } from '$app/types';
-	import { resolve } from '$app/paths';
+	import { asset, resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { getLocale, locales, localizeHref } from '#lib/paraglide/runtime.js';
 	import './layout.css';
-	import egg from '#lib/assets/icons/egg.png?enhanced';
-	import discord from '#lib/assets/icons/discord.png?enhanced';
-	import github from '#lib/assets/icons/github.png?enhanced';
+	import { uiImage } from '#lib/images/assets.js';
 	import type { LayoutProps } from './$types';
 	import { m } from '#lib/paraglide/messages.js';
 	import * as NavigationMenu from '#lib/components/ui/navigation-menu/index.js';
@@ -28,9 +26,9 @@
 
 <svelte:head>
 	<title>{m.page_title()}</title>
-	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-	<link rel="icon" type="image/png" sizes="64x64" href="/favicon-32x32.png" />
-	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180x180.png" />
+	<link rel="icon" type="image/png" sizes="32x32" href={asset('favicon-32x32.png')} />
+	<link rel="icon" type="image/png" sizes="64x64" href={asset('favicon-64x64.png')} />
+	<link rel="apple-touch-icon" sizes="180x180" href={asset('apple-touch-icon-180x180.png')} />
 	<meta property="og:title" content={m.page_title()} />
 	<meta property="og:description" content={m.page_description()} />
 	<meta property="og:type" content="website" />
@@ -43,7 +41,7 @@
 <header class="flex items-center justify-between border-b px-4 py-3">
 	<div class="flex items-center gap-6">
 		<a class="flex items-center gap-2" href={resolve('/')}>
-			<enhanced:img class="size-8" src={egg} alt={m.egg_icon()} />
+			<enhanced:img class="size-8" src={uiImage('logo')} alt={m.egg_icon()} />
 			<span class="flex flex-col font-bold text-primary"
 				>{m.hatching_helper()}<small class="text-xs font-light text-muted-foreground"
 					>{m.bgsi()}</small
@@ -69,7 +67,8 @@
 			rel="noopener noreferrer"
 			size="icon"
 			aria-label={m.discord()}
-			variant="ghost"><enhanced:img class="size-6" src={discord} alt={m.discord()} /></Button
+			variant="ghost"
+			><enhanced:img class="size-6" src={uiImage('discord')} alt={m.discord()} /></Button
 		>
 		<Button
 			href="https://github.com/ApexNite/bgsi-hatching-helper"
@@ -77,7 +76,8 @@
 			rel="noopener noreferrer"
 			size="icon"
 			aria-label={m.github()}
-			variant="ghost"><enhanced:img class="size-6" src={github} alt={m.github()} /></Button
+			variant="ghost"
+			><enhanced:img class="size-6" src={uiImage('github')} alt={m.github()} /></Button
 		>
 	</div>
 </header>
