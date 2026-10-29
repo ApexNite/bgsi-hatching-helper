@@ -1,0 +1,489 @@
+# Maintainer manual
+
+This manual covers the calculation engine, game data, and application assets. Most game updates
+belong in JSON; change the engine only when the existing rules cannot express the behavior.
+
+## Contents
+
+- [Development and checks](#development-and-checks)
+- [Calculation API](#calculation-api)
+- [Editing game data](#editing-game-data)
+- [Special mechanics](#special-mechanics)
+- [In-game menu and manual inputs](#in-game-menu-and-manual-inputs)
+- [Pet abilities](#pet-abilities)
+- [Images](#images)
+- [Localization](#localization)
+- [Game evidence and limitations](#game-evidence-and-limitations)
+
+## Development and checks
+
+The application uses SvelteKit, TypeScript, npm, and Paraglide. Application imports use `#lib`.
+
+| Command                           | Purpose                                                     |
+| --------------------------------- | ----------------------------------------------------------- |
+| `npm install`                     | Install dependencies after checkout or a dependency change. |
+| `npm run dev`                     | Start the development server.                               |
+| `npm run check`                   | Check Svelte and TypeScript.                                |
+| `npx vitest run --project server` | Run engine, data, image, localization, and pet-stat tests.  |
+| `npm run build`                   | Build and prerender the static application.                 |
+| `npx playwright test`             | Build, start a preview server, and run browser tests.       |
+| `npm run lint`                    | Check repository formatting and lint rules.                 |
+
+Use the smallest relevant test set while editing. For example:
+
+```sh
+npx vitest run --project server src/lib/calc/tests
+npx vitest run --project server src/lib/images/tests
+```
+
+Engine tests are in [calc/tests](../src/lib/calc/tests); other modules have their own `tests`
+directories. Browser tests live alongside routes. Add a regression test when changing a
+calculation rule, including both a matching and a nonmatching target where applicable.
+
+Before completing a data change, run the engine tests: they validate the bundled data as well as
+calculation behavior. For image or UI changes, also run the build and relevant browser tests.
+Format edited files with Prettier rather than reformatting unrelated files.
+
+## Calculation API
+
+[calc/index.ts](../src/lib/calc/index.ts) exports the public API.
+`getEngine()` loads and validates the bundled data once, then reuses that engine.
+For custom data, use `loadGameData()`, `assertValidGameData(data)`, and `createEngine(data)`;
+`createEngine` does not validate its argument.
+
+```ts
+import { getEngine } from '#lib/calc';
+
+const engine = getEngine();
+const selection = {
+	sources: {
+		'lucky-potion': { level: 'infinity' },
+		'high-roller': { count: 20 },
+		'pets-mastery': { level: 'level-23' }
+	},
+	date: new Date('2026-10-28T12:00:00Z'),
+	eggsPerHatch: 6
+};
+
+const result = engine.calculateEgg('creaking-egg', selection, {
+	state: '4x-luck',
+	variants: { xl: true }
+});
+```
+
+### Inputs
+
+The second argument describes the player and calculation context:
+
+| `Selection` field | Meaning                                                                                                            |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `sources`         | Source id → `true`, `false`, or `{ level?, count? }`. Unselected sources are inactive unless declared `automatic`. |
+| `slots`           | Slot id → egg ids placed there, such as a Permanent Shrine egg.                                                    |
+| `date`            | Date used for schedules and weekday conditions. Defaults to the current time; all day boundaries are UTC.          |
+| `eggsPerHatch`    | Eggs opened in one batch. Defaults to 1; affects throughput and periodic bonuses.                                  |
+| `infinityWorld`   | World whose pools feed an Infinity Egg. Required for Infinity Egg calculations.                                    |
+| `manualStats`     | Stat id → final numeric stat value. See [manual inputs](#in-game-menu-and-manual-inputs).                          |
+
+The optional third argument selects the egg configuration and scenario:
+
+- `state`: an egg state id, such as `4x-luck`.
+- `variants`: opt-in display toggles. XL stays disabled unless explicitly enabled.
+- `trueLuck`: True Luck type id → amount; `1` is neutral, `4` means ×4. Multiple types can be
+  supplied together. This is separate from selecting an authored 4x egg state.
+
+Use declared ids and valid levels. A leveled source without a recognized level is inactive.
+Counted sources require a positive count and are capped at their configured maximum.
+Level order comes from the source's `levels` array, not its names.
+
+### Results and units
+
+Chances are fractions: `0.01` means 1%, not one-in-100 stored as `100`.
+Stats follow their definitions: luck and speed are multipliers; Shiny and Mythic chance stats
+are fractions after their configured scale is applied.
+
+Each entry in `result.pets` includes:
+
+- `baseChance`: the original pool value before True Luck and pool rules.
+- `chance`: the pet's final chance per egg, including all its variants.
+- `variantChances`: the conditional chance of each variant, given that pet.
+- `combos`: absolute per-egg chances for variant combinations. For example,
+  `combos['shiny-mythic']` includes Shiny Mythic pets with other variants too; combinations
+  are inclusive, not mutually exclusive.
+- `injectedBy` and `variantOverrides`, when a schedule or fixed variant rule applies.
+- `trueLuck`: the combined True Luck factor applied to that pet.
+
+`result.variants` reports enabled toggles and matching availability rules.
+`result.stats` contains egg-level stats; pet-targeted effects are evaluated separately for each
+pet, so this is not a complete explanation of every pet's final chance.
+`result.states` describes the weighted periodic-bonus states used in the average.
+
+For diagnostics, `evaluateStat(statId, selection, { egg?, state?, pet? })` returns a stat and its
+source contributions. Supply a pet when inspecting pet-targeted effects.
+`activeSources(selection)` reports sources remaining after selection and overrides.
+
+`eggsPerSecond(selection, eggId?)` computes throughput from batch size, hatch speed, and base
+hatch time. `meanSecondsToHatch` and `secondsForConfidence` combine throughput with a per-egg
+chance; confidence is also a fraction. These are statistical estimates, not hatch guarantees.
+
+## Editing game data
+
+All calculation data lives in [assets/data](../src/lib/assets/data).
+[types.ts](../src/lib/calc/types.ts) defines the schema;
+[validate.ts](../src/lib/calc/validate.ts) checks references and supported rule shapes.
+Use stable ids, canonical in-game names, and finite numeric values. Renaming an id requires
+updating its selectors, schedules, source relationships, images, and tests.
+
+### File responsibilities
+
+| File                                    | Maintained information                                                                        |
+| --------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `pets.json`                             | Pet identity, rarity, and tags. Ability values are stored separately.                         |
+| `eggs.json`                             | Egg identity, world, tags, pet pools, alternate states, and Infinity pool membership.         |
+| `tags.json`, `worlds.json`              | Declared pet tags, egg tags, and world ids. Tags are explicit; names do not imply membership. |
+| `stats.json`                            | Stat initial values, final scales, and ordered stacking stages.                               |
+| `pool-rules.json`                       | Ordered rules that turn stats into pool weights.                                              |
+| Source files                            | Selectable or automatic bonuses and their effects.                                            |
+| `variants.json`                         | Variant eligibility, unlocks, chances, opt-in behavior, and fixed overrides.                  |
+| `slots.json`                            | Slot capacities and eligible eggs.                                                            |
+| `mechanics.json`                        | Base hatch duration and periodic bonuses.                                                     |
+| `injections.json`                       | Date- or weekday-specific additions to regular egg pools.                                     |
+| `true-luck.json`                        | Targeting and stacking for each True Luck type.                                               |
+| `super-enchants.json`                   | Enchant roll weights, incompatible families, and effect values.                               |
+| `menu-display.json`                     | Rules for reproducing the in-game stats menu.                                                 |
+| `pet-stats.json`, `pet-stat-rules.json` | Ability data and reference scaling parameters, separate from hatch chances.                   |
+
+Source files include potions, elixirs, enchants, events, event-board, gamepasses, index, rifts,
+runes, fragments, environment-buffs, shrine-buffs, blessings, season, daily-perks, upgrades,
+masteries, and milestones. Adding an entry to one of these files needs no loader change.
+Register a **new source file** in [data.ts](../src/lib/calc/data.ts); its registration key becomes
+the source's `category`.
+
+### Pets, eggs, and states
+
+To add a pet, create a `{ id, name, rarity, tags }` record and a matching ability record in
+`pet-stats.json`. Add the pet to relevant egg pools using `{ id, chance }`.
+Missing artwork must not prevent a pet from being included.
+
+An egg's `world` controls world-targeted bonuses; its `tags` control other eligibility.
+Do not assign a world just to make a bonus apply. For Infinity pooling, set `infinityPool` on
+the contributing eggs.
+
+Alternate configurations belong in the regular egg's `states`, not in separate selector entries.
+Each state supplies its **complete** tags and pet pool, replacing the parent's values.
+With `matchesEggId: false`, the effective id is `<egg-id>:<state-id>`: rules targeting only the
+parent id no longer match. Use that compound id when placing the state in a slot.
+
+### Sources and effects
+
+Every effect specifies an egg target. There is no implicit "all eggs" default.
+This example shows a hypothetical potion affecting only Void pets in one egg:
+
+```json
+{
+	"id": "example-void-potion",
+	"name": "Example Void Potion",
+	"levels": [{ "id": "i", "name": "I" }],
+	"effects": [
+		{
+			"stat": "voidLuck",
+			"stage": "add",
+			"eggs": { "ids": ["creaking-egg"] },
+			"pets": { "tags": ["void"] },
+			"value": { "byLevel": { "i": 0.25 } }
+		}
+	]
+}
+```
+
+Source controls:
+
+- `automatic: true` selects the source without user input; conditions still gate its effects.
+- `levels` defines an ordered list of levels. A `byLevel` value is the selected level's complete
+  value, **not** a reward added to every earlier level. Missing entries contribute nothing.
+- `count: { max?, label }` enables a counted selection.
+- `overrides` disables the listed sources entirely while this source is selected.
+- `scales: [{ source, factor }]` multiplies the other source's resolved effect values, not the
+  final stat. Multiple scaling factors multiply.
+
+An effect names a `stat`, one of that stat's `stage` ids, an `eggs` target, and a `value`.
+It may also restrict `pets`, require a `minLevel` or `minCount` on its own source, or use `when`.
+
+| Value form                                       | Resolution                                                                                |
+| ------------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| `0.25`                                           | Constant contribution.                                                                    |
+| `{ "byLevel": { "i": 0.25 } }`                   | Exact lookup using the selected level id.                                                 |
+| `{ "perCount": 0.05 }`                           | Contribution per selected count.                                                          |
+| `{ "lerp": { "from": [0, 1], "to": [100, 2] } }` | Linear interpolation from count 0/value 1 to count 100/value 2, clamped to the endpoints. |
+
+### Targeting and conditions
+
+Egg selectors accept `ids`, `tags`, `worlds`, and `slot`.
+Pet selectors accept `ids`, `rarities`, `tags`, `excludeTags`, and `maxBaseChance`.
+
+- Different fields must **all** match.
+- Entries within a positive list are alternatives: `tags: ["void", "celestial"]` matches either.
+- `excludeTags` rejects a pet with **any** listed tag.
+- `maxBaseChance` compares against the unboosted pool chance, including before True Luck.
+- Use `"all"` for unrestricted egg targets. A targeted effect cannot match without egg context.
+- Omitting an effect's `pets` means no pet restriction; a pet selector requires pet context.
+
+Conditions support `sourcesActive`, `sourcesInactive`, `minLevels`, `minCounts`, egg and pet
+selectors, `weekdays`, `dates`, and `anyOf`.
+All specified fields must pass; `anyOf` additionally requires at least one of its subconditions.
+All `sourcesActive` entries must be active, and all `sourcesInactive` entries must be absent.
+Dates use `YYYY-MM-DD`; weekdays use UTC numbering, Sunday = 0.
+
+### Stacking and pool normalization
+
+The stat starts at `initial`, executes stages in file order, then applies its final `scale`.
+
+| Stage operation | Effect on current value `x`                                                                         |
+| --------------- | --------------------------------------------------------------------------------------------------- |
+| `add`           | `x + sum(contributions)`                                                                            |
+| `multiply`      | `x * product(contributions)`; a ×1.5 contribution is `1.5`.                                         |
+| `divide`        | `x / product(contributions)`                                                                        |
+| `multiplyBySum` | `x * (stage.initial + sum(contributions))`; the sum must exceed `applyIfGreaterThan` when supplied. |
+| `divideBySum`   | `x / (stage.initial + sum(contributions))`                                                          |
+
+Sum stages default their initial sum to zero. Configure a nonzero denominator for `divideBySum`.
+Do not choose a stage from a buff's display name: match the game's actual stacking order.
+For example, Mythic bonuses and their divisor belong in separate multiply and divide stages.
+
+Pool rules then apply stats to matching pet weights in order. `cap` limits a rule's multiplier;
+`applyIfGreaterThan` skips it unless the multiplier exceeds that threshold.
+`redistributeTo` subtracts the increase equally from matching, unaffected entries, never below
+zero. The completed pool is normalized to sum to one. A boosted base weight is therefore not
+necessarily the same as the final displayed chance.
+
+To add a chance category such as Celestial, declare the pet tag, add a stat if needed, define
+a pool rule targeting that tag, and add sources contributing to the stat.
+
+## Special mechanics
+
+### Variants
+
+A variant defines `chanceStat`, `eligible`, and optional unlock conditions in `requires`.
+`baseByRarity`, when present, multiplies the chance stat by a rarity-specific base.
+Missing rarity entries give zero. Conditional variant chances are clamped to `[0, 1]`.
+
+`optIn` requires the caller to enable the variant explicitly. `availability` is informational:
+it reports matching rules but does **not** gate calculation. This lets users inspect XL on eggs
+that are not currently active. The global XL event reports availability on every egg, including
+eggs outside the daily rotation list.
+
+Fixed `overrides` apply to matching eligible pets; the first matching override wins.
+`ignoresRequires` bypasses unlock conditions, not eligibility. Fixed chances ignore stat boosts.
+The `no-mythic` tag excludes pets lacking Mythic art; `ignored-mythics` selects the reported
+fixed-chance exception described under [limitations](#game-evidence-and-limitations).
+
+### Scheduled pets
+
+In `injections.json`, define each pet's base chance and schedule entries targeting eggs by date
+or weekday. A matching pet is added only if not already in the pool.
+`exemptFrom` lists pool-rule ids to skip, at either injection or pet level.
+These additions apply to regular eggs, not the aggregated Infinity pool.
+
+Update Secret Bounty entries manually from <https://bgsi.io/bounties>. Check dates, egg ids,
+and pet ids, and retain only supported active bounty pets in the injection's pet list.
+There is no application-side website fetch. Outside the recorded schedule, no bounty is added.
+
+### Infinity Egg and True Luck
+
+The Infinity Egg aggregates base pools from eggs whose `infinityPool` matches the selected world.
+It rolls from its configured rarity table, applying only its named `rarityRules`, then distributes
+each rarity among its pets in proportion to their original weights. Do not treat it as a regular
+egg with the full pool-rule list.
+
+True Luck modifies matching base weights before pool rules. Each type declares `pets`,
+`stacking`, and `appliesToInjected`. The combined factor is:
+
+```text
+product(amounts of multiply types) * (1 + sum(amount - 1 for add types))
+```
+
+Eligibility based on `baseChance` remains unchanged. Non-neutral True Luck on Infinity Eggs is
+unsupported and throws. The 4x Creaking Egg uses an authored pool, not a uniform True Luck factor.
+
+### Periodic bonuses and Super Enchants
+
+Periodic rules specify a trigger interval, conditions, and either a stat multiplier or a guaranteed
+variant. Batch stat bonuses require `affects: "oneEgg"` or `"allEggs"`. Calculations average
+normalized pools across the repeating cycle; they do not predict the player's next trigger.
+Guaranteed-variant rules use `p + (1 - p) / every` for eligible pets.
+
+`superEnchantChances(data.superEnchants, { shiny })` calculates enchant odds independently
+of a pet roll. `firstSlot` is the weighted first-slot chance; `anySlot` includes the second slot
+on Shiny Super pets. The second slot excludes the first enchant's entire `family`.
+These odds are conditional on having a Super pet, not per-egg probabilities.
+
+For an enchant affecting a calculation stat, also add a source with the same id to `enchants.json`.
+Its effect metadata alone does not apply the bonus; the source or periodic rule does.
+
+## In-game menu and manual inputs
+
+The game menu and hatch calculation are different outputs. Use `calculateMenuDisplay` for the
+menu; do not derive it from `calculateEgg().stats`.
+Its rules live in `menu-display.json`:
+
+- The menu receives no actual egg, so egg-specific buffs are normally absent and index bonuses
+  use the player's world.
+- `fallbackWorld` supplies The Overworld for event eggs without a world. Callers with a known
+  player world can pass `{ world }` explicitly.
+- `excludeStages` removes arguments the menu does not receive: rift/board luck uses `postAdd`.
+- `eggByWorld` reproduces the menu's exceptional egg context: Infinity luck uses Creaking Egg
+  in The Overworld.
+- `format` defines percent, multiplier, or one-in display and rounding.
+
+`calculateMenuDisplay(engine, selection, { egg?, world? })` returns numeric displayed values
+and formatted text. It ignores manual overrides so the prediction still comes from selected buffs.
+
+**Convert menu inputs before setting `manualStats`.** The engine accepts final stat units,
+not the numbers printed in every menu line:
+
+| Menu input            | Stored stat |
+| --------------------- | ----------- |
+| Luck `+250%`          | `3.5`       |
+| Secret Luck `2x`      | `2`         |
+| Shiny Chance `1 / 40` | `0.025`     |
+| Hatch Speed `150%`    | `1.5`       |
+
+Use `menuInputToStat(line, numericInput)` for this conversion. The UI must validate numeric
+inputs before calling it, including a positive denominator for one-in values.
+Manual values replace normal stat evaluation; only the stages hidden by the menu are added
+on top. Egg-specific bonuses inside replaced stages cannot be reconstructed from a menu value.
+
+## Pet abilities
+
+`pet-stats.json` contains one `{ id, stats }` record per catalog pet, with base `Bubbles` and
+available currency abilities such as `Coins` and `Gems`. Keep game currency keys unchanged.
+These values do not participate in chance calculations.
+
+[team/pet-stats.ts](../src/lib/team/pet-stats.ts) loads both the ability records and
+`pet-stat-rules.json`. The rules are **reference parameters**, not an implemented stat calculator
+or team optimizer. They describe additive Shiny/Mythic/level scaling, multiplicative XL scaling,
+enchant percentages, and the Super Bubble enchant ids whose team-wide bonuses matter.
+Super Enchant effect values are stored in `super-enchants.json`; do not duplicate them here.
+
+When updating the catalog, keep ability records aligned with pet ids. The team tests check
+one record per pet, finite values, and valid Super Enchant references.
+
+## Images
+
+Image configuration is separate from calculation data. Choose assets through
+[images/assets.ts](../src/lib/images/assets.ts) and the image mappings, not paths in raw markup.
+
+### Bundled eggs, items, and icons
+
+Build inputs are WebP files in [assets/images](../src/lib/assets/images):
+
+| Path relative to that directory                                    | Convention                                                                                |
+| ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| `eggs/<egg-id>.webp`                                               | Canonical egg id; alternate egg states reuse the regular egg image.                       |
+| `items/potions`, `items/elixirs`, `items/fragments`, `items/runes` | Item type, then canonical item/tier name.                                                 |
+| `icons`                                                            | Shared game icons. Subdirectories group `ui`, `worlds`, `milestones`, and `placeholders`. |
+
+[source-icons.json](../src/lib/images/source-icons.json) maps source ids to extensionless asset
+ids. Use a string for a shared icon, or a default plus level overrides:
+
+```json
+{
+	"luck-rune": {
+		"default": "items/runes/luck-i",
+		"levels": {
+			"i": "items/runes/luck-i",
+			"ii": "items/runes/luck-ii",
+			"iii": "items/runes/luck-iii"
+		}
+	}
+}
+```
+
+The default is representative art when a level has no separate image.
+[ui-icons.json](../src/lib/images/ui-icons.json) maps interface purposes such as `logo`
+and `egg-selection`, independently of source ids.
+
+Use `sourceImage(id, level?)`, `eggImage(id)`, or `uiImage(id)` with `enhanced:img`.
+They return enhanced image objects, not URL strings. An unmapped source or egg returns
+`undefined`; the caller decides whether to omit the image or show a placeholder.
+A broken configured asset id throws instead of silently hiding a bad mapping.
+
+The asset registry imports local WebPs through the existing enhanced-img Vite plugin and
+generates 64px/128px responsive sources. For new PNG artwork, use the existing conversion
+settings: 128 × 128, transparent `contain`, WebP quality 80, alpha quality 90.
+The converted WebP is the build input; the pipeline does not require the PNG.
+Reuse shared files rather than copying an identical icon under each entity.
+
+### Pet images
+
+Pet artwork stays in `static/images/pets/<variant>/<pet-id>.webp`, where `variant` is
+`normal`, `shiny`, `mythic`, or `shiny-mythic`. XL and Super reuse the applicable artwork.
+Use [petImageVariant and petImageUrl](../src/lib/images/pet-images.ts) with a regular `img`;
+these images are already optimized and are not bundled as thousands of enhanced imports.
+
+The path helper does not check file existence. Missing artwork is allowed, so callers must not
+assume every pet has every variant image. Do not remove pet data to satisfy image coverage.
+
+Image tests check entity and level mappings, responsive metadata, duplicates, and unused
+bundled assets. When adding a new naming convention, update these checks too.
+Browser tests verify rendered icons, document icons, and representative pet-image decoding.
+Favicons remain PNGs in `static` and use SvelteKit's `asset()` for deployment-aware URLs.
+
+## Localization
+
+Canonical pet, egg, and buff names remain in data. Translate interface vocabulary through
+[messages/en.json](../messages/en.json) and Paraglide.
+
+[i18n/labels.ts](../src/lib/i18n/labels.ts) maps calculator vocabulary to
+`<stat|variant|rarity|category>_<snake_case_id>`, for example `secretLuck` → `stat_secret_luck`.
+Pass the data name as the fallback when using `label`; without a supplied fallback, it uses the id.
+Tests require base-locale messages for every current vocabulary id.
+
+Add messages when introducing stats, variants, rarities, or source categories.
+Locale configuration is in [project.inlang/settings.json](../project.inlang/settings.json).
+Do not edit generated files under `src/lib/paraglide`; development and production builds
+compile them from the message files.
+
+## Game evidence and limitations
+
+The supplied decompiled game code is **client-accessible evidence**, not a server specification.
+Keep confirmed client behavior, reported in-game behavior, and assumptions distinct when changing
+rules. Preserve a short note for a meaningful exception; do not annotate ordinary fields with
+provenance or repeat what the configuration already says.
+
+### Behaviors that must not be silently corrected
+
+- **XL divisor bug:** the special event adds 0.25 to the divisor, reducing XL chance despite its
+  ×1.25 card. The World Eggs milestone also adds to that divisor. Both intentionally follow the
+  supplied implementation.
+- **Secret Pets milestone:** the game defines Shiny/Mythic rewards, but the client chance
+  getters do not read them. Only the implemented Luck and Secret Chance rewards apply.
+- **Menu differences:** omitted egg buffs, world fallback, and exceptional Infinity context are
+  deliberate. Menu output is not evidence that the underlying hatch chance is the same.
+
+### Manual state and external schedules
+
+- Global-event checks read server-written `workspace` timestamps. Special and purchased events
+  also depend on runtime state unavailable to this application. Event selection remains manual.
+- Daily XL and Secret Bounty selection use seeded Roblox engine RNG. The application does not
+  reproduce it or claim to know the current daily XL eggs. Rotation tags identify candidates only.
+- Bounty dates and egg assignments come from bgsi.io. Pet identities and base chances agree with
+  the supplied constants, but the client's egg list differs from the website. Treat the website's
+  egg assignments as external evidence, not client-confirmed behavior.
+
+### Assumed or reported rules
+
+| Mechanic                  | Current model and evidence boundary                                                                                                                                                                                                                                  |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Burst Blessing            | Boosts one egg in a triggering batch. `SuperUtil.GetBurstBoost` has no client callers establishing server application.                                                                                                                                               |
+| Celestial Board event     | Uses the event card's ×1.25 as a +0.25 Celestial Luck contribution. Client stat code never reads this event; server effect is unconfirmed.                                                                                                                           |
+| Super Palooza             | Uses ×2 from the event card; client stat code does not establish its application.                                                                                                                                                                                    |
+| IgnoredMythics            | Fixed 1% Mythic chance, ignoring boosts and the unlock requirement, is reported in-game. The client uses the list only for a tooltip; server-side use is possible.                                                                                                   |
+| Halloween upgrades        | When selected, Secret Luck multiplies secret luck and Infinity Luck multiplies the Ultra Infinity component before additive bonuses, only on Halloween eggs. These upgrade effects are assumed; the confirmed client block applies the separate Halloween milestone. |
+| Infinity Elixir           | Secret Luck ×2 is inferred from the debug menu's explicit doubling; client `GetSecretLuck` omits it.                                                                                                                                                                 |
+| Default True Luck targets | Non-Void legendaries and secrets, inferred from the 4x Creaking Egg. Its authored pool is nonuniform: Unholy Bell ×3 and VOID SINISTER LORD unchanged.                                                                                                               |
+| Event-egg menu world      | Falls back to The Overworld unless a world is supplied explicitly.                                                                                                                                                                                                   |
+| Menu luck rounding        | Floors the numeric percentage. The game's `FormatSuffix` implementation was not supplied, so exact suffix formatting and rounding are unconfirmed.                                                                                                                   |
+| Super Duplication         | Stores values 2.5/10 for reference. Application is server-side and the unit is unconfirmed; no duplication calculation is implemented.                                                                                                                               |
+
+When stronger evidence changes one of these rules, update the data, the relevant regression test,
+and this limitation together.
