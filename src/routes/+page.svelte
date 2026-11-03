@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import type { Picture } from '@sveltejs/enhanced-img';
+	import { Spinner } from '#lib/components/ui/spinner/index.js';
 	import { m } from '#lib/paraglide/messages.js';
 	import * as Card from '#lib/components/ui/card/index.js';
 	import * as Tabs from '#lib/components/ui/tabs/index.js';
@@ -41,6 +42,7 @@
 		setToggles,
 		type SettingRow
 	} from '#lib/settings/hatch-settings.js';
+	import { readSettingsCookie, writeSettingsCookie } from '#lib/settings/settings-cookie.js';
 
 	const engine = getEngine();
 	const data = engine.data;
@@ -48,8 +50,21 @@
 
 	let mode = $state<'calculated' | 'manual'>('calculated');
 	let settings = $state(defaultSettings());
+	let persistenceReady = $state(false);
 
 	onMount(() => {
+		const restored = readSettingsCookie(
+			{ read: () => document.cookie, write: (value) => (document.cookie = value) },
+			data,
+			manualValues
+		);
+		if (restored.status === 'loaded') {
+			settings = restored.settings;
+			mode = restored.mode;
+			manualValues = restored.manualValues;
+		}
+		persistenceReady = true;
+
 		let timeout: ReturnType<typeof setTimeout>;
 		const refreshAtNextUtcDay = () => {
 			const now = new Date();
@@ -117,6 +132,15 @@
 			})
 		)
 	);
+
+	$effect(() => {
+		if (!persistenceReady) return;
+
+		writeSettingsCookie(
+			{ read: () => document.cookie, write: (value) => (document.cookie = value) },
+			{ settings, mode, manualValues }
+		);
+	});
 
 	interface Option {
 		value: string;
@@ -242,154 +266,160 @@
 	</SettingField>
 {/snippet}
 
-<div class="grid grid-cols-1 gap-4 p-4 lg:grid-cols-[28rem_minmax(0,1fr)]">
-	<Card.Root>
-		<Tabs.Root bind:value={mode}>
-			<Card.Header>
-				<Card.Title>{m.hatching_settings()}</Card.Title>
-				<Card.Action>
-					<Tabs.List>
-						<Tabs.Trigger value="calculated">{m.calculated()}</Tabs.Trigger>
-						<Tabs.Trigger value="manual">{m.manual()}</Tabs.Trigger>
-					</Tabs.List>
-				</Card.Action>
-			</Card.Header>
-
-			<Card.Content>
-				<SettingsSection title={m.egg_selection()}>
-					<SettingField id="egg" label={m.egg()} icon={eggImage(egg.id)}>
-						{@render singleSelect(
-							'egg',
-							data.eggs.map((e) => ({ value: e.id, label: e.name, icon: eggImage(e.id) })),
-							settings.egg,
-							(id) => (settings.egg = id)
-						)}
-					</SettingField>
-					{#if egg.infinity}
-						<SettingField id="world" label={m.world()} icon={worldImage(settings.infinityWorld)}>
-							{@render singleSelect(
-								'world',
-								data.worlds.map((w) => ({ value: w.id, label: w.name, icon: worldImage(w.id) })),
-								settings.infinityWorld,
-								(id) => (settings.infinityWorld = id)
-							)}
-						</SettingField>
-					{/if}
-
-					{#each sectionRows(data, egg, eggCategories) as row (row.id)}
-						{@render sourceRow(row)}
-					{/each}
-
-					<!-- Bounty Pets: self-contained; remove this block (and `bounties` in the settings) to drop it. -->
-					{#if bounties.length}
-						<SettingField id="bounty" label={m.bounty_pets()} icon={uiImage('bounty-pets')}>
-							{@render singleSelect(
-								'bounty',
-								[
-									{ value: NONE, label: m.none() },
-									...bounties.map((p) => ({ value: p.id, label: p.name }))
-								],
-								bountyFor(data, settings, egg, today) ?? NONE,
-								(pet) => setBounty(data, settings, egg, today, pet === NONE ? null : pet)
-							)}
-						</SettingField>
-					{/if}
-
-					<SettingField
-						id="eggs-per-hatch"
-						label={m.eggs_per_hatch()}
-						icon={uiImage('eggs-per-hatch')}
-					>
-						<Input
-							id="eggs-per-hatch"
-							type="number"
-							inputmode="numeric"
-							min={1}
-							step={1}
-							bind:value={
-								() => settings.eggsPerHatch,
-								(v) => (settings.eggsPerHatch = sanitizeEggsPerHatch(v))
-							}
-						/>
-					</SettingField>
-				</SettingsSection>
-
-				<Tabs.Content value="calculated">
-					<Tabs.Root value={tabs[0].id}>
-						<Tabs.List class="w-full">
-							{#each tabs as tab (tab.id)}
-								<Tabs.Trigger value={tab.id}>{tab.title()}</Tabs.Trigger>
-							{/each}
-							<Tabs.Trigger value="enchants">{m.enchants()}</Tabs.Trigger>
+{#if !persistenceReady}
+	<div class="flex justify-center p-16">
+		<Spinner class="size-8 text-muted-foreground" aria-label={m.loading()} />
+	</div>
+{:else}
+	<div class="grid grid-cols-1 gap-4 p-4 lg:grid-cols-[28rem_minmax(0,1fr)]">
+		<Card.Root>
+			<Tabs.Root bind:value={mode}>
+				<Card.Header>
+					<Card.Title>{m.hatching_settings()}</Card.Title>
+					<Card.Action>
+						<Tabs.List>
+							<Tabs.Trigger value="calculated">{m.calculated()}</Tabs.Trigger>
+							<Tabs.Trigger value="manual">{m.manual()}</Tabs.Trigger>
 						</Tabs.List>
-						{#each tabs as tab (tab.id)}
-							<Tabs.Content value={tab.id}>
-								{#each tab.sections as section (section.title)}
-									{@const rows = sectionRows(data, egg, section.categories, section.multiselect)}
-									{#if rows.length}
-										<SettingsSection title={section.title()}>
-											{#each rows as row (row.id)}
-												{@render sourceRow(row)}
-											{/each}
-										</SettingsSection>
-									{/if}
-								{/each}
-							</Tabs.Content>
-						{/each}
+					</Card.Action>
+				</Card.Header>
 
-						<Tabs.Content value="enchants">
-							<SettingField id="enchants" label={m.enchants()} icon={uiImage('enchants')}>
-								{@render multiSelect(
-									'enchants',
-									enchants.map((g) => ({ value: g.id, label: g.base.name })),
-									settings.enchants,
-									(ids) => setShownEnchants(settings, enchants, ids)
+				<Card.Content>
+					<SettingsSection title={m.egg_selection()}>
+						<SettingField id="egg" label={m.egg()} icon={eggImage(egg.id)}>
+							{@render singleSelect(
+								'egg',
+								data.eggs.map((e) => ({ value: e.id, label: e.name, icon: eggImage(e.id) })),
+								settings.egg,
+								(id) => (settings.egg = id)
+							)}
+						</SettingField>
+						{#if egg.infinity}
+							<SettingField id="world" label={m.world()} icon={worldImage(settings.infinityWorld)}>
+								{@render singleSelect(
+									'world',
+									data.worlds.map((w) => ({ value: w.id, label: w.name, icon: worldImage(w.id) })),
+									settings.infinityWorld,
+									(id) => (settings.infinityWorld = id)
 								)}
 							</SettingField>
-							{#each enchants.filter((g) => settings.enchants.includes(g.id)) as group (group.id)}
+						{/if}
+
+						{#each sectionRows(data, egg, eggCategories) as row (row.id)}
+							{@render sourceRow(row)}
+						{/each}
+
+						<!-- Bounty Pets: self-contained; remove this block (and `bounties` in the settings) to drop it. -->
+						{#if bounties.length}
+							<SettingField id="bounty" label={m.bounty_pets()} icon={uiImage('bounty-pets')}>
+								{@render singleSelect(
+									'bounty',
+									[
+										{ value: NONE, label: m.none() },
+										...bounties.map((p) => ({ value: p.id, label: p.name }))
+									],
+									bountyFor(data, settings, egg, today) ?? NONE,
+									(pet) => setBounty(data, settings, egg, today, pet === NONE ? null : pet)
+								)}
+							</SettingField>
+						{/if}
+
+						<SettingField
+							id="eggs-per-hatch"
+							label={m.eggs_per_hatch()}
+							icon={uiImage('eggs-per-hatch')}
+						>
+							<Input
+								id="eggs-per-hatch"
+								type="number"
+								inputmode="numeric"
+								min={1}
+								step={1}
+								bind:value={
+									() => settings.eggsPerHatch,
+									(v) => (settings.eggsPerHatch = sanitizeEggsPerHatch(v))
+								}
+							/>
+						</SettingField>
+					</SettingsSection>
+
+					<Tabs.Content value="calculated">
+						<Tabs.Root value={tabs[0].id}>
+							<Tabs.List class="w-full">
+								{#each tabs as tab (tab.id)}
+									<Tabs.Trigger value={tab.id}>{tab.title()}</Tabs.Trigger>
+								{/each}
+								<Tabs.Trigger value="enchants">{m.enchants()}</Tabs.Trigger>
+							</Tabs.List>
+							{#each tabs as tab (tab.id)}
+								<Tabs.Content value={tab.id}>
+									{#each tab.sections as section (section.title)}
+										{@const rows = sectionRows(data, egg, section.categories, section.multiselect)}
+										{#if rows.length}
+											<SettingsSection title={section.title()}>
+												{#each rows as row (row.id)}
+													{@render sourceRow(row)}
+												{/each}
+											</SettingsSection>
+										{/if}
+									{/each}
+								</Tabs.Content>
+							{/each}
+
+							<Tabs.Content value="enchants">
+								<SettingField id="enchants" label={m.enchants()} icon={uiImage('enchants')}>
+									{@render multiSelect(
+										'enchants',
+										enchants.map((g) => ({ value: g.id, label: g.base.name })),
+										settings.enchants,
+										(ids) => setShownEnchants(settings, enchants, ids)
+									)}
+								</SettingField>
+								{#each enchants.filter((g) => settings.enchants.includes(g.id)) as group (group.id)}
+									<SettingField
+										id={group.plus ? `${group.id}-base` : group.id}
+										label={group.base.name}
+										icon={sourceImage(group.id)}
+									>
+										{#if group.plus}
+											<label class="flex flex-1 flex-col gap-1 text-xs">
+												{m.base()}{@render sourceControl(group.base, `${group.id}-base`)}
+											</label>
+											<label class="flex flex-1 flex-col gap-1 text-xs">
+												{m.plus()}{@render sourceControl(group.plus)}
+											</label>
+										{:else}
+											{@render sourceControl(group.base)}
+										{/if}
+									</SettingField>
+								{/each}
+							</Tabs.Content>
+						</Tabs.Root>
+					</Tabs.Content>
+
+					<Tabs.Content value="manual">
+						<SettingsSection title={m.manual_stats()}>
+							{#each manualFields as field (field.id)}
 								<SettingField
-									id={group.plus ? `${group.id}-base` : group.id}
-									label={group.base.name}
-									icon={sourceImage(group.id)}
+									id={field.id}
+									label={`${label('stat', field.id)} (${field.unit})`}
+									icon={image(field.icon)}
 								>
-									{#if group.plus}
-										<label class="flex flex-1 flex-col gap-1 text-xs">
-											{m.base()}{@render sourceControl(group.base, `${group.id}-base`)}
-										</label>
-										<label class="flex flex-1 flex-col gap-1 text-xs">
-											{m.plus()}{@render sourceControl(group.plus)}
-										</label>
-									{:else}
-										{@render sourceControl(group.base)}
-									{/if}
+									<Input
+										id={field.id}
+										type="number"
+										inputmode="decimal"
+										min={field.unit === '1 in' ? 1 : 0}
+										step={field.unit === '1 in' ? 1 : 'any'}
+										placeholder="0"
+										bind:value={manualValues[field.id]}
+									/>
 								</SettingField>
 							{/each}
-						</Tabs.Content>
-					</Tabs.Root>
-				</Tabs.Content>
-
-				<Tabs.Content value="manual">
-					<SettingsSection title={m.manual_stats()}>
-						{#each manualFields as field (field.id)}
-							<SettingField
-								id={field.id}
-								label={`${label('stat', field.id)} (${field.unit})`}
-								icon={image(field.icon)}
-							>
-								<Input
-									id={field.id}
-									type="number"
-									inputmode="decimal"
-									min={field.unit === '1 in' ? 1 : 0}
-									step={field.unit === '1 in' ? 1 : 'any'}
-									placeholder="0"
-									bind:value={manualValues[field.id]}
-								/>
-							</SettingField>
-						{/each}
-					</SettingsSection>
-				</Tabs.Content>
-			</Card.Content>
-		</Tabs.Root>
-	</Card.Root>
-</div>
+						</SettingsSection>
+					</Tabs.Content>
+				</Card.Content>
+			</Tabs.Root>
+		</Card.Root>
+	</div>
+{/if}

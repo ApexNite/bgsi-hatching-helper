@@ -1,0 +1,205 @@
+import {
+	bountyPets,
+	defaultSettings,
+	enchantGroups,
+	sanitizeEggsPerHatch,
+	setCount
+} from './hatch-settings';
+import type { GameData } from '#lib/calc/index.js';
+import type { HatchSettings } from './hatch-settings';
+
+export const SETTINGS_COOKIE_NAME = 'bgsi-hatching-helper-settings';
+const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
+const COOKIE_MAX_BYTES = 4096;
+
+export interface SettingsCookieAccess {
+	read: () => string;
+	write: (cookie: string) => void;
+}
+
+export interface PersistedCalculatorState {
+	settings: HatchSettings;
+	mode: 'calculated' | 'manual';
+	manualValues: Record<string, number | undefined>;
+}
+
+export type SettingsCookieLoad =
+	| { status: 'missing' | 'invalid' | 'unavailable' }
+	| ({ status: 'loaded' } & PersistedCalculatorState);
+
+export type SettingsCookieSave = 'saved' | 'too-large' | 'write-failed';
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+	return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function getCookieValue(cookieString: string): string | undefined {
+	const prefix = `${SETTINGS_COOKIE_NAME}=`;
+	return cookieString
+		.split(';')
+		.map((part) => part.trim())
+		.find((part) => part.startsWith(prefix))
+		?.slice(prefix.length);
+}
+
+function sanitizeSettings(raw: Record<string, unknown>, data: GameData): HatchSettings {
+	const settings = defaultSettings();
+	const eggIds = new Set(data.eggs.map((egg) => egg.id));
+	const worldIds = new Set(data.worlds.map((world) => world.id));
+	const sourceById = new Map(data.sources.map((source) => [source.id, source]));
+
+	if (typeof raw.egg === 'string' && eggIds.has(raw.egg)) settings.egg = raw.egg;
+	if (typeof raw.infinityWorld === 'string' && worldIds.has(raw.infinityWorld)) {
+		settings.infinityWorld = raw.infinityWorld;
+	}
+	if (
+		typeof raw.eggsPerHatch === 'number' &&
+		Number.isFinite(raw.eggsPerHatch) &&
+		raw.eggsPerHatch <= Number.MAX_SAFE_INTEGER
+	) {
+		settings.eggsPerHatch = sanitizeEggsPerHatch(raw.eggsPerHatch);
+	}
+
+	if (isRecord(raw.sources)) {
+		for (const [id, value] of Object.entries(raw.sources)) {
+			const source = sourceById.get(id);
+			if (!source) continue;
+
+			if (value === true && !source.levels?.length && !source.count && !source.options?.length) {
+				settings.sources[id] = true;
+				continue;
+			}
+			if (!isRecord(value) || Object.keys(value).length !== 1) continue;
+
+			if (
+				typeof value.level === 'string' &&
+				source.levels?.some((level) => level.id === value.level)
+			) {
+				settings.sources[id] = { level: value.level };
+			} else if (typeof value.count === 'number' && Number.isFinite(value.count) && source.count) {
+				setCount(settings, source, value.count);
+			} else if (Array.isArray(value.options) && source.options) {
+				const validOptions = new Set(source.options.map((option) => option.id));
+				const options = [
+					...new Set(
+						value.options.filter(
+							(option): option is string => typeof option === 'string' && validOptions.has(option)
+						)
+					)
+				];
+				if (options.length) settings.sources[id] = { options };
+			}
+		}
+	}
+
+	if (isRecord(raw.bounties)) {
+		const validEggs = new Set(data.eggs.map((egg) => egg.id));
+		const validPets = new Set(bountyPets(data).map((pet) => pet.id));
+		for (const [egg, pet] of Object.entries(raw.bounties)) {
+			if (validEggs.has(egg) && (pet === null || (typeof pet === 'string' && validPets.has(pet)))) {
+				settings.bounties[egg] = pet as string | null;
+			}
+		}
+	}
+
+	if (Array.isArray(raw.enchants)) {
+		const validEnchants = new Set(
+			data.eggs.flatMap((egg) => enchantGroups(data, egg, 'enchants').map((group) => group.id))
+		);
+		settings.enchants = [
+			...new Set(
+				raw.enchants.filter((id): id is string => typeof id === 'string' && validEnchants.has(id))
+			)
+		];
+	}
+
+	return settings;
+}
+
+function sanitizeManualValues(
+	raw: unknown,
+	defaults: Record<string, number | undefined>
+): Record<string, number | undefined> {
+	const values = { ...defaults };
+	if (!isRecord(raw)) return values;
+
+	for (const id of Object.keys(defaults)) {
+		const value = raw[id];
+		if (value === null) values[id] = undefined;
+		else if (typeof value === 'number' && Number.isFinite(value) && value >= 0) {
+			values[id] = value;
+		}
+	}
+	return values;
+}
+
+function isValidPayload(value: unknown): value is {
+	version: 1;
+	settings: Record<string, unknown>;
+	mode?: unknown;
+	manualValues?: unknown;
+} {
+	return (
+		isRecord(value) &&
+		value.version === 1 &&
+		isRecord(value.settings) &&
+		isRecord(value.settings.sources) &&
+		isRecord(value.settings.bounties) &&
+		Array.isArray(value.settings.enchants)
+	);
+}
+
+export function readSettingsCookie(
+	cookie: SettingsCookieAccess,
+	data: GameData,
+	manualDefaults: Record<string, number | undefined>
+): SettingsCookieLoad {
+	let cookieString: string;
+	try {
+		cookieString = cookie.read();
+	} catch {
+		return { status: 'unavailable' };
+	}
+
+	const encoded = getCookieValue(cookieString);
+	if (encoded === undefined) return { status: 'missing' };
+
+	let payload: unknown;
+	try {
+		payload = JSON.parse(decodeURIComponent(encoded));
+	} catch {
+		return { status: 'invalid' };
+	}
+	if (!isValidPayload(payload)) return { status: 'invalid' };
+
+	return {
+		status: 'loaded',
+		settings: sanitizeSettings(payload.settings, data),
+		mode: payload.mode === 'manual' ? 'manual' : 'calculated',
+		manualValues: sanitizeManualValues(payload.manualValues, manualDefaults)
+	};
+}
+
+export function writeSettingsCookie(
+	cookie: SettingsCookieAccess,
+	state: PersistedCalculatorState
+): SettingsCookieSave {
+	const payload = {
+		version: 1,
+		settings: state.settings,
+		mode: state.mode,
+		manualValues: Object.fromEntries(
+			Object.entries(state.manualValues).map(([id, value]) => [id, value ?? null])
+		)
+	};
+	const value = encodeURIComponent(JSON.stringify(payload));
+	const cookieValue = `${SETTINGS_COOKIE_NAME}=${value}; Path=/; Max-Age=${COOKIE_MAX_AGE}; SameSite=Lax`;
+	if (cookieValue.length > COOKIE_MAX_BYTES) return 'too-large';
+
+	try {
+		cookie.write(cookieValue);
+		return getCookieValue(cookie.read()) === value ? 'saved' : 'write-failed';
+	} catch {
+		return 'write-failed';
+	}
+}
