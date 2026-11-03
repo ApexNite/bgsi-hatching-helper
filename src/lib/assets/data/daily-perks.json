@@ -1,17 +1,8 @@
 [
 	{
 		"id": "daily-perks",
-		"name": "Daily perks",
-		"levels": [
-			{
-				"id": "free",
-				"name": "Free"
-			},
-			{
-				"id": "premium",
-				"name": "Premium"
-			}
-		],
+		"name": "Daily Perks",
+		"automatic": true,
 		"effects": [
 			{
 				"stat": "luck",
@@ -20,12 +11,7 @@
 				"when": {
 					"weekdays": [6]
 				},
-				"value": {
-					"byLevel": {
-						"free": 2,
-						"premium": 3.5
-					}
-				}
+				"value": 2
 			},
 			{
 				"stat": "hatchSpeed",
@@ -34,12 +20,32 @@
 				"when": {
 					"weekdays": [2]
 				},
-				"value": {
-					"byLevel": {
-						"free": 0.15,
-						"premium": 0.3
-					}
-				}
+				"value": 0.15
+			}
+		]
+	},
+	{
+		"id": "premium-daily-perks",
+		"name": "Premium Daily Perks",
+		"overrides": ["daily-perks"],
+		"effects": [
+			{
+				"stat": "luck",
+				"stage": "add",
+				"eggs": "all",
+				"when": {
+					"weekdays": [6]
+				},
+				"value": 3.5
+			},
+			{
+				"stat": "hatchSpeed",
+				"stage": "postAdd",
+				"eggs": "all",
+				"when": {
+					"weekdays": [2]
+				},
+				"value": 0.3
 			}
 		]
 	}

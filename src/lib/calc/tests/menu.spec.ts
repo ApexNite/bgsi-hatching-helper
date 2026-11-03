@@ -34,7 +34,7 @@ describe('debug menu display', () => {
 	});
 
 	it('evaluates event eggs as if the player were in The Overworld', () => {
-		const sources = { 'index-the-overworld': true };
+		const sources = { index: { options: ['normal'] } };
 		expect(menuWorld(engine, {}, { egg: 'skelly-egg' })).toBe('the-overworld');
 		expect(main('luck', sources, 'skelly-egg')).toBe(1);
 		expect(menu(sources, 'skelly-egg').luck).toBe('+50%');
@@ -53,11 +53,14 @@ describe('debug menu display', () => {
 	});
 
 	it("uses the world egg's world, the Infinity Egg's selected world, or an explicit world", () => {
-		const sources = { 'index-minigame-paradise': true, 'index-seven-seas': true };
+		const sources = { index: { options: ['normal'] } };
+		expect(menuWorld(engine, {}, { egg: 'showman-egg' })).toBe('minigame-paradise');
+		expect(menuWorld(engine, { infinityWorld: 'seven-seas' }, { egg: 'infinity-egg' })).toBe(
+			'seven-seas'
+		);
+		expect(menuWorld(engine, {}, { egg: 'common-egg', world: 'seven-seas' })).toBe('seven-seas');
 		expect(menu(sources, 'showman-egg').luck).toBe('+50%');
-		expect(menu(sources, 'common-egg').luck).toBe('+0%');
 		expect(menu(sources, 'infinity-egg', { infinityWorld: 'seven-seas' }).luck).toBe('+50%');
-		expect(menu(sources, 'common-egg', {}, 'seven-seas').luck).toBe('+50%');
 	});
 
 	it('evaluates infinity luck as the Creaking Egg only in The Overworld', () => {
@@ -120,7 +123,7 @@ describe('manual stats', () => {
 	it('drives pet chances like the equivalent computed luck', () => {
 		const viaSource = engine.calculateEgg('common-egg', {
 			date: DATE,
-			sources: { 'index-the-overworld': true }
+			sources: { index: { options: ['normal'] } }
 		});
 		const viaManual = engine.calculateEgg('common-egg', {
 			date: DATE,

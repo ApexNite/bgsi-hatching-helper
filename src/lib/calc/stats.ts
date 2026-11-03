@@ -17,6 +17,7 @@ function effectApplies(effect: EffectDef, source: ActiveSource, ctx: EvalContext
 		if (source.levelIndex < min) return false;
 	}
 	if (effect.minCount !== undefined && source.count < effect.minCount) return false;
+	if (effect.option !== undefined && !source.options.includes(effect.option)) return false;
 	if (!matchEgg(effect.eggs, ctx)) return false;
 	if (effect.pets && !matchPet(effect.pets, ctx.pet)) return false;
 	return checkCondition(effect.when, ctx);

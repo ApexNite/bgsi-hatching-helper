@@ -1,108 +1,43 @@
 [
 	{
-		"id": "index-the-overworld",
-		"name": "The Overworld index",
+		"id": "index",
+		"name": "Index",
+		"options": [
+			{
+				"id": "normal",
+				"name": "Normal"
+			},
+			{
+				"id": "shiny",
+				"name": "Shiny"
+			}
+		],
 		"effects": [
 			{
 				"stat": "luck",
 				"stage": "add",
 				"eggs": {
-					"worlds": ["the-overworld"]
+					"worlds": ["the-overworld", "minigame-paradise", "seven-seas"]
 				},
+				"option": "normal",
 				"value": 0.5
 			},
 			{
 				"stat": "shinyChance",
 				"stage": "add",
 				"eggs": {
-					"worlds": ["the-overworld"]
+					"worlds": ["the-overworld", "minigame-paradise", "seven-seas"]
 				},
-				"value": 0.5
-			}
-		]
-	},
-	{
-		"id": "shiny-index-the-overworld",
-		"name": "The Overworld shiny index",
-		"effects": [
-			{
-				"stat": "mythicChance",
-				"stage": "add",
-				"eggs": {
-					"worlds": ["the-overworld"]
-				},
-				"value": 0.5
-			}
-		]
-	},
-	{
-		"id": "index-minigame-paradise",
-		"name": "Minigame Paradise index",
-		"effects": [
-			{
-				"stat": "luck",
-				"stage": "add",
-				"eggs": {
-					"worlds": ["minigame-paradise"]
-				},
+				"option": "normal",
 				"value": 0.5
 			},
 			{
-				"stat": "shinyChance",
-				"stage": "add",
-				"eggs": {
-					"worlds": ["minigame-paradise"]
-				},
-				"value": 0.5
-			}
-		]
-	},
-	{
-		"id": "shiny-index-minigame-paradise",
-		"name": "Minigame Paradise shiny index",
-		"effects": [
-			{
 				"stat": "mythicChance",
 				"stage": "add",
 				"eggs": {
-					"worlds": ["minigame-paradise"]
+					"worlds": ["the-overworld", "minigame-paradise", "seven-seas"]
 				},
-				"value": 0.5
-			}
-		]
-	},
-	{
-		"id": "index-seven-seas",
-		"name": "Seven Seas index",
-		"effects": [
-			{
-				"stat": "luck",
-				"stage": "add",
-				"eggs": {
-					"worlds": ["seven-seas"]
-				},
-				"value": 0.5
-			},
-			{
-				"stat": "shinyChance",
-				"stage": "add",
-				"eggs": {
-					"worlds": ["seven-seas"]
-				},
-				"value": 0.5
-			}
-		]
-	},
-	{
-		"id": "shiny-index-seven-seas",
-		"name": "Seven Seas shiny index",
-		"effects": [
-			{
-				"stat": "mythicChance",
-				"stage": "add",
-				"eggs": {
-					"worlds": ["seven-seas"]
-				},
+				"option": "shiny",
 				"value": 0.5
 			}
 		]

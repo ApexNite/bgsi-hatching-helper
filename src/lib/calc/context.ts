@@ -15,6 +15,7 @@ export interface ActiveSource {
 	levelIndex: number;
 	level?: string;
 	count: number;
+	options: string[];
 	factor: number;
 }
 
@@ -51,11 +52,17 @@ export function resolveSources(data: GameData, selection: Selection): Map<string
 			count = Math.min(sel.count ?? 0, def.count.max ?? Infinity);
 			if (!(count > 0)) continue;
 		}
+		let options: string[] = [];
+		if (def.options) {
+			options = (sel.options ?? []).filter((o) => def.options!.some((d) => d.id === o));
+			if (!options.length) continue;
+		}
 		selected.set(def.id, {
 			def,
 			levelIndex,
 			level: def.levels?.[levelIndex]?.id,
 			count,
+			options,
 			factor: 1
 		});
 	}
@@ -130,6 +137,13 @@ function matchEggStatic(sel: Omit<EggSelector, 'slot'>, egg: EggDef): boolean {
 	return true;
 }
 
+export function canTargetEgg(data: GameData, target: EggTarget, egg: EggDef): boolean {
+	if (target === 'all') return true;
+	if (!matchEggStatic(target, egg)) return false;
+	const slot = target.slot === undefined ? undefined : data.slots.find((s) => s.id === target.slot);
+	return !slot || matchEggStatic(slot.eligible, egg);
+}
+
 export function matchEgg(target: EggTarget, ctx: EvalContext): boolean {
 	if (target === 'all') return true;
 	const egg = ctx.egg;
@@ -150,6 +164,12 @@ export function matchPet(sel: PetSelector, pet: PetContext | undefined): boolean
 
 export function utcDateString(date: Date): string {
 	return date.toISOString().slice(0, 10);
+}
+
+export function isScheduled(entry: { date?: string; weekday?: number }, date: Date): boolean {
+	return entry.date !== undefined
+		? entry.date === utcDateString(date)
+		: entry.weekday === date.getUTCDay();
 }
 
 function levelAtLeast(ctx: EvalContext, sourceId: string, level: string): boolean {

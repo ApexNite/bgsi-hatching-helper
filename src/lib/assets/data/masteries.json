@@ -109,16 +109,6 @@
 	{
 		"id": "lucky-streak",
 		"name": "Lucky Streak",
-		"levels": [
-			{
-				"id": "ii",
-				"name": "Lucky Streak II"
-			},
-			{
-				"id": "iii",
-				"name": "Lucky Streak III"
-			}
-		],
 		"effects": [
 			{
 				"stat": "luck",
@@ -129,11 +119,7 @@
 						"pets-mastery": "level-4"
 					}
 				},
-				"value": {
-					"byLevel": {
-						"ii": 0.2
-					}
-				}
+				"value": 0.2
 			},
 			{
 				"stat": "luck",
@@ -144,13 +130,10 @@
 						"pets-mastery": "level-11"
 					}
 				},
-				"value": {
-					"byLevel": {
-						"iii": 0.3
-					}
-				}
+				"value": 0.1
 			}
-		]
+		],
+		"automatic": true
 	},
 	{
 		"id": "guild-perks",
@@ -345,6 +328,23 @@
 						"level-23": 1.1,
 						"max": 1.125
 					}
+				}
+			}
+		]
+	},
+	{
+		"id": "luckier-together",
+		"name": "Luckier Together",
+		"count": {
+			"label": "Friends in server"
+		},
+		"effects": [
+			{
+				"stat": "luck",
+				"stage": "friendAdd",
+				"eggs": "all",
+				"value": {
+					"perCount": 0.1
 				}
 			}
 		]

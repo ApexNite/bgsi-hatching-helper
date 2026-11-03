@@ -19,6 +19,10 @@
 				"op": "add"
 			},
 			{
+				"id": "friendAdd",
+				"op": "add"
+			},
+			{
 				"id": "multiply",
 				"op": "multiply"
 			}

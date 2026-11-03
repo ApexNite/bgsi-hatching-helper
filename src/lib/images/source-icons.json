@@ -20,10 +20,70 @@
 	"pets-mastery": "icons/pets-mastery",
 	"lucky-streak": "icons/lucky-streak",
 	"guild-perks": "icons/guild",
-	"hatching-milestone": "icons/multi-egg",
-	"secret-pets-milestone": "icons/secret-pets",
-	"world-eggs-milestone": "eggs/rainbow-egg",
-	"halloween-milestone": "icons/candycorn",
+	"hatching-milestone": {
+		"default": "icons/multi-egg",
+		"levels": {
+			"bronze-i": "icons/milestones/bronze",
+			"bronze-ii": "icons/milestones/bronze",
+			"bronze-iii": "icons/milestones/bronze",
+			"silver-i": "icons/milestones/silver",
+			"silver-ii": "icons/milestones/silver",
+			"silver-iii": "icons/milestones/silver",
+			"gold-i": "icons/milestones/gold",
+			"gold-ii": "icons/milestones/gold",
+			"gold-iii": "icons/milestones/gold",
+			"platinum-i": "icons/milestones/platinum",
+			"super-i": "icons/milestones/super",
+			"ultimate-i": "icons/milestones/ultimate",
+			"infinity-i": "icons/milestones/infinity",
+			"omega-i": "icons/milestones/omega",
+			"omega-ii": "icons/milestones/omega",
+			"omega-iii": "icons/milestones/omega"
+		}
+	},
+	"secret-pets-milestone": {
+		"default": "icons/secret-pets",
+		"levels": {
+			"bronze-i": "icons/milestones/bronze",
+			"silver-i": "icons/milestones/silver",
+			"gold-i": "icons/milestones/gold",
+			"platinum-i": "icons/milestones/platinum",
+			"super-i": "icons/milestones/super",
+			"ultimate-i": "icons/milestones/ultimate",
+			"infinity-i": "icons/milestones/infinity",
+			"omega-i": "icons/milestones/omega",
+			"omega-ii": "icons/milestones/omega",
+			"omega-iii": "icons/milestones/omega"
+		}
+	},
+	"world-eggs-milestone": {
+		"default": "eggs/rainbow-egg",
+		"levels": {
+			"bronze-i": "icons/milestones/bronze",
+			"silver-i": "icons/milestones/silver",
+			"gold-i": "icons/milestones/gold",
+			"platinum-i": "icons/milestones/platinum",
+			"super-i": "icons/milestones/super",
+			"ultimate-i": "icons/milestones/ultimate",
+			"infinity-i": "icons/milestones/infinity",
+			"omega-i": "icons/milestones/omega",
+			"omega-ii": "icons/milestones/omega",
+			"omega-iii": "icons/milestones/omega"
+		}
+	},
+	"halloween-milestone": {
+		"default": "icons/candycorn",
+		"levels": {
+			"bronze-i": "icons/milestones/bronze",
+			"silver-i": "icons/milestones/silver",
+			"gold-i": "icons/milestones/gold",
+			"platinum-i": "icons/milestones/platinum",
+			"super-i": "icons/milestones/super",
+			"ultimate-i": "icons/milestones/ultimate",
+			"infinity-i": "icons/milestones/infinity",
+			"omega-i": "icons/milestones/omega"
+		}
+	},
 	"lucky-potion": {
 		"default": "items/potions/lucky-evolved",
 		"levels": {
@@ -98,11 +158,9 @@
 	"dreamer-shrine-blessing": "icons/dreamer-blessing",
 	"infinite-season": "icons/season-stars",
 	"daily-perks": "icons/daily-perks",
-	"index-the-overworld": "icons/worlds/the-overworld",
-	"shiny-index-the-overworld": "icons/worlds/the-overworld",
-	"index-minigame-paradise": "icons/worlds/minigame-paradise",
-	"shiny-index-minigame-paradise": "icons/worlds/minigame-paradise",
-	"index-seven-seas": "icons/worlds/seven-seas",
-	"shiny-index-seven-seas": "icons/worlds/seven-seas",
-	"rift": "icons/rift"
+	"rift": "icons/rift",
+	"luckier-together": "icons/luckier-together",
+	"custom-rift": "icons/rift",
+	"index": "icons/index",
+	"premium-daily-perks": "icons/daily-perks"
 }

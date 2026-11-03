@@ -4,7 +4,7 @@
 	"github": "icons/ui/github",
 	"egg-selection": "icons/eggs",
 	"manual-stats": "icons/index",
-	"events": "icons/daily-perks",
+	"events": "icons/luck",
 	"potions": "items/potions/lucky-evolved",
 	"runes": "items/runes/luck-i",
 	"environment": "icons/rift",
@@ -19,5 +19,9 @@
 	"seashell": "icons/seashell",
 	"timer": "icons/timer",
 	"pet-placeholder": "icons/placeholders/pet-placeholder",
-	"icon-placeholder": "icons/placeholders/icon-placeholder"
+	"icon-placeholder": "icons/placeholders/icon-placeholder",
+	"event-board": "icons/luck",
+	"elixirs": "items/potions/infinity-elixir",
+	"bounty-pets": "icons/secret-pets",
+	"eggs-per-hatch": "icons/multi-egg"
 }

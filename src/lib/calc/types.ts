@@ -91,6 +91,7 @@ export interface EffectDef {
 	value: ValueSpec;
 	minLevel?: string;
 	minCount?: number;
+	option?: string;
 	when?: Condition;
 }
 
@@ -101,6 +102,9 @@ export interface SourceDef {
 	notes?: string;
 	automatic?: boolean;
 	levels?: { id: string; name: string }[];
+	noneLabel?: string;
+	optionOrder?: 'ascending' | 'descending';
+	options?: { id: string; name: string }[];
 	count?: { max?: number; label: string };
 	overrides?: string[];
 	scales?: { source: string; factor: number }[];
@@ -260,6 +264,7 @@ export interface MenuDisplayDef {
 export interface SourceSelection {
 	level?: string;
 	count?: number;
+	options?: string[];
 }
 
 export interface Selection {
@@ -269,6 +274,7 @@ export interface Selection {
 	eggsPerHatch?: number;
 	infinityWorld?: string;
 	manualStats?: Record<string, number>;
+	injections?: Record<string, string[]>;
 }
 
 export interface CalculateView {

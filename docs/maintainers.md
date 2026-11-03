@@ -11,6 +11,7 @@ belong in JSON; change the engine only when the existing rules cannot express th
 - [Special mechanics](#special-mechanics)
 - [In-game menu and manual inputs](#in-game-menu-and-manual-inputs)
 - [Pet abilities](#pet-abilities)
+- [Hatching Settings menu](#hatching-settings-menu)
 - [Images](#images)
 - [Localization](#localization)
 - [Game evidence and limitations](#game-evidence-and-limitations)
@@ -75,14 +76,15 @@ const result = engine.calculateEgg('creaking-egg', selection, {
 
 The second argument describes the player and calculation context:
 
-| `Selection` field | Meaning                                                                                                            |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `sources`         | Source id → `true`, `false`, or `{ level?, count? }`. Unselected sources are inactive unless declared `automatic`. |
-| `slots`           | Slot id → egg ids placed there, such as a Permanent Shrine egg.                                                    |
-| `date`            | Date used for schedules and weekday conditions. Defaults to the current time; all day boundaries are UTC.          |
-| `eggsPerHatch`    | Eggs opened in one batch. Defaults to 1; affects throughput and periodic bonuses.                                  |
-| `infinityWorld`   | World whose pools feed an Infinity Egg. Required for Infinity Egg calculations.                                    |
-| `manualStats`     | Stat id → final numeric stat value. See [manual inputs](#in-game-menu-and-manual-inputs).                          |
+| `Selection` field | Meaning                                                                                                                      |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `sources`         | Source id → `true`, `false`, or `{ level?, count?, options? }`. Unselected sources are inactive unless declared `automatic`. |
+| `slots`           | Slot id → egg ids placed there, such as a Permanent Shrine egg.                                                              |
+| `date`            | Date used for schedules and weekday conditions. Defaults to the current time; all day boundaries are UTC.                    |
+| `eggsPerHatch`    | Eggs opened in one batch. Defaults to 1; affects throughput and periodic bonuses.                                            |
+| `infinityWorld`   | World whose pools feed an Infinity Egg. Required for Infinity Egg calculations.                                              |
+| `manualStats`     | Stat id → final numeric stat value. See [manual inputs](#in-game-menu-and-manual-inputs).                                    |
+| `injections`      | Injection id → pet ids to add to the egg (Infinity Egg included), replacing that injection's schedule (`[]` adds none).      |
 
 The optional third argument selects the egg configuration and scenario:
 
@@ -153,8 +155,8 @@ updating its selectors, schedules, source relationships, images, and tests.
 | `pet-stats.json`, `pet-stat-rules.json` | Ability data and reference scaling parameters, separate from hatch chances.                   |
 
 Source files include potions, elixirs, enchants, events, event-board, gamepasses, index, rifts,
-runes, fragments, environment-buffs, shrine-buffs, blessings, season, daily-perks, upgrades,
-masteries, and milestones. Adding an entry to one of these files needs no loader change.
+runes, fragments, environment-buffs, egg-buffs, shrine-buffs, blessings, season, daily-perks,
+upgrades, masteries, and milestones. Adding an entry to one of these files needs no loader change.
 Register a **new source file** in [data.ts](../src/lib/calc/data.ts); its registration key becomes
 the source's `category`.
 
@@ -198,9 +200,13 @@ This example shows a hypothetical potion affecting only Void pets in one egg:
 Source controls:
 
 - `automatic: true` selects the source without user input; conditions still gate its effects.
+  Use it for bonuses derived from other settings (Lucky Streak from Pets mastery) or always on
+  (the free Daily Perks); such sources get no menu row.
 - `levels` defines an ordered list of levels. A `byLevel` value is the selected level's complete
   value, **not** a reward added to every earlier level. Missing entries contribute nothing.
 - `count: { max?, label }` enables a counted selection.
+- `options: [{ id, name }]` enables independent on/off parts of one source (Index Normal and
+  Shiny). An effect with `"option": "<id>"` applies only while that option is ticked.
 - `overrides` disables the listed sources entirely while this source is selected.
 - `scales: [{ source, factor }]` multiplies the other source's resolved effect values, not the
   final stat. Multiple scaling factors multiply.
@@ -281,11 +287,16 @@ fixed-chance exception described under [limitations](#game-evidence-and-limitati
 In `injections.json`, define each pet's base chance and schedule entries targeting eggs by date
 or weekday. A matching pet is added only if not already in the pool.
 `exemptFrom` lists pool-rule ids to skip, at either injection or pet level.
-These additions apply to regular eggs, not the aggregated Infinity pool.
+These schedules apply to regular eggs, not the aggregated Infinity pool.
 
 Update Secret Bounty entries manually from <https://bgsi.io/bounties>. Check dates, egg ids,
 and pet ids, and retain only supported active bounty pets in the injection's pet list.
 There is no application-side website fetch. Outside the recorded schedule, no bounty is added.
+The settings menu shows a **Bounty Pets** dropdown on every egg, listing every pet in
+the Secret Bounty pet list. It defaults to the bounty scheduled for that egg today (or None);
+the user's choice for an egg replaces the schedule for that egg. The Infinity Egg is never
+scheduled, so it defaults to None; a chosen bounty is added to its pool at the pet's own chance
+and receives the same rarity luck as its secret row.
 
 ### Infinity Egg and True Luck
 
@@ -366,6 +377,39 @@ Super Enchant effect values are stored in `super-enchants.json`; do not duplicat
 
 When updating the catalog, keep ability records aligned with pet ids. The team tests check
 one record per pet, finite values, and valid Super Enchant references.
+
+## Hatching Settings menu
+
+The menu is built from the source files; new entries appear without code changes.
+Each section of [+page.svelte](../src/routes/+page.svelte) lists the source files (categories)
+it shows. A new source file needs a line there as well as its `data.ts` registration.
+
+- `levels` → dropdown, last level first, "None" after the levels.
+- `count` → number input; `count.max` is the upper limit.
+- `options` → one row with a checkbox per option, side by side (Index: Normal, Shiny).
+- None of these → checkbox. In the Events and Potions sections, these share one dropdown per file.
+- `automatic` sources have no row.
+- A `count` source that `overrides` a leveled source in the same file → that dropdown's "Other"
+  option with a number input (the custom rift). "Other" is always last. Its effect has
+  `"minCount": 2`, so a custom multiplier of 1 is the same as `1x` (no rift).
+
+- **Order levels from lowest to highest** in the data. The menu reverses them so the best
+  option is first; `"optionOrder": "ascending"` keeps them lowest first with "None" at the top
+  (the rift). `noneLabel` renames "None" (the rift uses `1x`).
+- **Applicability comes from effect targets.** A row is hidden for an egg when none of its
+  effects' `eggs` (or `when.eggs`) can match it; `slot` targets use `slots.json` eligibility.
+  Sources without effects are always shown, unless they only `scales` another source, which
+  then decides. To hide a setting for an egg, fix the egg's tags or the effect's target.
+- **Sections with no applicable rows are hidden**, such as Event Upgrades and Shrine Buff.
+- **Enchants** pair a Super Enchant with its "+" version through the shared `family` in
+  `super-enchants.json`; list the base enchant before its "+" version in `enchants.json`.
+- **Egg Selection** shows `rifts`, `index`, and `egg-buffs` (egg-specific counts such as
+  Luminant Egg hatchers). The World row appears for eggs with `infinity` data.
+- Row icons come from `source-icons.json` and do not change with the selection. Dropdown
+  options show an icon only when the source has level-specific art (`levels` in
+  `source-icons.json`), e.g. potions; a single shared icon is not repeated per option.
+  Multiselect rows use the `ui-icons.json` entry named after the source file, if any.
+- Labels are the data `name`s; section and category titles are in `messages/en.json`.
 
 ## Images
 
@@ -484,6 +528,8 @@ provenance or repeat what the configuration already says.
 | Event-egg menu world      | Falls back to The Overworld unless a world is supplied explicitly.                                                                                                                                                                                                   |
 | Menu luck rounding        | Floors the numeric percentage. The game's `FormatSuffix` implementation was not supplied, so exact suffix formatting and rounding are unconfirmed.                                                                                                                   |
 | Super Duplication         | Stores values 2.5/10 for reference. Application is server-side and the unit is unconfirmed; no duplication calculation is implemented.                                                                                                                               |
+| Luckier Together          | Friendship: +5% (Buffs mastery level 4) or +10% (level 8) Luck per friend in the server, added after rifts (`friendAdd` stage). The menu has no Buffs mastery setting and always assumes +10% per friend.                                                            |
+| Lucky Streak              | Automatic once Pets mastery reaches level 4 (Lucky II, +20%) or level 11 (Lucky III, +30%); assumed always active since the streak itself is not tracked.                                                                                                            |
 
 When stronger evidence changes one of these rules, update the data, the relevant regression test,
 and this limitation together.

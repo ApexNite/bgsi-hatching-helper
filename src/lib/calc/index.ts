@@ -6,6 +6,7 @@ export * from './types';
 export { createEngine, variantCombos, type Engine } from './engine';
 export { validateGameData, assertValidGameData } from './validate';
 export { loadGameData } from './data';
+export { canTargetEgg, isScheduled } from './context';
 export { meanSecondsToHatch, secondsForConfidence } from './hatch';
 export { superEnchantChances, type SuperEnchantChance } from './super-enchants';
 export {

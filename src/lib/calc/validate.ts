@@ -234,6 +234,13 @@ export function validateGameData(data: GameData): string[] {
 				source.levels.map((l) => l.id)
 			);
 		if (source.levels && source.count) err(where, 'a source cannot have both levels and a count');
+		if (source.options) {
+			unique(
+				`${where} options`,
+				source.options.map((o) => o.id)
+			);
+			if (source.levels || source.count) err(where, 'options cannot be combined with levels or a count');
+		}
 		checkIds(where, source.overrides, sourceIds, 'source');
 		for (const s of source.scales ?? []) {
 			if (!sourceIds.has(s.source)) err(where, `unknown scaled source "${s.source}"`);
@@ -251,6 +258,8 @@ export function validateGameData(data: GameData): string[] {
 			checkValue(at, source, effect.value);
 			if (effect.minLevel !== undefined) checkLevel(at, source.id, effect.minLevel);
 			if (effect.minCount !== undefined && !source.count) err(at, 'minCount requires a count');
+			if (effect.option !== undefined && !source.options?.some((o) => o.id === effect.option))
+				err(at, `unknown option "${effect.option}"`);
 			checkCondition(at, effect.when);
 		});
 	}

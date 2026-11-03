@@ -1,11 +1,11 @@
 import {
 	checkCondition,
 	effectiveEgg,
+	isScheduled,
 	matchEgg,
 	matchPet,
 	resolveSlots,
-	resolveSources,
-	utcDateString
+	resolveSources
 } from './context';
 import type { EvalContext, PetContext } from './context';
 import { applyGuarantee, batchStates, type PeriodicState } from './periodic';
@@ -125,17 +125,21 @@ export function createEngine(data: GameData): Engine {
 		};
 	}
 
-	function regularEntries(egg: EggDef, ctx: EvalContext, view: CalculateView): Entry[] {
-		const entries: Entry[] = egg.pets.map((e) => entryFor(pets.get(e.id)!, e.chance));
-		const weekday = ctx.date.getUTCDay();
-		const date = utcDateString(ctx.date);
+	function injectedEntries(egg: EggDef, ctx: EvalContext, present: Set<string>): Entry[] {
+		const out: Entry[] = [];
 		for (const inj of data.injections) {
-			for (const entry of inj.schedule) {
-				if (entry.date !== undefined ? entry.date !== date : entry.weekday !== weekday) continue;
-				if (!matchEgg(entry.eggs, ctx)) continue;
-				if (entries.some((e) => e.pet.id === entry.pet)) continue;
-				const injected = inj.pets.find((p) => p.id === entry.pet)!;
-				entries.push(
+			const ids =
+				ctx.selection.injections?.[inj.id] ??
+				(egg.infinity
+					? []
+					: inj.schedule
+							.filter((entry) => isScheduled(entry, ctx.date) && matchEgg(entry.eggs, ctx))
+							.map((entry) => entry.pet));
+			for (const id of ids) {
+				const injected = inj.pets.find((p) => p.id === id);
+				if (!injected || present.has(id)) continue;
+				present.add(id);
+				out.push(
 					entryFor(pets.get(injected.id)!, injected.chance, {
 						injectedBy: inj.id,
 						exempt: new Set([...(inj.exemptFrom ?? []), ...(injected.exemptFrom ?? [])])
@@ -143,6 +147,12 @@ export function createEngine(data: GameData): Engine {
 				);
 			}
 		}
+		return out;
+	}
+
+	function regularEntries(egg: EggDef, ctx: EvalContext, view: CalculateView): Entry[] {
+		const entries: Entry[] = egg.pets.map((e) => entryFor(pets.get(e.id)!, e.chance));
+		entries.push(...injectedEntries(egg, ctx, new Set(egg.pets.map((e) => e.id))));
 		const amounts = view.trueLuck ?? {};
 		for (const e of entries) {
 			e.trueLuck = trueLuckFactor(e.pet, e.injectedBy !== undefined, amounts);
@@ -221,8 +231,11 @@ export function createEngine(data: GameData): Engine {
 			trueLuck: 1,
 			exempt: new Set()
 		}));
+		// Injected pets sit beside the rarity rows and go through the same rarity rules.
+		const injected = injectedEntries(egg, ctx, new Set(weights.keys()));
+		const poolEntries = [...rowEntries, ...injected];
 		const ruleList = egg.infinity!.rarityRules.map((id) => rules.get(id)!);
-		const statValues = ruleList.length ? ruleStats(ruleList, rowEntries, ctx) : [];
+		const statValues = ruleList.length ? ruleStats(ruleList, poolEntries, ctx) : [];
 
 		const entries: Entry[] = [];
 		const perState: number[][] = states.map(() => []);
@@ -233,13 +246,15 @@ export function createEngine(data: GameData): Engine {
 				entries.push(entryFor(def, (rowEntries[r].pet.baseChance * weight) / groupTotal));
 			}
 		});
+		entries.push(...injected);
 		states.forEach((state, s) => {
-			const rowChances = applyRules(ruleList, rowEntries, statValues, state.multipliers);
+			const poolChances = applyRules(ruleList, poolEntries, statValues, state.multipliers);
 			rows.forEach((row, r) => {
 				const group = byRarity.get(row.rarity)!;
 				const groupTotal = group.reduce((a, p) => a + p.weight, 0);
-				for (const { weight } of group) perState[s].push((rowChances[r] * weight) / groupTotal);
+				for (const { weight } of group) perState[s].push((poolChances[r] * weight) / groupTotal);
 			});
+			perState[s].push(...poolChances.slice(rows.length));
 		});
 		return { entries, perState };
 	}

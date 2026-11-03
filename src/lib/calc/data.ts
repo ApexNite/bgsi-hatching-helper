@@ -23,6 +23,7 @@ import rifts from '../assets/data/rifts.json';
 import runes from '../assets/data/runes.json';
 import fragments from '../assets/data/fragments.json';
 import environmentBuffs from '../assets/data/environment-buffs.json';
+import eggBuffs from '../assets/data/egg-buffs.json';
 import shrineBuffs from '../assets/data/shrine-buffs.json';
 import blessings from '../assets/data/blessings.json';
 import season from '../assets/data/season.json';
@@ -43,6 +44,7 @@ const sourceFiles: Record<string, unknown[]> = {
 	runes,
 	fragments,
 	'environment-buffs': environmentBuffs,
+	'egg-buffs': eggBuffs,
 	'shrine-buffs': shrineBuffs,
 	blessings,
 	season,

@@ -1,0 +1,21 @@
+[
+	{
+		"id": "luminant-hatchers",
+		"name": "Luminant Egg hatchers",
+		"count": {
+			"label": "Players hatching"
+		},
+		"effects": [
+			{
+				"stat": "luck",
+				"stage": "add",
+				"eggs": {
+					"ids": ["luminant-egg"]
+				},
+				"value": {
+					"perCount": 0.00025
+				}
+			}
+		]
+	}
+]

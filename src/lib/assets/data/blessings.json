@@ -1,7 +1,7 @@
 [
 	{
 		"id": "bubble-shrine-blessing",
-		"name": "Bubble Shrine blessing",
+		"name": "Bubble Shrine Blessing",
 		"count": {
 			"max": 50,
 			"label": "Shrine level"
@@ -35,7 +35,7 @@
 	},
 	{
 		"id": "dreamer-shrine-blessing",
-		"name": "Dreamer Shrine blessing",
+		"name": "Dreamer Shrine Blessing",
 		"count": {
 			"max": 50,
 			"label": "Shrine level"

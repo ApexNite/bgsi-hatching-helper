@@ -23,10 +23,24 @@ export function sourceImage(sourceId: string, level?: string): Picture | undefin
 	return image(typeof icon === 'string' ? icon : (icon.levels[level ?? ''] ?? icon.default));
 }
 
+export function levelImage(sourceId: string, level: string): Picture | undefined {
+	const icon = sources[sourceId];
+	const id = typeof icon === 'object' ? icon.levels[level] : undefined;
+	return id ? image(id) : undefined;
+}
+
 export function uiImage(id: keyof typeof uiIcons): Picture {
 	return image(uiIcons[id]);
 }
 
+export function categoryImage(category: string): Picture | undefined {
+	return category in uiIcons ? uiImage(category as keyof typeof uiIcons) : undefined;
+}
+
 export function eggImage(eggId: string): Picture | undefined {
 	return pictures[`../assets/images/eggs/${eggId}.webp`];
+}
+
+export function worldImage(worldId: string): Picture | undefined {
+	return pictures[`../assets/images/icons/worlds/${worldId}.webp`];
 }

@@ -2,6 +2,8 @@
 	{
 		"id": "rift",
 		"name": "Rift",
+		"noneLabel": "1x",
+		"optionOrder": "ascending",
 		"levels": [
 			{
 				"id": "2x",
@@ -44,6 +46,27 @@
 						"20x": 20,
 						"25x": 25
 					}
+				}
+			}
+		]
+	},
+	{
+		"id": "custom-rift",
+		"name": "Other",
+		"count": {
+			"label": "Rift multiplier"
+		},
+		"overrides": ["rift"],
+		"effects": [
+			{
+				"stat": "luck",
+				"stage": "postAdd",
+				"eggs": {
+					"tags": ["riftable"]
+				},
+				"minCount": 2,
+				"value": {
+					"perCount": 1
 				}
 			}
 		]

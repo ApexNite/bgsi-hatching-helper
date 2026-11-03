@@ -135,28 +135,22 @@ describe('luck stat', () => {
 		close(stat('luck', { 'hatching-milestone': { level: 'omega-iii' } }), 5.5);
 	});
 
-	it('gates Lucky Streak behind the Pets mastery', () => {
-		expect(stat('luck', { 'lucky-streak': { level: 'ii' } })).toBe(1);
-		close(
-			stat('luck', { 'lucky-streak': { level: 'ii' }, 'pets-mastery': { level: 'level-4' } }),
-			1.2
-		);
-		close(
-			stat('luck', { 'lucky-streak': { level: 'iii' }, 'pets-mastery': { level: 'level-10' } }),
-			1
-		);
-		close(
-			stat('luck', { 'lucky-streak': { level: 'iii' }, 'pets-mastery': { level: 'level-11' } }),
-			1.3
-		);
+	it('adds Lucky Streak automatically from the Pets mastery', () => {
+		expect(stat('luck', {})).toBe(1);
+		close(stat('luck', { 'pets-mastery': { level: 'level-4' } }), 1.2);
+		close(stat('luck', { 'pets-mastery': { level: 'level-10' } }), 1.2);
+		close(stat('luck', { 'pets-mastery': { level: 'level-11' } }), 1.3);
 	});
 
-	it('applies daily perks only on their weekday', () => {
-		const saturday = new Date('2026-10-24T12:00:00Z');
-		expect(
-			stat('luck', { 'daily-perks': { level: 'premium' } }, undefined, { date: saturday })
-		).toBe(4.5);
-		expect(stat('luck', { 'daily-perks': { level: 'premium' } })).toBe(1);
+	it('applies daily perks on their weekday, with Premium replacing the free perks', () => {
+		const saturday = { date: new Date('2026-10-24T12:00:00Z') };
+		const tuesday = { date: new Date('2026-10-27T12:00:00Z') };
+		const premium = { 'premium-daily-perks': true } as const;
+		expect(stat('luck', {}, undefined, saturday)).toBe(3);
+		expect(stat('luck', premium, undefined, saturday)).toBe(4.5);
+		expect(stat('luck', premium)).toBe(1);
+		close(stat('hatchSpeed', {}, undefined, tuesday), 1.15);
+		close(stat('hatchSpeed', premium, undefined, tuesday), 1.3);
 	});
 
 	it('interpolates counted sources', () => {
@@ -168,10 +162,13 @@ describe('luck stat', () => {
 		expect(stat('luck', { 'luminant-hatchers': { count: 4 } }, { egg: 'creaking-egg' })).toBe(1);
 	});
 
-	it('applies index luck only to eggs of that world', () => {
-		expect(stat('luck', { 'index-the-overworld': true }, { egg: 'common-egg' })).toBe(1.5);
-		expect(stat('luck', { 'index-the-overworld': true }, { egg: 'icy-egg' })).toBe(1);
-		expect(stat('luck', { 'index-the-overworld': true }, { egg: 'infinity-egg' })).toBe(1);
+	it('applies index boosts only to eggs of an indexed world', () => {
+		const normal = { index: { options: ['normal'] } };
+		const shiny = { index: { options: ['shiny'] } };
+		expect(stat('luck', normal, { egg: 'common-egg' })).toBe(1.5);
+		expect(stat('luck', normal, { egg: 'infinity-egg' })).toBe(1);
+		expect(stat('luck', shiny, { egg: 'common-egg' })).toBe(1);
+		expect(stat('luck', { index: { options: ['bogus'] } }, { egg: 'common-egg' })).toBe(1);
 	});
 });
 
@@ -588,7 +585,7 @@ describe('Infinity Egg', () => {
 		const lucky = real.calculateEgg('infinity-egg', {
 			date: PLAIN_DAY,
 			infinityWorld: 'the-overworld',
-			sources: { 'lucky-global-event': true, 'index-the-overworld': true }
+			sources: { 'lucky-global-event': true, index: { options: ['normal'] } }
 		});
 		expect(lucky.stats.luck).toBe(2);
 		const [l, s] = [0.005, 2.5e-8];
