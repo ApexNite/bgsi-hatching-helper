@@ -61,6 +61,7 @@ function sanitizeSettings(raw: Record<string, unknown>, data: GameData): HatchSe
 	}
 
 	if (isRecord(raw.sources)) {
+		settings.sources = {};
 		for (const [id, value] of Object.entries(raw.sources)) {
 			const source = sourceById.get(id);
 			if (!source) continue;

@@ -25,7 +25,7 @@ export const DEFAULT_SETTINGS: Readonly<HatchSettings> = {
 	eggsPerHatch: 1,
 	bounties: {},
 	enchants: [],
-	sources: {}
+	sources: { 'pets-mastery': { level: 'level-6' } }
 };
 
 export function defaultSettings(): HatchSettings {

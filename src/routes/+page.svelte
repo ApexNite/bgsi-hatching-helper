@@ -6,10 +6,14 @@
 	import * as Card from '#lib/components/ui/card/index.js';
 	import * as Tabs from '#lib/components/ui/tabs/index.js';
 	import * as Select from '#lib/components/ui/select/index.js';
+	import * as Table from '#lib/components/ui/table/index.js';
 	import { Checkbox } from '#lib/components/ui/checkbox/index.js';
 	import { Input } from '#lib/components/ui/input/index.js';
-	import { formatMenuValue, getEngine, type SourceDef } from '#lib/calc/index.js';
+	import { formatMenuValue, getEngine, menuInputToStat, type SourceDef } from '#lib/calc/index.js';
 	import { label } from '#lib/i18n/labels.js';
+	import { formatChance } from '#lib/chance-format.js';
+	import { comparePets } from '#lib/pet-order.js';
+	import { petImageUrl } from '#lib/images/pet-images.js';
 	import {
 		categoryImage,
 		eggImage,
@@ -40,6 +44,7 @@
 		setShownEnchants,
 		setToggle,
 		setToggles,
+		toSelection,
 		type SettingRow
 	} from '#lib/settings/hatch-settings.js';
 	import { readSettingsCookie, writeSettingsCookie } from '#lib/settings/settings-cookie.js';
@@ -132,6 +137,36 @@
 			})
 		)
 	);
+
+	const invalidManualFields = $derived(
+		manualFields.filter((field) => {
+			const value = manualValues[field.id];
+			return (
+				value === undefined ||
+				!Number.isFinite(value) ||
+				value < (field.unit === '1 in' ? 1 : 0) ||
+				(field.unit === '1 in' && !Number.isInteger(value))
+			);
+		})
+	);
+	const result = $derived.by(() => {
+		const selection = toSelection(data, settings, today);
+		if (mode === 'manual') {
+			if (invalidManualFields.length) return null;
+			selection.manualStats = Object.fromEntries(
+				manualFields.map((field) => {
+					const value = manualValues[field.id]!;
+					const line = data.menuDisplay.lines.find((line) => line.stat === field.id);
+					return [
+						field.id,
+						line ? menuInputToStat(line, value) : field.unit === '1 in' ? 1 / value : value
+					];
+				})
+			);
+		}
+		return engine.calculateEgg(settings.egg, selection);
+	});
+	const sortedPets = $derived(result?.pets.toSorted(comparePets) ?? []);
 
 	$effect(() => {
 		if (!persistenceReady) return;
@@ -272,7 +307,7 @@
 	</div>
 {:else}
 	<div class="grid grid-cols-1 gap-4 p-4 lg:grid-cols-[28rem_minmax(0,1fr)]">
-		<Card.Root>
+		<Card.Root class="self-start">
 			<Tabs.Root bind:value={mode}>
 				<Card.Header>
 					<Card.Title>{m.hatching_settings()}</Card.Title>
@@ -412,6 +447,10 @@
 										min={field.unit === '1 in' ? 1 : 0}
 										step={field.unit === '1 in' ? 1 : 'any'}
 										placeholder="0"
+										aria-invalid={invalidManualFields.some((invalid) => invalid.id === field.id)}
+										aria-describedby={invalidManualFields.some((invalid) => invalid.id === field.id)
+											? 'manual-input-error'
+											: undefined}
 										bind:value={manualValues[field.id]}
 									/>
 								</SettingField>
@@ -420,6 +459,54 @@
 					</Tabs.Content>
 				</Card.Content>
 			</Tabs.Root>
+		</Card.Root>
+		<Card.Root class="min-w-0 self-start">
+			<Card.Header>
+				<Card.Title id="pet-chances-heading">{m.pet_chances()}</Card.Title>
+			</Card.Header>
+			<Card.Content>
+				{#if result}
+					<Table.Root aria-labelledby="pet-chances-heading">
+						<Table.Header>
+							<Table.Row>
+								<Table.Head scope="col">{m.pet_name()}</Table.Head>
+								<Table.Head scope="col" class="text-right">{m.normal()}</Table.Head>
+								<Table.Head scope="col" class="text-right">{m.variant_shiny()}</Table.Head>
+								<Table.Head scope="col" class="text-right">{m.variant_mythic()}</Table.Head>
+								<Table.Head scope="col" class="text-right">
+									{m.variant_shiny()}
+									{m.variant_mythic()}
+								</Table.Head>
+							</Table.Row>
+						</Table.Header>
+						<Table.Body>
+							{#each sortedPets as pet (pet.id)}
+								<Table.Row>
+									<Table.Cell>
+										<div class="flex items-center gap-2">
+											<img
+												src={petImageUrl(pet.id, 'normal')}
+												alt=""
+												loading="lazy"
+												width="40"
+												height="40"
+												class="size-10 shrink-0"
+											/>
+											{pet.name}
+										</div>
+									</Table.Cell>
+									<Table.Cell class="text-right">{formatChance(pet.chance)}</Table.Cell>
+									<Table.Cell class="text-right">{formatChance(pet.combos.shiny)}</Table.Cell>
+									<Table.Cell class="text-right">{formatChance(pet.combos.mythic)}</Table.Cell>
+									<Table.Cell class="text-right">
+										{formatChance(pet.combos['shiny-mythic'])}
+									</Table.Cell>
+								</Table.Row>
+							{/each}
+						</Table.Body>
+					</Table.Root>
+				{/if}
+			</Card.Content>
 		</Card.Root>
 	</div>
 {/if}

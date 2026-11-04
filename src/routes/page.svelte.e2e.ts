@@ -1,4 +1,366 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
+import { createServer } from 'vite';
+import type { Engine } from '../lib/calc/index.js';
+import type * as HatchSettingsModule from '../lib/settings/hatch-settings.js';
+import type { HatchSettings } from '../lib/settings/hatch-settings.js';
+import type * as ChanceFormatModule from '../lib/chance-format.js';
+import type * as PetOrderModule from '../lib/pet-order.js';
+
+let engine: Engine;
+let defaultSettings: typeof HatchSettingsModule.defaultSettings;
+let toSelection: typeof HatchSettingsModule.toSelection;
+let formatChance: typeof ChanceFormatModule.formatChance;
+let comparePets: typeof PetOrderModule.comparePets;
+const day = new Date('2026-11-03T12:00:00Z');
+
+test.beforeAll(async () => {
+	test.setTimeout(120_000);
+	// Use Vite's JSON/TypeScript loader, just as the app does.
+	const vite = await createServer({ configFile: false, server: { middlewareMode: true } });
+	try {
+		engine = (await vite.ssrLoadModule('/src/lib/calc/index.ts')).getEngine();
+		({ defaultSettings, toSelection } = await vite.ssrLoadModule(
+			'/src/lib/settings/hatch-settings.ts'
+		));
+		({ formatChance } = await vite.ssrLoadModule('/src/lib/chance-format.ts'));
+		({ comparePets } = await vite.ssrLoadModule('/src/lib/pet-order.ts'));
+	} finally {
+		await vite.close();
+	}
+});
+
+async function select(page: Page, id: string, name: string) {
+	await page.locator(`#${id}`).click();
+	await page.getByRole('option', { name, exact: true }).click();
+}
+
+async function expectPets(
+	page: Page,
+	settings: HatchSettings,
+	manualStats?: Record<string, number>
+) {
+	const result = engine.calculateEgg(settings.egg, {
+		...toSelection(engine.data, settings, day),
+		manualStats
+	});
+	const table = page.getByRole('table', { name: 'Pet Chances' });
+	await expect(table).toBeVisible();
+	await expect(table.getByRole('columnheader')).toHaveText([
+		'Pet',
+		'Normal',
+		'Shiny',
+		'Mythic',
+		'Shiny Mythic'
+	]);
+	await expect
+		.poll(() =>
+			table.locator('tbody tr').evaluateAll((rows) =>
+				rows.map((row) => {
+					const cells = row.querySelectorAll('td');
+					const img = cells[0].querySelector('img');
+					return {
+						name: cells[0].textContent?.trim(),
+						chances: Array.from(cells)
+							.slice(1)
+							.map((cell) => cell.textContent?.trim()),
+						image: img ? new URL(img.src).pathname : null,
+						alt: img?.getAttribute('alt'),
+						loading: img?.loading,
+						width: img?.width,
+						height: img?.height,
+						imageBeforeLabel: img?.nextSibling?.textContent?.trim() === cells[0].textContent?.trim()
+					};
+				})
+			)
+		)
+		.toEqual(
+			result.pets.toSorted(comparePets).map((pet) => ({
+				name: pet.name,
+				chances: [
+					formatChance(pet.chance),
+					formatChance(pet.combos.shiny),
+					formatChance(pet.combos.mythic),
+					formatChance(pet.combos['shiny-mythic'])
+				],
+				image: `/images/pets/normal/${pet.id}.webp`,
+				alt: '',
+				loading: 'lazy',
+				width: 40,
+				height: 40,
+				imageBeforeLabel: true
+			}))
+		);
+}
+
+async function expectVariants(page: Page, petIds: string[], unlocked: boolean[]) {
+	const table = page.getByRole('table', { name: 'Pet Chances' });
+	for (const id of petIds) {
+		const name = engine.data.pets.find((pet) => pet.id === id)!.name;
+		const row = table.locator('tbody tr').filter({
+			has: page.getByRole('cell', { name, exact: true })
+		});
+		for (const [index, enabled] of unlocked.entries()) {
+			const cell = row.getByRole('cell').nth(index + 2);
+			if (!enabled) {
+				await expect(cell).toHaveText('-');
+				continue;
+			}
+			// Assert actual positive odds, independently of the shared formatter/engine expectation.
+			await expect
+				.poll(async () => {
+					const text = (await cell.innerText()).replaceAll(',', '');
+					return text.startsWith('1 / ')
+						? 1 / Number(text.slice(4))
+						: text.endsWith('%')
+							? Number(text.slice(0, -1)) / 100
+							: NaN;
+				})
+				.toBeGreaterThan(0);
+		}
+	}
+}
+
+test('desktop settings card stays content-sized beside the default Infinity pet table', async ({
+	page
+}) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.clock.setFixedTime(day);
+	await page.goto('/');
+	await expectPets(page, defaultSettings());
+
+	const settings = await page
+		.getByText('Hatching Settings', { exact: true })
+		.locator('xpath=ancestor::*[@data-slot="card"][1]')
+		.boundingBox();
+	const table = await page
+		.getByText('Pet Chances', { exact: true })
+		.locator('xpath=ancestor::*[@data-slot="card"][1]')
+		.boundingBox();
+	expect(settings).not.toBeNull();
+	expect(table).not.toBeNull();
+	expect(table!.height).toBeGreaterThan(settings!.height);
+	expect(settings!.y + settings!.height).toBeLessThan(table!.y + table!.height);
+});
+
+test('pet table follows the default egg, infinity world, egg and luck source', async ({ page }) => {
+	await page.clock.setFixedTime(day);
+	await page.goto('/');
+	const settings = defaultSettings();
+	await expectPets(page, settings);
+	await expectVariants(page, ['hexarium', 'vantaknight'], [true, true, true]);
+
+	settings.infinityWorld = 'seven-seas';
+	await select(page, 'world', engine.data.worlds.find((w) => w.id === 'seven-seas')!.name);
+	await expectPets(page, settings);
+
+	settings.egg = 'nightmare-egg';
+	await select(page, 'egg', engine.data.eggs.find((e) => e.id === settings.egg)!.name);
+	await expectPets(page, settings);
+	await expect(page.locator('#world')).toHaveCount(0);
+
+	settings.sources.rift = { level: '5x' };
+	await select(page, 'rift', '5x');
+	await expectPets(page, settings);
+	await expect(page.getByRole('table').locator('caption')).toContainText('including all variants');
+});
+
+test('Luminant Egg rows follow rarity, secret tier and descending chance with stable ties', async ({
+	page
+}) => {
+	await page.clock.setFixedTime(day);
+	await page.goto('/');
+	await select(page, 'egg', 'Luminant Egg');
+	// Literal semantic expectation, including Tuesday's injected Celestial secret.
+	// Independent of comparePets and calculateEgg.
+	await expect
+		.poll(() =>
+			page
+				.getByRole('table')
+				.locator('tbody tr td:first-child')
+				.evaluateAll((cells) => cells.map((cell) => cell.textContent?.trim()))
+		)
+		.toEqual([
+			'Luminant Doggy',
+			'Luminant Kitty',
+			'Luminant Cube',
+			'Luminant Kitsune',
+			'Luminant Guardian',
+			'Luminant Shard',
+			'Black Sparkletime',
+			'Pentagram Shard',
+			'Vampire Skull',
+			'Effulgency',
+			'Spectral Ghosdeeri',
+			'Radiant Skull',
+			'The Luminance',
+			'VOID SINISTER LORD',
+			'GOD OF THE ETERNAL VOID'
+		]);
+});
+
+test('Pets Mastery None, level 2 and level 6 retain variant gates and saved choices on reload', async ({
+	page
+}) => {
+	await page.clock.setFixedTime(day);
+	await page.goto('/');
+	const settings = defaultSettings();
+	settings.egg = 'rainbow-egg';
+	await select(page, 'egg', engine.data.eggs.find((egg) => egg.id === settings.egg)!.name);
+	await page.getByRole('tab', { name: 'Progress', exact: true }).click();
+	await expect(page.locator('#pets-mastery')).toContainText('Level 6');
+
+	for (const level of [undefined, 'level-2', 'level-6']) {
+		const label = level ? `Level ${level.slice(6)}` : 'None';
+		await select(page, 'pets-mastery', label);
+		if (level) settings.sources['pets-mastery'] = { level };
+		else delete settings.sources['pets-mastery'];
+		const unlocked = [!!level, level === 'level-6', level === 'level-6'];
+		await expectPets(page, settings);
+		await expectVariants(page, ['hexarium', 'vantaknight'], unlocked);
+		await expectVariants(page, ['red-golem'], [!!level, false, false]);
+		await expect
+			.poll(async () => {
+				const cookie = (await page.context().cookies()).find((c) => c.name.includes('settings'));
+				return cookie ? JSON.parse(decodeURIComponent(cookie.value)).settings.sources : null;
+			})
+			.toEqual(settings.sources);
+		await page.reload();
+		await expectPets(page, settings);
+		await expectVariants(page, ['hexarium', 'vantaknight'], unlocked);
+		await page.getByRole('tab', { name: 'Progress', exact: true }).click();
+		await expect(page.locator('#pets-mastery')).toContainText(label);
+	}
+});
+
+test('manual menu values drive chances, retain hidden source stages, and survive mode changes and reload', async ({
+	page
+}) => {
+	await page.clock.setFixedTime(day);
+	await page.goto('/');
+	const settings = defaultSettings();
+	settings.egg = 'nightmare-egg';
+	settings.sources.rift = { level: '5x' };
+	await select(page, 'egg', engine.data.eggs.find((e) => e.id === settings.egg)!.name);
+	await select(page, 'rift', '5x');
+	await page.getByRole('tab', { name: 'Manual', exact: true }).click();
+	await page.locator('#luck').fill('250');
+	const manualStats = {
+		luck: 3.5,
+		secretLuck: 1,
+		infinityLuck: 1,
+		celestialLuck: 1,
+		shinyChance: 1 / 40,
+		mythicChance: 1 / 100,
+		xlChance: 1,
+		hatchSpeed: 1
+	};
+	await expectPets(page, settings, manualStats);
+
+	const entries = {
+		secretLuck: '3',
+		infinityLuck: '2',
+		celestialLuck: '4',
+		shinyChance: '20',
+		mythicChance: '50',
+		xlChance: '10',
+		hatchSpeed: '150'
+	};
+	for (const [id, value] of Object.entries(entries)) {
+		await page.locator(`#${id}`).fill(value);
+	}
+	Object.assign(manualStats, {
+		secretLuck: 3,
+		infinityLuck: 2,
+		celestialLuck: 4,
+		shinyChance: 1 / 20,
+		mythicChance: 1 / 50,
+		xlChance: 1 / 10,
+		hatchSpeed: 1.5
+	});
+	await expectPets(page, settings, manualStats);
+	await page.getByRole('tab', { name: 'Calculated', exact: true }).click();
+	await expectPets(page, settings);
+	await page.getByRole('tab', { name: 'Manual', exact: true }).click();
+	await expect(page.locator('#luck')).toHaveValue('250');
+	await expectPets(page, settings, manualStats);
+
+	await expect
+		.poll(
+			async () => (await page.context().cookies()).find((c) => c.name.includes('settings'))?.value
+		)
+		.toContain('manual');
+	await page.reload();
+	await expect(page.getByRole('tab', { name: 'Manual', exact: true })).toHaveAttribute(
+		'aria-selected',
+		'true'
+	);
+	await expect(page.locator('#luck')).toHaveValue('250');
+	await expect(page.locator('#xlChance')).toHaveValue('10');
+	await expectPets(page, settings, manualStats);
+});
+
+test('invalid manual inputs hide results and expose accessible feedback instead of stale odds', async ({
+	page
+}) => {
+	await page.clock.setFixedTime(day);
+	await page.goto('/');
+	await page.getByRole('tab', { name: 'Manual', exact: true }).click();
+	const fields = {
+		luck: '0',
+		secretLuck: '1',
+		infinityLuck: '1',
+		celestialLuck: '1',
+		shinyChance: '40',
+		mythicChance: '100',
+		xlChance: '1',
+		hatchSpeed: '100'
+	};
+	for (const [id, valid] of Object.entries(fields)) {
+		const input = page.locator(`#${id}`);
+		const oneIn = ['shinyChance', 'mythicChance', 'xlChance'].includes(id);
+		for (const invalid of ['', '-1', '1e309', ...(oneIn ? ['0', '1.5'] : [])]) {
+			await input.fill(invalid);
+			await expect(input).toHaveAttribute('aria-invalid', 'true');
+			await expect(input).toHaveAttribute('aria-describedby', 'manual-input-error');
+			await expect(page.getByRole('alert')).toContainText('Results are hidden');
+			await expect(page.getByRole('table')).toHaveCount(0);
+			await input.fill(valid);
+			await expect(input).toHaveAttribute('aria-invalid', 'false');
+			await expect(page.getByRole('alert')).toHaveCount(0);
+			await expect(page.getByRole('table')).toBeVisible();
+		}
+	}
+	await page.locator('#luck').fill('');
+	await page.getByRole('tab', { name: 'Calculated', exact: true }).click();
+	await expectPets(page, defaultSettings());
+	await page.getByRole('tab', { name: 'Manual', exact: true }).click();
+	await expect(page.getByRole('table')).toHaveCount(0);
+	await expect(page.getByRole('alert')).toBeVisible();
+});
+
+test('pet table uses one normal image per pet with all chance columns', async ({ page }) => {
+	await page.clock.setFixedTime(day);
+	await page.goto('/');
+	await select(page, 'egg', engine.data.eggs.find((egg) => egg.id === 'common-egg')!.name);
+	const settings = defaultSettings();
+	settings.egg = 'common-egg';
+	await expectPets(page, settings);
+	const images = page.getByRole('table').locator('img[src$="/king-doggy.webp"]');
+	await expect(images).toHaveCount(1);
+	for (const image of await images.all()) {
+		await image.scrollIntoViewIfNeeded();
+	}
+	const dimensions = await images.evaluateAll(async (images) =>
+		Promise.all(
+			images.map(async (image) => {
+				const img = image as HTMLImageElement;
+				await img.decode();
+				return { width: img.naturalWidth, height: img.naturalHeight };
+			})
+		)
+	);
+	expect(dimensions).toEqual([{ width: 128, height: 128 }]);
+});
 
 test('serves optimized static pet images for every supported variant', async ({ page }) => {
 	await page.goto('/');

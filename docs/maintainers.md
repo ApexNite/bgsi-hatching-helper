@@ -411,6 +411,31 @@ it shows. A new source file needs a line there as well as its `data.ts` registra
   Multiselect rows use the `ui-icons.json` entry named after the source file, if any.
 - Labels are the data `name`s; section and category titles are in `messages/en.json`.
 
+The Pet Chances table recalculates through `calculateEgg` using `toSelection` whenever the
+selected egg, world, settings, or UTC date changes. Each pet has one row with columns for the
+Normal (the overall `pet.chance`, including all variants), Shiny (`pet.combos.shiny`), Mythic
+(`pet.combos.mythic`), and Shiny Mythic (`pet.combos['shiny-mythic']`). All are absolute
+per-egg inclusive chances (including additional variants such as XL), not conditional
+`variantChances`; do not multiply them independently. Zero or unavailable chances display `-`.
+The UI sorts a derived copy of `result.pets` by rarity (Common, Unique, Rare, Epic,
+Legendary, Secret), then Secret-only tag tier (regular, Celestial, Infinity, Void),
+then descending overall `pet.chance` within each group (rarest at the bottom).
+Multiple secret tags use the highest tier; nonsecret tags do not affect ordering.
+Equal tier and chance retain the engine's existing order. Engine ordering is unchanged.
+`formatChance` displays probabilities strictly above `0.001` (0.1%) as
+`Number((chance * 100).toPrecision(6))%`; positive probabilities at or below that boundary
+use `1 / N`, where `N` is `Math.round(1 / chance).toLocaleString('en-US')`.
+Each pet's decorative, lazy-loaded 40px normal image precedes its name, using `petImageUrl`
+for the static WebP image and base path.
+Manual mode converts the entered menu values into `manualStats` while retaining settings
+for stages hidden by the game menu. Invalid or empty manual values hide the results and
+show validation feedback; calculated mode does not use manual values.
+
+Fresh settings default Pets Mastery to level 6, unlocking Shiny (level 2) and Mythic
+(level 6) through the engine's existing gates; rarity and pet exclusions still apply.
+Saved settings are retained exactly, including None (an absent mastery entry) and other
+mastery levels. Missing cookies use fresh defaults; saved empty sources stay empty.
+
 ## Images
 
 Image configuration is separate from calculation data. Choose assets through

@@ -80,7 +80,25 @@ describe('settings cookie persistence', () => {
 		expect(readSettingsCookie(cookieJar().access, data, manualDefaults)).toEqual({
 			status: 'missing'
 		});
+		expect(defaultSettings().sources).toEqual({ 'pets-mastery': { level: 'level-6' } });
 	});
+
+	it.each([undefined, 'level-2', 'level-6'])(
+		'restores saved Pets Mastery %s exactly across repeated reloads',
+		(level) => {
+			const jar = cookieJar();
+			const saved = state();
+			saved.settings.sources = level ? { 'pets-mastery': { level } } : {};
+			expect(writeSettingsCookie(jar.access, saved)).toBe('saved');
+			for (let reload = 0; reload < 2; reload++) {
+				const loaded = readSettingsCookie(jar.access, data, manualDefaults);
+				expect(loaded.status).toBe('loaded');
+				if (loaded.status !== 'loaded') throw new Error('Expected saved settings');
+				expect(loaded.settings.sources).toEqual(saved.settings.sources);
+				expect(writeSettingsCookie(jar.access, loaded)).toBe('saved');
+			}
+		}
+	);
 
 	it('rejects malformed or unsupported cookie contents', () => {
 		const jar = cookieJar();
@@ -122,6 +140,7 @@ describe('settings cookie persistence', () => {
 		expect(loaded.settings.infinityWorld).toBe(defaultSettings().infinityWorld);
 		expect(loaded.settings.eggsPerHatch).toBe(1);
 		expect(loaded.settings.sources['not-a-source']).toBeUndefined();
+		expect(loaded.settings.sources['pets-mastery']).toBeUndefined();
 		expect(loaded.settings.sources['lucky-potion']).toBeUndefined();
 		expect(loaded.settings.sources['luckier-together']).toEqual({
 			count: 0

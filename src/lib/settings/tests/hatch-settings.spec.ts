@@ -33,13 +33,50 @@ const luck = (eggId: string, settings = defaultSettings()) =>
 	engine.calculateEgg(eggId, toSelection(data, settings)).stats.luck;
 
 describe('hatch settings defaults', () => {
-	it('starts from existing data with nothing selected', () => {
+	it('starts from existing data with Pets Mastery level 6 selected', () => {
 		const settings = defaultSettings();
 		expect(settings).toEqual(DEFAULT_SETTINGS);
 		expect(settings).not.toBe(DEFAULT_SETTINGS);
+		expect(settings.sources).toEqual({ 'pets-mastery': { level: 'level-6' } });
+		expect(settings.sources).not.toBe(DEFAULT_SETTINGS.sources);
 		expect(data.eggs.some((e) => e.id === settings.egg && e.infinity)).toBe(true);
 		expect(data.worlds.map((w) => w.id)).toContain(settings.infinityWorld);
 		expect(JSON.parse(JSON.stringify(settings))).toEqual(settings);
+	});
+
+	it('unlocks eligible variants at level 6 without bypassing mastery gates or exclusions', () => {
+		const settings = defaultSettings();
+		settings.egg = 'rainbow-egg';
+		const mastery = select(settings.egg, ['masteries'], 'pets-mastery');
+		const calc = () => engine.calculateEgg(settings.egg, toSelection(data, settings)).pets;
+		const eligibleIds = ['hexarium', 'vantaknight'];
+		for (const level of [NONE, 'level-2', 'level-6']) {
+			setSelectValue(settings, mastery, level);
+			const pets = calc();
+			for (const id of eligibleIds) {
+				const pet = pets.find((p) => p.id === id)!;
+				expect(pet.chance).toBeGreaterThan(0);
+				if (level === NONE) expect(pet.combos.shiny).toBe(0);
+				else expect(pet.combos.shiny).toBeGreaterThan(0);
+				for (const combo of ['mythic', 'shiny-mythic']) {
+					if (level === 'level-6') expect(pet.combos[combo]).toBeGreaterThan(0);
+					else expect(pet.combos[combo]).toBe(0);
+				}
+			}
+			const common = pets.find((p) => p.rarity === 'common')!;
+			expect(common.combos.mythic).toBe(0);
+			expect(common.combos['shiny-mythic']).toBe(0);
+		}
+
+		settings.egg = 'infinity-egg';
+		const excluded = calc().filter((pet) =>
+			data.pets.find((p) => p.id === pet.id)?.tags.includes('no-mythic')
+		);
+		expect(excluded.length).toBeGreaterThan(0);
+		for (const pet of excluded) {
+			expect(pet.combos.mythic).toBe(0);
+			expect(pet.combos['shiny-mythic']).toBe(0);
+		}
 	});
 
 	it('validates eggs per hatch', () => {
@@ -78,7 +115,7 @@ describe('egg-specific visibility', () => {
 		expect(stats().luck).toBeCloseTo(base.luck + 0.5);
 		setOption(settings, index, 'normal', false);
 		setOption(settings, index, 'shiny', false);
-		expect(settings.sources).toEqual({});
+		expect(settings.sources).toEqual({ 'pets-mastery': { level: 'level-6' } });
 	});
 
 	it('shows Pet Mastery, Guild Perks and Luckier Together, but not derived Lucky Streak', () => {
@@ -235,7 +272,7 @@ describe('custom rift', () => {
 		expect(settings.sources['custom-rift']).toEqual({ count: 0 });
 
 		setSelectValue(settings, row, NONE);
-		expect(settings.sources).toEqual({});
+		expect(settings.sources).toEqual({ 'pets-mastery': { level: 'level-6' } });
 	});
 });
 
