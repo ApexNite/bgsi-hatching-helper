@@ -482,6 +482,13 @@ settings: 128 × 128, transparent `contain`, WebP quality 80, alpha quality 90.
 The converted WebP is the build input; the pipeline does not require the PNG.
 Reuse shared files rather than copying an identical icon under each entity.
 
+Run `npm run images:optimize` after adding PNG artwork. The
+[conversion script](../scripts/optimize-images.js) recursively processes PNGs in
+`static/images` and `src/lib/assets/images` with the settings above, preserving filenames
+and aspect ratios. It validates each saved WebP before removing its source PNG and refuses
+to overwrite existing WebPs. Existing WebPs and other formats are left unchanged.
+Run `node --test scripts/optimize-images.test.js` to test the converter.
+
 ### Pet images
 
 Pet artwork stays in `static/images/pets/<variant>/<pet-id>.webp`, where `variant` is
