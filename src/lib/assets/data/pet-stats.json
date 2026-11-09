@@ -323,6 +323,7 @@
 	},
 	{
 		"id": "neon-elemental",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 430,
 			"Coins": 500,
@@ -331,6 +332,7 @@
 	},
 	{
 		"id": "nullvoid",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 1350,
 			"Coins": 1850,
@@ -375,6 +377,7 @@
 	},
 	{
 		"id": "virus",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 785,
 			"Coins": 850,
@@ -411,6 +414,7 @@
 	},
 	{
 		"id": "green-hydra",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 600,
 			"Coins": 710,
@@ -419,6 +423,7 @@
 	},
 	{
 		"id": "demonic-hydra",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 925,
 			"Coins": 1200,
@@ -467,6 +472,7 @@
 	},
 	{
 		"id": "hexarium",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1025,
 			"Coins": 1350,
@@ -475,6 +481,7 @@
 	},
 	{
 		"id": "rainbow-shock",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1250,
 			"Coins": 1700,
@@ -498,6 +505,7 @@
 	},
 	{
 		"id": "sigma-serpent",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1300,
 			"Coins": 1800,
@@ -506,6 +514,7 @@
 	},
 	{
 		"id": "manarium",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1500,
 			"Coins": 1900,
@@ -537,6 +546,7 @@
 	},
 	{
 		"id": "doof",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1350,
 			"Coins": 1900,
@@ -545,6 +555,7 @@
 	},
 	{
 		"id": "round",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1500,
 			"Coins": 1900,
@@ -583,6 +594,7 @@
 	},
 	{
 		"id": "seraph",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1600,
 			"Coins": 2300,
@@ -811,6 +823,7 @@
 	},
 	{
 		"id": "sweet-treat",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 620,
 			"Coins": 725,
@@ -819,6 +832,7 @@
 	},
 	{
 		"id": "rainbow-marshmellow",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1250,
 			"Coins": 1700,
@@ -858,6 +872,7 @@
 	},
 	{
 		"id": "seraphic-bunny",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 500,
 			"Coins": 550,
@@ -866,6 +881,7 @@
 	},
 	{
 		"id": "ethereal-bunny",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1075,
 			"Coins": 1400,
@@ -874,6 +890,7 @@
 	},
 	{
 		"id": "cardinal-bunny",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1425,
 			"Coins": 2000,
@@ -921,6 +938,7 @@
 	},
 	{
 		"id": "dualcorn",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1200,
 			"Coins": 1550,
@@ -929,6 +947,7 @@
 	},
 	{
 		"id": "holy-egg",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1425,
 			"Coins": 2200,
@@ -984,6 +1003,7 @@
 	},
 	{
 		"id": "diamond-hexarium",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1250,
 			"Coins": 1600,
@@ -992,6 +1012,7 @@
 	},
 	{
 		"id": "king-pufferfish",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1475,
 			"Coins": 2300,
@@ -1078,6 +1099,7 @@
 	},
 	{
 		"id": "starlight",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1700,
 			"Coins": 2350,
@@ -1086,6 +1108,7 @@
 	},
 	{
 		"id": "overseer",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2300,
 			"Coins": 3150,
@@ -1151,6 +1174,7 @@
 	},
 	{
 		"id": "stone-gargoyle",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 785,
 			"Tickets": 320,
@@ -1190,6 +1214,7 @@
 	},
 	{
 		"id": "space-invader",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1325,
 			"Tickets": 850,
@@ -1198,6 +1223,7 @@
 	},
 	{
 		"id": "bionic-shard",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1550,
 			"Tickets": 1900,
@@ -1236,6 +1262,7 @@
 	},
 	{
 		"id": "nebula",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1850,
 			"Coins": 2450,
@@ -1314,6 +1341,7 @@
 	},
 	{
 		"id": "game-master",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1850,
 			"Tickets": 1900,
@@ -1322,6 +1350,7 @@
 	},
 	{
 		"id": "jackpot",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 3050,
 			"Tickets": 3550,
@@ -1353,6 +1382,7 @@
 	},
 	{
 		"id": "demonweb",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1450,
 			"Tickets": 890,
@@ -1361,6 +1391,7 @@
 	},
 	{
 		"id": "crimson-bloodmoon",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2000,
 			"Tickets": 2100,
@@ -1400,6 +1431,7 @@
 	},
 	{
 		"id": "darkness-creature",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1450,
 			"Coins": 1750,
@@ -1408,6 +1440,7 @@
 	},
 	{
 		"id": "corrupt-glitch",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1950,
 			"Coins": 2400,
@@ -1510,6 +1543,7 @@
 	},
 	{
 		"id": "neon-wire-eye",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1525,
 			"Tickets": 1800,
@@ -1518,6 +1552,7 @@
 	},
 	{
 		"id": "equalizer",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 2100,
 			"Tickets": 2550,
@@ -1548,6 +1583,7 @@
 	},
 	{
 		"id": "ring-master",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1950,
 			"Tickets": 1950,
@@ -1642,6 +1678,7 @@
 	},
 	{
 		"id": "fire-guardian",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2700,
 			"Tickets": 3750,
@@ -1717,6 +1754,7 @@
 	},
 	{
 		"id": "soarin-surfer",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1600,
 			"Coins": 200,
@@ -1725,6 +1763,7 @@
 	},
 	{
 		"id": "sundae-cone",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 2600,
 			"Coins": 750,
@@ -1787,6 +1826,7 @@
 	},
 	{
 		"id": "kiwi-dragon",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 740,
 			"Coins": 95,
@@ -1795,6 +1835,7 @@
 	},
 	{
 		"id": "mangorium",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1850,
 			"Coins": 300,
@@ -1803,6 +1844,7 @@
 	},
 	{
 		"id": "pineapple-tourist",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2300,
 			"Coins": 680,
@@ -1841,6 +1883,7 @@
 	},
 	{
 		"id": "glyph-warrior",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 3500,
 			"Coins": 1000,
@@ -1943,6 +1986,7 @@
 	},
 	{
 		"id": "fossilus",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 800,
 			"Coins": 75,
@@ -1951,6 +1995,7 @@
 	},
 	{
 		"id": "bug-amber",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2000,
 			"Coins": 225,
@@ -1959,6 +2004,7 @@
 	},
 	{
 		"id": "fossil-ghost",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 2750,
 			"Coins": 850,
@@ -2029,6 +2075,7 @@
 	},
 	{
 		"id": "chest-mimic",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2750,
 			"Coins": 850,
@@ -2037,6 +2084,7 @@
 	},
 	{
 		"id": "captains-curse",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 4350,
 			"Coins": 2100,
@@ -2123,6 +2171,7 @@
 	},
 	{
 		"id": "light-cube",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1000,
 			"Coins": 850,
@@ -2131,6 +2180,7 @@
 	},
 	{
 		"id": "radiant-elemental",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2400,
 			"Coins": 1600,
@@ -2139,6 +2189,7 @@
 	},
 	{
 		"id": "guardian-of-light",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2900,
 			"Coins": 2800,
@@ -2177,6 +2228,7 @@
 	},
 	{
 		"id": "evil",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1000,
 			"Coins": 850,
@@ -2185,6 +2237,7 @@
 	},
 	{
 		"id": "voidflame",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2400,
 			"Coins": 1600,
@@ -2193,6 +2246,7 @@
 	},
 	{
 		"id": "darkness",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2900,
 			"Coins": 2800,
@@ -2238,6 +2292,7 @@
 	},
 	{
 		"id": "void-eye",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1100,
 			"Coins": 900,
@@ -2246,6 +2301,7 @@
 	},
 	{
 		"id": "void-crystal-parasite",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2600,
 			"Coins": 1850,
@@ -2254,6 +2310,7 @@
 	},
 	{
 		"id": "void-scorpion",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 3150,
 			"Coins": 3000,
@@ -2371,6 +2428,7 @@
 	},
 	{
 		"id": "bruh-split",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1100,
 			"Coins": 900,
@@ -2379,6 +2437,7 @@
 	},
 	{
 		"id": "celestial-bruh",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2600,
 			"Coins": 1850,
@@ -2387,6 +2446,7 @@
 	},
 	{
 		"id": "seraphic-bruh",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 3250,
 			"Coins": 3100,
@@ -2448,6 +2508,7 @@
 	},
 	{
 		"id": "patriotic-penguin",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1200,
 			"Coins": 950,
@@ -2456,6 +2517,7 @@
 	},
 	{
 		"id": "patriotic-shock",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2750,
 			"Coins": 2000,
@@ -2464,6 +2526,7 @@
 	},
 	{
 		"id": "star-lord",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 3250,
 			"Coins": 3200,
@@ -2622,6 +2685,7 @@
 	},
 	{
 		"id": "soul-of-plant",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 3750,
 			"Coins": 3600,
@@ -2788,6 +2852,7 @@
 	},
 	{
 		"id": "platinum-dualcorn",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2900,
 			"Coins": 2150,
@@ -2796,6 +2861,7 @@
 	},
 	{
 		"id": "super-hexarium",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 3350,
 			"Coins": 3400,
@@ -2804,6 +2870,7 @@
 	},
 	{
 		"id": "glitch",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 3500,
 			"Coins": 3600,
@@ -2930,6 +2997,7 @@
 	},
 	{
 		"id": "angel-bee",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1450,
 			"Coins": 1150,
@@ -2938,6 +3006,7 @@
 	},
 	{
 		"id": "evil-bee",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 3000,
 			"Coins": 2250,
@@ -2946,6 +3015,7 @@
 	},
 	{
 		"id": "bee-bee-bee",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 3750,
 			"Coins": 3700,
@@ -2992,6 +3062,7 @@
 	},
 	{
 		"id": "gummy-dragon",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1325,
 			"Coins": 1050,
@@ -3000,6 +3071,7 @@
 	},
 	{
 		"id": "rock-candy-golem",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 3000,
 			"Coins": 2200,
@@ -3008,6 +3080,7 @@
 	},
 	{
 		"id": "candy-winged-hydra",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 3600,
 			"Coins": 2650,
@@ -3110,6 +3183,7 @@
 	},
 	{
 		"id": "the-shocklord",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 4250,
 			"Coins": 4200,
@@ -3187,6 +3261,7 @@
 	},
 	{
 		"id": "minty-serpent",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 3000,
 			"Pearls": 25,
@@ -3195,6 +3270,7 @@
 	},
 	{
 		"id": "ice-winged-hydra",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 3600,
 			"Pearls": 65,
@@ -3240,6 +3316,7 @@
 	},
 	{
 		"id": "flower-pot",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 3100,
 			"Pearls": 40,
@@ -3248,6 +3325,7 @@
 	},
 	{
 		"id": "lovely-lotus",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 3750,
 			"Pearls": 75,
@@ -3317,6 +3395,7 @@
 	},
 	{
 		"id": "night-dweller",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 3200,
 			"Pearls": 65,
@@ -3325,6 +3404,7 @@
 	},
 	{
 		"id": "fire-king",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 3900,
 			"Pearls": 120,
@@ -3473,6 +3553,7 @@
 	},
 	{
 		"id": "jellyfish",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 3200,
 			"Pearls": 90,
@@ -3481,6 +3562,7 @@
 	},
 	{
 		"id": "atlantis-guardian",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 4000,
 			"Pearls": 180,
@@ -3527,6 +3609,7 @@
 	},
 	{
 		"id": "dark-jellyfish",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 4500,
 			"Pearls": 225,
@@ -3612,6 +3695,7 @@
 	},
 	{
 		"id": "serene-axolotl",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 3350,
 			"Pearls": 90,
@@ -3620,6 +3704,7 @@
 	},
 	{
 		"id": "cosmic-herald",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 4200,
 			"Pearls": 180,
@@ -3714,6 +3799,7 @@
 	},
 	{
 		"id": "duality",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 4500,
 			"Pearls": 225,
@@ -3768,6 +3854,7 @@
 	},
 	{
 		"id": "demonarium",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 3350,
 			"Pearls": 90,
@@ -3776,6 +3863,7 @@
 	},
 	{
 		"id": "contrast",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 4200,
 			"Pearls": 180,
@@ -3784,6 +3872,7 @@
 	},
 	{
 		"id": "ace",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 4750,
 			"Pearls": 220,
@@ -3910,6 +3999,7 @@
 	},
 	{
 		"id": "rooted-ratio",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 4700,
 			"Pearls": 240,
@@ -4020,6 +4110,7 @@
 	},
 	{
 		"id": "brainrot-shark",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 3350,
 			"Pearls": 90,
@@ -4028,6 +4119,7 @@
 	},
 	{
 		"id": "nert-pufferfish",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 4750,
 			"Pearls": 220,
@@ -4170,6 +4262,7 @@
 	},
 	{
 		"id": "stellaris",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 4700,
 			"Pearls": 240,
@@ -4231,6 +4324,7 @@
 	},
 	{
 		"id": "classic-dominus",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 3450,
 			"Pearls": 110,
@@ -4239,6 +4333,7 @@
 	},
 	{
 		"id": "classic-noob",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 4350,
 			"Pearls": 220,
@@ -4357,6 +4452,7 @@
 	},
 	{
 		"id": "demon-tree",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 5500,
 			"Coins": 300,
@@ -4418,6 +4514,7 @@
 	},
 	{
 		"id": "sylentlys-hats",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1800,
 			"Coins": 75,
@@ -4426,6 +4523,7 @@
 	},
 	{
 		"id": "isaac-rainbow-shock",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 5500,
 			"Coins": 250,
@@ -4543,6 +4641,7 @@
 	},
 	{
 		"id": "autumn-paragon",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1450,
 			"Coins": 45,
@@ -4551,6 +4650,7 @@
 	},
 	{
 		"id": "monarch-butterfly",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 3450,
 			"Coins": 1500,
@@ -4559,6 +4659,7 @@
 	},
 	{
 		"id": "crystal-acorn",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 4750,
 			"Coins": 2250,
@@ -4636,6 +4737,7 @@
 	},
 	{
 		"id": "lantern-demon",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1600,
 			"Coins": 45,
@@ -4644,6 +4746,7 @@
 	},
 	{
 		"id": "candle-phoenix",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 4250,
 			"Coins": 1750,
@@ -4652,6 +4755,7 @@
 	},
 	{
 		"id": "willow-chandelier",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 4900,
 			"Coins": 2750,
@@ -4778,6 +4882,7 @@
 	},
 	{
 		"id": "fangseeker",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 4900,
 			"Candycorn": 75,
@@ -4808,6 +4913,7 @@
 	},
 	{
 		"id": "cartoon-hexarium",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1600,
 			"Coins": 150,
@@ -4816,6 +4922,7 @@
 	},
 	{
 		"id": "cartoon-hydra",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 4250,
 			"Coins": 1150,
@@ -4824,6 +4931,7 @@
 	},
 	{
 		"id": "cartoon-overlord",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 4900,
 			"Coins": 3500,
@@ -4939,6 +5047,7 @@
 	},
 	{
 		"id": "trickster",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2750,
 			"Coins": 1250,
@@ -4976,6 +5085,7 @@
 	},
 	{
 		"id": "crimson-eye",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1650,
 			"Coins": 750,
@@ -4984,6 +5094,7 @@
 	},
 	{
 		"id": "equinox",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 4250,
 			"Coins": 2000,
@@ -4992,6 +5103,7 @@
 	},
 	{
 		"id": "witches-pot",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 5000,
 			"Coins": 3500,
@@ -5133,6 +5245,7 @@
 	},
 	{
 		"id": "king-eye",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1800,
 			"Coins": 750,
@@ -5141,6 +5254,7 @@
 	},
 	{
 		"id": "evil-marshmallow",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 4300,
 			"Coins": 1750,
@@ -5149,6 +5263,7 @@
 	},
 	{
 		"id": "trick-o-treat",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 5200,
 			"Coins": 2500,
@@ -5259,6 +5374,7 @@
 	},
 	{
 		"id": "poltergeist",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 5500,
 			"Coins": 3500,
@@ -5518,6 +5634,7 @@
 	},
 	{
 		"id": "ragdoll",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1800,
 			"Coins": 2000,
@@ -5526,6 +5643,7 @@
 	},
 	{
 		"id": "dual-act",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 4450,
 			"Coins": 3000,
@@ -5534,6 +5652,7 @@
 	},
 	{
 		"id": "mother-doll",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 5400,
 			"Coins": 3250,
@@ -5684,6 +5803,7 @@
 	},
 	{
 		"id": "og-element-hydra",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1800,
 			"Coins": 400,
@@ -5692,6 +5812,7 @@
 	},
 	{
 		"id": "og-cursed-scorpio",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 4450,
 			"Coins": 1200,
@@ -5700,6 +5821,7 @@
 	},
 	{
 		"id": "og-galaxium",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 5400,
 			"Coins": 2000,
@@ -5708,6 +5830,7 @@
 	},
 	{
 		"id": "og-sakuralord",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 6250,
 			"Coins": 3250,
@@ -5873,6 +5996,7 @@
 	},
 	{
 		"id": "silly-unicorn",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1800,
 			"Coins": 400,
@@ -5881,6 +6005,7 @@
 	},
 	{
 		"id": "silly-hydra",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 4450,
 			"Coins": 1250,
@@ -5975,6 +6100,7 @@
 	},
 	{
 		"id": "og-unicore",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1950,
 			"Coins": 500,
@@ -5983,6 +6109,7 @@
 	},
 	{
 		"id": "og-fruity-shock",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 4500,
 			"Coins": 1350,
@@ -5991,6 +6118,7 @@
 	},
 	{
 		"id": "og-pastel-hexarium",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 5550,
 			"Coins": 2200,
@@ -5999,6 +6127,7 @@
 	},
 	{
 		"id": "og-axolotl-plushie",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 6500,
 			"Coins": 3400,
@@ -6189,6 +6318,7 @@
 	},
 	{
 		"id": "og-shadow-hunter",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 5550,
 			"Coins": 3500,
@@ -6282,6 +6412,7 @@
 	},
 	{
 		"id": "hothounddog",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1800,
 			"Coins": 400,
@@ -6290,6 +6421,7 @@
 	},
 	{
 		"id": "lemonade-master",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 4450,
 			"Coins": 1250,
@@ -6495,6 +6627,7 @@
 	},
 	{
 		"id": "wheat-angel",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1950,
 			"Coins": 500,
@@ -6503,6 +6636,7 @@
 	},
 	{
 		"id": "corn-dragon",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 4500,
 			"Coins": 1350,
@@ -6511,6 +6645,7 @@
 	},
 	{
 		"id": "aureate-sunflower",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 6100,
 			"Coins": 3300,
@@ -6564,6 +6699,7 @@
 	},
 	{
 		"id": "man-face-cube",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1800,
 			"Coins": 400,
@@ -6572,6 +6708,7 @@
 	},
 	{
 		"id": "man-face-shock",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 4450,
 			"Coins": 1250,
@@ -6689,6 +6826,7 @@
 	},
 	{
 		"id": "snowball",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1950,
 			"Coins": 500,
@@ -6697,6 +6835,7 @@
 	},
 	{
 		"id": "frigid-star",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 4500,
 			"Coins": 1350,
@@ -6705,6 +6844,7 @@
 	},
 	{
 		"id": "snowman",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 6100,
 			"Coins": 3300,
@@ -6843,6 +6983,7 @@
 	},
 	{
 		"id": "royal-candy-cane",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1950,
 			"Coins": 12,
@@ -6851,6 +6992,7 @@
 	},
 	{
 		"id": "demonic-peppermint",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 4600,
 			"Coins": 2200,
@@ -6896,6 +7038,7 @@
 	},
 	{
 		"id": "mistletoe-fiend",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1950,
 			"Coins": 800,
@@ -6904,6 +7047,7 @@
 	},
 	{
 		"id": "jingle-orb",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 4600,
 			"Coins": 2000,
@@ -6912,6 +7056,7 @@
 	},
 	{
 		"id": "illuminated-fawn",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 6200,
 			"Coins": 3750,
@@ -7053,6 +7198,7 @@
 	},
 	{
 		"id": "mvp-rumblecon-doggy",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1800,
 			"Coins": 400,
@@ -7061,6 +7207,7 @@
 	},
 	{
 		"id": "rumblecon-ticket-vendor",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 4450,
 			"Coins": 1250,
@@ -7122,6 +7269,7 @@
 	},
 	{
 		"id": "guardian-cookie",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2050,
 			"Coins": 900,
@@ -7130,6 +7278,7 @@
 	},
 	{
 		"id": "winter-phantom",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 4700,
 			"Coins": 2750,
@@ -7138,6 +7287,7 @@
 	},
 	{
 		"id": "macaron-king",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 6400,
 			"Coins": 3000,
@@ -7223,6 +7373,7 @@
 	},
 	{
 		"id": "aurora-dragon",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2050,
 			"Coins": 1000,
@@ -7231,6 +7382,7 @@
 	},
 	{
 		"id": "lunar-fairy",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 4700,
 			"Coins": 2700,
@@ -7239,6 +7391,7 @@
 	},
 	{
 		"id": "aurora-borealis",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 6400,
 			"Coins": 4500,
@@ -7357,6 +7510,7 @@
 	},
 	{
 		"id": "merry-marshmallow",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 5600,
 			"Coins": 2650,
@@ -7442,6 +7596,7 @@
 	},
 	{
 		"id": "giftbox-unicorn",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1800,
 			"Coins": 400,
@@ -7450,6 +7605,7 @@
 	},
 	{
 		"id": "giftbox-dark-phoenix",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 4450,
 			"Coins": 1250,
@@ -7591,6 +7747,7 @@
 	},
 	{
 		"id": "holiday-spirit",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2050,
 			"Coins": 1000,
@@ -7599,6 +7756,7 @@
 	},
 	{
 		"id": "snowglobe-hexarium",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 4700,
 			"Coins": 2200,
@@ -7607,6 +7765,7 @@
 	},
 	{
 		"id": "demonic-fireplace",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 6600,
 			"Coins": 3350,
@@ -7717,6 +7876,7 @@
 	},
 	{
 		"id": "twin-snowballs",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 3250,
 			"Coins": 1500,
@@ -7725,6 +7885,7 @@
 	},
 	{
 		"id": "mystical-hybrid",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 5750,
 			"Coins": 2750,
@@ -7787,6 +7948,7 @@
 	},
 	{
 		"id": "frost-elemental",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2700,
 			"Coins": 1000,
@@ -7795,6 +7957,7 @@
 	},
 	{
 		"id": "doofus-dingus-bingus",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 5750,
 			"Coins": 3000,
@@ -7888,6 +8051,7 @@
 	},
 	{
 		"id": "purble-vision",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1800,
 			"Coins": 400,
@@ -7896,6 +8060,7 @@
 	},
 	{
 		"id": "aero-koi",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 4450,
 			"Coins": 1250,
@@ -7949,6 +8114,7 @@
 	},
 	{
 		"id": "new-years-serpent",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2050,
 			"Coins": 1000,
@@ -7957,6 +8123,7 @@
 	},
 	{
 		"id": "new-years-blast",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 4700,
 			"Coins": 2400,
@@ -7965,6 +8132,7 @@
 	},
 	{
 		"id": "ball-drop-hexarium",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 6750,
 			"Coins": 3000,
@@ -8107,6 +8275,7 @@
 	},
 	{
 		"id": "pixie",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 5700,
 			"Coins": 3000,
@@ -8145,6 +8314,7 @@
 	},
 	{
 		"id": "prince-slime",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2700,
 			"Coins": 1200,
@@ -8153,6 +8323,7 @@
 	},
 	{
 		"id": "royalty",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 5750,
 			"Coins": 3000,
@@ -8275,6 +8446,7 @@
 	},
 	{
 		"id": "cotton-candy",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1950,
 			"Coins": 1000,
@@ -8283,6 +8455,7 @@
 	},
 	{
 		"id": "golden-balloon",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 5000,
 			"Coins": 3200,
@@ -8328,6 +8501,7 @@
 	},
 	{
 		"id": "golden-lion",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2200,
 			"Coins": 1000,
@@ -8336,6 +8510,7 @@
 	},
 	{
 		"id": "circus-stack",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 4850,
 			"Coins": 1000,
@@ -8344,6 +8519,7 @@
 	},
 	{
 		"id": "the-jester",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 6900,
 			"Coins": 5300,
@@ -8574,6 +8750,7 @@
 	},
 	{
 		"id": "key-performer",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1800,
 			"Coins": 400,
@@ -8582,6 +8759,7 @@
 	},
 	{
 		"id": "music-elemental",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 4450,
 			"Coins": 1250,
@@ -8747,6 +8925,7 @@
 	},
 	{
 		"id": "juggler",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2250,
 			"Coins": 1000,
@@ -8755,6 +8934,7 @@
 	},
 	{
 		"id": "dark-trickster",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 5000,
 			"Coins": 2000,
@@ -8763,6 +8943,7 @@
 	},
 	{
 		"id": "dark-force",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 7100,
 			"Coins": 4500,
@@ -8905,6 +9086,7 @@
 	},
 	{
 		"id": "azure-lily",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 5700,
 			"Coins": 3000,
@@ -8935,6 +9117,7 @@
 	},
 	{
 		"id": "retro-dominus",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1800,
 			"Coins": 400,
@@ -8943,6 +9126,7 @@
 	},
 	{
 		"id": "retro-hexarium",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 4450,
 			"Coins": 1250,
@@ -9012,6 +9196,7 @@
 	},
 	{
 		"id": "timid-cannon",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2250,
 			"Coins": 1000,
@@ -9020,6 +9205,7 @@
 	},
 	{
 		"id": "juggler-ditto",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 5200,
 			"Coins": 3000,
@@ -9028,6 +9214,7 @@
 	},
 	{
 		"id": "flagbearer",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 7250,
 			"Coins": 5500,
@@ -9090,6 +9277,7 @@
 	},
 	{
 		"id": "azure-angel",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2250,
 			"Coins": 1000,
@@ -9098,6 +9286,7 @@
 	},
 	{
 		"id": "azure-hexarium",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 5200,
 			"Coins": 2750,
@@ -9106,6 +9295,7 @@
 	},
 	{
 		"id": "azure-gaze",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 7500,
 			"Coins": 4000,
@@ -9144,6 +9334,7 @@
 	},
 	{
 		"id": "demon-dragon",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2250,
 			"Coins": 1000,
@@ -9152,6 +9343,7 @@
 	},
 	{
 		"id": "hellxarium",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 5200,
 			"Coins": 2750,
@@ -9160,6 +9352,7 @@
 	},
 	{
 		"id": "hellish-beast",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 7500,
 			"Coins": 4000,
@@ -9397,6 +9590,7 @@
 	},
 	{
 		"id": "lovebirds",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2300,
 			"Coins": 1000,
@@ -9405,6 +9599,7 @@
 	},
 	{
 		"id": "chocolate-bond",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 5250,
 			"Coins": 2750,
@@ -9413,6 +9608,7 @@
 	},
 	{
 		"id": "chocolate-gift",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 7500,
 			"Coins": 4000,
@@ -9515,6 +9711,7 @@
 	},
 	{
 		"id": "elegant-sakura",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 8000,
 			"Coins": 6700,
@@ -9609,6 +9806,7 @@
 	},
 	{
 		"id": "love-soul",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2300,
 			"Coins": 1000,
@@ -9617,6 +9815,7 @@
 	},
 	{
 		"id": "lovely-marshmallow",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 5250,
 			"Coins": 2750,
@@ -9625,6 +9824,7 @@
 	},
 	{
 		"id": "darkness-rose",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 7750,
 			"Coins": 4000,
@@ -9711,6 +9911,7 @@
 	},
 	{
 		"id": "super-unicorn",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 1800,
 			"Coins": 400,
@@ -9719,6 +9920,7 @@
 	},
 	{
 		"id": "super-crescent-empress",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 4450,
 			"Coins": 1250,
@@ -9869,6 +10071,7 @@
 	},
 	{
 		"id": "ardent-lantern",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2300,
 			"Coins": 1000,
@@ -9877,6 +10080,7 @@
 	},
 	{
 		"id": "silly-wushi",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 5250,
 			"Coins": 2750,
@@ -9885,6 +10089,7 @@
 	},
 	{
 		"id": "crimson-blossom",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 8000,
 			"Coins": 4000,
@@ -9939,6 +10144,7 @@
 	},
 	{
 		"id": "moonglow-serpent",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2300,
 			"Coins": 1000,
@@ -9947,6 +10153,7 @@
 	},
 	{
 		"id": "moonglow-axolotl",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 5250,
 			"Coins": 2750,
@@ -9955,6 +10162,7 @@
 	},
 	{
 		"id": "moonglow-elemental",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 8000,
 			"Coins": 4000,
@@ -10001,6 +10209,7 @@
 	},
 	{
 		"id": "og-sky-imp",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2300,
 			"Coins": 1000,
@@ -10009,6 +10218,7 @@
 	},
 	{
 		"id": "og-advocate",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 5250,
 			"Coins": 2750,
@@ -10017,6 +10227,7 @@
 	},
 	{
 		"id": "og-glitch",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 8000,
 			"Coins": 4000,
@@ -10166,6 +10377,7 @@
 	},
 	{
 		"id": "fire-ant",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2350,
 			"Petals": 15,
@@ -10174,6 +10386,7 @@
 	},
 	{
 		"id": "flower-queen",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 5375,
 			"Petals": 35,
@@ -10219,6 +10432,7 @@
 	},
 	{
 		"id": "windblume",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2350,
 			"Petals": 20,
@@ -10227,6 +10441,7 @@
 	},
 	{
 		"id": "spring-critter",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 5375,
 			"Petals": 45,
@@ -10235,6 +10450,7 @@
 	},
 	{
 		"id": "sunshine",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 8200,
 			"Petals": 80,
@@ -10369,6 +10585,7 @@
 	},
 	{
 		"id": "bubble-overlord",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 8000,
 			"Coins": 6700,
@@ -10470,6 +10687,7 @@
 	},
 	{
 		"id": "shrubbery",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2470,
 			"Petals": 25,
@@ -10478,6 +10696,7 @@
 	},
 	{
 		"id": "forest-wyvern",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 4425,
 			"Petals": 55,
@@ -10486,6 +10705,7 @@
 	},
 	{
 		"id": "forest-fae",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 8350,
 			"Petals": 95,
@@ -10699,6 +10919,7 @@
 	},
 	{
 		"id": "lucky-butterfly",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 5375,
 			"Clovers": 35,
@@ -10744,6 +10965,7 @@
 	},
 	{
 		"id": "lucky-marshmallow",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2470,
 			"Clovers": 25,
@@ -10752,6 +10974,7 @@
 	},
 	{
 		"id": "lucky-jester",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 4425,
 			"Clovers": 55,
@@ -10760,6 +10983,7 @@
 	},
 	{
 		"id": "lucky-overlord",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 8500,
 			"Clovers": 75,
@@ -10870,6 +11094,7 @@
 	},
 	{
 		"id": "uranium-hybrid",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 8250,
 			"Clovers": 85,
@@ -10956,6 +11181,7 @@
 	},
 	{
 		"id": "jackpot-hexarium",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 8250,
 			"Clovers": 100,
@@ -11041,6 +11267,7 @@
 	},
 	{
 		"id": "lucky-squid",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2600,
 			"Clovers": 25,
@@ -11049,6 +11276,7 @@
 	},
 	{
 		"id": "lucky-magician",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 4700,
 			"Clovers": 55,
@@ -11057,6 +11285,7 @@
 	},
 	{
 		"id": "unlimited-dollar",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 8600,
 			"Clovers": 90,
@@ -11203,6 +11432,7 @@
 	},
 	{
 		"id": "easter-dragon",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2350,
 			"EasterEggs": 15,
@@ -11211,6 +11441,7 @@
 	},
 	{
 		"id": "easter-hydra",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 5375,
 			"EasterEggs": 35,
@@ -11256,6 +11487,7 @@
 	},
 	{
 		"id": "demonic-bunny",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2470,
 			"EasterEggs": 25,
@@ -11264,6 +11496,7 @@
 	},
 	{
 		"id": "chromatic-bunny",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 4425,
 			"EasterEggs": 55,
@@ -11272,6 +11505,7 @@
 	},
 	{
 		"id": "galactic-bunny",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 8500,
 			"EasterEggs": 90,
@@ -11483,6 +11717,7 @@
 	},
 	{
 		"id": "egg-mimic",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 8500,
 			"EasterEggs": 85,
@@ -11576,6 +11811,7 @@
 	},
 	{
 		"id": "pastel-hexarium",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2500,
 			"EasterEggs": 25,
@@ -11584,6 +11820,7 @@
 	},
 	{
 		"id": "pastel-shock",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 4500,
 			"EasterEggs": 55,
@@ -11592,6 +11829,7 @@
 	},
 	{
 		"id": "easter-titan",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 9500,
 			"EasterEggs": 125,
@@ -11758,6 +11996,7 @@
 	},
 	{
 		"id": "corrupt-shock",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 8250,
 			"Coins": 6500,
@@ -11811,6 +12050,7 @@
 	},
 	{
 		"id": "golden-serpent",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2500,
 			"Coins": 1200,
@@ -11819,6 +12059,7 @@
 	},
 	{
 		"id": "pristine-hybrid",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 4700,
 			"Coins": 2300,
@@ -11827,6 +12068,7 @@
 	},
 	{
 		"id": "pristine-shock",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 9999,
 			"Coins": 6500,
@@ -12032,6 +12274,7 @@
 	},
 	{
 		"id": "fisher-elemental",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 4500,
 			"Coins": 2000,
@@ -12040,6 +12283,7 @@
 	},
 	{
 		"id": "afkvoid",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 8250,
 			"Coins": 5600,
@@ -12149,6 +12393,7 @@
 	},
 	{
 		"id": "tetra-cube",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 9000,
 			"Coins": 4000,
@@ -12282,6 +12527,7 @@
 	},
 	{
 		"id": "golfball-dragon",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2500,
 			"Coins": 1200,
@@ -12290,6 +12536,7 @@
 	},
 	{
 		"id": "golfball-orb",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 4700,
 			"Coins": 2300,
@@ -12298,6 +12545,7 @@
 	},
 	{
 		"id": "the-golflord",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 9999,
 			"Coins": 6500,
@@ -12360,6 +12608,7 @@
 	},
 	{
 		"id": "pawnacci",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2500,
 			"Tickets": 1200,
@@ -12368,6 +12617,7 @@
 	},
 	{
 		"id": "hatted-dragon",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 4700,
 			"Tickets": 2300,
@@ -12376,6 +12626,7 @@
 	},
 	{
 		"id": "cup-o-bunny",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 9999,
 			"Tickets": 3000,
@@ -12429,6 +12680,7 @@
 	},
 	{
 		"id": "dice-stack",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2500,
 			"Tickets": 1200,
@@ -12437,6 +12689,7 @@
 	},
 	{
 		"id": "8-blast",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 4000,
 			"Tickets": 2300,
@@ -12445,6 +12698,7 @@
 	},
 	{
 		"id": "exotic-seal",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 9000,
 			"Tickets": 5500,
@@ -12703,6 +12957,7 @@
 	},
 	{
 		"id": "summer-emerald-golem",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2350,
 			"TropicalSeashells": 15,
@@ -12711,6 +12966,7 @@
 	},
 	{
 		"id": "holy-crab",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 5375,
 			"TropicalSeashells": 35,
@@ -12756,6 +13012,7 @@
 	},
 	{
 		"id": "summer-serpent",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2500,
 			"TropicalSeashells": 25,
@@ -12764,6 +13021,7 @@
 	},
 	{
 		"id": "summer-virus",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 4500,
 			"TropicalSeashells": 55,
@@ -12772,6 +13030,7 @@
 	},
 	{
 		"id": "summer-cerberus",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 10000,
 			"TropicalSeashells": 125,
@@ -12952,6 +13211,7 @@
 	},
 	{
 		"id": "caterpillar",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2700,
 			"TropicalSeashells": 35,
@@ -12960,6 +13220,7 @@
 	},
 	{
 		"id": "blooming-elemental",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 4800,
 			"TropicalSeashells": 75,
@@ -12968,6 +13229,7 @@
 	},
 	{
 		"id": "viridian-kitsune",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 12000,
 			"TropicalSeashells": 175,
@@ -13078,6 +13340,7 @@
 	},
 	{
 		"id": "coral-hydra",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 9000,
 			"TropicalSeashells": 100,
@@ -13115,6 +13378,7 @@
 	},
 	{
 		"id": "coral-wanderer",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2700,
 			"TropicalSeashells": 35,
@@ -13123,6 +13387,7 @@
 	},
 	{
 		"id": "coconut-crab",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 5000,
 			"TropicalSeashells": 85,
@@ -13131,6 +13396,7 @@
 	},
 	{
 		"id": "coral-whale",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 12500,
 			"TropicalSeashells": 180,
@@ -13359,6 +13625,7 @@
 	},
 	{
 		"id": "hyper-hydra",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 5000,
 			"Coins": 2250,
@@ -13367,6 +13634,7 @@
 	},
 	{
 		"id": "hyperwave-shock",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 12500,
 			"Coins": 6500,
@@ -13501,6 +13769,7 @@
 	},
 	{
 		"id": "frost-dominus",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 8250,
 			"Coins": 6500,
@@ -13587,6 +13856,7 @@
 	},
 	{
 		"id": "diamond-dragon",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 4500,
 			"Coins": 2000,
@@ -13595,6 +13865,7 @@
 	},
 	{
 		"id": "neon-crystal-hydra",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 8250,
 			"Coins": 5600,
@@ -13704,6 +13975,7 @@
 	},
 	{
 		"id": "ice-squid",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 5000,
 			"Coins": 2250,
@@ -13712,6 +13984,7 @@
 	},
 	{
 		"id": "ice-seal",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 12500,
 			"Coins": 6500,
@@ -13773,6 +14046,7 @@
 	},
 	{
 		"id": "fire-squid",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 5000,
 			"Coins": 2250,
@@ -13781,6 +14055,7 @@
 	},
 	{
 		"id": "fire-seal",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 12500,
 			"Coins": 6500,
@@ -13891,6 +14166,7 @@
 	},
 	{
 		"id": "dark-matter-overlord",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 9000,
 			"Coins": 4500,
@@ -13984,6 +14260,7 @@
 	},
 	{
 		"id": "obsidian-serpent",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 5000,
 			"Coins": 2250,
@@ -13992,6 +14269,7 @@
 	},
 	{
 		"id": "obsidian-gargoyle",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 12500,
 			"Coins": 6500,
@@ -14074,6 +14352,7 @@
 	},
 	{
 		"id": "lollipop",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 2350,
 			"CarnivalCoins": 15,
@@ -14082,6 +14361,7 @@
 	},
 	{
 		"id": "sweet-candy-heart",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 5375,
 			"CarnivalCoins": 35,
@@ -14119,6 +14399,7 @@
 	},
 	{
 		"id": "lynx",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 5000,
 			"CarnivalCoins": 50,
@@ -14127,6 +14408,7 @@
 	},
 	{
 		"id": "ocelot",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 12500,
 			"CarnivalCoins": 75,
@@ -14292,6 +14574,7 @@
 	},
 	{
 		"id": "patriotic-octopus",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 5000,
 			"CarnivalCoins": 65,
@@ -14300,6 +14583,7 @@
 	},
 	{
 		"id": "patriotic-elemental",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 12500,
 			"CarnivalCoins": 100,
@@ -14490,6 +14774,7 @@
 	},
 	{
 		"id": "doodle-dragon",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 5000,
 			"Coins": 2250,
@@ -14498,6 +14783,7 @@
 	},
 	{
 		"id": "doodle-elemental",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 12500,
 			"Coins": 6500,
@@ -14592,6 +14878,7 @@
 	},
 	{
 		"id": "royalty-crown",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 9000,
 			"CarnivalCoins": 150,
@@ -14685,6 +14972,7 @@
 	},
 	{
 		"id": "stuffed-imp",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 5500,
 			"CarnivalCoins": 70,
@@ -14693,6 +14981,7 @@
 	},
 	{
 		"id": "stuffed-dweller",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 15000,
 			"CarnivalCoins": 125,
@@ -14749,6 +15038,7 @@
 	},
 	{
 		"id": "carnival-jester",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 17500,
 			"CarnivalCoins": 150,
@@ -14875,6 +15165,7 @@
 	},
 	{
 		"id": "sakura-magician",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 9000,
 			"CarnivalCoins": 150,
@@ -14960,6 +15251,7 @@
 	},
 	{
 		"id": "crystal-phoenix",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 6750,
 			"Coins": 3000,
@@ -14968,6 +15260,7 @@
 	},
 	{
 		"id": "crystal-overlord",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 19000,
 			"Coins": 7500,
@@ -15070,6 +15363,7 @@
 	},
 	{
 		"id": "king-overlord",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 18000,
 			"Coins": 11000,
@@ -15164,6 +15458,7 @@
 	},
 	{
 		"id": "radiant-influence",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 9000,
 			"Coins": 4500,
@@ -15290,6 +15585,7 @@
 	},
 	{
 		"id": "iron-shock",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 18000,
 			"Coins": 11000,
@@ -15383,6 +15679,7 @@
 	},
 	{
 		"id": "the-magician",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 6750,
 			"Coins": 3000,
@@ -15391,6 +15688,7 @@
 	},
 	{
 		"id": "the-tower",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 19000,
 			"Coins": 7500,
@@ -15532,6 +15830,7 @@
 	},
 	{
 		"id": "shadow-mantle",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 8000,
 			"Coins": 4000,
@@ -15540,6 +15839,7 @@
 	},
 	{
 		"id": "dark-rift-imp",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 20000,
 			"Coins": 8000,
@@ -15633,6 +15933,7 @@
 	},
 	{
 		"id": "overlord-elemental",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 8000,
 			"Coins": 4000,
@@ -15641,6 +15942,7 @@
 	},
 	{
 		"id": "overlord-electra",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 20000,
 			"Coins": 8000,
@@ -15726,6 +16028,7 @@
 	},
 	{
 		"id": "cloudy-hydra",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 9000,
 			"Coins": 4000,
@@ -15734,6 +16037,7 @@
 	},
 	{
 		"id": "cloudy-elemental",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 22000,
 			"Coins": 8000,
@@ -15828,6 +16132,7 @@
 	},
 	{
 		"id": "wind-weeper",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 4500,
 			"Coins": 1700,
@@ -15874,6 +16179,7 @@
 	},
 	{
 		"id": "elite-dice-split",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 18000,
 			"Coins": 11000,
@@ -15960,6 +16266,7 @@
 	},
 	{
 		"id": "hot-air-phoenix",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 6750,
 			"Coins": 3000,
@@ -15968,6 +16275,7 @@
 	},
 	{
 		"id": "jawcraft",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 19000,
 			"Coins": 7500,
@@ -16118,6 +16426,7 @@
 	},
 	{
 		"id": "molten-fae",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 9000,
 			"Coins": 4500,
@@ -16188,6 +16497,7 @@
 	},
 	{
 		"id": "the-voided",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 7000,
 			"Coins": 3000,
@@ -16196,6 +16506,7 @@
 	},
 	{
 		"id": "eye-of-null",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 21000,
 			"Coins": 7500,
@@ -16250,6 +16561,7 @@
 	},
 	{
 		"id": "uranium",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 9000,
 			"Coins": 4500,
@@ -16338,6 +16650,7 @@
 	},
 	{
 		"id": "harvest-marshmallow",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 7000,
 			"Leaves26": 30,
@@ -16346,6 +16659,7 @@
 	},
 	{
 		"id": "harvest-king",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 21000,
 			"Leaves26": 55,
@@ -16386,6 +16700,7 @@
 	},
 	{
 		"id": "harvest-seal",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 7000,
 			"Leaves26": 50,
@@ -16394,6 +16709,7 @@
 	},
 	{
 		"id": "jack-o-harvest",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 21000,
 			"Leaves26": 75,
@@ -16488,6 +16804,7 @@
 	},
 	{
 		"id": "driftwood",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 12000,
 			"Leaves26": 100,
@@ -16560,6 +16877,7 @@
 	},
 	{
 		"id": "phantom-cube",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 9000,
 			"Leaves26": 65,
@@ -16568,6 +16886,7 @@
 	},
 	{
 		"id": "spirit-stag",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 23000,
 			"Leaves26": 100,
@@ -16648,6 +16967,7 @@
 	},
 	{
 		"id": "phantom-phoenix",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 25000,
 			"Leaves26": 100,
@@ -16738,6 +17058,7 @@
 	},
 	{
 		"id": "vampire-shock",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 5375,
 			"Candycorn26": 50,
@@ -16786,6 +17107,7 @@
 	},
 	{
 		"id": "shadow-phoenix",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 9000,
 			"Candycorn26": 65,
@@ -16794,6 +17116,7 @@
 	},
 	{
 		"id": "shadow-squire",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 23000,
 			"Candycorn26": 100,
@@ -16922,6 +17245,7 @@
 	},
 	{
 		"id": "shadow-serpent",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 9000,
 			"Coins": 4000,
@@ -16930,6 +17254,7 @@
 	},
 	{
 		"id": "shadow-hydra",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 23000,
 			"Coins": 7000,
@@ -17018,6 +17343,7 @@
 	},
 	{
 		"id": "luminant-kitsune",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 9500,
 			"Candycorn26": 100,
@@ -17026,6 +17352,7 @@
 	},
 	{
 		"id": "luminant-guardian",
+		"tier": 3,
 		"stats": {
 			"Bubbles": 25000,
 			"Candycorn26": 140,
@@ -17136,6 +17463,7 @@
 	},
 	{
 		"id": "shadow-crawler",
+		"tier": 2,
 		"stats": {
 			"Bubbles": 12000,
 			"Candycorn26": 150,
@@ -17268,6 +17596,448 @@
 			"Bubbles": 180000,
 			"Candycorn26": 1750,
 			"Gems": 300
+		}
+	},
+	{
+		"id": "the-king-of-the-dark-crop",
+		"stats": {
+			"Bubbles": 250000,
+			"Candycorn26": 4000,
+			"Gems": 450
+		}
+	},
+	{
+		"id": "pumpking",
+		"stats": {
+			"Bubbles": 75000,
+			"Candycorn26": 1000,
+			"Gems": 250
+		}
+	},
+	{
+		"id": "phantom-robot",
+		"stats": {
+			"Bubbles": 70000,
+			"Candycorn26": 400,
+			"Gems": 220
+		}
+	},
+	{
+		"id": "gummy-winged-hydra",
+		"stats": {
+			"Bubbles": 70000,
+			"Candycorn26": 300,
+			"Gems": 195
+		}
+	},
+	{
+		"id": "chocolate-gem",
+		"stats": {
+			"Bubbles": 100000,
+			"Candycorn26": 600,
+			"Gems": 195
+		}
+	},
+	{
+		"id": "taffy-leviathan",
+		"stats": {
+			"Bubbles": 150000,
+			"Candycorn26": 1400,
+			"Gems": 225
+		}
+	},
+	{
+		"id": "candy-winged-serpent",
+		"stats": {
+			"Bubbles": 3000,
+			"Candycorn26": 75,
+			"Gems": 40
+		}
+	},
+	{
+		"id": "gumdrop-stack",
+		"stats": {
+			"Bubbles": 7500,
+			"Candycorn26": 200,
+			"Gems": 120
+		}
+	},
+	{
+		"id": "chocolate-bear",
+		"stats": {
+			"Bubbles": 44,
+			"Candycorn26": 6
+		}
+	},
+	{
+		"id": "baby-taffy-dragon",
+		"stats": {
+			"Bubbles": 100,
+			"Candycorn26": 12
+		}
+	},
+	{
+		"id": "mutant-gummy-bear",
+		"stats": {
+			"Bubbles": 7000,
+			"Candycorn26": 75,
+			"Gems": 75
+		}
+	},
+	{
+		"id": "taffy-seal",
+		"tier": 2,
+		"stats": {
+			"Bubbles": 14000,
+			"Candycorn26": 225,
+			"Gems": 145
+		}
+	},
+	{
+		"id": "jelly-trophy",
+		"stats": {
+			"Bubbles": 140000,
+			"Candycorn26": 1400,
+			"Gems": 200
+		}
+	},
+	{
+		"id": "sinister-p",
+		"stats": {
+			"Bubbles": 50000,
+			"Candycorn26": 300,
+			"Gems": 185
+		}
+	},
+	{
+		"id": "gothic-shard",
+		"stats": {
+			"Bubbles": 75000,
+			"Candycorn26": 500,
+			"Gems": 225
+		}
+	},
+	{
+		"id": "mango-bird",
+		"stats": {
+			"Bubbles": 120000,
+			"Candycorn26": 900,
+			"Gems": 250
+		}
+	},
+	{
+		"id": "witch-doggy",
+		"stats": {
+			"Bubbles": 14,
+			"Candycorn26": 6,
+			"Gems": 10
+		}
+	},
+	{
+		"id": "demon-spitty",
+		"stats": {
+			"Bubbles": 20,
+			"Candycorn26": 10,
+			"Gems": 12
+		}
+	},
+	{
+		"id": "demon-spirit",
+		"stats": {
+			"Bubbles": 30,
+			"Candycorn26": 15,
+			"Gems": 16
+		}
+	},
+	{
+		"id": "killer",
+		"tier": 2,
+		"stats": {
+			"Bubbles": 9500,
+			"Candycorn26": 100,
+			"Gems": 95
+		}
+	},
+	{
+		"id": "cauldron-spirit",
+		"tier": 3,
+		"stats": {
+			"Bubbles": 27000,
+			"Candycorn26": 140,
+			"Gems": 150
+		}
+	},
+	{
+		"id": "spirit-lantern",
+		"stats": {
+			"Bubbles": 75000,
+			"Candycorn26": 450,
+			"Gems": 225
+		}
+	},
+	{
+		"id": "bloodmoon",
+		"stats": {
+			"Bubbles": 85000,
+			"Candycorn26": 550,
+			"Gems": 225
+		}
+	},
+	{
+		"id": "will-o-the-wisp",
+		"stats": {
+			"Bubbles": 102000,
+			"Candycorn26": 625,
+			"Gems": 225
+		}
+	},
+	{
+		"id": "dawnfire",
+		"stats": {
+			"Bubbles": 115000,
+			"Candycorn26": 666,
+			"Gems": 250
+		}
+	},
+	{
+		"id": "giant-demon-spitty",
+		"stats": {
+			"Bubbles": 125000,
+			"Candycorn26": 700,
+			"Gems": 250
+		}
+	},
+	{
+		"id": "moonlit-shard",
+		"stats": {
+			"Bubbles": 150000,
+			"Candycorn26": 1250,
+			"Gems": 240
+		}
+	},
+	{
+		"id": "nyx",
+		"stats": {
+			"Bubbles": 170000,
+			"Candycorn26": 1700,
+			"Gems": 375
+		}
+	},
+	{
+		"id": "cursed-carving",
+		"stats": {
+			"Bubbles": 200000,
+			"Candycorn26": 2000,
+			"Gems": 400
+		}
+	},
+	{
+		"id": "inferno-bat",
+		"stats": {
+			"Bubbles": 44,
+			"Coins": 6
+		}
+	},
+	{
+		"id": "inferno-angel",
+		"stats": {
+			"Bubbles": 100,
+			"Coins": 12
+		}
+	},
+	{
+		"id": "inferno-elemental",
+		"tier": 2,
+		"stats": {
+			"Bubbles": 4500,
+			"Coins": 1700,
+			"Gems": 75
+		}
+	},
+	{
+		"id": "flaming-shard",
+		"stats": {
+			"Bubbles": 100000,
+			"Coins": 20000,
+			"Gems": 300
+		}
+	},
+	{
+		"id": "infernus-hydra",
+		"stats": {
+			"Bubbles": 175000,
+			"Coins": 25000,
+			"Gems": 300
+		}
+	},
+	{
+		"id": "lennyviathan",
+		"stats": {
+			"Bubbles": 225000,
+			"Coins": 40000,
+			"Gems": 400
+		}
+	},
+	{
+		"id": "snow-mole",
+		"stats": {
+			"Bubbles": 14,
+			"Coins": 6,
+			"Gems": 10
+		}
+	},
+	{
+		"id": "frozen-cube",
+		"stats": {
+			"Bubbles": 20,
+			"Coins": 10,
+			"Gems": 12
+		}
+	},
+	{
+		"id": "cold-judgement",
+		"stats": {
+			"Bubbles": 30,
+			"Coins": 15,
+			"Gems": 16
+		}
+	},
+	{
+		"id": "frost-jelly",
+		"tier": 2,
+		"stats": {
+			"Bubbles": 11500,
+			"Coins": 5000,
+			"Gems": 95
+		}
+	},
+	{
+		"id": "dual-cones",
+		"tier": 3,
+		"stats": {
+			"Bubbles": 32000,
+			"Coins": 9000,
+			"Gems": 150
+		}
+	},
+	{
+		"id": "icetide-passerine",
+		"stats": {
+			"Bubbles": 95000,
+			"Coins": 15000,
+			"Gems": 225
+		}
+	},
+	{
+		"id": "blizzard-kitsune",
+		"stats": {
+			"Bubbles": 105000,
+			"Coins": 17000,
+			"Gems": 225
+		}
+	},
+	{
+		"id": "frostglint-shard",
+		"stats": {
+			"Bubbles": 120000,
+			"Coins": 24000,
+			"Gems": 250
+		}
+	},
+	{
+		"id": "the-king-polar-bear",
+		"stats": {
+			"Bubbles": 175000,
+			"Coins": 30000,
+			"Gems": 375
+		}
+	},
+	{
+		"id": "snow-paladin",
+		"stats": {
+			"Bubbles": 50000,
+			"Coins": 12000,
+			"Gems": 185
+		}
+	},
+	{
+		"id": "frost-diamond",
+		"stats": {
+			"Bubbles": 75000,
+			"Coins": 18000,
+			"Gems": 225
+		}
+	},
+	{
+		"id": "giant-yeti",
+		"stats": {
+			"Bubbles": 50000,
+			"Coins": 12500,
+			"Gems": 185
+		}
+	},
+	{
+		"id": "cosmic-deer",
+		"stats": {
+			"Bubbles": 44,
+			"Coins": 6
+		}
+	},
+	{
+		"id": "cosmic-demon",
+		"stats": {
+			"Bubbles": 100,
+			"Coins": 12
+		}
+	},
+	{
+		"id": "shooting-star",
+		"tier": 2,
+		"stats": {
+			"Bubbles": 4500,
+			"Coins": 1700,
+			"Gems": 75
+		}
+	},
+	{
+		"id": "gop",
+		"tier": 2,
+		"stats": {
+			"Bubbles": 45000,
+			"Coins": 10000,
+			"Gems": 175
+		}
+	},
+	{
+		"id": "supernova",
+		"stats": {
+			"Bubbles": 120000,
+			"Coins": 20000,
+			"Gems": 250
+		}
+	},
+	{
+		"id": "galactic-king",
+		"stats": {
+			"Bubbles": 175000,
+			"Coins": 25000,
+			"Gems": 300
+		}
+	},
+	{
+		"id": "queen-leviathan",
+		"stats": {
+			"Bubbles": 70000,
+			"Coins": 12500,
+			"Gems": 220
+		}
+	},
+	{
+		"id": "giant-snow-mole",
+		"stats": {
+			"Bubbles": 55000,
+			"Coins": 10000,
+			"Gems": 145
 		}
 	}
 ]

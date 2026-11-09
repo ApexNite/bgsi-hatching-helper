@@ -3,6 +3,7 @@ import petStatRules from '../assets/data/pet-stat-rules.json';
 
 export interface PetStatsDef {
 	id: string;
+	tier?: number;
 	stats: Record<string, number>;
 }
 

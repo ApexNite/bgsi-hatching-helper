@@ -6,7 +6,17 @@ import { playwright } from '@vitest/browser-playwright';
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 
+const bgsiProxy = {
+	'/bgsi-api': {
+		target: 'https://bgsi.io',
+		changeOrigin: true,
+		rewrite: (path: string) => path.replace(/^\/bgsi-api/, '/api/v1')
+	}
+};
+
 export default defineConfig({
+	server: { proxy: bgsiProxy },
+	preview: { proxy: bgsiProxy },
 	plugins: [
 		enhancedImages(),
 		tailwindcss(),

@@ -23,5 +23,11 @@
 	"event-board": "icons/luck",
 	"elixirs": "items/potions/infinity-elixir",
 	"bounty-pets": "icons/secret-pets",
-	"eggs-per-hatch": "icons/multi-egg"
+	"eggs-per-hatch": "icons/multi-egg",
+	"coins": "icons/coins",
+	"gems": "icons/gems",
+	"tickets": "icons/tickets",
+	"pearls": "icons/pearls",
+	"candycorn": "icons/candycorn",
+	"bubbles": "icons/bubbles"
 }

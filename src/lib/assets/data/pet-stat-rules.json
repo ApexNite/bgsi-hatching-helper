@@ -18,5 +18,57 @@
 		"looter": [5, 10, 25, 35, 50],
 		"bubbler": [5, 10, 25, 35, 50]
 	},
-	"teamBubbleSuperEnchants": ["super-bubble", "super-bubble-plus"]
+	"teamBubbleSuperEnchants": ["super-bubble", "super-bubble-plus"],
+	"bubbleSpeedSuperEnchants": ["super-bubble-speed", "super-bubble-speed-plus"],
+	"bubbleBlowInterval": 0.5,
+	"maxSupersEquipped": 3,
+	"enchantSlots": {
+		"base": 1,
+		"shiny": 1
+	},
+	"secretOnlyEnchants": ["determination"],
+	"specialEnchants": ["determination", "magnetism"],
+	"specialLegendaryTier": 3,
+	"noStatEnchant": "magnetism",
+	"enchantMaxLevels": {
+		"team-up": 5,
+		"gleaming": 3,
+		"looter": 5,
+		"bubbler": 5
+	},
+	"enchantColors": {
+		"team-up": "rgb(94, 255, 82)",
+		"gleaming": "rgb(161, 78, 255)",
+		"looter": "rgb(255, 237, 37)",
+		"bubbler": "rgb(255, 133, 212)",
+		"high-roller": "rgb(255, 82, 137)",
+		"infinity": "rgb(255, 10, 10)",
+		"magnetism": "rgb(255, 255, 255)",
+		"ultra-roller": "rgb(189, 255, 7)",
+		"shiny-seeker": "rgb(255, 211, 34)",
+		"secret-hunter": "rgb(85, 85, 255)",
+		"determination": "rgb(255, 0, 0)",
+		"super-luck": "rgb(157, 255, 44)",
+		"super-luck-plus": "rgb(157, 255, 44)",
+		"super-burst": "rgb(92, 255, 193)",
+		"super-burst-plus": "rgb(92, 255, 193)",
+		"super-shiny": "rgb(255, 223, 106)",
+		"super-shiny-plus": "rgb(255, 223, 106)",
+		"super-speed": "rgb(110, 228, 255)",
+		"super-speed-plus": "rgb(110, 228, 255)",
+		"super-bubble": "rgb(170, 121, 255)",
+		"super-bubble-plus": "rgb(170, 121, 255)",
+		"super-mythic": "rgb(155, 88, 255)",
+		"super-mythic-plus": "rgb(155, 88, 255)",
+		"super-infinity": "rgb(116, 46, 255)",
+		"super-infinity-plus": "rgb(116, 46, 255)",
+		"super-bubble-speed": "rgb(255, 133, 212)",
+		"super-bubble-speed-plus": "rgb(255, 133, 212)",
+		"super-void": "rgb(102, 51, 180)",
+		"super-void-plus": "rgb(102, 51, 180)",
+		"super-xl": "rgb(255, 185, 63)",
+		"super-xl-plus": "rgb(255, 185, 63)",
+		"super-duplication": "rgb(0, 0, 0)",
+		"super-duplication-plus": "rgb(0, 0, 0)"
+	}
 }

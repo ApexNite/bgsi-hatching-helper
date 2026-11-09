@@ -152,7 +152,7 @@ updating its selectors, schedules, source relationships, images, and tests.
 | `true-luck.json`                        | Targeting and stacking for each True Luck type.                                               |
 | `super-enchants.json`                   | Enchant roll weights, incompatible families, and effect values.                               |
 | `menu-display.json`                     | Rules for reproducing the in-game stats menu.                                                 |
-| `pet-stats.json`, `pet-stat-rules.json` | Ability data and reference scaling parameters, separate from hatch chances.                   |
+| `pet-stats.json`, `pet-stat-rules.json` | Pet abilities and the stat rules the Team Calculator uses, separate from hatch chances.       |
 
 Source files include potions, elixirs, enchants, events, event-board, gamepasses, index, rifts,
 runes, fragments, environment-buffs, egg-buffs, shrine-buffs, blessings, season, daily-perks,
@@ -370,18 +370,129 @@ on top. Egg-specific bonuses inside replaced stages cannot be reconstructed from
 
 ## Pet abilities
 
-`pet-stats.json` contains one `{ id, stats }` record per catalog pet, with base `Bubbles` and
+`pet-stats.json` contains one `{ id, tier?, stats }` record per catalog pet, with base `Bubbles` and
 available currency abilities such as `Coins` and `Gems`. Keep game currency keys unchanged.
-These values do not participate in chance calculations.
+`tier` is the Legendary egg tier the game derives in `Eggs.luau` from the pet's hatch chance and
+`Constants.LegendaryTiers` (2 at ≤ 0.02%, 3 at ≤ 0.0000909%; the 5x Luck Super Halloween Egg is
+skipped); it is omitted when 1. These values do not participate in chance calculations.
 
 [team/pet-stats.ts](../src/lib/team/pet-stats.ts) loads both the ability records and
-`pet-stat-rules.json`. The rules are **reference parameters**, not an implemented stat calculator
-or team optimizer. They describe additive Shiny/Mythic/level scaling, multiplicative XL scaling,
-enchant percentages, and the Super Bubble enchant ids whose team-wide bonuses matter.
-Super Enchant effect values are stored in `super-enchants.json`; do not duplicate them here.
+`pet-stat-rules.json`: additive Shiny/Mythic/max-level scaling, multiplicative XL scaling, enchant
+percentages, the Super Bubble and Faster Bubbling enchant ids, `maxSupersEquipped`, `enchantSlots` (1 plus 1 for
+Shinies, from `EnchantUtil.GetMaxEnchantSlots`), the Special enchants the calculator assigns
+(`specialEnchants`; they need a Secret or a Legendary of at least `specialLegendaryTier`, and
+`secretOnlyEnchants` need a Secret), `noStatEnchant` (Magnetism, used where Looter does nothing)
+and `enchantMaxLevels` (from
+`EnchantBuilder.new(n)` in `Enchants.luau`; enchants not listed have one level and show no
+numeral). Super Enchant effect values are stored in
+`super-enchants.json`; do not duplicate them here.
 
 When updating the catalog, keep ability records aligned with pet ids. The team tests check
 one record per pet, finite values, and valid Super Enchant references.
+
+## Team Calculator
+
+[/team-calculator](../src/routes/team-calculator/+page.svelte) loads inventories from bgsi.io and
+picks the best team for Bubbles, Coins, Gems, Tickets, Pearls or Candycorn26. Edit `TEAM_STATS`
+in [team/team.ts](../src/lib/team/team.ts) to change the list (the first entry is the default);
+old event currencies are left out on purpose.
+
+[team/team.ts](../src/lib/team/team.ts) mirrors the game:
+
+- `petStat` follows `PetUtil.GetStats`: base × factor × variant multiplier. Every pet is assumed
+  max level (Power Orbs make XP irrelevant), so the level bonus is always the full `maxLevel`
+  add. The factor is
+  `teamMultiplier` for Team Up/Determination pets (1 otherwise), plus Looter (currencies except
+  Gems) or Bubbler and the team's Super bubble boost (Bubbles). Bubbles are rounded. Other
+  enchants such as Magnetism (pickup radius) add nothing.
+- `teamContext`: `1 + Σ` Team Up/Determination bonuses (each stack counted once), `Σ` Super
+  bubble boosts of equipped Supers, and `Σ` Faster Bubbling speed (`bubbleSpeedSuperEnchants`,
+  `SuperUtil.GetBubbleSpeedBoost`).
+- `evaluateTeam` totals currencies as `1 + Σ(value − 1)` like `StatsUtil.GetCurrencyMultiplier`.
+  Bubble `values` and `total` are per blow, excluding the flavor base. `bubblesPerSecond` is
+  `total × (1 + bubbleSpeed) / bubbleBlowInterval` (null for currencies).
+  `pet-stat-rules.json` stores the game's 0.5-second base interval from
+  `Constants.BubbleBlowInterval`; Faster Bubbling changes throughput, not bubbles per blow.
+  The optimizer still maximizes bubble throughput rather than the per-blow total.
+- `bestEnchants` / `withBestEnchants`: normal enchants are easy to reroll, so the optimizer ignores
+  the inventory's normal enchants and gives every non-Super copy the best it can get under
+  `EnchantUtil` rules: Team Up V (Determination for Secrets) plus Looter V/Bubbler V in a Shiny's
+  second slot, or Magnetism for Gems when the pet can have it. Super Enchants can't be added
+  later, so Supers keep the ones they have. Only the first Team Up style enchant counts, so a pet
+  never benefits from both. Stacks are split into copies because enchanting unstacks a pet, and
+  each copy adds its own Team Up bonus.
+- `optimizeTeam` is exact under that assumption. For Bubbles, Supers are grouped by their real
+  bubble boost and speed (other stats need no grouping), and every count per group (up to
+  `maxSupersEquipped`) is tried with the strongest of each; the speed scales that choice's whole
+  team. With every non-Super on Team Up, the shared multiplier only depends on how many Secrets
+  and other pets are equipped, so it enumerates Secret and other counts and takes the best pets
+  for each by a sorted merge. A Looter pet next to any Team Up pet always gains by switching, so
+  the only other candidate is a team with no Team Up (non-Shiny non-Secrets on Looter). The tests
+  compare it with brute force. Candidates are grouped and sorted as inventory stacks before
+  expanding only enough strongest copies to fill the team in each equivalent enchant group.
+  This preserves weaker pets that can supply Team Up or Super effects without allocating copies
+  for millions of irrelevant pets. Grouping appends in linear time, and the no-Team-Up candidate
+  list is prepared once per calculation, not once per Super combination. Normal enchants already
+  use only their maximum levels; no approximate results or cache are needed.
+- `parseInventory` maps bgsi.io pet names to catalog ids (unknown names are skipped and counted)
+  and reads the saved team sizes.
+
+The equip count defaults to the largest saved team across loaded accounts (15 if none).
+Accounts, stat and equip count persist in `localStorage`.
+Pet names, secondary badges for Super/Shiny/Mythic/XL variants, and outline enchant badges use the
+existing shadcn Item components; rarity is omitted. Inventory pet counts are not shown.
+Variant and enchant badges wrap in separate rows; pets without variants have no variant row.
+Enchant text uses `enchantColors` in `pet-stat-rules.json`, copied exactly from every
+`:Color(Color3.fromRGB(...))` in `game-code/Shared/Data/Enchants.luau` (normal and Super ids).
+The game applies this color to `Title.TextColor3` in `Client/Gui/Frames/Enchants.luau:635–636`.
+`enchantColor` returns `undefined` for unknown external ids, leaving their text color inherited.
+These game-authored text colors intentionally override semantic colors, even where contrast is low.
+
+### Comparing team totals with the game
+
+Team totals and the simplified pet-only notice are retained but disabled by
+`SHOW_TEAM_TOTALS` and `SHOW_PET_ESTIMATE_NOTICE` in the page; set either to `true` to restore it.
+Per-pet values and the Bubble speed badge remain visible.
+Match the recommended normal enchants
+(not the inventory's current ones) and max-level assumption before testing. Actual Super
+enchants, including Bubble Machine and Faster Bubbling, are included.
+
+The checked client formulas are
+[`StatsUtil.GetBubblePower`](../game-code/Shared/Utils/Stats/StatsUtil.luau),
+`GetBubbleBlowInterval`, and `GetCurrencyMultiplier`:
+
+- **Bubbles:** the game adds the equipped flavor's base bubbles before multiplying by Bubble Day,
+  active shrine Bubbles blessings, milestone Bubbles buffs, Bubbles runes, the global Bubbling
+  event (×2), the personal Bubbles Event (×1.25), the Infinity buff (×2), and guild Bubbles perks.
+  It rounds the final power up. These additions and multipliers are excluded from the calculator.
+- **Currencies on this page:** Coins and Tickets can have their own active potion/buff multiplier.
+  VIP adds 0.15 to the Coins bonus factor; Double Gems adds 1 to the Gems factor.
+  Halloween 2026 Currency upgrades add to the Candycorn26 factor. All six displayed currencies
+  have `CanBeMultiplied`, so Treasure Day, milestone Currency buffs, shrine Currency blessings,
+  and Infinity also apply. Double Currency adds 2 to the bonus factor for non-Gems currencies;
+  Infinity adds 1. Do not treat these as independent multiplicative ×2 bonuses.
+  The shrine Currency value is added to the pet/potion subtotal, not multiplied into it.
+  The game rounds the final currency multiplier up; this calculator leaves the pet subtotal
+  unrounded. None of these non-pet bonuses or final rounding is included.
+- **Throughput:** bubbles/second assumes uninterrupted blowing. Storage/gum capacity, selling,
+  network delays, and pauses can reduce observed output. Flavor and external bubble multipliers
+  are also excluded from the per-second estimate.
+
+Other event currencies have additional branches (for example Carnival upgrades and
+currency-specific passes), but they are not currently selectable. The supplied game code is a
+client decompile; server-side reward changes and live configuration are not verified here.
+
+### bgsi.io proxy
+
+bgsi.io sends no CORS headers, so the browser cannot call it directly.
+[team/bgsi-api.ts](../src/lib/team/bgsi-api.ts) uses `VITE_BGSI_API_BASE` (default `/bgsi-api`)
+in place of `https://bgsi.io/api/v1`:
+
+- `npm run dev` / `npm run preview`: `vite.config.ts` proxies `/bgsi-api` to bgsi.io.
+- Production (static FTP host): deploy [proxy/bgsi-cors-worker.js](../proxy/bgsi-cors-worker.js)
+  as a Cloudflare Worker (`npx wrangler deploy proxy/bgsi-cors-worker.js --name bgsi-proxy`), then
+  build with `VITE_BGSI_API_BASE=https://bgsi-proxy.<account>.workers.dev`. It only forwards GET
+  `/players` and `/players/{id}`. Any proxy with the same paths works.
 
 ## Hatching Settings menu
 
@@ -409,7 +520,7 @@ it shows. A new source file needs a line there as well as its `data.ts` registra
 - **Enchants** pair a Super Enchant with its "+" version through the shared `family` in
   `super-enchants.json`; list the base enchant before its "+" version in `enchants.json`.
 - **Egg Selection** shows `rifts`, `index`, and `egg-buffs` (egg-specific counts such as
-  Luminant Egg hatchers). The World row appears for eggs with `infinity` data.
+  Wintery Egg hatchers). The World row appears for eggs with `infinity` data.
 - Row icons come from `source-icons.json` and do not change with the selection. Dropdown
   options show an icon only when the source has level-specific art (`levels` in
   `source-icons.json`), e.g. potions; a single shared icon is not repeated per option.
@@ -503,6 +614,10 @@ these images are already optimized and are not bundled as thousands of enhanced 
 
 The path helper does not check file existence. Missing artwork is allowed, so callers must not
 assume every pet has every variant image. Do not remove pet data to satisfy image coverage.
+
+To download missing artwork, see [tools/pet-assets](../tools/pet-assets/README.md): a script
+lists the Roblox assets without a WebP and a small Firefox extension downloads them with your
+logged-in session.
 
 Image tests check entity and level mappings, responsive metadata, duplicates, and unused
 bundled assets. When adding a new naming convention, update these checks too.

@@ -1,0 +1,439 @@
+<script lang="ts">
+	import { onMount } from 'svelte';
+	import PlusIcon from '@lucide/svelte/icons/plus';
+	import XIcon from '@lucide/svelte/icons/x';
+	import UsersIcon from '@lucide/svelte/icons/users';
+	import CircleAlertIcon from '@lucide/svelte/icons/circle-alert';
+	import { m } from '#lib/paraglide/messages.js';
+	import * as Card from '#lib/components/ui/card/index.js';
+	import * as Field from '#lib/components/ui/field/index.js';
+	import * as Item from '#lib/components/ui/item/index.js';
+	import * as Avatar from '#lib/components/ui/avatar/index.js';
+	import * as Alert from '#lib/components/ui/alert/index.js';
+	import * as Empty from '#lib/components/ui/empty/index.js';
+	import * as ToggleGroup from '#lib/components/ui/toggle-group/index.js';
+	import { Badge } from '#lib/components/ui/badge/index.js';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import { Input } from '#lib/components/ui/input/index.js';
+	import { Spinner } from '#lib/components/ui/spinner/index.js';
+	import { label } from '#lib/i18n/labels.js';
+	import { petImageUrl, petImageVariant } from '#lib/images/pet-images.js';
+	import { uiImage } from '#lib/images/assets.js';
+	import type { Picture } from '@sveltejs/enhanced-img';
+	import {
+		DEFAULT_BGSI_API_BASE,
+		BgsiApiError,
+		fetchPlayer,
+		type BgsiProfile
+	} from '#lib/team/bgsi-api.js';
+	import {
+		TEAM_STATS,
+		baseStats,
+		enchantColor,
+		enchantLabel,
+		optimizeTeam,
+		parseInventory,
+		type ParsedInventory,
+		type TeamPet,
+		type TeamStat
+	} from '#lib/team/team.js';
+
+	const STORAGE_KEY = 'team-calculator';
+	const FALLBACK_EQUIPS = 15;
+	const MAX_EQUIPS = 99;
+	const SHOW_TEAM_TOTALS = false;
+	const SHOW_PET_ESTIMATE_NOTICE = false;
+	const apiBase = import.meta.env.VITE_BGSI_API_BASE || DEFAULT_BGSI_API_BASE;
+
+	interface Account {
+		profile: BgsiProfile;
+		observedAt?: number;
+		inventory: ParsedInventory | null;
+	}
+
+	const statLabels: Record<TeamStat, () => string> = {
+		Coins: m.team_stat_coins,
+		Gems: m.team_stat_gems,
+		Tickets: m.team_stat_tickets,
+		Pearls: m.team_stat_pearls,
+		Candycorn26: m.team_stat_candycorn26,
+		Bubbles: m.team_stat_bubbles
+	};
+
+	const statIcons: Record<TeamStat, Picture> = {
+		Coins: uiImage('coins'),
+		Gems: uiImage('gems'),
+		Tickets: uiImage('tickets'),
+		Pearls: uiImage('pearls'),
+		Candycorn26: uiImage('candycorn'),
+		Bubbles: uiImage('bubbles')
+	};
+
+	let queries = $state<string[]>(['']);
+	let stat = $state<TeamStat>(TEAM_STATS[0]);
+	let equipsOverride = $state<number | null>(null);
+	let accounts = $state.raw<Account[]>([]);
+	let errors = $state.raw<string[]>([]);
+	let loading = $state(false);
+	let ready = $state(false);
+
+	const pool = $derived(accounts.flatMap((a) => a.inventory?.pets ?? []));
+	const defaultEquips = $derived(
+		Math.max(0, ...accounts.map((a) => a.inventory?.largestTeam ?? 0)) || FALLBACK_EQUIPS
+	);
+	const equips = $derived(equipsOverride ?? defaultEquips);
+	const result = $derived(pool.length ? optimizeTeam(pool, stat, equips) : null);
+	const accountNames = $derived(
+		new Map(accounts.map((a) => [String(a.profile.user_id), a.profile.username]))
+	);
+
+	const numberFormat = new Intl.NumberFormat('en', { maximumFractionDigits: 2 });
+	const compactFormat = new Intl.NumberFormat('en', {
+		notation: 'compact',
+		maximumFractionDigits: 2
+	});
+
+	function formatTotal(value: number): string {
+		const text = value >= 1e6 ? compactFormat.format(value) : numberFormat.format(value);
+		return stat === 'Bubbles' ? text : `x${text}`;
+	}
+
+	function formatAmount(value: number): string {
+		const text = value >= 1e6 ? compactFormat.format(value) : numberFormat.format(value);
+		return stat === 'Bubbles' ? `+${text}` : `x${text}`;
+	}
+
+	function variants(pet: TeamPet): string[] {
+		return [
+			pet.super && 'super',
+			pet.shiny && 'shiny',
+			pet.mythic && 'mythic',
+			pet.xl && 'xl'
+		].filter((v): v is string => !!v);
+	}
+
+	function initials(name: string): string {
+		return name
+			.split(/\s+/)
+			.map((w) => w[0] ?? '')
+			.join('')
+			.slice(0, 2)
+			.toUpperCase();
+	}
+
+	function errorMessage(error: unknown, query: string): string {
+		const code = error instanceof BgsiApiError ? error.code : 'network';
+		if (code === 'not-found') return m.team_error_not_found({ query });
+		if (code === 'http') return m.team_error_http({ query });
+		return m.team_error_network({ query });
+	}
+
+	async function load() {
+		const list = [...new Set(queries.map((q) => q.trim()).filter(Boolean))];
+		if (!list.length) return;
+		loading = true;
+		const settled = await Promise.allSettled(list.map((q) => fetchPlayer(q, { base: apiBase })));
+		const loaded: Account[] = [];
+		const failed: string[] = [];
+		settled.forEach((s, i) => {
+			if (s.status === 'rejected') {
+				failed.push(errorMessage(s.reason, list[i]));
+				return;
+			}
+			const { profile, inventory } = s.value;
+			if (loaded.some((a) => a.profile.user_id === profile.user_id)) return;
+			const observed = Number(inventory?.observed_at);
+			loaded.push({
+				profile,
+				observedAt: Number.isFinite(observed) && observed > 0 ? observed : undefined,
+				inventory: inventory?.data ? parseInventory(String(profile.user_id), inventory.data) : null
+			});
+		});
+		accounts = loaded;
+		errors = failed;
+		loading = false;
+	}
+
+	function setEquips(value: unknown) {
+		const n = Math.round(Number(value));
+		equipsOverride = Number.isFinite(n) && n > 0 ? Math.min(n, MAX_EQUIPS) : null;
+	}
+
+	onMount(() => {
+		try {
+			const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null');
+			if (Array.isArray(saved?.queries) && saved.queries.length)
+				queries = saved.queries.map(String);
+			if (TEAM_STATS.includes(saved?.stat)) stat = saved.stat;
+			if (typeof saved?.equips === 'number') setEquips(saved.equips);
+		} catch {
+			// Ignore corrupt saved state.
+		}
+		ready = true;
+		if (queries.some((q) => q.trim())) load();
+	});
+
+	$effect(() => {
+		if (!ready) return;
+		localStorage.setItem(
+			STORAGE_KEY,
+			JSON.stringify({ queries: $state.snapshot(queries), stat, equips: equipsOverride })
+		);
+	});
+</script>
+
+{#if !ready}
+	<div class="flex justify-center p-16">
+		<Spinner class="size-8 text-muted-foreground" aria-label={m.loading()} />
+	</div>
+{:else}
+	<div class="mx-auto grid w-full grid-cols-1 gap-4 p-4 lg:grid-cols-[24rem_minmax(0,1fr)]">
+		<div class="flex flex-col gap-4 self-start">
+			<Card.Root>
+				<Card.Header>
+					<Card.Title>{m.team_accounts()}</Card.Title>
+					<Card.Description>{m.team_accounts_description()}</Card.Description>
+				</Card.Header>
+				<Card.Content>
+					<form
+						onsubmit={(e) => {
+							e.preventDefault();
+							load();
+						}}
+					>
+						<Field.FieldGroup>
+							<Field.Field>
+								<Field.FieldLabel for="account-0">{m.team_accounts()}</Field.FieldLabel>
+								{#each queries, i (i)}
+									<div class="flex gap-2">
+										<Input
+											id="account-{i}"
+											autocomplete="off"
+											placeholder={m.team_account_placeholder()}
+											bind:value={queries[i]}
+										/>
+										<Button
+											variant="ghost"
+											size="icon"
+											aria-label={m.team_remove_account()}
+											disabled={queries.length === 1}
+											onclick={() => queries.splice(i, 1)}
+										>
+											<XIcon />
+										</Button>
+									</div>
+								{/each}
+							</Field.Field>
+							<div class="flex gap-2">
+								<Button variant="outline" onclick={() => queries.push('')}>
+									<PlusIcon data-icon="inline-start" />
+									{m.team_add_account()}
+								</Button>
+								<Button type="submit" class="flex-1" disabled={loading}>
+									{#if loading}<Spinner data-icon="inline-start" />{/if}
+									{m.team_load()}
+								</Button>
+							</div>
+						</Field.FieldGroup>
+					</form>
+				</Card.Content>
+			</Card.Root>
+
+			{#each errors as error (error)}
+				<Alert.Alert variant="destructive">
+					<CircleAlertIcon />
+					<Alert.AlertTitle>{m.team_error_title()}</Alert.AlertTitle>
+					<Alert.AlertDescription>{error}</Alert.AlertDescription>
+				</Alert.Alert>
+			{/each}
+
+			{#each accounts as account (account.profile.user_id)}
+				<Card.Root size="sm">
+					<Card.Header>
+						<div class="flex items-center gap-3">
+							<Avatar.Avatar>
+								{#if account.profile.avatar_url}
+									<Avatar.AvatarImage
+										src={account.profile.avatar_url}
+										alt={account.profile.username}
+									/>
+								{/if}
+								<Avatar.AvatarFallback>{initials(account.profile.username)}</Avatar.AvatarFallback>
+							</Avatar.Avatar>
+							<div class="flex min-w-0 flex-col">
+								<Card.Title class="truncate">
+									{account.profile.display_name || account.profile.username}
+								</Card.Title>
+								<Card.Description class="truncate">@{account.profile.username}</Card.Description>
+							</div>
+						</div>
+					</Card.Header>
+					<Card.Content class="flex flex-col gap-2 text-sm text-muted-foreground">
+						{#if !account.inventory}
+							<p>{m.team_no_inventory({ name: account.profile.username })}</p>
+						{:else}
+							{#if account.observedAt}
+								<p>
+									{m.team_updated({ date: new Date(account.observedAt * 1000).toLocaleString() })}
+								</p>
+							{/if}
+							{#if account.inventory.unknownNames.length}
+								<p>{m.team_unknown_pets({ count: account.inventory.unknownNames.length })}</p>
+							{/if}
+						{/if}
+					</Card.Content>
+				</Card.Root>
+			{/each}
+		</div>
+
+		<Card.Root class="min-w-0 self-start">
+			<Card.Header class="flex flex-wrap items-center justify-between gap-3">
+				<Card.Title>{m.team_best_team()}</Card.Title>
+				{#if result}
+					<Card.Description class="flex flex-wrap items-center gap-x-4 gap-y-2 sm:ml-auto">
+						{#if SHOW_TEAM_TOTALS}
+							<span class="flex items-center gap-1">
+								{stat === 'Bubbles' ? m.team_pet_bubbles() : m.team_total()}:
+								<enhanced:img class="size-5" src={statIcons[stat]} alt="" />
+								<strong class="text-foreground">{formatTotal(result.total)}</strong>
+							</span>
+							{#if stat === 'Bubbles' && result.bubblesPerSecond !== null}
+								<span class="flex items-center gap-1">
+									{m.team_bubbles_per_second()}:
+									<strong class="text-foreground">{formatTotal(result.bubblesPerSecond)}</strong>
+								</span>
+							{/if}
+						{/if}
+						{#if stat === 'Bubbles' && result.context.bubbleSpeed > 0}
+							<Badge variant="secondary">
+								{m.team_bubble_speed()} +{numberFormat.format(result.context.bubbleSpeed * 100)}%
+							</Badge>
+						{/if}
+					</Card.Description>
+				{/if}
+			</Card.Header>
+			<Card.Content class="flex flex-col gap-4">
+				<div class="flex flex-wrap items-start gap-4">
+					<Field.Field class="w-auto min-w-0">
+						<Field.FieldLabel id="stat-label">{m.team_optimize_for()}</Field.FieldLabel>
+						<ToggleGroup.ToggleGroup
+							type="single"
+							variant="outline"
+							spacing={1}
+							class="w-auto flex-wrap"
+							aria-labelledby="stat-label"
+							bind:value={() => stat, (v) => v && (stat = v as TeamStat)}
+						>
+							{#each TEAM_STATS as s (s)}
+								<ToggleGroup.ToggleGroupItem value={s}>
+									<enhanced:img class="size-5" src={statIcons[s]} alt="" />
+									{statLabels[s]()}
+								</ToggleGroup.ToggleGroupItem>
+							{/each}
+						</ToggleGroup.ToggleGroup>
+					</Field.Field>
+					<Field.Field class="w-48">
+						<Field.FieldLabel for="equips">{m.team_pet_equips()}</Field.FieldLabel>
+						<Input
+							id="equips"
+							type="number"
+							inputmode="numeric"
+							min={1}
+							max={MAX_EQUIPS}
+							step={1}
+							bind:value={() => equips, setEquips}
+						/>
+					</Field.Field>
+				</div>
+
+				{#if !result}
+					{#if loading}
+						<div class="flex justify-center p-16">
+							<Spinner class="size-8 text-muted-foreground" aria-label={m.loading()} />
+						</div>
+					{:else}
+						<Empty.Empty class="border">
+							<Empty.EmptyHeader>
+								<Empty.EmptyMedia variant="icon"><UsersIcon /></Empty.EmptyMedia>
+								<Empty.EmptyTitle>{m.team_empty_title()}</Empty.EmptyTitle>
+								<Empty.EmptyDescription>{m.team_empty_description()}</Empty.EmptyDescription>
+							</Empty.EmptyHeader>
+						</Empty.Empty>
+					{/if}
+				{:else if !result.pets.length}
+					<Empty.Empty class="border">
+						<Empty.EmptyHeader>
+							<Empty.EmptyTitle>{m.team_no_pets()}</Empty.EmptyTitle>
+						</Empty.EmptyHeader>
+					</Empty.Empty>
+				{:else}
+					<Item.ItemGroup class="grid gap-2 xl:grid-cols-2">
+						{#each result.pets as pet, i (`${pet.key}:${i}`)}
+							{@const tags = variants(pet)}
+							{@const gives = baseStats(pet.petId)[stat] !== undefined}
+							<Item.Item variant="outline" class="min-w-0">
+								<Item.ItemMedia>
+									<Avatar.Avatar size="lg" class="size-12 rounded-md after:rounded-md">
+										<Avatar.AvatarImage
+											class="rounded-md"
+											src={petImageUrl(pet.petId, petImageVariant(tags))}
+											alt={pet.name}
+										/>
+										<Avatar.AvatarFallback class="rounded-md">
+											{initials(pet.name)}
+										</Avatar.AvatarFallback>
+									</Avatar.Avatar>
+								</Item.ItemMedia>
+								<Item.ItemContent class="min-w-0">
+									<Item.ItemTitle class="line-clamp-none block w-auto min-w-0 break-words">
+										{pet.name}
+									</Item.ItemTitle>
+									{#if accounts.length > 1}
+										<Item.ItemDescription>@{accountNames.get(pet.account)}</Item.ItemDescription>
+									{/if}
+									{#if tags.length}
+										<div class="flex flex-wrap gap-1" data-badge-group="variants">
+											{#each tags as tag (tag)}
+												<Badge variant="secondary">{label('variant', tag)}</Badge>
+											{/each}
+										</div>
+									{/if}
+									{#if pet.enchants.length}
+										<div class="flex flex-wrap gap-1" data-badge-group="enchants">
+											{#each pet.enchants as enchant, j (j)}
+												<Badge
+													variant="outline"
+													style={`color: ${enchantColor(enchant.id) ?? 'inherit'}`}
+													>{enchantLabel(enchant)}</Badge
+												>
+											{/each}
+										</div>
+									{/if}
+								</Item.ItemContent>
+								<Item.ItemActions class="flex-col items-end gap-0">
+									{#if gives}
+										<span class="flex items-center gap-1 font-semibold tabular-nums">
+											<enhanced:img class="size-5" src={statIcons[stat]} alt={statLabels[stat]()} />
+											{formatAmount(result.values[i])}
+										</span>
+									{:else}
+										<span class="text-xs text-muted-foreground">{m.team_boosts_team()}</span>
+									{/if}
+								</Item.ItemActions>
+							</Item.Item>
+						{/each}
+					</Item.ItemGroup>
+				{/if}
+
+				{#if SHOW_PET_ESTIMATE_NOTICE}
+					<Alert.Root>
+						<CircleAlertIcon />
+						<Alert.Description>
+							<p>{m.team_estimate_notice()}</p>
+						</Alert.Description>
+					</Alert.Root>
+				{/if}
+			</Card.Content>
+		</Card.Root>
+	</div>
+{/if}
