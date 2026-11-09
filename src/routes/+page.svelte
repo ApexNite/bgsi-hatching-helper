@@ -13,7 +13,7 @@
 	import { label } from '#lib/i18n/labels.js';
 	import { formatChance } from '#lib/chance-format.js';
 	import { comparePets } from '#lib/pet-order.js';
-	import { petImageUrl } from '#lib/images/pet-images.js';
+	import PetImage from '#lib/components/PetImage.svelte';
 	import {
 		categoryImage,
 		eggImage,
@@ -484,14 +484,7 @@
 								<Table.Row>
 									<Table.Cell>
 										<div class="flex items-center gap-2">
-											<img
-												src={petImageUrl(pet.id, 'normal')}
-												alt=""
-												loading="lazy"
-												width="40"
-												height="40"
-												class="size-10 shrink-0"
-											/>
+											<PetImage petId={pet.id} />
 											{pet.name}
 										</div>
 									</Table.Cell>

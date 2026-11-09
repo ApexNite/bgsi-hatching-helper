@@ -17,7 +17,8 @@
 	import { Input } from '#lib/components/ui/input/index.js';
 	import { Spinner } from '#lib/components/ui/spinner/index.js';
 	import { label } from '#lib/i18n/labels.js';
-	import { petImageUrl, petImageVariant } from '#lib/images/pet-images.js';
+	import PetImage from '#lib/components/PetImage.svelte';
+	import { petImageVariant } from '#lib/images/pet-images.js';
 	import { uiImage } from '#lib/images/assets.js';
 	import type { Picture } from '@sveltejs/enhanced-img';
 	import {
@@ -373,16 +374,13 @@
 							{@const gives = baseStats(pet.petId)[stat] !== undefined}
 							<Item.Item variant="outline" class="min-w-0">
 								<Item.ItemMedia>
-									<Avatar.Avatar size="lg" class="size-12 rounded-md after:rounded-md">
-										<Avatar.AvatarImage
-											class="rounded-md"
-											src={petImageUrl(pet.petId, petImageVariant(tags))}
-											alt={pet.name}
-										/>
-										<Avatar.AvatarFallback class="rounded-md">
-											{initials(pet.name)}
-										</Avatar.AvatarFallback>
-									</Avatar.Avatar>
+									<PetImage
+										petId={pet.petId}
+										variant={petImageVariant(tags)}
+										super={pet.super}
+										xl={pet.xl}
+										fallback={initials(pet.name)}
+									/>
 								</Item.ItemMedia>
 								<Item.ItemContent class="min-w-0">
 									<Item.ItemTitle class="line-clamp-none block w-auto min-w-0 break-words">

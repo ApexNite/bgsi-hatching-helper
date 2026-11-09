@@ -58,6 +58,9 @@ async function expectPets(
 				rows.map((row) => {
 					const cells = row.querySelectorAll('td');
 					const img = cells[0].querySelector('img');
+					const frame = img?.closest('[data-slot="pet-image"]');
+					let label = frame?.nextSibling;
+					while (label?.nodeType === Node.COMMENT_NODE) label = label.nextSibling;
 					return {
 						name: cells[0].textContent?.trim(),
 						chances: Array.from(cells)
@@ -68,7 +71,7 @@ async function expectPets(
 						loading: img?.loading,
 						width: img?.width,
 						height: img?.height,
-						imageBeforeLabel: img?.nextSibling?.textContent?.trim() === cells[0].textContent?.trim()
+						imageBeforeLabel: label?.textContent?.trim() === cells[0].textContent?.trim()
 					};
 				})
 			)

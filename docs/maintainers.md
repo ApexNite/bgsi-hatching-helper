@@ -541,8 +541,8 @@ Equal tier and chance retain the engine's existing order. Engine ordering is unc
 `formatChance` displays probabilities strictly above `0.001` (0.1%) as
 `Number((chance * 100).toPrecision(6))%`; positive probabilities at or below that boundary
 use `1 / N`, where `N` is `Math.round(1 / chance).toLocaleString('en-US')`.
-Each pet's decorative, lazy-loaded 40px normal image precedes its name, using `petImageUrl`
-for the static WebP image and base path.
+Each pet's decorative, lazy-loaded 40px normal image precedes its name, using the shared
+`PetImage` component for consistent rendering and deployment-aware image paths.
 Manual mode converts the entered menu values into `manualStats` while retaining settings
 for stages hidden by the game menu. Invalid or empty manual values hide the results and
 show validation feedback; calculated mode does not use manual values.
@@ -609,8 +609,19 @@ Run `node --test scripts/optimize-images.test.js` to test the converter.
 
 Pet artwork stays in `static/images/pets/<variant>/<pet-id>.webp`, where `variant` is
 `normal`, `shiny`, `mythic`, or `shiny-mythic`. XL and Super reuse the applicable artwork.
-Use [petImageVariant and petImageUrl](../src/lib/images/pet-images.ts) with a regular `img`;
-these images are already optimized and are not bundled as thousands of enhanced imports.
+Use [PetImage](../src/lib/components/PetImage.svelte) on all pages instead of rendering pet
+artwork directly. Pass `petId` and optionally `variant` (`normal` by default), `super`, and `xl`.
+The shared 40px square frame retains the former team avatar's rounded-md corners, subtle
+theme-aware border, and muted fallback styling, with a muted background behind the artwork.
+The former avatar rendered at 40px because its `data-size="lg"` rule overrode `size-12`.
+The frame contains the artwork; `xl` zooms only the artwork to 2x and clips it
+to the frame, while `super` overlays a smaller Super Star at the bottom right without zooming
+the star. Both options can be combined. The team calculator derives these options from each
+pet's variant tags; the hatching table uses normal artwork.
+
+The component uses [petImageUrl](../src/lib/images/pet-images.ts) for the already optimized
+static WebPs, not thousands of enhanced imports. Use `petImageVariant` from the same module
+to select the artwork from variant tags.
 
 The path helper does not check file existence. Missing artwork is allowed, so callers must not
 assume every pet has every variant image. Do not remove pet data to satisfy image coverage.

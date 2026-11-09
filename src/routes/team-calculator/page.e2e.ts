@@ -34,6 +34,21 @@ test('shows pet names and variant/enchant badges while hiding estimates', async 
 		.locator('xpath=ancestor::*[@data-slot="card"][1]');
 	const items = best.locator('[data-slot="item"]');
 	await expect(items.locator('[data-slot="item-title"]')).toHaveText(['King Doggy', 'King Doggy']);
+	await expect(items.nth(0).locator('[data-slot="pet-artwork"]')).toHaveAttribute(
+		'src',
+		'/images/pets/shiny-mythic/king-doggy.webp'
+	);
+	await expect(items.nth(0).locator('[data-slot="pet-artwork"]')).toHaveCSS(
+		'transform',
+		'matrix(2, 0, 0, 2, 0, 0)'
+	);
+	await expect(items.nth(0).locator('[data-slot="pet-super-badge"]')).toHaveCount(0);
+	await expect(items.nth(1).locator('[data-slot="pet-artwork"]')).toHaveAttribute(
+		'src',
+		'/images/pets/normal/king-doggy.webp'
+	);
+	await expect(items.nth(1).locator('[data-slot="pet-artwork"]')).toHaveCSS('transform', 'none');
+	await expect(items.nth(1).locator('[data-slot="pet-super-badge"]')).toBeVisible();
 	await expect(items.locator('[data-slot="item-description"]')).toHaveCount(0);
 	await expect(items.nth(0).locator('[data-slot="badge"]')).toHaveText([
 		'Shiny',
@@ -132,6 +147,13 @@ test('omits the variant row for a normal pet', async ({ page }) => {
 	await page.getByRole('button', { name: 'Load inventories' }).click();
 	const item = page.locator('[data-slot="item"]');
 	await expect(item).toHaveCount(1);
+	await expect(item.locator('[data-slot="pet-artwork"]')).toHaveAttribute(
+		'src',
+		'/images/pets/normal/king-doggy.webp'
+	);
+	await expect(item.locator('[data-slot="pet-artwork"]')).toHaveCSS('object-fit', 'contain');
+	await expect(item.locator('[data-slot="pet-artwork"]')).toHaveCSS('transform', 'none');
+	await expect(item.locator('[data-slot="pet-super-badge"]')).toHaveCount(0);
 	await expect(item.locator('[data-badge-group="variants"]')).toHaveCount(0);
 	await expect(item.locator('[data-badge-group="enchants"] [data-slot="badge"]')).toHaveText([
 		'Determination'
