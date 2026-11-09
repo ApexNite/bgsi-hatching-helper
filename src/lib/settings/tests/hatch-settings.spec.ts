@@ -93,7 +93,8 @@ describe('egg-specific visibility', () => {
 		expect(ids('infinity-egg', eggRows)).toEqual([]);
 		const riftable = data.eggs.find((e) => e.tags.includes('riftable') && e.world) as EggDef;
 		expect(ids(riftable.id, eggRows)).toEqual(['rift', 'index']);
-		expect(ids('luminant-egg', ['egg-buffs'])).toEqual(['luminant-hatchers']);
+		expect(ids('wintery-egg', ['egg-buffs'])).toEqual(['wintery-hatchers']);
+		expect(ids('luminant-egg', ['egg-buffs'])).toEqual([]);
 	});
 
 	it('shows Index as one row with Normal and Shiny options', () => {

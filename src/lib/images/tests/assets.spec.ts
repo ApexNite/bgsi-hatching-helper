@@ -54,6 +54,12 @@ describe('bundled images', () => {
 		expect(eggImage('unmapped-egg')).toBeUndefined();
 	});
 
+	it('resolves the new regular egg artwork by canonical id', () => {
+		for (const id of ['super-halloween-egg', 'wintery-egg']) {
+			expect(eggImage(id)).toBe(image(`eggs/${id}`));
+		}
+	});
+
 	it('keeps every asset associated with a mapping or naming convention', () => {
 		const references = new Set<string>(Object.values(uiIcons));
 		for (const icon of Object.values(sourceIcons)) {

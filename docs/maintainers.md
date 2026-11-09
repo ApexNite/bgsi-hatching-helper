@@ -175,6 +175,11 @@ Each state supplies its **complete** tags and pet pool, replacing the parent's v
 With `matchesEggId: false`, the effective id is `<egg-id>:<state-id>`: rules targeting only the
 parent id no longer match. Use that compound id when placing the state in a slot.
 
+Super Halloween Egg includes its 5x Luck state; Cauldron Spirit receives only 4x in the game
+source. Both states accept Star Elixir and Halloween bonuses, but not Ultra Infinity Elixir.
+Wintery Egg accepts Star Elixir, participates in the daily XL rotation, and receives 0.025%
+additive luck per player hatching it. Inventory-only reward eggs are not in the hatch selector.
+
 ### Sources and effects
 
 Every effect specifies an egg target. There is no implicit "all eggs" default.

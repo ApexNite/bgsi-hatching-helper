@@ -1127,6 +1127,172 @@
 		]
 	},
 	{
+		"id": "super-halloween-egg",
+		"name": "Super Halloween Egg",
+		"tags": ["halloween26", "star-elixir"],
+		"pets": [
+			{
+				"id": "witch-doggy",
+				"chance": 0.65999
+			},
+			{
+				"id": "demon-spitty",
+				"chance": 0.3
+			},
+			{
+				"id": "demon-spirit",
+				"chance": 0.04
+			},
+			{
+				"id": "killer",
+				"chance": 0.00001
+			},
+			{
+				"id": "cauldron-spirit",
+				"chance": 1.5e-7
+			},
+			{
+				"id": "spirit-lantern",
+				"chance": 4e-10
+			},
+			{
+				"id": "bloodmoon",
+				"chance": 2e-10
+			},
+			{
+				"id": "will-o-the-wisp",
+				"chance": 5e-11
+			},
+			{
+				"id": "dawnfire",
+				"chance": 4e-11
+			},
+			{
+				"id": "giant-demon-spitty",
+				"chance": 2e-11
+			},
+			{
+				"id": "moonlit-shard",
+				"chance": 1e-12
+			},
+			{
+				"id": "nyx",
+				"chance": 5e-13
+			},
+			{
+				"id": "cursed-carving",
+				"chance": 2.5e-13
+			}
+		],
+		"states": [
+			{
+				"id": "5x-luck",
+				"name": "5x Luck",
+				"gameName": "5x Luck Super Halloween Egg",
+				"notes": "Cauldron Spirit is only 4x in the game data.",
+				"tags": ["halloween26", "star-elixir"],
+				"matchesEggId": false,
+				"pets": [
+					{
+						"id": "witch-doggy",
+						"chance": 0.65999
+					},
+					{
+						"id": "demon-spitty",
+						"chance": 0.3
+					},
+					{
+						"id": "demon-spirit",
+						"chance": 0.04
+					},
+					{
+						"id": "killer",
+						"chance": 0.00005
+					},
+					{
+						"id": "cauldron-spirit",
+						"chance": 6e-7
+					},
+					{
+						"id": "spirit-lantern",
+						"chance": 2e-9
+					},
+					{
+						"id": "bloodmoon",
+						"chance": 1e-9
+					},
+					{
+						"id": "will-o-the-wisp",
+						"chance": 2.5e-10
+					},
+					{
+						"id": "dawnfire",
+						"chance": 2e-10
+					},
+					{
+						"id": "giant-demon-spitty",
+						"chance": 1e-10
+					},
+					{
+						"id": "moonlit-shard",
+						"chance": 5e-12
+					},
+					{
+						"id": "nyx",
+						"chance": 2.5e-12
+					},
+					{
+						"id": "cursed-carving",
+						"chance": 1.25e-12
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "wintery-egg",
+		"name": "Wintery Egg",
+		"tags": ["star-elixir", "xl-rotation"],
+		"pets": [
+			{
+				"id": "snow-mole",
+				"chance": 0.65998
+			},
+			{
+				"id": "frozen-cube",
+				"chance": 0.3
+			},
+			{
+				"id": "cold-judgement",
+				"chance": 0.04
+			},
+			{
+				"id": "frost-jelly",
+				"chance": 0.00002
+			},
+			{
+				"id": "dual-cones",
+				"chance": 8e-7
+			},
+			{
+				"id": "icetide-passerine",
+				"chance": 5e-10
+			},
+			{
+				"id": "blizzard-kitsune",
+				"chance": 5e-11
+			},
+			{
+				"id": "frostglint-shard",
+				"chance": 1.25e-11
+			},
+			{
+				"id": "the-king-polar-bear",
+				"chance": 1e-12
+			}
+		]
+	},
+	{
 		"id": "admin-shadow-egg",
 		"name": "Admin Shadow Egg",
 		"tags": ["riftable", "xl-always"],

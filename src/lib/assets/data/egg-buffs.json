@@ -1,7 +1,7 @@
 [
 	{
-		"id": "luminant-hatchers",
-		"name": "Luminant Egg hatchers",
+		"id": "wintery-hatchers",
+		"name": "Wintery Egg hatchers",
 		"count": {
 			"label": "Players hatching"
 		},
@@ -10,7 +10,7 @@
 				"stat": "luck",
 				"stage": "add",
 				"eggs": {
-					"ids": ["luminant-egg"]
+					"ids": ["wintery-egg"]
 				},
 				"value": {
 					"perCount": 0.00025

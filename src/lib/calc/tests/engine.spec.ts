@@ -24,7 +24,7 @@ function close(actual: number, expected: number, rel = 1e-9) {
 function stat(
 	id: string,
 	sources: Selection['sources'],
-	context?: { egg?: string; pet?: string },
+	context?: { egg?: string; state?: string; pet?: string },
 	extra: Selection = {}
 ) {
 	return real.evaluateStat(id, { date: PLAIN_DAY, ...extra, sources }, context).value;
@@ -88,6 +88,30 @@ const petOf = <T extends { id: string }>(result: { pets: T[] }, id: string) => {
 describe('bundled data', () => {
 	it('passes validation', () => {
 		expect(validateGameData(loadGameData())).toEqual([]);
+	});
+
+	it('includes the Wintery Egg pool with Star Elixir and daily XL eligibility', () => {
+		const result = real.calculateEgg('wintery-egg', { date: PLAIN_DAY });
+		expect(result.pets.map((pet) => [pet.id, pet.baseChance])).toEqual([
+			['snow-mole', 0.65998],
+			['frozen-cube', 0.3],
+			['cold-judgement', 0.04],
+			['frost-jelly', 0.00002],
+			['dual-cones', 8e-7],
+			['icetide-passerine', 5e-10],
+			['blizzard-kitsune', 5e-11],
+			['frostglint-shard', 1.25e-11],
+			['the-king-polar-bear', 1e-12]
+		]);
+		expect(result.variants.xl.availableBy).toContain('daily-rotation');
+		close(
+			result.pets.reduce((total, pet) => total + pet.chance, 0),
+			1
+		);
+		const context = { egg: 'wintery-egg' };
+		expect(stat('luck', { 'star-elixir': true }, context)).toBe(2);
+		expect(stat('luck', { 'sinister-elixir': { level: 'iv' } }, context)).toBe(1);
+		expect(stat('infinityLuck', { 'ultra-infinity-elixir': true }, context)).toBe(1);
 	});
 });
 
@@ -158,8 +182,8 @@ describe('luck stat', () => {
 		close(stat('celestialLuck', { 'infinite-season': { count: 875 } }), 1.75);
 		close(stat('luck', { 'bubble-shrine-blessing': { count: 50 } }), 3.5);
 		expect(stat('hatchSpeed', { 'bubble-shrine-blessing': { count: 10 } })).toBe(1);
-		close(stat('luck', { 'luminant-hatchers': { count: 4 } }, { egg: 'luminant-egg' }), 1.001);
-		expect(stat('luck', { 'luminant-hatchers': { count: 4 } }, { egg: 'creaking-egg' })).toBe(1);
+		close(stat('luck', { 'wintery-hatchers': { count: 4 } }, { egg: 'wintery-egg' }), 1.001);
+		expect(stat('luck', { 'wintery-hatchers': { count: 4 } }, { egg: 'luminant-egg' })).toBe(1);
 	});
 
 	it('applies index boosts only to eggs of an indexed world', () => {
@@ -601,6 +625,39 @@ describe('Infinity Egg', () => {
 });
 
 describe('egg states', () => {
+	it('models the 5x Luck Super Halloween Egg with the source-specific 4x Cauldron Spirit chance', () => {
+		const regular = real.calculateEgg('super-halloween-egg', { date: PLAIN_DAY });
+		const five = real.calculateEgg(
+			'super-halloween-egg',
+			{ date: PLAIN_DAY },
+			{ state: '5x-luck' }
+		);
+		expect(loadGameData().eggs.some((e) => e.id.startsWith('5x'))).toBe(false);
+		expect(five.state).toBe('5x-luck');
+		expect(regular.pets).toHaveLength(13);
+		expect(five.pets).toHaveLength(13);
+		for (const pet of regular.pets) {
+			const multiplier =
+				pet.id === 'cauldron-spirit' ? 4 : ['legendary', 'secret'].includes(pet.rarity) ? 5 : 1;
+			close(petOf(five, pet.id).baseChance / pet.baseChance, multiplier);
+		}
+		close(petOf(regular, 'cursed-carving').baseChance, 2.5e-13);
+		close(petOf(five, 'cursed-carving').baseChance, 1.25e-12);
+		for (const result of [regular, five]) {
+			close(
+				result.pets.reduce((total, pet) => total + pet.chance, 0),
+				1
+			);
+			expect(result.variants.xl.availableBy).toEqual([]);
+		}
+		for (const state of [undefined, '5x-luck']) {
+			const context = { egg: 'super-halloween-egg', state };
+			expect(stat('luck', { 'star-elixir': true }, context)).toBe(2);
+			expect(stat('luck', { 'sinister-elixir': { level: 'iv' } }, context)).toBeGreaterThan(1);
+			expect(stat('infinityLuck', { 'ultra-infinity-elixir': true }, context)).toBe(1);
+		}
+	});
+
 	it('models the 4x Luck Creaking Egg as a state of the Creaking Egg', () => {
 		const d = loadGameData();
 		expect(d.eggs.some((e) => e.id.includes('4x'))).toBe(false);
