@@ -13282,5 +13282,335 @@
 		"name": "Radiant Sinister Lord",
 		"rarity": "secret",
 		"tags": ["infinity"]
+	},
+	{
+		"id": "the-king-of-the-dark-crop",
+		"name": "The King of the Dark Crop",
+		"rarity": "secret",
+		"tags": ["infinity"]
+	},
+	{
+		"id": "pumpking",
+		"name": "Pumpking",
+		"rarity": "secret",
+		"tags": ["infinity", "no-mythic"]
+	},
+	{
+		"id": "phantom-robot",
+		"name": "Phantom Robot",
+		"rarity": "secret",
+		"tags": ["celestial", "no-mythic"]
+	},
+	{
+		"id": "gummy-winged-hydra",
+		"name": "Gummy Winged Hydra",
+		"rarity": "secret",
+		"tags": []
+	},
+	{
+		"id": "chocolate-gem",
+		"name": "Chocolate Gem",
+		"rarity": "secret",
+		"tags": ["celestial"]
+	},
+	{
+		"id": "taffy-leviathan",
+		"name": "Taffy Leviathan",
+		"rarity": "secret",
+		"tags": ["infinity"]
+	},
+	{
+		"id": "candy-winged-serpent",
+		"name": "Candy Winged Serpent",
+		"rarity": "legendary",
+		"tags": ["no-mythic"]
+	},
+	{
+		"id": "gumdrop-stack",
+		"name": "Gumdrop Stack",
+		"rarity": "legendary",
+		"tags": ["no-mythic"]
+	},
+	{
+		"id": "chocolate-bear",
+		"name": "Chocolate Bear",
+		"rarity": "rare",
+		"tags": []
+	},
+	{
+		"id": "baby-taffy-dragon",
+		"name": "Baby Taffy Dragon",
+		"rarity": "epic",
+		"tags": []
+	},
+	{
+		"id": "mutant-gummy-bear",
+		"name": "Mutant Gummy Bear",
+		"rarity": "legendary",
+		"tags": []
+	},
+	{
+		"id": "taffy-seal",
+		"name": "Taffy Seal",
+		"rarity": "legendary",
+		"tags": []
+	},
+	{
+		"id": "jelly-trophy",
+		"name": "Jelly Trophy",
+		"rarity": "secret",
+		"tags": ["infinity"]
+	},
+	{
+		"id": "sinister-p",
+		"name": "Sinister P",
+		"rarity": "secret",
+		"tags": []
+	},
+	{
+		"id": "gothic-shard",
+		"name": "Gothic Shard",
+		"rarity": "secret",
+		"tags": ["celestial"]
+	},
+	{
+		"id": "mango-bird",
+		"name": "Mango Bird",
+		"rarity": "secret",
+		"tags": ["infinity"]
+	},
+	{
+		"id": "witch-doggy",
+		"name": "Witch Doggy",
+		"rarity": "common",
+		"tags": []
+	},
+	{
+		"id": "demon-spitty",
+		"name": "Demon Spitty",
+		"rarity": "rare",
+		"tags": []
+	},
+	{
+		"id": "demon-spirit",
+		"name": "Demon Spirit",
+		"rarity": "epic",
+		"tags": []
+	},
+	{
+		"id": "killer",
+		"name": "Killer",
+		"rarity": "legendary",
+		"tags": []
+	},
+	{
+		"id": "cauldron-spirit",
+		"name": "Cauldron Spirit",
+		"rarity": "legendary",
+		"tags": []
+	},
+	{
+		"id": "spirit-lantern",
+		"name": "Spirit Lantern",
+		"rarity": "secret",
+		"tags": []
+	},
+	{
+		"id": "bloodmoon",
+		"name": "Bloodmoon",
+		"rarity": "secret",
+		"tags": []
+	},
+	{
+		"id": "will-o-the-wisp",
+		"name": "Will-o'-the-Wisp",
+		"rarity": "secret",
+		"tags": []
+	},
+	{
+		"id": "dawnfire",
+		"name": "Dawnfire",
+		"rarity": "secret",
+		"tags": ["celestial"]
+	},
+	{
+		"id": "giant-demon-spitty",
+		"name": "Giant Demon Spitty",
+		"rarity": "secret",
+		"tags": ["celestial"]
+	},
+	{
+		"id": "moonlit-shard",
+		"name": "Moonlit Shard",
+		"rarity": "secret",
+		"tags": ["infinity"]
+	},
+	{
+		"id": "nyx",
+		"name": "Nyx",
+		"rarity": "secret",
+		"tags": ["infinity"]
+	},
+	{
+		"id": "cursed-carving",
+		"name": "Cursed Carving",
+		"rarity": "secret",
+		"tags": ["infinity"]
+	},
+	{
+		"id": "inferno-bat",
+		"name": "Inferno Bat",
+		"rarity": "rare",
+		"tags": []
+	},
+	{
+		"id": "inferno-angel",
+		"name": "Inferno Angel",
+		"rarity": "epic",
+		"tags": []
+	},
+	{
+		"id": "inferno-elemental",
+		"name": "Inferno Elemental",
+		"rarity": "legendary",
+		"tags": []
+	},
+	{
+		"id": "flaming-shard",
+		"name": "Flaming Shard",
+		"rarity": "secret",
+		"tags": ["celestial"]
+	},
+	{
+		"id": "infernus-hydra",
+		"name": "Infernus Hydra",
+		"rarity": "secret",
+		"tags": ["infinity"]
+	},
+	{
+		"id": "lennyviathan",
+		"name": "Lennyviathan",
+		"rarity": "secret",
+		"tags": ["infinity"]
+	},
+	{
+		"id": "snow-mole",
+		"name": "Snow Mole",
+		"rarity": "common",
+		"tags": []
+	},
+	{
+		"id": "frozen-cube",
+		"name": "Frozen Cube",
+		"rarity": "rare",
+		"tags": []
+	},
+	{
+		"id": "cold-judgement",
+		"name": "Cold Judgement",
+		"rarity": "epic",
+		"tags": []
+	},
+	{
+		"id": "frost-jelly",
+		"name": "Frost Jelly",
+		"rarity": "legendary",
+		"tags": []
+	},
+	{
+		"id": "dual-cones",
+		"name": "Dual Cones",
+		"rarity": "legendary",
+		"tags": []
+	},
+	{
+		"id": "icetide-passerine",
+		"name": "Icetide Passerine",
+		"rarity": "secret",
+		"tags": []
+	},
+	{
+		"id": "blizzard-kitsune",
+		"name": "Blizzard Kitsune",
+		"rarity": "secret",
+		"tags": []
+	},
+	{
+		"id": "frostglint-shard",
+		"name": "Frostglint Shard",
+		"rarity": "secret",
+		"tags": ["celestial"]
+	},
+	{
+		"id": "the-king-polar-bear",
+		"name": "The King Polar Bear",
+		"rarity": "secret",
+		"tags": ["infinity"]
+	},
+	{
+		"id": "snow-paladin",
+		"name": "Snow Paladin",
+		"rarity": "secret",
+		"tags": []
+	},
+	{
+		"id": "frost-diamond",
+		"name": "Frost Diamond",
+		"rarity": "secret",
+		"tags": ["celestial"]
+	},
+	{
+		"id": "giant-yeti",
+		"name": "Giant Yeti",
+		"rarity": "secret",
+		"tags": []
+	},
+	{
+		"id": "cosmic-deer",
+		"name": "Cosmic Deer",
+		"rarity": "rare",
+		"tags": []
+	},
+	{
+		"id": "cosmic-demon",
+		"name": "Cosmic Demon",
+		"rarity": "epic",
+		"tags": []
+	},
+	{
+		"id": "shooting-star",
+		"name": "Shooting Star",
+		"rarity": "legendary",
+		"tags": []
+	},
+	{
+		"id": "gop",
+		"name": "Gop",
+		"rarity": "legendary",
+		"tags": []
+	},
+	{
+		"id": "supernova",
+		"name": "Supernova",
+		"rarity": "secret",
+		"tags": ["celestial"]
+	},
+	{
+		"id": "galactic-king",
+		"name": "Galactic King",
+		"rarity": "secret",
+		"tags": ["infinity"]
+	},
+	{
+		"id": "queen-leviathan",
+		"name": "Queen Leviathan",
+		"rarity": "secret",
+		"tags": ["celestial"]
+	},
+	{
+		"id": "giant-snow-mole",
+		"name": "Giant Snow Mole",
+		"rarity": "secret",
+		"tags": []
 	}
 ]
