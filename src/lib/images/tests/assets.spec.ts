@@ -39,7 +39,9 @@ describe('bundled images', () => {
 	});
 
 	it('uses representative icons when level-specific art is unavailable', () => {
-		expect(sourceImage('sinister-elixir', 'i')).toBe(image('items/elixirs/sinister-elixir-iv'));
+		expect(sourceImage('sinister-elixir', 'i')).toBe(
+			image('items/event-potions/sinister-elixir-iv')
+		);
 		expect(sourceImage('lucky-potion', 'evolved')).toBe(image('items/potions/lucky-evolved'));
 		expect(sourceImage('lucky-potion', 'i')).not.toBe(sourceImage('lucky-potion', 'infinity'));
 		expect(sourceImage('luck-rune', 'iii')).toBe(image('items/runes/luck-iii'));
@@ -50,15 +52,12 @@ describe('bundled images', () => {
 		for (const id of Object.keys(uiIcons)) {
 			expect(uiImage(id as keyof typeof uiIcons)).toBeDefined();
 		}
-		for (const egg of loadGameData().eggs) {
-			if (egg.id === 'admin-diy-egg') expect(eggImage(egg.id)).toBeUndefined();
-			else expect(eggImage(egg.id)).toBeDefined();
-		}
+		for (const egg of loadGameData().eggs) expect(eggImage(egg.id)).toBeDefined();
 		expect(eggImage('unmapped-egg')).toBeUndefined();
 	});
 
 	it('resolves the new regular egg artwork by canonical id', () => {
-		for (const id of ['super-halloween-egg', 'wintery-egg']) {
+		for (const id of ['super-halloween-egg', 'wintery-egg', 'admin-diy-egg']) {
 			expect(eggImage(id)).toBe(image(`eggs/${id}`));
 		}
 	});

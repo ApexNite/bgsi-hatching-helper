@@ -31,6 +31,7 @@ export interface EggStateDef {
 export interface EggDef {
 	id: string;
 	name: string;
+	disabled?: boolean;
 	world?: string;
 	tags: string[];
 	infinityPool?: string;

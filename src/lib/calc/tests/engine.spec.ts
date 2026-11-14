@@ -90,6 +90,12 @@ describe('bundled data', () => {
 		expect(validateGameData(loadGameData())).toEqual([]);
 	});
 
+	it('rejects malformed egg availability flags', () => {
+		const data = structuredClone(loadGameData());
+		Object.assign(data.eggs[0], { disabled: 'true' });
+		expect(validateGameData(data)).toContain('egg infinity-egg: disabled must be a boolean');
+	});
+
 	it('includes the Wintery Egg pool with Star Elixir and daily XL eligibility', () => {
 		const result = real.calculateEgg('wintery-egg', { date: PLAIN_DAY });
 		expect(result.pets.map((pet) => [pet.id, pet.baseChance])).toEqual([

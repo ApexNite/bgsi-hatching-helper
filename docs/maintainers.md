@@ -170,6 +170,11 @@ An egg's `world` controls world-targeted bonuses; its `tags` control other eligi
 Do not assign a world just to make a bonus apply. For Infinity pooling, set `infinityPool` on
 the contributing eggs.
 
+Set an egg's `disabled` flag to `true` when it leaves the game. The egg and its states are omitted
+from the egg selector; its pools, states, bonuses, pet catalog and artwork stay available to the
+calculation API. Saved selections of disabled eggs fall back to Infinity Egg without discarding
+other saved settings. Skelly, Vampire, Creaking, Luminant and Super Halloween Eggs are disabled.
+
 Alternate configurations belong in the regular egg's `states`, not in separate selector entries.
 Each state supplies its **complete** tags and pet pool, replacing the parent's values.
 With `matchesEggId: false`, the effective id is `<egg-id>:<state-id>`: rules targeting only the

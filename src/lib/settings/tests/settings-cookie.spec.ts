@@ -83,6 +83,26 @@ describe('settings cookie persistence', () => {
 		expect(defaultSettings().sources).toEqual({ 'pets-mastery': { level: 'level-6' } });
 	});
 
+	it.each(['skelly-egg', 'vampire-egg', 'creaking-egg', 'luminant-egg', 'super-halloween-egg'])(
+		'falls back from the disabled %s while retaining its saved settings and catalog data',
+		(eggId) => {
+			const jar = cookieJar();
+			const saved = state();
+			saved.settings.egg = eggId;
+			saved.settings.bounties[eggId] = 'zagreus';
+			saved.settings.sources['sinister-elixir'] = { level: 'iv' };
+			expect(writeSettingsCookie(jar.access, saved)).toBe('saved');
+
+			const loaded = readSettingsCookie(jar.access, data, manualDefaults);
+			expect(loaded.status).toBe('loaded');
+			if (loaded.status !== 'loaded') throw new Error('Expected saved settings');
+			expect(loaded.settings.egg).toBe(defaultSettings().egg);
+			expect(loaded.settings.bounties[eggId]).toBe('zagreus');
+			expect(loaded.settings.sources['sinister-elixir']).toEqual({ level: 'iv' });
+			expect(data.eggs.find((egg) => egg.id === eggId)?.pets.length).toBeGreaterThan(0);
+		}
+	);
+
 	it.each([undefined, 'level-2', 'level-6'])(
 		'restores saved Pets Mastery %s exactly across repeated reloads',
 		(level) => {

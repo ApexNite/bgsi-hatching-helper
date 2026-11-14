@@ -324,7 +324,13 @@
 						<SettingField id="egg" label={m.egg()} icon={eggImage(egg.id)}>
 							{@render singleSelect(
 								'egg',
-								data.eggs.map((e) => ({ value: e.id, label: e.name, icon: eggImage(e.id) })),
+								data.eggs
+									.filter((e) => !e.disabled)
+									.map((e) => ({
+										value: e.id,
+										label: e.name,
+										icon: eggImage(e.id)
+									})),
 								settings.egg,
 								(id) => (settings.egg = id)
 							)}

@@ -913,6 +913,7 @@
 	{
 		"id": "skelly-egg",
 		"name": "Skelly Egg",
+		"disabled": true,
 		"tags": ["halloween26"],
 		"pets": [
 			{
@@ -940,6 +941,7 @@
 	{
 		"id": "vampire-egg",
 		"name": "Vampire Egg",
+		"disabled": true,
 		"tags": ["halloween26"],
 		"pets": [
 			{
@@ -979,6 +981,7 @@
 	{
 		"id": "creaking-egg",
 		"name": "Creaking Egg",
+		"disabled": true,
 		"tags": ["halloween26"],
 		"pets": [
 			{
@@ -1070,6 +1073,7 @@
 	{
 		"id": "luminant-egg",
 		"name": "Luminant Egg",
+		"disabled": true,
 		"tags": ["halloween26"],
 		"pets": [
 			{
@@ -1133,6 +1137,7 @@
 	{
 		"id": "super-halloween-egg",
 		"name": "Super Halloween Egg",
+		"disabled": true,
 		"tags": ["halloween26"],
 		"pets": [
 			{

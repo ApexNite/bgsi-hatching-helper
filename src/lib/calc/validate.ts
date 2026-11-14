@@ -171,6 +171,8 @@ export function validateGameData(data: GameData): string[] {
 	const ruleById = new Map(data.poolRules.map((r) => [r.id, r]));
 	for (const egg of data.eggs) {
 		const where = `egg ${egg.id}`;
+		if (egg.disabled !== undefined && typeof egg.disabled !== 'boolean')
+			err(where, 'disabled must be a boolean');
 		checkIds(where, egg.tags, eggTags, 'egg tag');
 		if (egg.world && !worldIds.has(egg.world)) err(where, `unknown world "${egg.world}"`);
 		if (egg.infinityPool && !worldIds.has(egg.infinityPool))
@@ -239,7 +241,8 @@ export function validateGameData(data: GameData): string[] {
 				`${where} options`,
 				source.options.map((o) => o.id)
 			);
-			if (source.levels || source.count) err(where, 'options cannot be combined with levels or a count');
+			if (source.levels || source.count)
+				err(where, 'options cannot be combined with levels or a count');
 		}
 		checkIds(where, source.overrides, sourceIds, 'source');
 		for (const s of source.scales ?? []) {

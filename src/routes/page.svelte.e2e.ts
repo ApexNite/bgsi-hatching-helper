@@ -167,12 +167,38 @@ test('pet table follows the default egg, infinity world, egg and luck source', a
 	await expect(page.getByRole('table').locator('caption')).toContainText('including all variants');
 });
 
-test('Luminant Egg rows follow rarity, secret tier and descending chance with stable ties', async ({
+test('Halloween eggs and alternate states are absent while Wintery and Admin DIY remain selectable', async ({
+	page
+}) => {
+	await page.goto('/');
+	await page.locator('#egg').click();
+	for (const name of [
+		'Skelly Egg',
+		'Vampire Egg',
+		'Creaking Egg',
+		'Luminant Egg',
+		'Super Halloween Egg'
+	]) {
+		await expect(page.getByRole('option', { name: new RegExp(name) })).toHaveCount(0);
+	}
+	for (const name of ['Wintery Egg', 'Admin DIY Egg']) {
+		const option = page.getByRole('option', { name, exact: true });
+		await expect(option).toBeVisible();
+		await expect(option).toBeEnabled();
+	}
+	await page.keyboard.press('Escape');
+	for (const name of ['Wintery Egg', 'Admin DIY Egg']) {
+		await select(page, 'egg', name);
+		await expect(page.locator('#egg')).toContainText(name);
+	}
+});
+
+test('Wintery Egg rows follow rarity, secret tier and descending chance with stable ties', async ({
 	page
 }) => {
 	await page.clock.setFixedTime(day);
 	await page.goto('/');
-	await select(page, 'egg', 'Luminant Egg');
+	await select(page, 'egg', 'Wintery Egg');
 	// Literal semantic expectation, including Tuesday's injected Celestial secret.
 	// Independent of comparePets and calculateEgg.
 	await expect
@@ -183,21 +209,21 @@ test('Luminant Egg rows follow rarity, secret tier and descending chance with st
 				.evaluateAll((cells) => cells.map((cell) => cell.textContent?.trim()))
 		)
 		.toEqual([
-			'Luminant Doggy',
-			'Luminant Kitty',
-			'Luminant Cube',
-			'Luminant Kitsune',
-			'Luminant Guardian',
-			'Luminant Shard',
+			'Snow Mole',
+			'Frozen Cube',
+			'Cold Judgement',
+			'Frost Jelly',
+			'Dual Cones',
+			'Icetide Passerine',
+			'OG Blizzard Bell',
+			'Blizzard Kitsune',
 			'Black Sparkletime',
-			'Pentagram Shard',
-			'Vampire Skull',
-			'Effulgency',
-			'Spectral Ghosdeeri',
-			'Radiant Skull',
-			'The Luminance',
-			'VOID SINISTER LORD',
-			'GOD OF THE ETERNAL VOID'
+			'OG Wintery Champion',
+			'Ice Queen Seal',
+			'Frostglint Shard',
+			'Eternal Snow Soul',
+			'The King Polar Bear',
+			'OG Snowy Leviathan'
 		]);
 });
 

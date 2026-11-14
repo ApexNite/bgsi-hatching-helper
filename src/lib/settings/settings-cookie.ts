@@ -44,7 +44,7 @@ function getCookieValue(cookieString: string): string | undefined {
 
 function sanitizeSettings(raw: Record<string, unknown>, data: GameData): HatchSettings {
 	const settings = defaultSettings();
-	const eggIds = new Set(data.eggs.map((egg) => egg.id));
+	const eggIds = new Set(data.eggs.filter((egg) => !egg.disabled).map((egg) => egg.id));
 	const worldIds = new Set(data.worlds.map((world) => world.id));
 	const sourceById = new Map(data.sources.map((source) => [source.id, source]));
 
