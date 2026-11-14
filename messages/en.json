@@ -34,6 +34,8 @@
 	"paid": "Paid",
 	"none": "None",
 	"egg": "Egg",
+	"egg_search_placeholder": "Search eggs...",
+	"egg_search_empty": "No eggs found.",
 	"world": "World",
 	"bounty_pets": "Bounty Pets",
 	"eggs_per_hatch": "Eggs Per Hatch",

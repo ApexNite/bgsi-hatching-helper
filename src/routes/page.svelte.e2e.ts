@@ -167,6 +167,34 @@ test('pet table follows the default egg, infinity world, egg and luck source', a
 	await expect(page.getByRole('table').locator('caption')).toContainText('including all variants');
 });
 
+test('egg combobox searches and fits its trigger on desktop and mobile', async ({ page }) => {
+	for (const width of [1440, 375]) {
+		await page.setViewportSize({ width, height: 900 });
+		await page.goto('/');
+		const trigger = page.locator('#egg');
+		await trigger.click();
+		const popup = page.locator('[data-slot="popover-content"]');
+		await expect(popup).toBeVisible();
+		await expect
+			.poll(async () => {
+				const triggerBox = await trigger.boundingBox();
+				const popupBox = await popup.boundingBox();
+				return Math.abs((triggerBox?.width ?? 0) - (popupBox?.width ?? 0));
+			})
+			.toBeLessThan(1);
+
+		const search = popup.locator('[data-slot="command-input"]');
+		await search.fill('nightmare');
+		await expect(page.getByRole('option', { name: 'Nightmare Egg', exact: true })).toBeVisible();
+		await expect(page.getByRole('option', { name: 'Wintery Egg', exact: true })).toHaveCount(0);
+		await page.getByRole('option', { name: 'Nightmare Egg', exact: true }).click();
+		await expect(trigger).toContainText('Nightmare Egg');
+		await expect(trigger).toBeFocused();
+		await page.reload();
+		await expect(trigger).toContainText('Nightmare Egg');
+	}
+});
+
 test('Halloween eggs and alternate states are absent while Wintery and Admin DIY remain selectable', async ({
 	page
 }) => {

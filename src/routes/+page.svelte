@@ -1,12 +1,16 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, tick } from 'svelte';
 	import type { Picture } from '@sveltejs/enhanced-img';
 	import { Spinner } from '#lib/components/ui/spinner/index.js';
 	import { m } from '#lib/paraglide/messages.js';
 	import * as Card from '#lib/components/ui/card/index.js';
 	import * as Tabs from '#lib/components/ui/tabs/index.js';
 	import * as Select from '#lib/components/ui/select/index.js';
+	import * as Command from '#lib/components/ui/command/index.js';
+	import * as Popover from '#lib/components/ui/popover/index.js';
 	import * as Table from '#lib/components/ui/table/index.js';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
 	import { Checkbox } from '#lib/components/ui/checkbox/index.js';
 	import { Input } from '#lib/components/ui/input/index.js';
 	import { formatMenuValue, getEngine, menuInputToStat, type SourceDef } from '#lib/calc/index.js';
@@ -56,6 +60,8 @@
 	let mode = $state<'calculated' | 'manual'>('calculated');
 	let settings = $state(defaultSettings());
 	let persistenceReady = $state(false);
+	let eggOpen = $state(false);
+	let eggTrigger = $state<HTMLButtonElement>(null!);
 
 	onMount(() => {
 		const restored = readSettingsCookie(
@@ -319,18 +325,52 @@
 				<Card.Content>
 					<SettingsSection title={m.egg_selection()}>
 						<SettingField id="egg" label={m.egg()} icon={eggImage(egg.id)}>
-							{@render singleSelect(
-								'egg',
-								data.eggs
-									.filter((e) => !e.disabled)
-									.map((e) => ({
-										value: e.id,
-										label: e.name,
-										icon: eggImage(e.id)
-									})),
-								settings.egg,
-								(id) => (settings.egg = id)
-							)}
+							<Popover.Root bind:open={eggOpen}>
+								<Popover.Trigger bind:ref={eggTrigger}>
+									{#snippet child({ props })}
+										<Button
+											{...props}
+											id="egg"
+											variant="outline"
+											class="w-full justify-between font-normal"
+											role="combobox"
+											aria-expanded={eggOpen}
+										>
+											{egg.name}
+											<ChevronDownIcon class="text-muted-foreground" />
+										</Button>
+									{/snippet}
+								</Popover.Trigger>
+								<Popover.Content class="w-[var(--bits-popover-anchor-width)] p-0">
+									<Command.Root label={m.egg()}>
+										<Command.Input placeholder={m.egg_search_placeholder()} />
+										<Command.List>
+											<Command.Empty class="py-6 text-center text-sm"
+												>{m.egg_search_empty()}</Command.Empty
+											>
+											<Command.Group>
+												{#each data.eggs.filter((e) => !e.disabled) as option (option.id)}
+													{@const optionImage = eggImage(option.id)}
+													<Command.Item
+														value={option.name}
+														data-checked={settings.egg === option.id}
+														onSelect={() => {
+															settings.egg = option.id;
+															eggOpen = false;
+															tick().then(() => eggTrigger?.focus());
+														}}
+													>
+														{#if optionImage}
+															<enhanced:img class="size-5" src={optionImage} alt="" />
+														{/if}
+														{option.name}
+													</Command.Item>
+												{/each}
+											</Command.Group>
+										</Command.List>
+									</Command.Root>
+								</Popover.Content>
+							</Popover.Root>
 						</SettingField>
 						{#if egg.infinity}
 							<SettingField id="world" label={m.world()} icon={worldImage(settings.infinityWorld)}>
