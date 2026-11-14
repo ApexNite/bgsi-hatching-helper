@@ -1279,8 +1279,20 @@
 				"chance": 5e-10
 			},
 			{
+				"id": "og-blizzard-bell",
+				"chance": 7.5e-11
+			},
+			{
 				"id": "blizzard-kitsune",
 				"chance": 5e-11
+			},
+			{
+				"id": "og-wintery-champion",
+				"chance": 1.5e-11
+			},
+			{
+				"id": "ice-queen-seal",
+				"chance": 1.5e-11
 			},
 			{
 				"id": "frostglint-shard",
@@ -1289,6 +1301,14 @@
 			{
 				"id": "the-king-polar-bear",
 				"chance": 1e-12
+			},
+			{
+				"id": "eternal-snow-soul",
+				"chance": 1.75e-12
+			},
+			{
+				"id": "og-snowy-leviathan",
+				"chance": 5e-13
 			}
 		]
 	},
@@ -1324,6 +1344,41 @@
 			{
 				"id": "darkened-shard",
 				"chance": 2e-12
+			}
+		]
+	},
+	{
+		"id": "admin-diy-egg",
+		"name": "Admin DIY Egg",
+		"tags": ["riftable", "xl-always", "star-elixir", "ultra-infinity"],
+		"pets": [
+			{
+				"id": "diy-doggy",
+				"chance": 0.7
+			},
+			{
+				"id": "diy-kitty",
+				"chance": 0.3
+			},
+			{
+				"id": "diy-inferno-dragon",
+				"chance": 0.000002
+			},
+			{
+				"id": "diy-elemental",
+				"chance": 0.0000012
+			},
+			{
+				"id": "diy-dogcat",
+				"chance": 4e-9
+			},
+			{
+				"id": "diy-king-doggy",
+				"chance": 2.5e-11
+			},
+			{
+				"id": "diy-godly-gem",
+				"chance": 1e-12
 			}
 		]
 	}
