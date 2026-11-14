@@ -383,6 +383,28 @@ inputs before calling it, including a positive denominator for one-in values.
 Manual values replace normal stat evaluation; only the stages hidden by the menu are added
 on top. Egg-specific bonuses inside replaced stages cannot be reconstructed from a menu value.
 
+### Current Stats summary
+
+The box above Pet Chances has an independent **Total / Debug** display toggle. Total uses
+the selected egg's fully stacked `result.stats`; Debug uses the rounded menu readings.
+Celestial Luck and XL Chance, which have no menu lines, are evaluated with the same world-only
+debug context. In Manual mode, Debug shows the entered stat readings and Total includes the
+retained hidden stages. Switching this display does not change the inputs or pet table.
+
+Luck is displayed as percentage above the base multiplier; Hatch Speed is the full percentage
+of base speed. Eggs/second is `hatchSpeed * eggsPerHatch / 4.5`, so one egg with no speed bonus
+is exactly `1 / 4.5` eggs/second. Chance values are always shown as reciprocals; Shiny Mythic
+is the product of the clamped Shiny and Mythic stat probabilities. These are egg-level stat
+chances, not individual pet odds or averages of periodic guarantees and pet-specific overrides.
+
+XL displays the Secret rarity chance (`xlChance * baseByRarity.secret`); its information
+popover shows the other rarities. Inapplicable luck rules and unavailable variants are dimmed
+without hiding their values. Infinity uses only its configured rarity rules for applicability.
+The desktop grid has two rows and five columns, reading down each column before moving right,
+with fewer columns on narrow screens. Each compact stat has its icon on the left and its name
+and value stacked on the right. Shiny Mythic uses its dedicated icon. The summary composes
+existing shadcn components without modifying their source.
+
 ## Pet abilities
 
 `pet-stats.json` contains one `{ id, tier?, stats }` record per catalog pet, with base `Bubbles` and

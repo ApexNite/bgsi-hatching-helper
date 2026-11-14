@@ -9,6 +9,7 @@
 	import * as Command from '#lib/components/ui/command/index.js';
 	import * as Popover from '#lib/components/ui/popover/index.js';
 	import * as Table from '#lib/components/ui/table/index.js';
+	import * as Item from '#lib/components/ui/item/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
 	import { Checkbox } from '#lib/components/ui/checkbox/index.js';
@@ -18,6 +19,7 @@
 	import { formatChance } from '#lib/chance-format.js';
 	import { comparePets } from '#lib/pet-order.js';
 	import PetImage from '#lib/components/PetImage.svelte';
+	import StatsSummary from '#lib/components/StatsSummary.svelte';
 	import {
 		categoryImage,
 		eggImage,
@@ -155,7 +157,7 @@
 			);
 		})
 	);
-	const result = $derived.by(() => {
+	const selection = $derived.by(() => {
 		const selection = toSelection(data, settings, today);
 		if (mode === 'manual') {
 			if (invalidManualFields.length) return null;
@@ -167,8 +169,9 @@
 				})
 			);
 		}
-		return engine.calculateEgg(settings.egg, selection);
+		return selection;
 	});
+	const result = $derived(selection ? engine.calculateEgg(settings.egg, selection) : null);
 	const sortedPets = $derived(result?.pets.toSorted(comparePets) ?? []);
 
 	$effect(() => {
@@ -503,46 +506,49 @@
 				</Card.Content>
 			</Tabs.Root>
 		</Card.Root>
-		<Card.Root class="min-w-0 self-start">
-			<Card.Header>
-				<Card.Title id="pet-chances-heading">{m.pet_chances()}</Card.Title>
-			</Card.Header>
-			<Card.Content>
-				{#if result}
-					<Table.Root aria-labelledby="pet-chances-heading">
-						<Table.Header>
-							<Table.Row>
-								<Table.Head scope="col">{m.pet_name()}</Table.Head>
-								<Table.Head scope="col" class="text-right">{m.normal()}</Table.Head>
-								<Table.Head scope="col" class="text-right">{m.variant_shiny()}</Table.Head>
-								<Table.Head scope="col" class="text-right">{m.variant_mythic()}</Table.Head>
-								<Table.Head scope="col" class="text-right">
-									{m.variant_shiny()}
-									{m.variant_mythic()}
-								</Table.Head>
-							</Table.Row>
-						</Table.Header>
-						<Table.Body>
-							{#each sortedPets as pet (pet.id)}
+		<Item.Group class="self-start">
+			<StatsSummary {engine} {selection} {egg} {result} />
+			<Card.Root role="listitem" class="w-full min-w-0">
+				<Card.Header>
+					<Card.Title id="pet-chances-heading">{m.pet_chances()}</Card.Title>
+				</Card.Header>
+				<Card.Content>
+					{#if result}
+						<Table.Root aria-labelledby="pet-chances-heading">
+							<Table.Header>
 								<Table.Row>
-									<Table.Cell>
-										<div class="flex items-center gap-2">
-											<PetImage petId={pet.id} />
-											{pet.name}
-										</div>
-									</Table.Cell>
-									<Table.Cell class="text-right">{formatChance(pet.chance)}</Table.Cell>
-									<Table.Cell class="text-right">{formatChance(pet.combos.shiny)}</Table.Cell>
-									<Table.Cell class="text-right">{formatChance(pet.combos.mythic)}</Table.Cell>
-									<Table.Cell class="text-right">
-										{formatChance(pet.combos['shiny-mythic'])}
-									</Table.Cell>
+									<Table.Head scope="col">{m.pet_name()}</Table.Head>
+									<Table.Head scope="col" class="text-right">{m.normal()}</Table.Head>
+									<Table.Head scope="col" class="text-right">{m.variant_shiny()}</Table.Head>
+									<Table.Head scope="col" class="text-right">{m.variant_mythic()}</Table.Head>
+									<Table.Head scope="col" class="text-right">
+										{m.variant_shiny()}
+										{m.variant_mythic()}
+									</Table.Head>
 								</Table.Row>
-							{/each}
-						</Table.Body>
-					</Table.Root>
-				{/if}
-			</Card.Content>
-		</Card.Root>
+							</Table.Header>
+							<Table.Body>
+								{#each sortedPets as pet (pet.id)}
+									<Table.Row>
+										<Table.Cell>
+											<div class="flex items-center gap-2">
+												<PetImage petId={pet.id} />
+												{pet.name}
+											</div>
+										</Table.Cell>
+										<Table.Cell class="text-right">{formatChance(pet.chance)}</Table.Cell>
+										<Table.Cell class="text-right">{formatChance(pet.combos.shiny)}</Table.Cell>
+										<Table.Cell class="text-right">{formatChance(pet.combos.mythic)}</Table.Cell>
+										<Table.Cell class="text-right">
+											{formatChance(pet.combos['shiny-mythic'])}
+										</Table.Cell>
+									</Table.Row>
+								{/each}
+							</Table.Body>
+						</Table.Root>
+					{/if}
+				</Card.Content>
+			</Card.Root>
+		</Item.Group>
 	</div>
 {/if}
