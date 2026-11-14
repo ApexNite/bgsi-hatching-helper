@@ -18039,5 +18039,175 @@
 			"Coins": 10000,
 			"Gems": 145
 		}
+	},
+	{
+		"id": "king-snowball",
+		"stats": {
+			"Bubbles": 105000,
+			"Coins": 17000,
+			"Gems": 225
+		}
+	},
+	{
+		"id": "ice-queen-snowman",
+		"stats": {
+			"Bubbles": 110000,
+			"Coins": 19000,
+			"Gems": 225
+		}
+	},
+	{
+		"id": "sparkling-flake",
+		"stats": {
+			"Bubbles": 120000,
+			"Coins": 19000,
+			"Gems": 225
+		}
+	},
+	{
+		"id": "king-penguin",
+		"stats": {
+			"Bubbles": 130000,
+			"Coins": 20000,
+			"Gems": 250
+		}
+	},
+	{
+		"id": "danger-of-the-blizzard",
+		"stats": {
+			"Bubbles": 175000,
+			"Coins": 25000,
+			"Gems": 300
+		}
+	},
+	{
+		"id": "og-blizzard-bell",
+		"stats": {
+			"Bubbles": 100000,
+			"Coins": 16000,
+			"Gems": 225
+		}
+	},
+	{
+		"id": "og-wintery-champion",
+		"stats": {
+			"Bubbles": 130000,
+			"Coins": 24000,
+			"Gems": 250
+		}
+	},
+	{
+		"id": "ice-queen-seal",
+		"stats": {
+			"Bubbles": 130000,
+			"Coins": 24000,
+			"Gems": 250
+		}
+	},
+	{
+		"id": "og-snowy-leviathan",
+		"stats": {
+			"Bubbles": 225000,
+			"Coins": 30000,
+			"Gems": 375
+		}
+	},
+	{
+		"id": "eternal-snow-soul",
+		"stats": {
+			"Bubbles": 180000,
+			"Coins": 30000,
+			"Gems": 375
+		}
+	},
+	{
+		"id": "blizzard-phantom",
+		"stats": {
+			"Bubbles": 70000,
+			"Coins": 12500,
+			"Gems": 220
+		}
+	},
+	{
+		"id": "diy-doggy",
+		"stats": {
+			"Bubbles": 10,
+			"Coins": 3,
+			"Gems": 10
+		}
+	},
+	{
+		"id": "diy-kitty",
+		"stats": {
+			"Bubbles": 16,
+			"Coins": 6,
+			"Gems": 12
+		}
+	},
+	{
+		"id": "diy-inferno-dragon",
+		"tier": 2,
+		"stats": {
+			"Bubbles": 9000,
+			"Coins": 4000,
+			"Gems": 95
+		}
+	},
+	{
+		"id": "diy-elemental",
+		"tier": 2,
+		"stats": {
+			"Bubbles": 23000,
+			"Coins": 7000,
+			"Gems": 150
+		}
+	},
+	{
+		"id": "diy-dogcat",
+		"stats": {
+			"Bubbles": 40000,
+			"Coins": 10000,
+			"Gems": 225
+		}
+	},
+	{
+		"id": "diy-king-doggy",
+		"stats": {
+			"Bubbles": 60000,
+			"Coins": 20000,
+			"Gems": 250
+		}
+	},
+	{
+		"id": "diy-godly-gem",
+		"stats": {
+			"Bubbles": 150000,
+			"Coins": 25000,
+			"Gems": 300
+		}
+	},
+	{
+		"id": "winter-pyramidium",
+		"stats": {
+			"Bubbles": 175000,
+			"Coins": 16000,
+			"Gems": 225
+		}
+	},
+	{
+		"id": "winter-spirit",
+		"stats": {
+			"Bubbles": 50000,
+			"Coins": 12000,
+			"Gems": 185
+		}
+	},
+	{
+		"id": "hypothermic-death",
+		"stats": {
+			"Bubbles": 75000,
+			"Coins": 18000,
+			"Gems": 225
+		}
 	}
 ]

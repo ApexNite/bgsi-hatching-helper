@@ -13491,7 +13491,7 @@
 		"id": "lennyviathan",
 		"name": "Lennyviathan",
 		"rarity": "secret",
-		"tags": ["infinity"]
+		"tags": ["infinity", "no-mythic"]
 	},
 	{
 		"id": "snow-mole",
@@ -13605,12 +13605,138 @@
 		"id": "queen-leviathan",
 		"name": "Queen Leviathan",
 		"rarity": "secret",
-		"tags": ["celestial"]
+		"tags": ["celestial", "no-mythic"]
 	},
 	{
 		"id": "giant-snow-mole",
 		"name": "Giant Snow Mole",
 		"rarity": "secret",
+		"tags": ["no-mythic"]
+	},
+	{
+		"id": "king-snowball",
+		"name": "King Snowball",
+		"rarity": "secret",
 		"tags": []
+	},
+	{
+		"id": "ice-queen-snowman",
+		"name": "Ice Queen Snowman",
+		"rarity": "secret",
+		"tags": []
+	},
+	{
+		"id": "sparkling-flake",
+		"name": "Sparkling Flake",
+		"rarity": "secret",
+		"tags": ["celestial"]
+	},
+	{
+		"id": "king-penguin",
+		"name": "King Penguin",
+		"rarity": "secret",
+		"tags": ["celestial"]
+	},
+	{
+		"id": "danger-of-the-blizzard",
+		"name": "Danger of the Blizzard",
+		"rarity": "secret",
+		"tags": ["infinity"]
+	},
+	{
+		"id": "og-blizzard-bell",
+		"name": "OG Blizzard Bell",
+		"rarity": "secret",
+		"tags": []
+	},
+	{
+		"id": "og-wintery-champion",
+		"name": "OG Wintery Champion",
+		"rarity": "secret",
+		"tags": ["celestial"]
+	},
+	{
+		"id": "ice-queen-seal",
+		"name": "Ice Queen Seal",
+		"rarity": "secret",
+		"tags": ["celestial"]
+	},
+	{
+		"id": "og-snowy-leviathan",
+		"name": "OG Snowy Leviathan",
+		"rarity": "secret",
+		"tags": ["infinity"]
+	},
+	{
+		"id": "eternal-snow-soul",
+		"name": "Eternal Snow Soul",
+		"rarity": "secret",
+		"tags": ["infinity"]
+	},
+	{
+		"id": "blizzard-phantom",
+		"name": "Blizzard Phantom",
+		"rarity": "secret",
+		"tags": ["celestial", "no-mythic"]
+	},
+	{
+		"id": "diy-doggy",
+		"name": "D.I.Y Doggy",
+		"rarity": "common",
+		"tags": []
+	},
+	{
+		"id": "diy-kitty",
+		"name": "D.I.Y Kitty",
+		"rarity": "rare",
+		"tags": []
+	},
+	{
+		"id": "diy-inferno-dragon",
+		"name": "D.I.Y Inferno Dragon",
+		"rarity": "legendary",
+		"tags": []
+	},
+	{
+		"id": "diy-elemental",
+		"name": "D.I.Y Elemental",
+		"rarity": "legendary",
+		"tags": []
+	},
+	{
+		"id": "diy-dogcat",
+		"name": "D.I.Y Dogcat",
+		"rarity": "secret",
+		"tags": []
+	},
+	{
+		"id": "diy-king-doggy",
+		"name": "D.I.Y King Doggy",
+		"rarity": "secret",
+		"tags": ["celestial"]
+	},
+	{
+		"id": "diy-godly-gem",
+		"name": "D.I.Y Godly Gem",
+		"rarity": "secret",
+		"tags": ["infinity"]
+	},
+	{
+		"id": "winter-pyramidium",
+		"name": "Winter Pyramidium",
+		"rarity": "secret",
+		"tags": ["infinity", "no-mythic"]
+	},
+	{
+		"id": "winter-spirit",
+		"name": "Winter Spirit",
+		"rarity": "secret",
+		"tags": []
+	},
+	{
+		"id": "hypothermic-death",
+		"name": "Hypothermic Death",
+		"rarity": "secret",
+		"tags": ["celestial"]
 	}
 ]
