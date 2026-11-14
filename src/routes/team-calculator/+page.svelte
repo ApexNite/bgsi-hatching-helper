@@ -5,6 +5,7 @@
 	import UsersIcon from '@lucide/svelte/icons/users';
 	import CircleAlertIcon from '@lucide/svelte/icons/circle-alert';
 	import { m } from '#lib/paraglide/messages.js';
+	import { getLocale } from '#lib/paraglide/runtime.js';
 	import * as Card from '#lib/components/ui/card/index.js';
 	import * as Field from '#lib/components/ui/field/index.js';
 	import * as Item from '#lib/components/ui/item/index.js';
@@ -88,8 +89,9 @@
 		new Map(accounts.map((a) => [String(a.profile.user_id), a.profile.username]))
 	);
 
-	const numberFormat = new Intl.NumberFormat('en', { maximumFractionDigits: 2 });
-	const compactFormat = new Intl.NumberFormat('en', {
+	const locale = getLocale();
+	const numberFormat = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
+	const compactFormat = new Intl.NumberFormat(locale, {
 		notation: 'compact',
 		maximumFractionDigits: 2
 	});
@@ -275,7 +277,9 @@
 						{:else}
 							{#if account.observedAt}
 								<p>
-									{m.team_updated({ date: new Date(account.observedAt * 1000).toLocaleString() })}
+									{m.team_updated({
+										date: new Date(account.observedAt * 1000).toLocaleString(locale)
+									})}
 								</p>
 							{/if}
 							{#if account.inventory.unknownNames.length}

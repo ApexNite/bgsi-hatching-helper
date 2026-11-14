@@ -1,5 +1,6 @@
 import type { Engine } from './engine';
 import type { EggDef, MenuFormat, MenuLineDef, Selection } from './types';
+import { getLocale } from '#lib/paraglide/runtime.js';
 
 export interface MenuLineResult {
 	id: string;
@@ -36,7 +37,8 @@ function round(value: number, rounding: 'floor' | 'round'): number {
 export function formatMenuValue(
 	format: MenuFormat,
 	multiplier: number,
-	scale = 1
+	scale = 1,
+	locale: string = getLocale()
 ): { value: number; text: string } {
 	switch (format.type) {
 		case 'percentAboveOne': {
@@ -54,7 +56,7 @@ export function formatMenuValue(
 		}
 		case 'percent': {
 			const value = round(multiplier * scale * 100, format.rounding);
-			return { value, text: `${value.toLocaleString('en-US')}%` };
+			return { value, text: `${value.toLocaleString(locale)}%` };
 		}
 	}
 }

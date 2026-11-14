@@ -116,14 +116,14 @@
 	const enchants = $derived(enchantGroups(data, egg, 'enchants'));
 	const bounties = bountyPets(data);
 	const manualFields = [
-		{ id: 'luck', unit: '%', icon: 'icons/luck' },
-		{ id: 'secretLuck', unit: 'x', icon: 'icons/secret-luck' },
-		{ id: 'infinityLuck', unit: 'x', icon: 'icons/infinity-luck' },
-		{ id: 'celestialLuck', unit: 'x', icon: 'icons/celestial-luck' },
-		{ id: 'shinyChance', unit: '1 in', icon: 'icons/shiny' },
-		{ id: 'mythicChance', unit: '1 in', icon: 'icons/mythic' },
-		{ id: 'xlChance', unit: '1 in', icon: 'icons/xl' },
-		{ id: 'hatchSpeed', unit: '%', icon: 'icons/hatch-speed' }
+		{ id: 'luck', unit: '%', oneIn: false, icon: 'icons/luck' },
+		{ id: 'secretLuck', unit: 'x', oneIn: false, icon: 'icons/secret-luck' },
+		{ id: 'infinityLuck', unit: 'x', oneIn: false, icon: 'icons/infinity-luck' },
+		{ id: 'celestialLuck', unit: 'x', oneIn: false, icon: 'icons/celestial-luck' },
+		{ id: 'shinyChance', unit: m.one_in(), oneIn: true, icon: 'icons/shiny' },
+		{ id: 'mythicChance', unit: m.one_in(), oneIn: true, icon: 'icons/mythic' },
+		{ id: 'xlChance', unit: m.one_in(), oneIn: true, icon: 'icons/xl' },
+		{ id: 'hatchSpeed', unit: '%', oneIn: false, icon: 'icons/hatch-speed' }
 	] as const;
 	let manualValues = $state<Record<string, number | undefined>>(
 		Object.fromEntries(
@@ -144,8 +144,8 @@
 			return (
 				value === undefined ||
 				!Number.isFinite(value) ||
-				value < (field.unit === '1 in' ? 1 : 0) ||
-				(field.unit === '1 in' && !Number.isInteger(value))
+				value < (field.oneIn ? 1 : 0) ||
+				(field.oneIn && !Number.isInteger(value))
 			);
 		})
 	);
@@ -157,10 +157,7 @@
 				manualFields.map((field) => {
 					const value = manualValues[field.id]!;
 					const line = data.menuDisplay.lines.find((line) => line.stat === field.id);
-					return [
-						field.id,
-						line ? menuInputToStat(line, value) : field.unit === '1 in' ? 1 / value : value
-					];
+					return [field.id, line ? menuInputToStat(line, value) : field.oneIn ? 1 / value : value];
 				})
 			);
 		}
@@ -241,7 +238,7 @@
 			max={source.count.max}
 			step={1}
 			placeholder="0"
-			title={source.count.label}
+			title={label('data_label', source.count.label)}
 			bind:value={() => getCount(settings, source.id), (v) => setCount(settings, source, v)}
 		/>
 	{:else}
@@ -266,7 +263,7 @@
 				row.id,
 				selectOptions(row).map((o) => ({
 					value: o.value,
-					label: o.label ?? m.none(),
+					label: o.value === NONE && o.label ? label('data_label', o.label) : (o.label ?? m.none()),
 					icon: o.level ? levelImage(row.id, o.level) : undefined
 				})),
 				selectValue(settings, row),
@@ -450,8 +447,8 @@
 										id={field.id}
 										type="number"
 										inputmode="decimal"
-										min={field.unit === '1 in' ? 1 : 0}
-										step={field.unit === '1 in' ? 1 : 'any'}
+										min={field.oneIn ? 1 : 0}
+										step={field.oneIn ? 1 : 'any'}
 										placeholder="0"
 										aria-invalid={invalidManualFields.some((invalid) => invalid.id === field.id)}
 										aria-describedby={invalidManualFields.some((invalid) => invalid.id === field.id)

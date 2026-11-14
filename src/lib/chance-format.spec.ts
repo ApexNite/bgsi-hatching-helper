@@ -17,4 +17,9 @@ describe('formatChance', () => {
 	it.each([NaN, Infinity, -Infinity, -0.001, 1.001])('rejects invalid probability %s', (chance) => {
 		expect(() => formatChance(chance)).toThrow(RangeError);
 	});
+
+	it('formats numbers using the selected locale', () => {
+		expect(formatChance(0.123456789, 'de-DE')).toBe('12,3457%');
+		expect(formatChance(0.001, 'de-DE')).toBe('1 / 1.000');
+	});
 });
