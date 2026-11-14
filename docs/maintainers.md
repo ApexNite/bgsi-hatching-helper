@@ -176,9 +176,17 @@ With `matchesEggId: false`, the effective id is `<egg-id>:<state-id>`: rules tar
 parent id no longer match. Use that compound id when placing the state in a slot.
 
 Super Halloween Egg includes its 5x Luck state; Cauldron Spirit receives only 4x in the game
-source. Both states accept Star Elixir and Halloween bonuses, but not Ultra Infinity Elixir.
-Wintery Egg accepts Star Elixir, participates in the daily XL rotation, and receives 0.025%
-additive luck per player hatching it. Inventory-only reward eggs are not in the hatch selector.
+source. Both states accept Halloween bonuses, but neither Star nor Ultra Infinity Elixir.
+The 4x Creaking state is absent from `Constants.Halloween26Eggs` and receives no Halloween bonuses.
+Wintery Egg accepts Star and Snowflake Elixirs, participates in the daily XL rotation, and receives
+0.025% additive luck per player hatching it. Admin DIY Egg accepts Star and Ultra Infinity Elixirs
+and always allows XL. It has no world or Infinity pool membership.
+Inventory-only reward eggs are not in the hatch selector.
+
+The bundled catalog and supported egg pools were synchronized against the supplied Update81
+snapshot (2026-11-14). Preserve exact source pool weights rather than rounding common chances.
+Infinite Season caps at 2500 stars; Guild perks include levels 1-28.
+Halloween Shrine blessings target every `halloween26` egg; only Permanent Shrine uses an egg slot.
 
 ### Sources and effects
 
@@ -297,6 +305,8 @@ These schedules apply to regular eggs, not the aggregated Infinity pool.
 Update Secret Bounty entries manually from <https://bgsi.io/bounties>. Check dates, egg ids,
 and pet ids, and retain only supported active bounty pets in the injection's pet list.
 There is no application-side website fetch. Outside the recorded schedule, no bounty is added.
+The Update81 bounty list includes Giant Snow Mole, Zagreus, Thanatos and Aquila. The recorded
+external dates end on 2026-11-13; later assignments have not been verified or guessed.
 The settings menu shows a **Bounty Pets** dropdown on every egg, listing every pet in
 the Secret Bounty pet list. It defaults to the bounty scheduled for that egg today (or None);
 the user's choice for an egg replaces the schedule for that egg. The Infinity Egg is never
@@ -346,7 +356,7 @@ Its rules live in `menu-display.json`:
 - `fallbackWorld` supplies The Overworld for event eggs without a world. Callers with a known
   player world can pass `{ world }` explicitly.
 - `excludeStages` removes arguments the menu does not receive: rift/board luck uses `postAdd`.
-- `eggByWorld` reproduces the menu's exceptional egg context: Infinity luck uses Creaking Egg
+- `eggByWorld` reproduces the menu's exceptional egg context: Infinity luck uses Wintery Egg
   in The Overworld.
 - `format` defines percent, multiplier, or one-in display and rounding.
 
@@ -626,9 +636,13 @@ to select the artwork from variant tags.
 The path helper does not check file existence. Missing artwork is allowed, so callers must not
 assume every pet has every variant image. Do not remove pet data to satisfy image coverage.
 
-To download missing artwork, see [tools/pet-assets](../tools/pet-assets/README.md): a script
-lists the Roblox assets without a WebP and a small Firefox extension downloads them with your
-logged-in session.
+Pet artwork can be downloaded from `https://assetdelivery.roblox.com/v1/asset/?id=<asset-id>`,
+using the ids in `Pets.luau`'s `Image` calls (Normal, Shiny, Mythic, Shiny Mythic).
+Only request variants with source artwork and no local image.
+Download with an authorized Roblox session, save using the variant/pet-id convention above,
+then run the existing image optimizer when ready. Unauthenticated asset requests return HTTP 401.
+The source's OG Guardian Skull Shiny Mythic asset id (`11138464243842981544627471039`) is malformed;
+it needs a corrected source id before it can download.
 
 Image tests check entity and level mappings, responsive metadata, duplicates, and unused
 bundled assets. When adding a new naming convention, update these checks too.
@@ -666,6 +680,11 @@ provenance or repeat what the configuration already says.
   getters do not read them. Only the implemented Luck and Secret Chance rewards apply.
 - **Menu differences:** omitted egg buffs, world fallback, and exceptional Infinity context are
   deliberate. Menu output is not evidence that the underlying hatch chance is the same.
+- **Bubble Shrine speed:** the client adds baseline-one values (1.05-1.25) at shrine levels
+  20-50. The data follows that literal addition, not an inferred 0.05-0.25 bonus.
+
+Halloween upgrades are confirmed by `Client/Gui/LootPoolViewer.luau`: Secret Luck and the completed
+Infinity Luck are multiplied by their selected upgrade values on Halloween eggs.
 
 ### Manual state and external schedules
 
@@ -676,23 +695,25 @@ provenance or repeat what the configuration already says.
 - Bounty dates and egg assignments come from bgsi.io. Pet identities and base chances agree with
   the supplied constants, but the client's egg list differs from the website. Treat the website's
   egg assignments as external evidence, not client-confirmed behavior.
+- The retained Black Sparkletime Tuesday and Queen Spitty Friday injections are legacy external
+  schedule data. Update81's Daily Perks definitions do not establish their current weekdays or
+  chances; they are not claimed as newly client-verified.
 
 ### Assumed or reported rules
 
-| Mechanic                  | Current model and evidence boundary                                                                                                                                                                                                                                  |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Burst Blessing            | Boosts one egg in a triggering batch. `SuperUtil.GetBurstBoost` has no client callers establishing server application.                                                                                                                                               |
-| Celestial Board event     | Uses the event card's ×1.25 as a +0.25 Celestial Luck contribution. Client stat code never reads this event; server effect is unconfirmed.                                                                                                                           |
-| Super Palooza             | Uses ×2 from the event card; client stat code does not establish its application.                                                                                                                                                                                    |
-| IgnoredMythics            | Fixed 1% Mythic chance, ignoring boosts and the unlock requirement, is reported in-game. The client uses the list only for a tooltip; server-side use is possible.                                                                                                   |
-| Halloween upgrades        | When selected, Secret Luck multiplies secret luck and Infinity Luck multiplies the Ultra Infinity component before additive bonuses, only on Halloween eggs. These upgrade effects are assumed; the confirmed client block applies the separate Halloween milestone. |
-| Infinity Elixir           | Secret Luck ×2 is inferred from the debug menu's explicit doubling; client `GetSecretLuck` omits it.                                                                                                                                                                 |
-| Default True Luck targets | Non-Void legendaries and secrets, inferred from the 4x Creaking Egg. Its authored pool is nonuniform: Unholy Bell ×3 and VOID SINISTER LORD unchanged.                                                                                                               |
-| Event-egg menu world      | Falls back to The Overworld unless a world is supplied explicitly.                                                                                                                                                                                                   |
-| Menu luck rounding        | Floors the numeric percentage. The game's `FormatSuffix` implementation was not supplied, so exact suffix formatting and rounding are unconfirmed.                                                                                                                   |
-| Super Duplication         | Stores values 2.5/10 for reference. Application is server-side and the unit is unconfirmed; no duplication calculation is implemented.                                                                                                                               |
-| Luckier Together          | Friendship: +5% (Buffs mastery level 4) or +10% (level 8) Luck per friend in the server, added after rifts (`friendAdd` stage). The menu has no Buffs mastery setting and always assumes +10% per friend.                                                            |
-| Lucky Streak              | Automatic once Pets mastery reaches level 4 (Lucky II, +20%) or level 11 (Lucky III, +30%); assumed always active since the streak itself is not tracked.                                                                                                            |
+| Mechanic                  | Current model and evidence boundary                                                                                                                                                                       |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Burst Blessing            | Boosts one egg in a triggering batch. `SuperUtil.GetBurstBoost` has no client callers establishing server application.                                                                                    |
+| Celestial Board event     | Uses the event card's ×1.25 as a +0.25 Celestial Luck contribution. Client stat code never reads this event; server effect is unconfirmed.                                                                |
+| Super Palooza             | Uses ×2 from the event card; client stat code does not establish its application.                                                                                                                         |
+| IgnoredMythics            | Fixed 1% Mythic chance, ignoring boosts and the unlock requirement, is reported in-game. The client uses the list only for a tooltip; server-side use is possible.                                        |
+| Infinity Elixir           | Secret Luck ×2 is inferred from the debug menu's explicit doubling; client `GetSecretLuck` omits it.                                                                                                      |
+| Default True Luck targets | Non-Void legendaries and secrets, inferred from the 4x Creaking Egg. Its authored pool is nonuniform: Unholy Bell ×3 and VOID SINISTER LORD unchanged.                                                    |
+| Event-egg menu world      | Falls back to The Overworld unless a world is supplied explicitly.                                                                                                                                        |
+| Menu luck rounding        | Floors the numeric percentage. The game's `FormatSuffix` implementation was not supplied, so exact suffix formatting and rounding are unconfirmed.                                                        |
+| Super Duplication         | Stores values 2.5/10 for reference. Application is server-side and the unit is unconfirmed; no duplication calculation is implemented.                                                                    |
+| Luckier Together          | Friendship: +5% (Buffs mastery level 4) or +10% (level 8) Luck per friend in the server, added after rifts (`friendAdd` stage). The menu has no Buffs mastery setting and always assumes +10% per friend. |
+| Lucky Streak              | Automatic once Pets mastery reaches level 4 (Lucky II, +20%) or level 11 (Lucky III, +30%); assumed always active since the streak itself is not tracked.                                                 |
 
 When stronger evidence changes one of these rules, update the data, the relevant regression test,
 and this limitation together.

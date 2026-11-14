@@ -4,6 +4,10 @@
 		"name": "Secret Bounty",
 		"pets": [
 			{
+				"id": "giant-snow-mole",
+				"chance": 4e-9
+			},
+			{
 				"id": "zagreus",
 				"chance": 4e-9
 			},

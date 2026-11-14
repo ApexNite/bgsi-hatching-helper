@@ -10,7 +10,7 @@
 		{
 			"id": "infinityLuck",
 			"stat": "infinityLuck",
-			"eggByWorld": { "the-overworld": "creaking-egg" },
+			"eggByWorld": { "the-overworld": "wintery-egg" },
 			"format": { "type": "multiplier", "decimals": 2 }
 		},
 		{

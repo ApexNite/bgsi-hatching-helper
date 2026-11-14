@@ -310,5 +310,35 @@
 			}
 		],
 		"effects": []
+	},
+	{
+		"id": "snowflake-elixir",
+		"name": "Snowflake Elixir",
+		"levels": [
+			{ "id": "i", "name": "Snowflake Elixir I" },
+			{ "id": "ii", "name": "Snowflake Elixir II" },
+			{ "id": "iii", "name": "Snowflake Elixir III" },
+			{ "id": "iv", "name": "Snowflake Elixir IV" }
+		],
+		"effects": [
+			{
+				"stat": "luck",
+				"stage": "add",
+				"eggs": { "ids": ["wintery-egg"] },
+				"value": { "byLevel": { "i": 0.5, "ii": 0.75, "iii": 1, "iv": 2 } }
+			},
+			{
+				"stat": "shinyChance",
+				"stage": "add",
+				"eggs": { "ids": ["wintery-egg"] },
+				"value": 0.5
+			},
+			{
+				"stat": "mythicChance",
+				"stage": "add",
+				"eggs": { "ids": ["wintery-egg"] },
+				"value": 0.5
+			}
+		]
 	}
 ]

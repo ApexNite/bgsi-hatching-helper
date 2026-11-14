@@ -138,11 +138,11 @@
 		"pets": [
 			{
 				"id": "golem",
-				"chance": 0.3
+				"chance": 0.305
 			},
 			{
 				"id": "dinosaur",
-				"chance": 0.3
+				"chance": 0.305
 			},
 			{
 				"id": "ruby-golem",
@@ -187,7 +187,7 @@
 			},
 			{
 				"id": "demon",
-				"chance": 0.022
+				"chance": 0.0225
 			},
 			{
 				"id": "inferno-dragon",
@@ -204,7 +204,7 @@
 		"pets": [
 			{
 				"id": "cave-bat",
-				"chance": 0.6
+				"chance": 0.605
 			},
 			{
 				"id": "dark-bat",
@@ -216,7 +216,7 @@
 			},
 			{
 				"id": "emerald-bat",
-				"chance": 0.022
+				"chance": 0.0225
 			},
 			{
 				"id": "unicorn",
@@ -237,7 +237,7 @@
 		"pets": [
 			{
 				"id": "space-mouse",
-				"chance": 0.6
+				"chance": 0.605
 			},
 			{
 				"id": "space-bull",
@@ -249,7 +249,7 @@
 			},
 			{
 				"id": "lunarcorn",
-				"chance": 0.022
+				"chance": 0.0225
 			},
 			{
 				"id": "lunar-serpent",
@@ -270,7 +270,7 @@
 		"pets": [
 			{
 				"id": "void-kitty",
-				"chance": 0.65
+				"chance": 0.6578
 			},
 			{
 				"id": "void-bat",
@@ -278,7 +278,7 @@
 			},
 			{
 				"id": "void-demon",
-				"chance": 0.022
+				"chance": 0.0225
 			},
 			{
 				"id": "dark-phoenix",
@@ -303,7 +303,7 @@
 		"pets": [
 			{
 				"id": "hell-piggy",
-				"chance": 0.6
+				"chance": 0.60823
 			},
 			{
 				"id": "hell-dragon",
@@ -315,7 +315,7 @@
 			},
 			{
 				"id": "inferno-demon",
-				"chance": 0.022
+				"chance": 0.0225
 			},
 			{
 				"id": "inferno-cube",
@@ -336,7 +336,7 @@
 		"pets": [
 			{
 				"id": "demon-doggy",
-				"chance": 0.6
+				"chance": 0.60845
 			},
 			{
 				"id": "skeletal-deer",
@@ -377,7 +377,7 @@
 		"pets": [
 			{
 				"id": "red-golem",
-				"chance": 0.6
+				"chance": 0.60848
 			},
 			{
 				"id": "orange-deer",
@@ -389,7 +389,7 @@
 			},
 			{
 				"id": "green-angel",
-				"chance": 0.022
+				"chance": 0.0225
 			},
 			{
 				"id": "hexarium",
@@ -439,7 +439,7 @@
 		"pets": [
 			{
 				"id": "mining-doggy",
-				"chance": 0.6
+				"chance": 0.59495
 			},
 			{
 				"id": "mining-bat",
@@ -476,7 +476,7 @@
 		"pets": [
 			{
 				"id": "robo-kitty",
-				"chance": 0.64
+				"chance": 0.66958
 			},
 			{
 				"id": "martian-kitty",
@@ -492,7 +492,7 @@
 			},
 			{
 				"id": "space-invader",
-				"chance": 0.00004
+				"chance": 0.00002
 			},
 			{
 				"id": "bionic-shard",
@@ -513,7 +513,7 @@
 		"pets": [
 			{
 				"id": "neon-doggy",
-				"chance": 0.64
+				"chance": 0.66948
 			},
 			{
 				"id": "hologram-dragon",
@@ -525,7 +525,7 @@
 			},
 			{
 				"id": "neon-wyvern",
-				"chance": 0.0003
+				"chance": 0.0005
 			},
 			{
 				"id": "neon-wire-eye",
@@ -548,7 +548,7 @@
 		"pets": [
 			{
 				"id": "dice-doggy",
-				"chance": 0.65
+				"chance": 0.65994
 			},
 			{
 				"id": "dice-deer",
@@ -593,7 +593,7 @@
 		"pets": [
 			{
 				"id": "snow-fox",
-				"chance": 0.64
+				"chance": 0.66948
 			},
 			{
 				"id": "penguin",
@@ -630,7 +630,7 @@
 		"pets": [
 			{
 				"id": "vine-kitty",
-				"chance": 0.64
+				"chance": 0.66974
 			},
 			{
 				"id": "vine-dinosaur",
@@ -683,7 +683,7 @@
 		"pets": [
 			{
 				"id": "lava-golem",
-				"chance": 0.64
+				"chance": 0.66974
 			},
 			{
 				"id": "lava-bat",
@@ -720,7 +720,7 @@
 		"pets": [
 			{
 				"id": "shark",
-				"chance": 0.64
+				"chance": 0.66974
 			},
 			{
 				"id": "crab",
@@ -757,7 +757,7 @@
 		"pets": [
 			{
 				"id": "classic-doggy",
-				"chance": 0.64
+				"chance": 0.66974
 			},
 			{
 				"id": "classic-kitty",
@@ -793,7 +793,7 @@
 		"pets": [
 			{
 				"id": "round-spitty",
-				"chance": 1
+				"chance": 0.99999999975
 			},
 			{
 				"id": "gigantic-spitty",
@@ -808,15 +808,15 @@
 		"pets": [
 			{
 				"id": "doodle-doggy",
-				"chance": 0.65
+				"chance": 0.66
 			},
 			{
 				"id": "doodle-kitty",
-				"chance": 0.3
+				"chance": 0.34
 			},
 			{
 				"id": "doodle-dragon",
-				"chance": 0.00001
+				"chance": 0.000001
 			},
 			{
 				"id": "doodle-elemental",
@@ -827,16 +827,16 @@
 				"chance": 4e-9
 			},
 			{
+				"id": "doodle-shard",
+				"chance": 8e-11
+			},
+			{
 				"id": "doodle-leviathan",
 				"chance": 4e-11
 			},
 			{
 				"id": "the-doodlementor",
 				"chance": 1.5e-11
-			},
-			{
-				"id": "doodle-shard",
-				"chance": 8e-11
 			}
 		]
 	},
@@ -847,7 +847,7 @@
 		"pets": [
 			{
 				"id": "dark-rift-doggy",
-				"chance": 0.65
+				"chance": 0.66
 			},
 			{
 				"id": "dark-rift-kitty",
@@ -882,7 +882,7 @@
 		"pets": [
 			{
 				"id": "dark-rift-doggy",
-				"chance": 0.65
+				"chance": 0.66
 			},
 			{
 				"id": "dark-rift-kitty",
@@ -913,11 +913,11 @@
 	{
 		"id": "skelly-egg",
 		"name": "Skelly Egg",
-		"tags": ["halloween26", "ultra-infinity"],
+		"tags": ["halloween26"],
 		"pets": [
 			{
 				"id": "skelly-doggy",
-				"chance": 0.65
+				"chance": 0.66
 			},
 			{
 				"id": "skelly-kitty",
@@ -940,11 +940,11 @@
 	{
 		"id": "vampire-egg",
 		"name": "Vampire Egg",
-		"tags": ["halloween26", "ultra-infinity", "xl-rotation"],
+		"tags": ["halloween26"],
 		"pets": [
 			{
 				"id": "vampire-mouse",
-				"chance": 0.65
+				"chance": 0.65999
 			},
 			{
 				"id": "vampire-wolf",
@@ -967,6 +967,10 @@
 				"chance": 4e-11
 			},
 			{
+				"id": "mango-bird",
+				"chance": 2.5e-12
+			},
+			{
 				"id": "void-sinister-lord",
 				"chance": 4e-13
 			}
@@ -975,11 +979,11 @@
 	{
 		"id": "creaking-egg",
 		"name": "Creaking Egg",
-		"tags": ["halloween26", "ultra-infinity", "star-elixir", "xl-rotation"],
+		"tags": ["halloween26"],
 		"pets": [
 			{
 				"id": "moon-kitty",
-				"chance": 0.65
+				"chance": 0.65998
 			},
 			{
 				"id": "moon-bunny",
@@ -1020,12 +1024,12 @@
 				"name": "4x Luck",
 				"gameName": "4x Luck Creaking Egg",
 				"notes": "Unholy Bell is only 3x. Possible bug.",
-				"tags": ["halloween26", "ultra-infinity", "star-elixir"],
+				"tags": [],
 				"matchesEggId": false,
 				"pets": [
 					{
 						"id": "moon-kitty",
-						"chance": 0.65
+						"chance": 0.65994
 					},
 					{
 						"id": "moon-bunny",
@@ -1066,11 +1070,11 @@
 	{
 		"id": "luminant-egg",
 		"name": "Luminant Egg",
-		"tags": ["halloween26", "ultra-infinity", "star-elixir", "xl-rotation"],
+		"tags": ["halloween26"],
 		"pets": [
 			{
 				"id": "luminant-doggy",
-				"chance": 0.65
+				"chance": 0.65999
 			},
 			{
 				"id": "luminant-kitty",
@@ -1093,6 +1097,10 @@
 				"chance": 4e-10
 			},
 			{
+				"id": "spectral-ghosdeeri",
+				"chance": 1.25e-11
+			},
+			{
 				"id": "effulgency",
 				"chance": 1.25e-11
 			},
@@ -1103,10 +1111,6 @@
 			{
 				"id": "vampire-skull",
 				"chance": 2e-11
-			},
-			{
-				"id": "spectral-ghosdeeri",
-				"chance": 1.25e-11
 			},
 			{
 				"id": "radiant-skull",
@@ -1129,7 +1133,7 @@
 	{
 		"id": "super-halloween-egg",
 		"name": "Super Halloween Egg",
-		"tags": ["halloween26", "star-elixir"],
+		"tags": ["halloween26"],
 		"pets": [
 			{
 				"id": "witch-doggy",
@@ -1190,7 +1194,7 @@
 				"name": "5x Luck",
 				"gameName": "5x Luck Super Halloween Egg",
 				"notes": "Cauldron Spirit is only 4x in the game data.",
-				"tags": ["halloween26", "star-elixir"],
+				"tags": ["halloween26"],
 				"matchesEggId": false,
 				"pets": [
 					{
@@ -1319,7 +1323,7 @@
 		"pets": [
 			{
 				"id": "shadow-doggy",
-				"chance": 0.65
+				"chance": 0.7
 			},
 			{
 				"id": "shadow-kitty",

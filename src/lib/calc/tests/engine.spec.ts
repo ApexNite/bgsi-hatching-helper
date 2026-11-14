@@ -12,7 +12,7 @@ import {
 import { batchStates } from '../periodic';
 import { superEnchantChances } from '../super-enchants';
 
-const PLAIN_DAY = new Date('2026-10-21T12:00:00Z');
+const PLAIN_DAY = new Date('2026-10-22T12:00:00Z');
 const MASTERED = { 'pets-mastery': { level: 'level-23' } };
 
 const real = createEngine(loadGameData());
@@ -99,9 +99,14 @@ describe('bundled data', () => {
 			['frost-jelly', 0.00002],
 			['dual-cones', 8e-7],
 			['icetide-passerine', 5e-10],
+			['og-blizzard-bell', 7.5e-11],
 			['blizzard-kitsune', 5e-11],
+			['og-wintery-champion', 1.5e-11],
+			['ice-queen-seal', 1.5e-11],
 			['frostglint-shard', 1.25e-11],
-			['the-king-polar-bear', 1e-12]
+			['the-king-polar-bear', 1e-12],
+			['eternal-snow-soul', 1.75e-12],
+			['og-snowy-leviathan', 5e-13]
 		]);
 		expect(result.variants.xl.availableBy).toContain('daily-rotation');
 		close(
@@ -112,6 +117,42 @@ describe('bundled data', () => {
 		expect(stat('luck', { 'star-elixir': true }, context)).toBe(2);
 		expect(stat('luck', { 'sinister-elixir': { level: 'iv' } }, context)).toBe(1);
 		expect(stat('infinityLuck', { 'ultra-infinity-elixir': true }, context)).toBe(1);
+	});
+
+	it('includes the Admin DIY pool without assigning a world or Infinity membership', () => {
+		const egg = loadGameData().eggs.find((e) => e.id === 'admin-diy-egg')!;
+		expect(egg.world).toBeUndefined();
+		expect(egg.infinityPool).toBeUndefined();
+		const result = real.calculateEgg('admin-diy-egg', { date: PLAIN_DAY, sources: MASTERED });
+		expect(result.pets.map((pet) => [pet.id, pet.baseChance])).toEqual([
+			['diy-doggy', 0.7],
+			['diy-kitty', 0.3],
+			['diy-inferno-dragon', 0.000002],
+			['diy-elemental', 0.0000012],
+			['diy-dogcat', 4e-9],
+			['diy-king-doggy', 2.5e-11],
+			['diy-godly-gem', 1e-12]
+		]);
+		expect(result.variants.xl.availableBy).toContain('always');
+		expect(petOf(result, 'diy-godly-gem').tags).toContain('infinity');
+	});
+
+	it('does not grant Mythic to source pets without Mythic artwork', () => {
+		const result = real.calculateEgg('common-egg', {
+			date: PLAIN_DAY,
+			sources: MASTERED,
+			injections: { 'secret-bounty': ['giant-snow-mole'] }
+		});
+		const pet = petOf(result, 'giant-snow-mole');
+		expect(pet.baseChance).toBe(4e-9);
+		expect(pet.combos.shiny).toBeGreaterThan(0);
+		expect(pet.combos.mythic).toBe(0);
+	});
+
+	it('uses the updated Secret XL chance without changing common XL odds', () => {
+		const result = real.calculateEgg('common-egg', { date: PLAIN_DAY }, { variants: { xl: true } });
+		close(petOf(result, 'king-doggy').variantChances.xl, 0.5319148936170213 / 100);
+		close(petOf(result, 'doggy').variantChances.xl, 0.0002 / 100);
 	});
 });
 
@@ -131,7 +172,7 @@ describe('luck stat', () => {
 			'board-game': true,
 			'guild-perks': { level: 'max' }
 		});
-		close(luck, ((1 + 6) * 4 + 2.5) * 1.2);
+		close(luck, ((1 + 6) * 4 + 2.5) * 1.25);
 	});
 
 	it('applies rift luck only to riftable eggs', () => {
@@ -175,13 +216,29 @@ describe('luck stat', () => {
 		expect(stat('luck', premium)).toBe(1);
 		close(stat('hatchSpeed', {}, undefined, tuesday), 1.15);
 		close(stat('hatchSpeed', premium, undefined, tuesday), 1.3);
+		for (const [date, id, free, paid] of [
+			['2026-10-26', 'luck', 3, 3.5],
+			['2026-10-26', 'xlChance', 1 / 1.2, 1 / 1.4],
+			['2026-10-27', 'infinityLuck', 1.1, 1.15],
+			['2026-10-28', 'secretLuck', 1.25, 1.35],
+			['2026-10-28', 'mythicChance', 0.011, 0.0115],
+			['2026-10-23', 'luck', 2.5, 3.25],
+			['2026-10-23', 'shinyChance', 0.0275, 0.02875]
+		] as const) {
+			const day = { date: new Date(`${date}T12:00:00Z`) };
+			close(stat(id, {}, undefined, day), free);
+			close(stat(id, premium, undefined, day), paid);
+		}
 	});
 
 	it('interpolates counted sources', () => {
-		close(stat('luck', { 'infinite-season': { count: 875 } }), 3.5);
-		close(stat('celestialLuck', { 'infinite-season': { count: 875 } }), 1.75);
+		close(stat('luck', { 'infinite-season': { count: 1250 } }), 4.75);
+		close(stat('celestialLuck', { 'infinite-season': { count: 1250 } }), 2);
+		close(stat('luck', { 'infinite-season': { count: 3000 } }), 8.5);
 		close(stat('luck', { 'bubble-shrine-blessing': { count: 50 } }), 3.5);
 		expect(stat('hatchSpeed', { 'bubble-shrine-blessing': { count: 10 } })).toBe(1);
+		close(stat('hatchSpeed', { 'bubble-shrine-blessing': { count: 20 } }), 2.05);
+		close(stat('hatchSpeed', { 'bubble-shrine-blessing': { count: 50 } }), 2.25);
 		close(stat('luck', { 'wintery-hatchers': { count: 4 } }, { egg: 'wintery-egg' }), 1.001);
 		expect(stat('luck', { 'wintery-hatchers': { count: 4 } }, { egg: 'luminant-egg' })).toBe(1);
 	});
@@ -197,6 +254,22 @@ describe('luck stat', () => {
 });
 
 describe('elixirs', () => {
+	it('applies Snowflake Elixir levels only to Wintery Egg', () => {
+		for (const [level, luck] of [
+			['i', 1.5],
+			['ii', 1.75],
+			['iii', 2],
+			['iv', 3]
+		] as const) {
+			const sources = { 'snowflake-elixir': { level } };
+			expect(stat('luck', sources, { egg: 'wintery-egg' })).toBe(luck);
+			close(stat('shinyChance', sources, { egg: 'wintery-egg' }), 0.0375);
+			close(stat('mythicChance', sources, { egg: 'wintery-egg' }), 0.015);
+			expect(stat('luck', sources, { egg: 'common-egg' })).toBe(1);
+			close(stat('shinyChance', sources, { egg: 'common-egg' }), 0.025);
+		}
+	});
+
 	it('Super Secret Elixir replaces the Secret Elixir', () => {
 		const both = { 'secret-elixir': true, 'super-secret-elixir': true } as const;
 		expect(real.activeSources({ sources: both })).not.toContain('secret-elixir');
@@ -234,19 +307,38 @@ describe('elixirs', () => {
 	});
 
 	it('Star and Ultra Infinity elixirs only affect their egg lists', () => {
-		expect(stat('luck', { 'star-elixir': true }, { egg: 'creaking-egg' })).toBe(2);
+		expect(stat('luck', { 'star-elixir': true }, { egg: 'admin-diy-egg' })).toBe(2);
+		expect(stat('luck', { 'star-elixir': true }, { egg: 'creaking-egg' })).toBe(1);
 		expect(stat('luck', { 'star-elixir': true }, { egg: 'skelly-egg' })).toBe(1);
 		const ultra = {
 			'ultra-infinity-elixir': true,
 			'rainbow-fragment': { count: 250 },
 			'infinity-global-event': true
 		};
-		close(stat('infinityLuck', ultra, { egg: 'skelly-egg' }), (1.5 + 0.2) * 2);
+		close(stat('infinityLuck', ultra, { egg: 'admin-diy-egg' }), (1.5 + 0.2) * 2);
+		close(stat('infinityLuck', ultra, { egg: 'skelly-egg' }), (1 + 0.2) * 2);
 		close(stat('infinityLuck', ultra, { egg: 'common-egg' }), (1 + 0.2) * 2);
 	});
 });
 
 describe('milestones and shrines', () => {
+	it('applies new maximum Guild and Halloween upgrade levels without leaking egg bonuses', () => {
+		expect(stat('luck', { 'guild-perks': { level: 'level-26' } })).toBe(1.25);
+		expect(stat('hatchSpeed', { 'guild-perks': { level: 'level-27' } })).toBe(1.25);
+		expect(stat('secretLuck', { 'guild-perks': { level: 'level-28' } })).toBe(1.15);
+		const sources = {
+			'halloween-luck-upgrade': { level: 'level-9' },
+			'halloween-secret-luck-upgrade': { level: 'level-8' },
+			'halloween-infinity-luck-upgrade': { level: 'level-9' }
+		};
+		expect(stat('luck', sources, { egg: 'skelly-egg' })).toBe(1.8);
+		expect(stat('secretLuck', sources, { egg: 'skelly-egg' })).toBe(2);
+		expect(stat('infinityLuck', sources, { egg: 'skelly-egg' })).toBe(1.4);
+		for (const id of ['luck', 'secretLuck', 'infinityLuck']) {
+			expect(stat(id, sources, { egg: 'common-egg' })).toBe(1);
+		}
+	});
+
 	it('Secret Pets milestone gives luck and secret luck but no shiny/mythic', () => {
 		const m = { 'secret-pets-milestone': { level: 'omega-iii' } };
 		close(stat('luck', m), 4.5);
@@ -282,14 +374,14 @@ describe('milestones and shrines', () => {
 		);
 	});
 
-	it('Halloween infinity upgrade multiplies Ultra Infinity luck before additive bonuses', () => {
+	it('Halloween infinity upgrade multiplies final Infinity luck on Halloween eggs only', () => {
 		const sources = {
 			'halloween-infinity-luck-upgrade': { level: 'level-8' },
 			'ultra-infinity-elixir': true,
 			'rainbow-fragment': { count: 250 },
 			'infinity-global-event': true
 		};
-		close(stat('infinityLuck', sources, { egg: 'skelly-egg' }), (1.5 * 1.3 + 0.2) * 2);
+		close(stat('infinityLuck', sources, { egg: 'skelly-egg' }), (1 + 0.2) * 2 * 1.3);
 		close(stat('infinityLuck', sources, { egg: 'common-egg' }), (1 + 0.2) * 2);
 		close(stat('infinityLuck', sources), (1 + 0.2) * 2);
 		close(
@@ -304,15 +396,17 @@ describe('milestones and shrines', () => {
 		);
 	});
 
-	it('shrines apply only to the egg placed in their slot', () => {
+	it('keeps Permanent Shrine slot-specific but applies Halloween blessings to every Halloween egg', () => {
 		const sources = {
 			'permanent-shrine': { level: 'luck' },
 			'halloween-shrine': { level: 'shiny' }
 		};
-		const slots = { 'permanent-shrine': ['common-egg'], 'halloween-shrine': ['skelly-egg'] };
+		const slots = { 'permanent-shrine': ['common-egg'] };
 		expect(stat('luck', sources, { egg: 'common-egg' }, { slots })).toBe(2.5);
 		expect(stat('luck', sources, { egg: 'spotted-egg' }, { slots })).toBe(1);
 		close(stat('shinyChance', sources, { egg: 'skelly-egg' }, { slots }), 0.025 * 1.25);
+		close(stat('shinyChance', sources, { egg: 'vampire-egg' }, { slots }), 0.025 * 1.25);
+		close(stat('shinyChance', sources, { egg: 'common-egg' }, { slots }), 0.025);
 		expect(
 			stat(
 				'luck',
@@ -355,17 +449,17 @@ describe('pool rules', () => {
 		const sources = {
 			'secret-global-event': true,
 			'super-void': { count: 10 },
-			'infinite-season': { count: 1750 },
+			'infinite-season': { count: 2500 },
 			'infinity-global-event': true
 		};
 		const r = engine.calculateEgg('t-secrets', { date: PLAIN_DAY, sources });
-		const luck = 1 + 5; // the maxed season also gives +5 luck
+		const luck = 1 + 7.5;
 		expect(r.stats.luck).toBe(luck);
 		const base = r.pets.find((p) => p.id === 't-common')!.chance;
 		const ratio = (id: string) => chanceOf(r, id) / base / 1e-8 / luck;
 		close(ratio('t-secret'), 2);
 		close(ratio('t-void'), 2 * 2);
-		close(ratio('t-cel'), 2 * 2.5);
+		close(ratio('t-cel'), 2 * 3);
 		close(ratio('t-inf'), 2 * 2);
 		close(chanceOf(r, 't-leg') / base, 1e-3 * luck);
 	});
@@ -471,11 +565,11 @@ describe('variants', () => {
 			engine.calculateEgg('t-secrets', { date: PLAIN_DAY, sources });
 		expect(petOf(run({}), 't-leg').variantChances.super).toBe(0);
 		expect(petOf(run({}), 't-secret').variantChances.super).toBe(0);
-		close(petOf(run({}), 't-leg-tiny').variantChances.super, 0.001);
+		close(petOf(run({}), 't-leg-tiny').variantChances.super, 0.0005);
 		close(
 			petOf(run({ 'super-palooza': true, 'super-legendary-elixir': true }), 't-leg-tiny')
 				.variantChances.super,
-			0.004
+			0.002
 		);
 	});
 });
@@ -552,7 +646,12 @@ describe('injections', () => {
 	it('only schedules the current bounty pets; retired ones stay in the catalog', () => {
 		const d = loadGameData();
 		const bounty = d.injections.find((i) => i.id === 'secret-bounty')!;
-		expect(bounty.pets.map((p) => p.id).sort()).toEqual(['aquila', 'thanatos', 'zagreus']);
+		expect(bounty.pets.map((p) => p.id).sort()).toEqual([
+			'aquila',
+			'giant-snow-mole',
+			'thanatos',
+			'zagreus'
+		]);
 		for (const id of ['pumpkin-spice', 'hellspawn', 'guiding-light'])
 			expect(d.pets.some((p) => p.id === id)).toBe(true);
 		const dates = bounty.schedule.map((e) => e.date);
@@ -561,16 +660,14 @@ describe('injections', () => {
 
 	it('adds perk-day pets to every regular egg on their weekday', () => {
 		const tuesday = new Date('2026-10-20T12:00:00Z');
-		const saturday = new Date('2026-10-24T12:00:00Z');
+		const friday = new Date('2026-10-23T12:00:00Z');
 		expect(
 			real
 				.calculateEgg('common-egg', { date: tuesday })
 				.pets.some((p) => p.id === 'black-sparkletime')
 		).toBe(true);
 		expect(
-			real
-				.calculateEgg('icy-egg', { date: saturday })
-				.pets.some((p) => p.id === 'void-shadow-leviathan')
+			real.calculateEgg('icy-egg', { date: friday }).pets.some((p) => p.id === 'queen-spitty')
 		).toBe(true);
 		expect(
 			real.calculateEgg('common-egg', { date: PLAIN_DAY }).pets.some((p) => p.injectedBy)
@@ -652,7 +749,7 @@ describe('egg states', () => {
 		}
 		for (const state of [undefined, '5x-luck']) {
 			const context = { egg: 'super-halloween-egg', state };
-			expect(stat('luck', { 'star-elixir': true }, context)).toBe(2);
+			expect(stat('luck', { 'star-elixir': true }, context)).toBe(1);
 			expect(stat('luck', { 'sinister-elixir': { level: 'iv' } }, context)).toBeGreaterThan(1);
 			expect(stat('infinityLuck', { 'ultra-infinity-elixir': true }, context)).toBe(1);
 		}
@@ -662,9 +759,9 @@ describe('egg states', () => {
 		const d = loadGameData();
 		expect(d.eggs.some((e) => e.id.includes('4x'))).toBe(false);
 		const state = d.eggs.find((e) => e.id === 'creaking-egg')!.states![0];
-		expect(state.tags).toEqual(
-			expect.arrayContaining(['halloween26', 'star-elixir', 'ultra-infinity'])
-		);
+		expect(state.tags).not.toContain('halloween26');
+		expect(state.tags).not.toContain('star-elixir');
+		expect(state.tags).not.toContain('ultra-infinity');
 		expect(state.tags).not.toContain('xl-rotation');
 
 		const view = { state: '4x-luck' };
@@ -674,7 +771,7 @@ describe('egg states', () => {
 			view
 		);
 		expect(r.state).toBe('4x-luck');
-		expect(r.stats.luck).toBe(2);
+		expect(r.stats.luck).toBe(1);
 		close(
 			r.pets.reduce((a, p) => a + p.chance, 0),
 			1
@@ -705,13 +802,16 @@ describe('egg states', () => {
 	});
 
 	it('can be placed in slots by "<egg>:<state>"', () => {
+		const engine = fixture((d) =>
+			d.eggs.find((e) => e.id === 'creaking-egg')!.states![0].tags.push('permanent-shrine')
+		);
 		const run = (slot: string) =>
-			real.calculateEgg(
+			engine.calculateEgg(
 				'creaking-egg',
 				{
 					date: PLAIN_DAY,
-					sources: { 'halloween-shrine': { level: 'luck' } },
-					slots: { 'halloween-shrine': [slot] }
+					sources: { 'permanent-shrine': { level: 'luck' } },
+					slots: { 'permanent-shrine': [slot] }
 				},
 				{ state: '4x-luck' }
 			).stats.luck;
@@ -771,7 +871,7 @@ describe('True Luck', () => {
 			{ date: PLAIN_DAY, sources },
 			{ trueLuck: { 'true-luck': 4 } }
 		);
-		close(petOf(r, 't-leg-tiny').variantChances.super, 0.001);
+		close(petOf(r, 't-leg-tiny').variantChances.super, 0.0005);
 	});
 
 	it('respects appliesToInjected', () => {

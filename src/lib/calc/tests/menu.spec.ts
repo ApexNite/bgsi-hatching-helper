@@ -10,7 +10,7 @@ import {
 } from '../index';
 
 const engine = createEngine(loadGameData());
-const DATE = new Date('2026-10-21T12:00:00Z');
+const DATE = new Date('2026-10-22T12:00:00Z');
 
 function menu(sources: Selection['sources'], egg?: string, extra: Selection = {}, world?: string) {
 	const lines = calculateMenuDisplay(engine, { date: DATE, ...extra, sources }, { egg, world });
@@ -63,13 +63,14 @@ describe('debug menu display', () => {
 		expect(menu(sources, 'infinity-egg', { infinityWorld: 'seven-seas' }).luck).toBe('+50%');
 	});
 
-	it('evaluates infinity luck as the Creaking Egg only in The Overworld', () => {
+	it('evaluates infinity luck as the Wintery Egg only in The Overworld', () => {
 		const sources = { 'ultra-infinity-elixir': true };
-		expect(menu(sources, 'common-egg').infinityLuck).toBe('1.50x');
-		expect(menu(sources, 'skelly-egg').infinityLuck).toBe('1.50x');
+		expect(menu(sources, 'common-egg').infinityLuck).toBe('1.00x');
+		expect(menu(sources, 'skelly-egg').infinityLuck).toBe('1.00x');
+		expect(main('infinityLuck', sources, 'admin-diy-egg')).toBe(1.5);
 		expect(menu(sources, 'showman-egg').infinityLuck).toBe('1.00x');
 		const lines = calculateMenuDisplay(engine, { date: DATE, sources }, { egg: 'common-egg' });
-		expect(lines.find((l) => l.id === 'infinityLuck')!.egg).toBe('creaking-egg');
+		expect(lines.find((l) => l.id === 'infinityLuck')!.egg).toBe('wintery-egg');
 	});
 
 	it('shows the Infinity Elixir doubling every line it affects', () => {

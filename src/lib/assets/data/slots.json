@@ -6,13 +6,5 @@
 		"eligible": {
 			"tags": ["permanent-shrine"]
 		}
-	},
-	{
-		"id": "halloween-shrine",
-		"name": "Halloween Shrine egg",
-		"max": 1,
-		"eligible": {
-			"tags": ["halloween26"]
-		}
 	}
 ]

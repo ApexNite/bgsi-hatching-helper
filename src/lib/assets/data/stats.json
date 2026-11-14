@@ -145,7 +145,7 @@
 		"id": "superChance",
 		"name": "Super Legendary Chance",
 		"initial": 1,
-		"scale": 0.001,
+		"scale": 0.0005,
 		"stages": [
 			{
 				"id": "multiply",

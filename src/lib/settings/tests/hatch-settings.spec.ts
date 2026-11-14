@@ -164,7 +164,12 @@ describe('bounty pets', () => {
 			.pets.map((p) => p.id);
 
 	it('offers every bounty pet', () => {
-		expect(bountyPets(data).map((p) => p.id)).toEqual(['zagreus', 'thanatos', 'aquila']);
+		expect(bountyPets(data).map((p) => p.id)).toEqual([
+			'zagreus',
+			'thanatos',
+			'aquila',
+			'giant-snow-mole'
+		]);
 	});
 
 	it("defaults each egg to the day's scheduled bounty", () => {

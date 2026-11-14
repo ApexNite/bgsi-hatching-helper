@@ -232,6 +232,26 @@
 				"name": "Level 23"
 			},
 			{
+				"id": "level-24",
+				"name": "Level 24"
+			},
+			{
+				"id": "level-25",
+				"name": "Level 25"
+			},
+			{
+				"id": "level-26",
+				"name": "Level 26"
+			},
+			{
+				"id": "level-27",
+				"name": "Level 27"
+			},
+			{
+				"id": "level-28",
+				"name": "Level 28"
+			},
+			{
 				"id": "max",
 				"name": "MAX"
 			}
@@ -265,7 +285,12 @@
 						"level-21": 1.15,
 						"level-22": 1.2,
 						"level-23": 1.2,
-						"max": 1.2
+						"level-24": 1.2,
+						"level-25": 1.2,
+						"level-26": 1.25,
+						"level-27": 1.25,
+						"level-28": 1.25,
+						"max": 1.25
 					}
 				}
 			},
@@ -296,7 +321,12 @@
 						"level-21": 1.15,
 						"level-22": 1.15,
 						"level-23": 1.2,
-						"max": 1.2
+						"level-24": 1.2,
+						"level-25": 1.2,
+						"level-26": 1.2,
+						"level-27": 1.25,
+						"level-28": 1.25,
+						"max": 1.25
 					}
 				}
 			},
@@ -326,7 +356,12 @@
 						"level-21": 1.1,
 						"level-22": 1.1,
 						"level-23": 1.1,
-						"max": 1.125
+						"level-24": 1.125,
+						"level-25": 1.125,
+						"level-26": 1.125,
+						"level-27": 1.125,
+						"level-28": 1.15,
+						"max": 1.15
 					}
 				}
 			}

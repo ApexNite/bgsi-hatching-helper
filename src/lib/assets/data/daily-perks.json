@@ -21,6 +21,55 @@
 					"weekdays": [2]
 				},
 				"value": 0.15
+			},
+			{
+				"stat": "luck",
+				"stage": "add",
+				"eggs": "all",
+				"when": { "weekdays": [1] },
+				"value": 2
+			},
+			{
+				"stat": "xlChance",
+				"stage": "divisor",
+				"eggs": "all",
+				"when": { "weekdays": [1] },
+				"value": 0.2
+			},
+			{
+				"stat": "infinityLuck",
+				"stage": "add",
+				"eggs": "all",
+				"when": { "weekdays": [2] },
+				"value": 0.1
+			},
+			{
+				"stat": "secretLuck",
+				"stage": "add",
+				"eggs": "all",
+				"when": { "weekdays": [3] },
+				"value": 0.25
+			},
+			{
+				"stat": "mythicChance",
+				"stage": "add",
+				"eggs": "all",
+				"when": { "weekdays": [3] },
+				"value": 0.1
+			},
+			{
+				"stat": "luck",
+				"stage": "add",
+				"eggs": "all",
+				"when": { "weekdays": [5] },
+				"value": 1.5
+			},
+			{
+				"stat": "shinyChance",
+				"stage": "add",
+				"eggs": "all",
+				"when": { "weekdays": [5] },
+				"value": 0.1
 			}
 		]
 	},
@@ -46,6 +95,55 @@
 					"weekdays": [2]
 				},
 				"value": 0.3
+			},
+			{
+				"stat": "luck",
+				"stage": "add",
+				"eggs": "all",
+				"when": { "weekdays": [1] },
+				"value": 2.5
+			},
+			{
+				"stat": "xlChance",
+				"stage": "divisor",
+				"eggs": "all",
+				"when": { "weekdays": [1] },
+				"value": 0.4
+			},
+			{
+				"stat": "infinityLuck",
+				"stage": "add",
+				"eggs": "all",
+				"when": { "weekdays": [2] },
+				"value": 0.15
+			},
+			{
+				"stat": "secretLuck",
+				"stage": "add",
+				"eggs": "all",
+				"when": { "weekdays": [3] },
+				"value": 0.35
+			},
+			{
+				"stat": "mythicChance",
+				"stage": "add",
+				"eggs": "all",
+				"when": { "weekdays": [3] },
+				"value": 0.15
+			},
+			{
+				"stat": "luck",
+				"stage": "add",
+				"eggs": "all",
+				"when": { "weekdays": [5] },
+				"value": 2.25
+			},
+			{
+				"stat": "shinyChance",
+				"stage": "add",
+				"eggs": "all",
+				"when": { "weekdays": [5] },
+				"value": 0.15
 			}
 		]
 	}

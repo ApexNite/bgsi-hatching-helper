@@ -50,7 +50,10 @@ describe('bundled images', () => {
 		for (const id of Object.keys(uiIcons)) {
 			expect(uiImage(id as keyof typeof uiIcons)).toBeDefined();
 		}
-		for (const egg of loadGameData().eggs) expect(eggImage(egg.id)).toBeDefined();
+		for (const egg of loadGameData().eggs) {
+			if (egg.id === 'admin-diy-egg') expect(eggImage(egg.id)).toBeUndefined();
+			else expect(eggImage(egg.id)).toBeDefined();
+		}
 		expect(eggImage('unmapped-egg')).toBeUndefined();
 	});
 

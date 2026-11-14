@@ -41,11 +41,11 @@
 		"chanceStat": "xlChance",
 		"baseByRarity": {
 			"common": 0.000002,
-			"unique": 0.00000285714285714,
-			"rare": 0.0000133333333333,
+			"unique": 0.0000028571428571428573,
+			"rare": 0.000013333333333333333,
 			"epic": 0.00004,
 			"legendary": 0.0005,
-			"secret": 0.004
+			"secret": 0.005319148936170213
 		},
 		"eligible": "all",
 		"optIn": true,
