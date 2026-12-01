@@ -85,7 +85,7 @@ async function expectPets(
 					formatChance(pet.combos.mythic),
 					formatChance(pet.combos['shiny-mythic'])
 				],
-				image: `/images/pets/normal/${pet.id}.webp`,
+				image: `/images/pets/${pet.id}/normal.webp`,
 				alt: '',
 				loading: 'lazy',
 				width: 40,
@@ -402,7 +402,7 @@ test('pet table uses one normal image per pet with all chance columns', async ({
 	const settings = defaultSettings();
 	settings.egg = 'common-egg';
 	await expectPets(page, settings);
-	const images = page.getByRole('table').locator('img[src$="/king-doggy.webp"]');
+	const images = page.getByRole('table').locator('img[src$="/king-doggy/normal.webp"]');
 	await expect(images).toHaveCount(1);
 	for (const image of await images.all()) {
 		await image.scrollIntoViewIfNeeded();
@@ -425,7 +425,7 @@ test('serves optimized static pet images for every supported variant', async ({ 
 		return Promise.all(
 			['normal', 'shiny', 'mythic', 'shiny-mythic'].map(async (variant) => {
 				const img = new Image();
-				img.src = `images/pets/${variant}/king-doggy.webp`;
+				img.src = `/images/pets/king-doggy/${variant}.webp`;
 				await img.decode();
 				return { width: img.naturalWidth, height: img.naturalHeight };
 			})

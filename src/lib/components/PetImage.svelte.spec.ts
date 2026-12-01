@@ -55,7 +55,7 @@ test.each([
 	const badge = frame.querySelector<HTMLImageElement>('[data-slot="pet-super-badge"]');
 
 	await expect.poll(() => art.complete && art.naturalWidth > 0).toBe(true);
-	expect(new URL(art.src).pathname).toBe('/images/pets/normal/king-doggy.webp');
+	expect(new URL(art.src).pathname).toBe('/images/pets/king-doggy/normal.webp');
 	expect(art.alt).toBe('');
 	expect(art.loading).toBe('lazy');
 	expect(frame.getAttribute('aria-hidden')).toBe('true');
@@ -84,14 +84,14 @@ test('reactively preserves every variant path and updates Super/XL', async () =>
 	for (const variant of ['normal', 'shiny', 'mythic', 'shiny-mythic'] as PetImageVariant[]) {
 		await rerender({ variant, super: true, xl: true });
 		const art = container.querySelector<HTMLImageElement>('[data-slot="pet-artwork"]')!;
-		expect(new URL(art.src).pathname).toBe(`/images/pets/${variant}/king-doggy.webp`);
+		expect(new URL(art.src).pathname).toBe(`/images/pets/king-doggy/${variant}.webp`);
 		await expect.poll(() => art.complete && art.naturalWidth > 0).toBe(true);
 		expect(art.getBoundingClientRect().width).toBe(80);
 		expect(container.querySelector('[data-slot="pet-super-badge"]')).not.toBeNull();
 	}
 	await rerender({ petId: 'doggy', variant: 'shiny', super: false, xl: false });
 	const art = container.querySelector<HTMLImageElement>('[data-slot="pet-artwork"]')!;
-	expect(new URL(art.src).pathname).toBe('/images/pets/shiny/doggy.webp');
+	expect(new URL(art.src).pathname).toBe('/images/pets/doggy/shiny.webp');
 	expect(art.getBoundingClientRect().width).toBe(40);
 	expect(container.querySelector('[data-slot="pet-super-badge"]')).toBeNull();
 });

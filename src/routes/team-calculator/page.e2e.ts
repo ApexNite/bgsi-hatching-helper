@@ -36,7 +36,7 @@ test('shows pet names and variant/enchant badges while hiding estimates', async 
 	await expect(items.locator('[data-slot="item-title"]')).toHaveText(['King Doggy', 'King Doggy']);
 	await expect(items.nth(0).locator('[data-slot="pet-artwork"]')).toHaveAttribute(
 		'src',
-		'/images/pets/shiny-mythic/king-doggy.webp'
+		'/images/pets/king-doggy/shiny-mythic.webp'
 	);
 	await expect(items.nth(0).locator('[data-slot="pet-artwork"]')).toHaveCSS(
 		'transform',
@@ -45,7 +45,7 @@ test('shows pet names and variant/enchant badges while hiding estimates', async 
 	await expect(items.nth(0).locator('[data-slot="pet-super-badge"]')).toHaveCount(0);
 	await expect(items.nth(1).locator('[data-slot="pet-artwork"]')).toHaveAttribute(
 		'src',
-		'/images/pets/normal/king-doggy.webp'
+		'/images/pets/king-doggy/normal.webp'
 	);
 	await expect(items.nth(1).locator('[data-slot="pet-artwork"]')).toHaveCSS('transform', 'none');
 	await expect(items.nth(1).locator('[data-slot="pet-super-badge"]')).toBeVisible();
@@ -149,7 +149,7 @@ test('omits the variant row for a normal pet', async ({ page }) => {
 	await expect(item).toHaveCount(1);
 	await expect(item.locator('[data-slot="pet-artwork"]')).toHaveAttribute(
 		'src',
-		'/images/pets/normal/king-doggy.webp'
+		'/images/pets/king-doggy/normal.webp'
 	);
 	await expect(item.locator('[data-slot="pet-artwork"]')).toHaveCSS('object-fit', 'contain');
 	await expect(item.locator('[data-slot="pet-artwork"]')).toHaveCSS('transform', 'none');

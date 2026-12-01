@@ -644,8 +644,10 @@ Run `node --test scripts/optimize-images.test.js` to test the converter.
 
 ### Pet images
 
-Pet artwork stays in `static/images/pets/<variant>/<pet-id>.webp`, where `variant` is
-`normal`, `shiny`, `mythic`, or `shiny-mythic`. XL and Super reuse the applicable artwork.
+Pet artwork stays in `static/images/pets/<pet-id>/<variant>.webp`, grouping
+each pet's artwork together. For example, King Doggy's normal image is
+`static/images/pets/king-doggy/normal.webp`. The variant is `normal`, `shiny`, `mythic`,
+or `shiny-mythic`. XL and Super reuse the applicable artwork.
 Use [PetImage](../src/lib/components/PetImage.svelte) on all pages instead of rendering pet
 artwork directly. Pass `petId` and optionally `variant` (`normal` by default), `super`, and `xl`.
 The shared 40px square frame retains the former team avatar's rounded-md corners, subtle
@@ -666,7 +668,7 @@ assume every pet has every variant image. Do not remove pet data to satisfy imag
 Pet artwork can be downloaded from `https://assetdelivery.roblox.com/v1/asset/?id=<asset-id>`,
 using the ids in `Pets.luau`'s `Image` calls (Normal, Shiny, Mythic, Shiny Mythic).
 Only request variants with source artwork and no local image.
-Download with an authorized Roblox session, save using the variant/pet-id convention above,
+Download with an authorized Roblox session, save using the pet/variant convention above,
 then run the existing image optimizer when ready. Unauthenticated asset requests return HTTP 401.
 The source's OG Guardian Skull Shiny Mythic asset id (`11138464243842981544627471039`) is malformed;
 it needs a corrected source id before it can download.
