@@ -8,6 +8,7 @@ import type * as PetOrderModule from '../lib/pet-order.js';
 
 let engine: Engine;
 let defaultSettings: typeof HatchSettingsModule.defaultSettings;
+let enchantGroups: typeof HatchSettingsModule.enchantGroups;
 let toSelection: typeof HatchSettingsModule.toSelection;
 let formatChance: typeof ChanceFormatModule.formatChance;
 let comparePets: typeof PetOrderModule.comparePets;
@@ -19,7 +20,7 @@ test.beforeAll(async () => {
 	const vite = await createServer({ configFile: false, server: { middlewareMode: true } });
 	try {
 		engine = (await vite.ssrLoadModule('/src/lib/calc/index.ts')).getEngine();
-		({ defaultSettings, toSelection } = await vite.ssrLoadModule(
+		({ defaultSettings, enchantGroups, toSelection } = await vite.ssrLoadModule(
 			'/src/lib/settings/hatch-settings.ts'
 		));
 		({ formatChance } = await vite.ssrLoadModule('/src/lib/chance-format.ts'));
@@ -165,6 +166,59 @@ test('pet table follows the default egg, infinity world, egg and luck source', a
 	await select(page, 'rift', '5x');
 	await expectPets(page, settings);
 	await expect(page.getByRole('table').locator('caption')).toContainText('including all variants');
+});
+
+test('all enchant controls are visible and legacy counts survive edits and reload', async ({
+	page
+}) => {
+	await page.clock.setFixedTime(day);
+	const settings = defaultSettings();
+	settings.egg = 'common-egg';
+	settings.sources['super-luck'] = { count: 2 };
+	settings.sources['super-luck-plus'] = { count: 1 };
+	settings.sources['high-roller'] = { count: 3 };
+	await page.context().addCookies([
+		{
+			name: 'bgsi-hatching-helper-settings',
+			value: encodeURIComponent(
+				JSON.stringify({
+					version: 1,
+					settings: { ...settings, enchants: ['super-luck'] },
+					mode: 'calculated'
+				})
+			),
+			url: 'http://localhost:4173'
+		}
+	]);
+	await page.goto('/');
+	await expectPets(page, settings);
+	await page.getByRole('tab', { name: 'Enchants', exact: true }).click();
+	await expect(page.locator('#enchants')).toHaveCount(0);
+	const egg = engine.data.eggs.find((e) => e.id === settings.egg)!;
+	for (const group of enchantGroups(engine.data, egg, 'enchants')) {
+		await expect(
+			page.locator(`[id="${group.plus ? `${group.id}-base` : group.id}"]`)
+		).toBeVisible();
+		if (group.plus) await expect(page.locator(`[id="${group.plus.id}"]`)).toBeVisible();
+	}
+	await expect(page.locator('#super-luck-base')).toHaveValue('2');
+	await expect(page.locator('#super-luck-plus')).toHaveValue('1');
+	await expect(page.locator('#high-roller')).toHaveValue('3');
+	await page.locator('#high-roller').fill('4');
+	settings.sources['high-roller'] = { count: 4 };
+	await expectPets(page, settings);
+	await expect
+		.poll(async () => {
+			const cookie = (await page.context().cookies()).find((c) => c.name.includes('settings'));
+			return cookie ? JSON.parse(decodeURIComponent(cookie.value)).settings : null;
+		})
+		.toMatchObject({ egg: settings.egg, sources: settings.sources });
+	await page.reload();
+	await expectPets(page, settings);
+	await page.getByRole('tab', { name: 'Enchants', exact: true }).click();
+	await expect(page.locator('#super-luck-base')).toHaveValue('2');
+	await expect(page.locator('#super-luck-plus')).toHaveValue('1');
+	await expect(page.locator('#high-roller')).toHaveValue('4');
 });
 
 test('egg combobox searches and fits its trigger on desktop and mobile', async ({ page }) => {

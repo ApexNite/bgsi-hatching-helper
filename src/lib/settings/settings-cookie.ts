@@ -1,10 +1,4 @@
-import {
-	bountyPets,
-	defaultSettings,
-	enchantGroups,
-	sanitizeEggsPerHatch,
-	setCount
-} from './hatch-settings';
+import { bountyPets, defaultSettings, sanitizeEggsPerHatch, setCount } from './hatch-settings';
 import type { GameData } from '#lib/calc/index.js';
 import type { HatchSettings } from './hatch-settings';
 
@@ -103,17 +97,6 @@ function sanitizeSettings(raw: Record<string, unknown>, data: GameData): HatchSe
 		}
 	}
 
-	if (Array.isArray(raw.enchants)) {
-		const validEnchants = new Set(
-			data.eggs.flatMap((egg) => enchantGroups(data, egg, 'enchants').map((group) => group.id))
-		);
-		settings.enchants = [
-			...new Set(
-				raw.enchants.filter((id): id is string => typeof id === 'string' && validEnchants.has(id))
-			)
-		];
-	}
-
 	return settings;
 }
 
@@ -145,8 +128,7 @@ function isValidPayload(value: unknown): value is {
 		value.version === 1 &&
 		isRecord(value.settings) &&
 		isRecord(value.settings.sources) &&
-		isRecord(value.settings.bounties) &&
-		Array.isArray(value.settings.enchants)
+		isRecord(value.settings.bounties)
 	);
 }
 

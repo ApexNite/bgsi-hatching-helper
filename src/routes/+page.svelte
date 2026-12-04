@@ -47,7 +47,6 @@
 		setCount,
 		setOption,
 		setSelectValue,
-		setShownEnchants,
 		setToggle,
 		setToggles,
 		toSelection,
@@ -448,15 +447,7 @@
 							{/each}
 
 							<Tabs.Content value="enchants">
-								<SettingField id="enchants" label={m.enchants()} icon={uiImage('enchants')}>
-									{@render multiSelect(
-										'enchants',
-										enchants.map((g) => ({ value: g.id, label: g.base.name })),
-										settings.enchants,
-										(ids) => setShownEnchants(settings, enchants, ids)
-									)}
-								</SettingField>
-								{#each enchants.filter((g) => settings.enchants.includes(g.id)) as group (group.id)}
+								{#each enchants as group (group.id)}
 									<SettingField
 										id={group.plus ? `${group.id}-base` : group.id}
 										label={group.base.name}

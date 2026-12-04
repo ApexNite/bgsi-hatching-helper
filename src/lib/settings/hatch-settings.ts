@@ -15,7 +15,6 @@ export interface HatchSettings {
 	infinityWorld: string;
 	eggsPerHatch: number;
 	bounties: Record<string, string | null>;
-	enchants: string[];
 	sources: Record<string, SourceSetting>;
 }
 
@@ -24,7 +23,6 @@ export const DEFAULT_SETTINGS: Readonly<HatchSettings> = {
 	infinityWorld: 'the-overworld',
 	eggsPerHatch: 1,
 	bounties: {},
-	enchants: [],
 	sources: { 'pets-mastery': { level: 'level-6' } }
 };
 
@@ -195,14 +193,6 @@ export function enchantGroups(data: GameData, egg: EggDef, category: string): En
 		else groups.push({ id: source.id, base: source, family: family.get(source.id) });
 	}
 	return groups;
-}
-
-export function setShownEnchants(settings: HatchSettings, groups: EnchantGroup[], ids: string[]) {
-	for (const group of groups.filter((g) => !ids.includes(g.id))) {
-		delete settings.sources[group.base.id];
-		if (group.plus) delete settings.sources[group.plus.id];
-	}
-	settings.enchants = ids;
 }
 
 export const BOUNTY_INJECTION = 'secret-bounty';

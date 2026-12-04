@@ -83,6 +83,37 @@ describe('settings cookie persistence', () => {
 		expect(defaultSettings().sources).toEqual({ 'pets-mastery': { level: 'level-6' } });
 	});
 
+	it('preserves enchant counts and other settings from legacy cookies without retaining selection', () => {
+		const jar = cookieJar();
+		const legacy = {
+			...state(),
+			version: 1,
+			settings: {
+				...defaultSettings(),
+				egg: 'common-egg',
+				enchants: ['super-luck'],
+				sources: {
+					'super-luck': { count: 2 },
+					'super-luck-plus': { count: 1 },
+					'high-roller': { count: 3 },
+					'lucky-potion': { level: 'infinity' }
+				}
+			}
+		};
+		jar.access.write(`${SETTINGS_COOKIE_NAME}=${encodeURIComponent(JSON.stringify(legacy))}`);
+		const loaded = readSettingsCookie(jar.access, data, manualDefaults);
+		expect(loaded.status).toBe('loaded');
+		if (loaded.status !== 'loaded') throw new Error('Expected legacy settings');
+		expect(loaded.settings.egg).toBe('common-egg');
+		expect(loaded.settings.sources).toEqual(legacy.settings.sources);
+		expect(loaded.settings).not.toHaveProperty('enchants');
+		expect(writeSettingsCookie(jar.access, loaded)).toBe('saved');
+		expect(readSettingsCookie(jar.access, data, manualDefaults)).toMatchObject({
+			status: 'loaded',
+			settings: { egg: 'common-egg', sources: legacy.settings.sources }
+		});
+	});
+
 	it.each(['skelly-egg', 'vampire-egg', 'creaking-egg', 'luminant-egg', 'super-halloween-egg'])(
 		'falls back from the disabled %s while retaining its saved settings and catalog data',
 		(eggId) => {
@@ -166,7 +197,7 @@ describe('settings cookie persistence', () => {
 			count: 0
 		});
 		expect(loaded.settings.bounties).toEqual({});
-		expect(loaded.settings.enchants).toEqual([]);
+		expect(loaded.settings).not.toHaveProperty('enchants');
 		expect(loaded.mode).toBe('calculated');
 		expect(loaded.manualValues).toEqual({ luck: 1, shinyChance: 250 });
 	});

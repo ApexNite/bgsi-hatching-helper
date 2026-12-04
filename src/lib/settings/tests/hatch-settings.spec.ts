@@ -17,7 +17,6 @@ import {
 	setCount,
 	setOption,
 	setSelectValue,
-	setShownEnchants,
 	toSelection,
 	type SelectRow
 } from '../hatch-settings';
@@ -310,7 +309,7 @@ describe('settings to calculation', () => {
 		);
 	});
 
-	it('pairs Super Enchants with their + version and unequips hidden ones', () => {
+	it('pairs Super Enchants with their + version and applies multiple counts', () => {
 		const groups = enchantGroups(data, egg('common-egg'), 'enchants');
 		const luckBoost = groups.find((g) => g.id === 'super-luck');
 		expect(luckBoost?.plus?.id).toBe('super-luck-plus');
@@ -318,11 +317,14 @@ describe('settings to calculation', () => {
 		expect(groups.some((g) => g.id === 'super-luck-plus')).toBe(false);
 
 		const settings = defaultSettings();
-		setShownEnchants(settings, groups, ['super-luck']);
 		setCount(settings, luckBoost!.base, 2);
 		setCount(settings, luckBoost!.plus!, 1);
+		setCount(settings, groups.find((g) => g.id === 'high-roller')!.base, 3);
 		expect(luck('common-egg', settings)).toBeGreaterThan(luck('common-egg'));
-		setShownEnchants(settings, groups, []);
-		expect(settings).toEqual(defaultSettings());
+		expect(settings.sources).toMatchObject({
+			'super-luck': { count: 2 },
+			'super-luck-plus': { count: 1 },
+			'high-roller': { count: 3 }
+		});
 	});
 });
