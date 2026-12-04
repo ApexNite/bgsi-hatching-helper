@@ -65,7 +65,8 @@
 				"id": "timberdoodle",
 				"chance": 1e-10
 			}
-		]
+		],
+		"releaseDate": "2025-04-11"
 	},
 	{
 		"id": "spotted-egg",
@@ -94,7 +95,8 @@
 				"id": "panda",
 				"chance": 0.05
 			}
-		]
+		],
+		"releaseDate": "2025-04-11"
 	},
 	{
 		"id": "iceshard-egg",
@@ -127,7 +129,8 @@
 				"id": "ice-dragon",
 				"chance": 0.03
 			}
-		]
+		],
+		"releaseDate": "2025-04-11"
 	},
 	{
 		"id": "spikey-egg",
@@ -160,7 +163,8 @@
 				"id": "emerald-golem",
 				"chance": 0.005
 			}
-		]
+		],
+		"releaseDate": "2025-04-11"
 	},
 	{
 		"id": "magma-egg",
@@ -193,7 +197,8 @@
 				"id": "inferno-dragon",
 				"chance": 0.0025
 			}
-		]
+		],
+		"releaseDate": "2025-04-11"
 	},
 	{
 		"id": "crystal-egg",
@@ -226,7 +231,8 @@
 				"id": "flying-pig",
 				"chance": 0.001
 			}
-		]
+		],
+		"releaseDate": "2025-04-11"
 	},
 	{
 		"id": "lunar-egg",
@@ -259,7 +265,8 @@
 				"id": "electra",
 				"chance": 0.001
 			}
-		]
+		],
+		"releaseDate": "2025-04-11"
 	},
 	{
 		"id": "void-egg",
@@ -292,7 +299,8 @@
 				"id": "nullvoid",
 				"chance": 7.5e-7
 			}
-		]
+		],
+		"releaseDate": "2026-07-17"
 	},
 	{
 		"id": "hell-egg",
@@ -325,7 +333,8 @@
 				"id": "virus",
 				"chance": 0.00002
 			}
-		]
+		],
+		"releaseDate": "2025-04-11"
 	},
 	{
 		"id": "nightmare-egg",
@@ -366,7 +375,8 @@
 				"id": "nightmare-monster",
 				"chance": 2e-11
 			}
-		]
+		],
+		"releaseDate": "2025-04-11"
 	},
 	{
 		"id": "rainbow-egg",
@@ -407,7 +417,8 @@
 				"id": "ultraperegrine",
 				"chance": 1e-11
 			}
-		]
+		],
+		"releaseDate": "2025-04-11"
 	},
 	{
 		"id": "showman-egg",
@@ -428,7 +439,8 @@
 				"id": "queen-of-hearts",
 				"chance": 0.05
 			}
-		]
+		],
+		"releaseDate": "2025-05-04"
 	},
 	{
 		"id": "mining-egg",
@@ -465,7 +477,8 @@
 				"id": "giant-cave-mole",
 				"chance": 2e-9
 			}
-		]
+		],
+		"releaseDate": "2025-05-04"
 	},
 	{
 		"id": "cyber-egg",
@@ -502,7 +515,8 @@
 				"id": "mech-robot",
 				"chance": 1.5e-8
 			}
-		]
+		],
+		"releaseDate": "2025-05-04"
 	},
 	{
 		"id": "neon-egg",
@@ -539,7 +553,8 @@
 				"id": "hyperwave-kitty",
 				"chance": 8e-9
 			}
-		]
+		],
+		"releaseDate": "2025-05-17"
 	},
 	{
 		"id": "dice-egg",
@@ -582,7 +597,8 @@
 				"id": "the-ringmaster",
 				"chance": 2e-11
 			}
-		]
+		],
+		"releaseDate": "2026-05-01"
 	},
 	{
 		"id": "icy-egg",
@@ -619,7 +635,8 @@
 				"id": "giant-pearl",
 				"chance": 8e-9
 			}
-		]
+		],
+		"releaseDate": "2025-08-08"
 	},
 	{
 		"id": "vine-egg",
@@ -672,7 +689,8 @@
 				"id": "water-champion",
 				"chance": 2e-9
 			}
-		]
+		],
+		"releaseDate": "2025-08-08"
 	},
 	{
 		"id": "lava-egg",
@@ -709,7 +727,8 @@
 				"id": "hellshard",
 				"chance": 1e-9
 			}
-		]
+		],
+		"releaseDate": "2025-08-08"
 	},
 	{
 		"id": "atlantis-egg",
@@ -746,7 +765,8 @@
 				"id": "tidal-god",
 				"chance": 4e-9
 			}
-		]
+		],
+		"releaseDate": "2025-08-15"
 	},
 	{
 		"id": "classic-egg",
@@ -783,7 +803,8 @@
 				"id": "classic-overlord",
 				"chance": 1e-8
 			}
-		]
+		],
+		"releaseDate": "2025-09-19"
 	},
 	{
 		"id": "secret-egg",
@@ -796,10 +817,11 @@
 				"chance": 0.99999999975
 			},
 			{
-				"id": "gigantic-spitty",
+				"id": "jolly-gigantic-spitty",
 				"chance": 2.5e-11
 			}
-		]
+		],
+		"releaseDate": "2025-08-08"
 	},
 	{
 		"id": "doodle-egg",
@@ -838,7 +860,8 @@
 				"id": "the-doodlementor",
 				"chance": 1.5e-11
 			}
-		]
+		],
+		"releaseDate": "2026-07-03"
 	},
 	{
 		"id": "dark-rift-egg",
@@ -873,7 +896,8 @@
 				"id": "angel-of-death",
 				"chance": 5e-10
 			}
-		]
+		],
+		"releaseDate": "2026-08-24"
 	},
 	{
 		"id": "corrupt-dark-rift-egg",
@@ -908,7 +932,8 @@
 				"id": "corrupted-angel-of-death",
 				"chance": 5e-10
 			}
-		]
+		],
+		"releaseDate": "2026-08-24"
 	},
 	{
 		"id": "skelly-egg",
@@ -936,7 +961,8 @@
 				"id": "void-sinister-lord",
 				"chance": 4e-13
 			}
-		]
+		],
+		"releaseDate": "2026-10-10"
 	},
 	{
 		"id": "vampire-egg",
@@ -976,7 +1002,8 @@
 				"id": "void-sinister-lord",
 				"chance": 4e-13
 			}
-		]
+		],
+		"releaseDate": "2026-10-10"
 	},
 	{
 		"id": "creaking-egg",
@@ -1068,7 +1095,8 @@
 					}
 				]
 			}
-		]
+		],
+		"releaseDate": "2026-10-10"
 	},
 	{
 		"id": "luminant-egg",
@@ -1132,7 +1160,8 @@
 				"id": "god-of-the-eternal-void",
 				"chance": 2e-13
 			}
-		]
+		],
+		"releaseDate": "2026-10-17"
 	},
 	{
 		"id": "super-halloween-egg",
@@ -1256,11 +1285,13 @@
 					}
 				]
 			}
-		]
+		],
+		"releaseDate": "2026-10-31"
 	},
 	{
 		"id": "wintery-egg",
 		"name": "Wintery Egg",
+		"disabled": true,
 		"tags": ["star-elixir", "xl-rotation"],
 		"pets": [
 			{
@@ -1319,11 +1350,13 @@
 				"id": "og-snowy-leviathan",
 				"chance": 5e-13
 			}
-		]
+		],
+		"releaseDate": "2026-11-07"
 	},
 	{
 		"id": "admin-shadow-egg",
 		"name": "Admin Shadow Egg",
+		"disabled": true,
 		"tags": ["riftable", "xl-always"],
 		"pets": [
 			{
@@ -1354,11 +1387,13 @@
 				"id": "darkened-shard",
 				"chance": 2e-12
 			}
-		]
+		],
+		"releaseDate": "2026-10-17"
 	},
 	{
 		"id": "admin-diy-egg",
 		"name": "Admin DIY Egg",
+		"disabled": true,
 		"tags": ["riftable", "xl-always", "star-elixir", "ultra-infinity"],
 		"pets": [
 			{
@@ -1388,6 +1423,176 @@
 			{
 				"id": "diy-godly-gem",
 				"chance": 1e-12
+			}
+		],
+		"releaseDate": "2026-11-13"
+	},
+	{
+		"id": "santa-egg",
+		"name": "Santa Egg",
+		"releaseDate": "2026-11-28",
+		"tags": [],
+		"pets": [
+			{
+				"id": "santa-hat-doggy",
+				"chance": 0.66
+			},
+			{
+				"id": "santa-hat-kitty",
+				"chance": 0.3
+			},
+			{
+				"id": "santa-hat-bunny",
+				"chance": 0.04
+			},
+			{
+				"id": "santa-marshmallow",
+				"chance": 2e-8
+			},
+			{
+				"id": "santa-skull",
+				"chance": 4.0000000000000004e-11
+			}
+		]
+	},
+	{
+		"id": "hollygala-egg",
+		"name": "Hollygala Egg",
+		"releaseDate": "2026-11-28",
+		"tags": [],
+		"pets": [
+			{
+				"id": "hollygala-wolf",
+				"chance": 0.65998
+			},
+			{
+				"id": "void-monster",
+				"chance": 2.5e-13
+			},
+			{
+				"id": "hollygala-deer",
+				"chance": 0.3
+			},
+			{
+				"id": "hollygala-demon",
+				"chance": 0.04
+			},
+			{
+				"id": "welcoming-wreath",
+				"chance": 0.000015
+			},
+			{
+				"id": "cozy-mellow",
+				"chance": 4.0000000000000003e-7
+			},
+			{
+				"id": "hot-cocoa",
+				"chance": 4e-10
+			},
+			{
+				"id": "cozy-ornament",
+				"chance": 4.0000000000000004e-11
+			},
+			{
+				"id": "festive-bell",
+				"chance": 2.0000000000000002e-11
+			},
+			{
+				"id": "the-nutcracker",
+				"chance": 7.999999999999999e-13
+			}
+		]
+	},
+	{
+		"id": "starlight-egg",
+		"name": "Starlight Egg",
+		"releaseDate": "2026-11-28",
+		"tags": [],
+		"pets": [
+			{
+				"id": "starlight-doggy",
+				"chance": 0.65999
+			},
+			{
+				"id": "starlight-kitty",
+				"chance": 0.3
+			},
+			{
+				"id": "starlight-bunny",
+				"chance": 0.04
+			},
+			{
+				"id": "octostar",
+				"chance": 0.00001
+			},
+			{
+				"id": "shinelight",
+				"chance": 8.000000000000001e-7
+			},
+			{
+				"id": "lumina",
+				"chance": 9.999999999999999e-10
+			},
+			{
+				"id": "the-northern-star",
+				"chance": 2.0000000000000002e-11
+			}
+		]
+	},
+	{
+		"id": "thanksgiving-egg",
+		"name": "Thanksgiving Egg",
+		"releaseDate": "2026-11-20",
+		"disabled": true,
+		"tags": [],
+		"pets": [
+			{
+				"id": "harvest-kitty",
+				"chance": 0.65998
+			},
+			{
+				"id": "blizzard-leaf",
+				"chance": 7.5e-12
+			},
+			{
+				"id": "windy-leaf",
+				"chance": 7.5e-12
+			},
+			{
+				"id": "golden-cornucopia",
+				"chance": 5e-13
+			},
+			{
+				"id": "turkey-leg",
+				"chance": 0.3
+			},
+			{
+				"id": "corn-boi",
+				"chance": 0.04
+			},
+			{
+				"id": "blessed-apple",
+				"chance": 0.00002
+			},
+			{
+				"id": "jar-o-cranberry",
+				"chance": 8.000000000000001e-7
+			},
+			{
+				"id": "eternal-corn",
+				"chance": 4.999999999999999e-10
+			},
+			{
+				"id": "apple-pie-pilgrim",
+				"chance": 2.5e-11
+			},
+			{
+				"id": "inferno-leaf",
+				"chance": 7.5e-12
+			},
+			{
+				"id": "electro-leaf",
+				"chance": 7.5e-12
 			}
 		]
 	}

@@ -13738,5 +13738,395 @@
 		"name": "Hypothermic Death",
 		"rarity": "secret",
 		"tags": ["celestial"]
+	},
+	{
+		"id": "apple-pie-pilgrim",
+		"name": "Apple Pie Pilgrim",
+		"rarity": "secret",
+		"tags": ["celestial"]
+	},
+	{
+		"id": "arctic-tundra",
+		"name": "Arctic Tundra",
+		"rarity": "secret",
+		"tags": ["celestial"]
+	},
+	{
+		"id": "aurora-tree",
+		"name": "Aurora Tree",
+		"rarity": "secret",
+		"tags": ["celestial", "no-mythic"]
+	},
+	{
+		"id": "blessed-apple",
+		"name": "Blessed Apple",
+		"rarity": "legendary",
+		"tags": []
+	},
+	{
+		"id": "blizzard-leaf",
+		"name": "Blizzard Leaf",
+		"rarity": "secret",
+		"tags": ["celestial"]
+	},
+	{
+		"id": "christmas-mimic",
+		"name": "Christmas Mimic",
+		"rarity": "secret",
+		"tags": []
+	},
+	{
+		"id": "chroma-core",
+		"name": "Chroma Core",
+		"rarity": "secret",
+		"tags": []
+	},
+	{
+		"id": "chroma-demon",
+		"name": "Chroma Demon",
+		"rarity": "epic",
+		"tags": []
+	},
+	{
+		"id": "chroma-doggy",
+		"name": "Chroma Doggy",
+		"rarity": "rare",
+		"tags": []
+	},
+	{
+		"id": "classic-pumpkin-spice",
+		"name": "Classic Pumpkin Spice",
+		"rarity": "secret",
+		"tags": ["celestial"]
+	},
+	{
+		"id": "cookies-milk-dogcat",
+		"name": "Cookies & Milk Dogcat",
+		"rarity": "secret",
+		"tags": ["celestial", "no-mythic"]
+	},
+	{
+		"id": "corn-boi",
+		"name": "Corn Boi",
+		"rarity": "epic",
+		"tags": []
+	},
+	{
+		"id": "cozy-mellow",
+		"name": "Cozy Mellow",
+		"rarity": "legendary",
+		"tags": []
+	},
+	{
+		"id": "cozy-ornament",
+		"name": "Cozy Ornament",
+		"rarity": "secret",
+		"tags": ["celestial"]
+	},
+	{
+		"id": "electro-leaf",
+		"name": "Electro Leaf",
+		"rarity": "secret",
+		"tags": ["celestial"]
+	},
+	{
+		"id": "eternal-corn",
+		"name": "Eternal Corn",
+		"rarity": "secret",
+		"tags": []
+	},
+	{
+		"id": "festive-bell",
+		"name": "Festive Bell",
+		"rarity": "secret",
+		"tags": ["celestial"]
+	},
+	{
+		"id": "festivus-hydra",
+		"name": "Festivus Hydra",
+		"rarity": "secret",
+		"tags": ["no-mythic"]
+	},
+	{
+		"id": "giant-sack-o-angel",
+		"name": "Giant Sack o' Angel",
+		"rarity": "secret",
+		"tags": ["celestial", "no-mythic"]
+	},
+	{
+		"id": "giant-scarecrow",
+		"name": "Giant Scarecrow",
+		"rarity": "secret",
+		"tags": ["celestial", "no-mythic"]
+	},
+	{
+		"id": "giant-smores",
+		"name": "Giant Smores",
+		"rarity": "secret",
+		"tags": ["infinity", "no-mythic"]
+	},
+	{
+		"id": "giant-snowball",
+		"name": "Giant Snowball",
+		"rarity": "secret",
+		"tags": ["celestial"]
+	},
+	{
+		"id": "giant-snowglobe",
+		"name": "Giant Snowglobe",
+		"rarity": "secret",
+		"tags": ["infinity", "no-mythic"]
+	},
+	{
+		"id": "golden-cornucopia",
+		"name": "Golden Cornucopia",
+		"rarity": "secret",
+		"tags": ["infinity"]
+	},
+	{
+		"id": "harvest-kitty",
+		"name": "Harvest Kitty",
+		"rarity": "common",
+		"tags": []
+	},
+	{
+		"id": "hollygala-deer",
+		"name": "Hollygala Deer",
+		"rarity": "rare",
+		"tags": []
+	},
+	{
+		"id": "hollygala-demon",
+		"name": "Hollygala Demon",
+		"rarity": "epic",
+		"tags": []
+	},
+	{
+		"id": "hollygala-panda",
+		"name": "Hollygala Panda",
+		"rarity": "secret",
+		"tags": ["celestial", "no-mythic"]
+	},
+	{
+		"id": "hollygala-wolf",
+		"name": "Hollygala Wolf",
+		"rarity": "common",
+		"tags": []
+	},
+	{
+		"id": "holy-pumpkin",
+		"name": "Holy Pumpkin",
+		"rarity": "secret",
+		"tags": []
+	},
+	{
+		"id": "hot-cocoa",
+		"name": "Hot Cocoa",
+		"rarity": "secret",
+		"tags": []
+	},
+	{
+		"id": "inferno-leaf",
+		"name": "Inferno Leaf",
+		"rarity": "secret",
+		"tags": ["celestial"]
+	},
+	{
+		"id": "jar-o-cranberry",
+		"name": "Jar’O Cranberry",
+		"rarity": "legendary",
+		"tags": []
+	},
+	{
+		"id": "jolly-gigantic-spitty",
+		"name": "Jolly Gigantic Spitty",
+		"rarity": "secret",
+		"tags": ["infinity"]
+	},
+	{
+		"id": "lantern-light",
+		"name": "Lantern Light",
+		"rarity": "secret",
+		"tags": ["celestial", "no-mythic"]
+	},
+	{
+		"id": "lennylord",
+		"name": "Lennylord",
+		"rarity": "secret",
+		"tags": ["infinity", "no-mythic"]
+	},
+	{
+		"id": "lumina",
+		"name": "Lumina",
+		"rarity": "secret",
+		"tags": []
+	},
+	{
+		"id": "nightfall",
+		"name": "Nightfall",
+		"rarity": "secret",
+		"tags": ["infinity"]
+	},
+	{
+		"id": "octostar",
+		"name": "Octostar",
+		"rarity": "legendary",
+		"tags": []
+	},
+	{
+		"id": "og-autumn-koi",
+		"name": "OG Autumn Koi",
+		"rarity": "secret",
+		"tags": ["celestial", "no-mythic"]
+	},
+	{
+		"id": "og-giant-wayfarer-turkey",
+		"name": "OG Giant Wayfarer Turkey",
+		"rarity": "secret",
+		"tags": ["celestial", "no-mythic"]
+	},
+	{
+		"id": "owo-s-gift",
+		"name": "OwO's Gift",
+		"rarity": "secret",
+		"tags": ["no-mythic"]
+	},
+	{
+		"id": "rainbow-dog-frog",
+		"name": "Rainbow Dog Frog",
+		"rarity": "legendary",
+		"tags": ["no-mythic"]
+	},
+	{
+		"id": "rainbow-gem",
+		"name": "Rainbow Gem",
+		"rarity": "secret",
+		"tags": ["celestial"]
+	},
+	{
+		"id": "rainbow-hybrid",
+		"name": "Rainbow Hybrid",
+		"rarity": "legendary",
+		"tags": []
+	},
+	{
+		"id": "rainbow-one",
+		"name": "Rainbow One",
+		"rarity": "secret",
+		"tags": ["infinity"]
+	},
+	{
+		"id": "rainbow-pixie",
+		"name": "Rainbow Pixie",
+		"rarity": "legendary",
+		"tags": []
+	},
+	{
+		"id": "rainbow-seal",
+		"name": "Rainbow Seal",
+		"rarity": "legendary",
+		"tags": ["no-mythic"]
+	},
+	{
+		"id": "rainbow-sovereign",
+		"name": "Rainbow Sovereign",
+		"rarity": "secret",
+		"tags": ["infinity"]
+	},
+	{
+		"id": "santa-hat-bunny",
+		"name": "Santa Hat Bunny",
+		"rarity": "rare",
+		"tags": []
+	},
+	{
+		"id": "santa-hat-doggy",
+		"name": "Santa Hat Doggy",
+		"rarity": "common",
+		"tags": []
+	},
+	{
+		"id": "santa-hat-kitty",
+		"name": "Santa Hat Kitty",
+		"rarity": "rare",
+		"tags": []
+	},
+	{
+		"id": "santa-marshmallow",
+		"name": "Santa Marshmallow",
+		"rarity": "secret",
+		"tags": []
+	},
+	{
+		"id": "santa-skull",
+		"name": "Santa Skull",
+		"rarity": "secret",
+		"tags": ["celestial"]
+	},
+	{
+		"id": "shinelight",
+		"name": "Shinelight",
+		"rarity": "legendary",
+		"tags": []
+	},
+	{
+		"id": "snowflake-specter",
+		"name": "Snowflake Specter",
+		"rarity": "secret",
+		"tags": []
+	},
+	{
+		"id": "starlight-bunny",
+		"name": "Starlight Bunny",
+		"rarity": "rare",
+		"tags": []
+	},
+	{
+		"id": "starlight-doggy",
+		"name": "Starlight Doggy",
+		"rarity": "common",
+		"tags": []
+	},
+	{
+		"id": "starlight-kitty",
+		"name": "Starlight Kitty",
+		"rarity": "rare",
+		"tags": []
+	},
+	{
+		"id": "the-northern-star",
+		"name": "The Northern Star",
+		"rarity": "secret",
+		"tags": ["celestial"]
+	},
+	{
+		"id": "the-nutcracker",
+		"name": "The Nutcracker",
+		"rarity": "secret",
+		"tags": ["infinity"]
+	},
+	{
+		"id": "turkey-leg",
+		"name": "Turkey Leg",
+		"rarity": "rare",
+		"tags": []
+	},
+	{
+		"id": "void-monster",
+		"name": "VOID MONSTER",
+		"rarity": "secret",
+		"tags": ["void", "no-mythic"]
+	},
+	{
+		"id": "welcoming-wreath",
+		"name": "Welcoming Wreath",
+		"rarity": "legendary",
+		"tags": []
+	},
+	{
+		"id": "windy-leaf",
+		"name": "Windy Leaf",
+		"rarity": "secret",
+		"tags": ["celestial"]
 	}
 ]

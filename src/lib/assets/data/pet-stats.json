@@ -6273,7 +6273,7 @@
 	{
 		"id": "the-infinity-gem",
 		"stats": {
-			"Bubbles": 170000,
+			"Bubbles": 200000,
 			"Coins": 20000,
 			"Gems": 300
 		}
@@ -14121,7 +14121,7 @@
 	{
 		"id": "the-blackhole",
 		"stats": {
-			"Bubbles": 211111,
+			"Bubbles": 233333,
 			"Coins": 55555,
 			"Gems": 555
 		}
@@ -18208,6 +18208,518 @@
 			"Bubbles": 75000,
 			"Coins": 18000,
 			"Gems": 225
+		}
+	},
+	{
+		"id": "apple-pie-pilgrim",
+		"stats": {
+			"Bubbles": 120000,
+			"Coins": 24000,
+			"Gems": 250
+		}
+	},
+	{
+		"id": "arctic-tundra",
+		"stats": {
+			"Bubbles": 165000,
+			"Candycanes": 500,
+			"Gems": 155
+		}
+	},
+	{
+		"id": "aurora-tree",
+		"stats": {
+			"Bubbles": 60000,
+			"Candycanes": 200,
+			"Gems": 185
+		}
+	},
+	{
+		"id": "blessed-apple",
+		"stats": {
+			"Bubbles": 11500,
+			"Coins": 5000,
+			"Gems": 95
+		}
+	},
+	{
+		"id": "blizzard-leaf",
+		"stats": {
+			"Bubbles": 135000,
+			"Coins": 26000,
+			"Gems": 250
+		}
+	},
+	{
+		"id": "christmas-mimic",
+		"stats": {
+			"Bubbles": 50000,
+			"Candycanes": 150,
+			"Gems": 185
+		}
+	},
+	{
+		"id": "chroma-core",
+		"stats": {
+			"Bubbles": 70000,
+			"Coins": 14000,
+			"Gems": 195
+		}
+	},
+	{
+		"id": "chroma-demon",
+		"stats": {
+			"Bubbles": 100,
+			"Coins": 12
+		}
+	},
+	{
+		"id": "chroma-doggy",
+		"stats": {
+			"Bubbles": 44,
+			"Coins": 6
+		}
+	},
+	{
+		"id": "classic-pumpkin-spice",
+		"stats": {
+			"Bubbles": 75000,
+			"Coins": 18000,
+			"Gems": 225
+		}
+	},
+	{
+		"id": "cookies-milk-dogcat",
+		"stats": {
+			"Bubbles": 40000,
+			"Candycanes": 120,
+			"Gems": 185
+		}
+	},
+	{
+		"id": "corn-boi",
+		"stats": {
+			"Bubbles": 30,
+			"Coins": 15,
+			"Gems": 16
+		}
+	},
+	{
+		"id": "cozy-mellow",
+		"stats": {
+			"Bubbles": 40000,
+			"Candycanes": 100,
+			"Gems": 150
+		}
+	},
+	{
+		"id": "cozy-ornament",
+		"stats": {
+			"Bubbles": 138000,
+			"Candycanes": 375,
+			"Gems": 225
+		}
+	},
+	{
+		"id": "electro-leaf",
+		"stats": {
+			"Bubbles": 135000,
+			"Coins": 26000,
+			"Gems": 250
+		}
+	},
+	{
+		"id": "eternal-corn",
+		"stats": {
+			"Bubbles": 95000,
+			"Coins": 15000,
+			"Gems": 225
+		}
+	},
+	{
+		"id": "festive-bell",
+		"stats": {
+			"Bubbles": 150000,
+			"Candycanes": 500,
+			"Gems": 250
+		}
+	},
+	{
+		"id": "festivus-hydra",
+		"stats": {
+			"Bubbles": 100000,
+			"Candycanes": 400,
+			"Gems": 250
+		}
+	},
+	{
+		"id": "giant-sack-o-angel",
+		"stats": {
+			"Bubbles": 125000,
+			"Gems": 155,
+			"Gifts": 2
+		}
+	},
+	{
+		"id": "giant-scarecrow",
+		"stats": {
+			"Bubbles": 160000,
+			"Coins": 14000,
+			"Gems": 200
+		}
+	},
+	{
+		"id": "giant-smores",
+		"stats": {
+			"Bubbles": 140000,
+			"Candycanes": 400,
+			"Gems": 250
+		}
+	},
+	{
+		"id": "giant-snowball",
+		"stats": {
+			"Bubbles": 80000,
+			"Candycanes": 250,
+			"Gems": 225
+		}
+	},
+	{
+		"id": "giant-snowglobe",
+		"stats": {
+			"Bubbles": 100000,
+			"Candycanes": 225,
+			"Gems": 200
+		}
+	},
+	{
+		"id": "golden-cornucopia",
+		"stats": {
+			"Bubbles": 225000,
+			"Coins": 35000,
+			"Gems": 375
+		}
+	},
+	{
+		"id": "harvest-kitty",
+		"stats": {
+			"Bubbles": 14,
+			"Coins": 6,
+			"Gems": 10
+		}
+	},
+	{
+		"id": "hollygala-deer",
+		"stats": {
+			"Bubbles": 16,
+			"Candycanes": 6,
+			"Gems": 12
+		}
+	},
+	{
+		"id": "hollygala-demon",
+		"stats": {
+			"Bubbles": 24,
+			"Candycanes": 10,
+			"Gems": 16
+		}
+	},
+	{
+		"id": "hollygala-panda",
+		"stats": {
+			"Bubbles": 50000,
+			"Candycanes": 100,
+			"Gems": 185
+		}
+	},
+	{
+		"id": "hollygala-wolf",
+		"stats": {
+			"Bubbles": 10,
+			"Candycanes": 3,
+			"Gems": 10
+		}
+	},
+	{
+		"id": "holy-pumpkin",
+		"stats": {
+			"Bubbles": 50000,
+			"Coins": 12000,
+			"Gems": 185
+		}
+	},
+	{
+		"id": "hot-cocoa",
+		"stats": {
+			"Bubbles": 110000,
+			"Candycanes": 250,
+			"Gems": 225
+		}
+	},
+	{
+		"id": "inferno-leaf",
+		"stats": {
+			"Bubbles": 135000,
+			"Coins": 26000,
+			"Gems": 250
+		}
+	},
+	{
+		"id": "jar-o-cranberry",
+		"stats": {
+			"Bubbles": 32000,
+			"Coins": 9000,
+			"Gems": 150
+		}
+	},
+	{
+		"id": "jolly-gigantic-spitty",
+		"stats": {
+			"Bubbles": 7000,
+			"Candycanes": 150,
+			"Gems": 140
+		}
+	},
+	{
+		"id": "lantern-light",
+		"stats": {
+			"Bubbles": 110000,
+			"Coins": 10000,
+			"Gems": 225
+		}
+	},
+	{
+		"id": "lennylord",
+		"stats": {
+			"Bubbles": 75000,
+			"Candycanes": 300,
+			"Gems": 250
+		}
+	},
+	{
+		"id": "lumina",
+		"stats": {
+			"Bubbles": 100000,
+			"Candycanes": 200,
+			"Gems": 200
+		}
+	},
+	{
+		"id": "nightfall",
+		"stats": {
+			"Bubbles": 220000,
+			"Candycanes": 750,
+			"Gems": 225
+		}
+	},
+	{
+		"id": "octostar",
+		"stats": {
+			"Bubbles": 8000,
+			"Candycanes": 50,
+			"Gems": 95
+		}
+	},
+	{
+		"id": "og-autumn-koi",
+		"stats": {
+			"Bubbles": 70000,
+			"Coins": 12500,
+			"Gems": 220
+		}
+	},
+	{
+		"id": "og-giant-wayfarer-turkey",
+		"stats": {
+			"Bubbles": 70000,
+			"Coins": 12500,
+			"Gems": 220
+		}
+	},
+	{
+		"id": "owo-s-gift",
+		"stats": {
+			"Bubbles": 45000,
+			"Candycanes": 175,
+			"Gems": 175
+		}
+	},
+	{
+		"id": "rainbow-dog-frog",
+		"stats": {
+			"Bubbles": 3000,
+			"Coins": 1400,
+			"Gems": 40
+		}
+	},
+	{
+		"id": "rainbow-gem",
+		"stats": {
+			"Bubbles": 100000,
+			"Coins": 17500,
+			"Gems": 195
+		}
+	},
+	{
+		"id": "rainbow-hybrid",
+		"stats": {
+			"Bubbles": 7000,
+			"Coins": 3000,
+			"Gems": 75
+		}
+	},
+	{
+		"id": "rainbow-one",
+		"stats": {
+			"Bubbles": 150000,
+			"Coins": 25000,
+			"Gems": 225
+		}
+	},
+	{
+		"id": "rainbow-pixie",
+		"stats": {
+			"Bubbles": 14000,
+			"Coins": 5500,
+			"Gems": 145
+		}
+	},
+	{
+		"id": "rainbow-seal",
+		"stats": {
+			"Bubbles": 7500,
+			"Coins": 3000,
+			"Gems": 120
+		}
+	},
+	{
+		"id": "rainbow-sovereign",
+		"stats": {
+			"Bubbles": 160000,
+			"Coins": 14000,
+			"Gems": 200
+		}
+	},
+	{
+		"id": "santa-hat-bunny",
+		"stats": {
+			"Bubbles": 16,
+			"Candycanes": 5
+		}
+	},
+	{
+		"id": "santa-hat-doggy",
+		"stats": {
+			"Bubbles": 10,
+			"Candycanes": 1.5
+		}
+	},
+	{
+		"id": "santa-hat-kitty",
+		"stats": {
+			"Bubbles": 16,
+			"Candycanes": 2.5
+		}
+	},
+	{
+		"id": "santa-marshmallow",
+		"stats": {
+			"Bubbles": 95000,
+			"Candycanes": 125,
+			"Gems": 200
+		}
+	},
+	{
+		"id": "santa-skull",
+		"stats": {
+			"Bubbles": 130000,
+			"Candycanes": 200,
+			"Gems": 200
+		}
+	},
+	{
+		"id": "shinelight",
+		"stats": {
+			"Bubbles": 35000,
+			"Candycanes": 100,
+			"Gems": 150
+		}
+	},
+	{
+		"id": "snowflake-specter",
+		"stats": {
+			"Bubbles": 120000,
+			"Candycanes": 250,
+			"Gems": 145
+		}
+	},
+	{
+		"id": "starlight-bunny",
+		"stats": {
+			"Bubbles": 16,
+			"Candycanes": 15
+		}
+	},
+	{
+		"id": "starlight-doggy",
+		"stats": {
+			"Bubbles": 10,
+			"Candycanes": 3
+		}
+	},
+	{
+		"id": "starlight-kitty",
+		"stats": {
+			"Bubbles": 16,
+			"Candycanes": 5
+		}
+	},
+	{
+		"id": "the-northern-star",
+		"stats": {
+			"Bubbles": 145000,
+			"Candycanes": 300,
+			"Gems": 200
+		}
+	},
+	{
+		"id": "the-nutcracker",
+		"stats": {
+			"Bubbles": 250000,
+			"Candycanes": 1000,
+			"Gems": 300
+		}
+	},
+	{
+		"id": "turkey-leg",
+		"stats": {
+			"Bubbles": 20,
+			"Coins": 10,
+			"Gems": 12
+		}
+	},
+	{
+		"id": "void-monster",
+		"stats": {
+			"Bubbles": 300000,
+			"Gems": 500,
+			"Gifts": 2
+		}
+	},
+	{
+		"id": "welcoming-wreath",
+		"stats": {
+			"Bubbles": 14000,
+			"Candycanes": 65,
+			"Gems": 95
+		}
+	},
+	{
+		"id": "windy-leaf",
+		"stats": {
+			"Bubbles": 135000,
+			"Coins": 26000,
+			"Gems": 250
 		}
 	}
 ]

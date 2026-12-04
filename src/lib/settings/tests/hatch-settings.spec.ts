@@ -157,7 +157,7 @@ describe('egg-specific visibility', () => {
 });
 
 describe('bounty pets', () => {
-	const day = new Date('2026-10-23T12:00:00Z');
+	const day = new Date('2026-11-28T12:00:00Z');
 	const pets = (eggId: string, settings: ReturnType<typeof defaultSettings>) =>
 		engine
 			.calculateEgg(eggId, toSelection(data, { ...settings, egg: eggId }, day))
@@ -165,35 +165,34 @@ describe('bounty pets', () => {
 
 	it('offers every bounty pet', () => {
 		expect(bountyPets(data).map((p) => p.id)).toEqual([
-			'zagreus',
-			'thanatos',
-			'aquila',
-			'giant-snow-mole'
+			'snowflake-specter',
+			'arctic-tundra',
+			'nightfall'
 		]);
 	});
 
 	it("defaults each egg to the day's scheduled bounty", () => {
 		const settings = defaultSettings();
-		expect(scheduledBounty(data, egg('cyber-egg'), day)).toBe('zagreus');
-		expect(bountyFor(data, settings, egg('cyber-egg'), day)).toBe('zagreus');
+		expect(scheduledBounty(data, egg('atlantis-egg'), day)).toBe('nightfall');
+		expect(bountyFor(data, settings, egg('atlantis-egg'), day)).toBe('nightfall');
 		expect(bountyFor(data, settings, egg('common-egg'), day)).toBeNull();
-		expect(bountyFor(data, settings, egg('cyber-egg'), new Date('2026-10-26T12:00:00Z'))).toBe(
-			'aquila'
+		expect(bountyFor(data, settings, egg('spikey-egg'), new Date('2026-11-29T12:00:00Z'))).toBe(
+			'arctic-tundra'
 		);
-		expect(pets('cyber-egg', settings)).toContain('zagreus');
-		expect(pets('common-egg', settings)).not.toContain('zagreus');
+		expect(pets('atlantis-egg', settings)).toContain('nightfall');
+		expect(pets('common-egg', settings)).not.toContain('nightfall');
 	});
 
 	it('lets the user pick a different bounty, or none, per egg', () => {
 		const settings = defaultSettings();
-		setBounty(data, settings, egg('common-egg'), day, 'thanatos');
-		setBounty(data, settings, egg('cyber-egg'), day, null);
-		expect(settings.bounties).toEqual({ 'common-egg': 'thanatos', 'cyber-egg': null });
-		expect(pets('common-egg', settings)).toContain('thanatos');
-		expect(pets('cyber-egg', settings)).not.toContain('zagreus');
+		setBounty(data, settings, egg('common-egg'), day, 'arctic-tundra');
+		setBounty(data, settings, egg('atlantis-egg'), day, null);
+		expect(settings.bounties).toEqual({ 'common-egg': 'arctic-tundra', 'atlantis-egg': null });
+		expect(pets('common-egg', settings)).toContain('arctic-tundra');
+		expect(pets('atlantis-egg', settings)).not.toContain('nightfall');
 
-		setBounty(data, settings, egg('cyber-egg'), day, 'zagreus');
-		expect(settings.bounties).toEqual({ 'common-egg': 'thanatos' });
+		setBounty(data, settings, egg('atlantis-egg'), day, 'nightfall');
+		expect(settings.bounties).toEqual({ 'common-egg': 'arctic-tundra' });
 	});
 
 	it('offers a bounty on the Infinity Egg, defaulting to none', () => {
@@ -203,9 +202,9 @@ describe('bounty pets', () => {
 		expect(bountyFor(data, settings, infinity, day)).toBeNull();
 		expect(calc().some((p) => p.injectedBy)).toBe(false);
 
-		setBounty(data, settings, infinity, day, 'aquila');
+		setBounty(data, settings, infinity, day, 'snowflake-specter');
 		const pool = calc();
-		const aquila = pool.find((p) => p.id === 'aquila');
+		const aquila = pool.find((p) => p.id === 'snowflake-specter');
 		expect(aquila?.injectedBy).toBe('secret-bounty');
 		expect(aquila?.baseChance).toBe(2e-10);
 		expect(pool.reduce((a, p) => a + p.chance, 0)).toBeCloseTo(1);

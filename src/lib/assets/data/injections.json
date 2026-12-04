@@ -18,162 +18,27 @@
 			{
 				"id": "aquila",
 				"chance": 2e-10
+			},
+			{
+				"id": "nightfall",
+				"chance": 2e-11
+			},
+			{
+				"id": "arctic-tundra",
+				"chance": 4e-11
+			},
+			{
+				"id": "snowflake-specter",
+				"chance": 2e-10
 			}
 		],
 		"exemptFrom": ["secret-luck"],
 		"schedule": [
 			{
-				"date": "2026-10-23",
-				"pet": "zagreus",
+				"date": "2026-12-04",
+				"pet": "nightfall",
 				"eggs": {
-					"ids": ["cyber-egg"]
-				}
-			},
-			{
-				"date": "2026-10-24",
-				"pet": "thanatos",
-				"eggs": {
-					"ids": ["atlantis-egg"]
-				}
-			},
-			{
-				"date": "2026-10-25",
-				"pet": "zagreus",
-				"eggs": {
-					"ids": ["vampire-egg"]
-				}
-			},
-			{
-				"date": "2026-10-26",
-				"pet": "aquila",
-				"eggs": {
-					"ids": ["cyber-egg"]
-				}
-			},
-			{
-				"date": "2026-10-27",
-				"pet": "thanatos",
-				"eggs": {
-					"ids": ["mining-egg"]
-				}
-			},
-			{
-				"date": "2026-10-28",
-				"pet": "aquila",
-				"eggs": {
-					"ids": ["atlantis-egg"]
-				}
-			},
-			{
-				"date": "2026-10-29",
-				"pet": "aquila",
-				"eggs": {
-					"ids": ["hell-egg"]
-				}
-			},
-			{
-				"date": "2026-10-30",
-				"pet": "aquila",
-				"eggs": {
-					"ids": ["rainbow-egg"]
-				}
-			},
-			{
-				"date": "2026-10-31",
-				"pet": "aquila",
-				"eggs": {
-					"ids": ["spotted-egg"]
-				}
-			},
-			{
-				"date": "2026-11-01",
-				"pet": "zagreus",
-				"eggs": {
-					"ids": ["lunar-egg"]
-				}
-			},
-			{
-				"date": "2026-11-02",
-				"pet": "thanatos",
-				"eggs": {
-					"ids": ["neon-egg"]
-				}
-			},
-			{
-				"date": "2026-11-03",
-				"pet": "aquila",
-				"eggs": {
-					"ids": ["spikey-egg"]
-				}
-			},
-			{
-				"date": "2026-11-04",
-				"pet": "aquila",
-				"eggs": {
-					"ids": ["spotted-egg"]
-				}
-			},
-			{
-				"date": "2026-11-05",
-				"pet": "zagreus",
-				"eggs": {
-					"ids": ["creaking-egg"]
-				}
-			},
-			{
-				"date": "2026-11-06",
-				"pet": "aquila",
-				"eggs": {
-					"ids": ["lunar-egg"]
-				}
-			},
-			{
-				"date": "2026-11-07",
-				"pet": "zagreus",
-				"eggs": {
-					"ids": ["iceshard-egg"]
-				}
-			},
-			{
-				"date": "2026-11-08",
-				"pet": "zagreus",
-				"eggs": {
-					"ids": ["creaking-egg"]
-				}
-			},
-			{
-				"date": "2026-11-09",
-				"pet": "thanatos",
-				"eggs": {
-					"ids": ["spikey-egg"]
-				}
-			},
-			{
-				"date": "2026-11-10",
-				"pet": "zagreus",
-				"eggs": {
-					"ids": ["spotted-egg"]
-				}
-			},
-			{
-				"date": "2026-11-11",
-				"pet": "thanatos",
-				"eggs": {
-					"ids": ["lunar-egg"]
-				}
-			},
-			{
-				"date": "2026-11-12",
-				"pet": "thanatos",
-				"eggs": {
-					"ids": ["vine-egg"]
-				}
-			},
-			{
-				"date": "2026-11-13",
-				"pet": "aquila",
-				"eggs": {
-					"ids": ["atlantis-egg"]
+					"ids": ["classic-egg"]
 				}
 			}
 		]

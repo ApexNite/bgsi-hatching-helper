@@ -89,7 +89,7 @@ describe('settings cookie persistence', () => {
 			const jar = cookieJar();
 			const saved = state();
 			saved.settings.egg = eggId;
-			saved.settings.bounties[eggId] = 'zagreus';
+			saved.settings.bounties[eggId] = 'nightfall';
 			saved.settings.sources['sinister-elixir'] = { level: 'iv' };
 			expect(writeSettingsCookie(jar.access, saved)).toBe('saved');
 
@@ -97,7 +97,7 @@ describe('settings cookie persistence', () => {
 			expect(loaded.status).toBe('loaded');
 			if (loaded.status !== 'loaded') throw new Error('Expected saved settings');
 			expect(loaded.settings.egg).toBe(defaultSettings().egg);
-			expect(loaded.settings.bounties[eggId]).toBe('zagreus');
+			expect(loaded.settings.bounties[eggId]).toBe('nightfall');
 			expect(loaded.settings.sources['sinister-elixir']).toEqual({ level: 'iv' });
 			expect(data.eggs.find((egg) => egg.id === eggId)?.pets.length).toBeGreaterThan(0);
 		}

@@ -96,6 +96,12 @@ describe('bundled data', () => {
 		expect(validateGameData(data)).toContain('egg infinity-egg: disabled must be a boolean');
 	});
 
+	it('rejects malformed egg release dates', () => {
+		const data = structuredClone(loadGameData());
+		data.eggs[0].releaseDate = 'not-a-date';
+		expect(validateGameData(data)).toContain('egg infinity-egg: bad release date "not-a-date"');
+	});
+
 	it('includes the Wintery Egg pool with Star Elixir and daily XL eligibility', () => {
 		const result = real.calculateEgg('wintery-egg', { date: PLAIN_DAY });
 		expect(result.pets.map((pet) => [pet.id, pet.baseChance])).toEqual([
@@ -144,7 +150,15 @@ describe('bundled data', () => {
 	});
 
 	it('does not grant Mythic to source pets without Mythic artwork', () => {
-		const result = real.calculateEgg('common-egg', {
+		const engine = fixture((d) =>
+			d.injections
+				.find((i) => i.id === 'secret-bounty')!
+				.pets.push({
+					id: 'giant-snow-mole',
+					chance: 4e-9
+				})
+		);
+		const result = engine.calculateEgg('common-egg', {
 			date: PLAIN_DAY,
 			sources: MASTERED,
 			injections: { 'secret-bounty': ['giant-snow-mole'] }
@@ -635,28 +649,27 @@ describe('periodic mechanics', () => {
 
 describe('injections', () => {
 	it('adds the scheduled Secret Bounty pet to its egg only, exempt from secret luck', () => {
-		const date = new Date('2026-10-25T12:00:00Z');
-		const vampire = real.calculateEgg('vampire-egg', { date });
-		const pet = petOf(vampire, 'zagreus');
+		const date = new Date('2026-11-28T12:00:00Z');
+		const vampire = real.calculateEgg('atlantis-egg', { date });
+		const pet = petOf(vampire, 'nightfall');
 		expect(pet.injectedBy).toBe('secret-bounty');
-		expect(pet.baseChance).toBe(4e-9);
-		expect(real.calculateEgg('common-egg', { date }).pets.some((p) => p.id === 'zagreus')).toBe(
+		expect(pet.baseChance).toBe(2e-11);
+		expect(real.calculateEgg('common-egg', { date }).pets.some((p) => p.id === 'nightfall')).toBe(
 			false
 		);
 
-		const boosted = real.calculateEgg('vampire-egg', { date, sources: { 'secret-elixir': true } });
+		const boosted = real.calculateEgg('atlantis-egg', { date, sources: { 'secret-elixir': true } });
 		const ref = (r: typeof vampire) => r.pets[0].chance;
-		close(petOf(boosted, 'zagreus').chance / ref(boosted), pet.chance / ref(vampire));
+		close(petOf(boosted, 'nightfall').chance / ref(boosted), pet.chance / ref(vampire));
 	});
 
 	it('only schedules the current bounty pets; retired ones stay in the catalog', () => {
 		const d = loadGameData();
 		const bounty = d.injections.find((i) => i.id === 'secret-bounty')!;
 		expect(bounty.pets.map((p) => p.id).sort()).toEqual([
-			'aquila',
-			'giant-snow-mole',
-			'thanatos',
-			'zagreus'
+			'arctic-tundra',
+			'nightfall',
+			'snowflake-specter'
 		]);
 		for (const id of ['pumpkin-spice', 'hellspawn', 'guiding-light'])
 			expect(d.pets.some((p) => p.id === id)).toBe(true);
@@ -792,18 +805,29 @@ describe('egg states', () => {
 	});
 
 	it('does not match id-based schedules unless the state says so', () => {
-		const date = new Date('2026-11-05T12:00:00Z'); // Zagreus bounty on the Creaking Egg
+		const date = new Date('2026-11-05T12:00:00Z');
+		const scheduled = (d: GameData) => {
+			d.injections
+				.find((i) => i.id === 'secret-bounty')!
+				.schedule.push({
+					date: '2026-11-05',
+					pet: 'nightfall',
+					eggs: { ids: ['creaking-egg'] }
+				});
+		};
+		const engine = fixture(scheduled);
 		const has = (view = {}) =>
-			real.calculateEgg('creaking-egg', { date }, view).pets.some((p) => p.id === 'zagreus');
+			engine.calculateEgg('creaking-egg', { date }, view).pets.some((p) => p.id === 'nightfall');
 		expect(has()).toBe(true);
 		expect(has({ state: '4x-luck' })).toBe(false);
-		const shared = fixture(
-			(d) => (d.eggs.find((e) => e.id === 'creaking-egg')!.states![0].matchesEggId = true)
-		);
+		const shared = fixture((d) => {
+			scheduled(d);
+			d.eggs.find((e) => e.id === 'creaking-egg')!.states![0].matchesEggId = true;
+		});
 		expect(
 			shared
 				.calculateEgg('creaking-egg', { date }, { state: '4x-luck' })
-				.pets.some((p) => p.id === 'zagreus')
+				.pets.some((p) => p.id === 'nightfall')
 		).toBe(true);
 	});
 
@@ -881,9 +905,9 @@ describe('True Luck', () => {
 	});
 
 	it('respects appliesToInjected', () => {
-		const date = new Date('2026-10-25T12:00:00Z');
-		const r = real.calculateEgg('vampire-egg', { date }, { trueLuck: { 'true-luck': 4 } });
-		expect(petOf(r, 'zagreus').trueLuck).toBe(1);
+		const date = new Date('2026-11-28T12:00:00Z');
+		const r = real.calculateEgg('atlantis-egg', { date }, { trueLuck: { 'true-luck': 4 } });
+		expect(petOf(r, 'nightfall').trueLuck).toBe(1);
 	});
 
 	it('is rejected on Infinity Eggs', () => {
