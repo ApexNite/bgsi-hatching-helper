@@ -1311,6 +1311,19 @@
         "rarity": "secret",
         "celestial": true,
         "baseChance": 4e-11
+      },
+      {
+        "id": "santa-ghost-spirit",
+        "name": "Santa Ghost Spirit",
+        "rarity": "infinity",
+        "baseChance": 4e-11
+      },
+      {
+        "id": "void-morning-star",
+        "name": "VOID MORNING STAR",
+        "rarity": "secret",
+        "void": true,
+        "baseChance": 2.5e-13
       }
     ]
   },
@@ -1363,6 +1376,19 @@
         "rarity": "secret",
         "celestial": true,
         "baseChance": 2e-11
+      },
+      {
+        "id": "icystar",
+        "name": "Icystar",
+        "rarity": "infinity",
+        "baseChance": 1.25e-12
+      },
+      {
+        "id": "void-morning-star",
+        "name": "VOID MORNING STAR",
+        "rarity": "secret",
+        "void": true,
+        "baseChance": 2.5e-13
       }
     ]
   },
@@ -1430,8 +1456,21 @@
         "baseChance": 8e-13
       },
       {
+        "id": "festivia",
+        "name": "Festivia",
+        "rarity": "infinity",
+        "baseChance": 6.66666e-13
+      },
+      {
         "id": "void-monster",
         "name": "VOID MONSTER",
+        "rarity": "secret",
+        "void": true,
+        "baseChance": 2.5e-13
+      },
+      {
+        "id": "void-morning-star",
+        "name": "VOID MORNING STAR",
         "rarity": "secret",
         "void": true,
         "baseChance": 2.5e-13

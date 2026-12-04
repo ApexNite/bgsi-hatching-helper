@@ -74,5 +74,14 @@
     "luck": 2,
     "shinyChance": 0.5,
     "mythicChance": 0.5
+  },
+  {
+    "id": "aurora-infinity-elixir",
+    "name": "Aurora Infinity Elixir",
+    "eggs": ["santa-egg", "starlight-egg", "hollygala-egg"],
+    "luck": 3,
+    "shinyChance": 0.75,
+    "mythicChance": 0.75
   }
 ]
+
