@@ -48,11 +48,12 @@ describe('bundled images', () => {
 		expect(sourceImage('unmapped-source')).toBeUndefined();
 	});
 
-	it('resolves every UI icon and every egg by its canonical id', () => {
+	it('resolves every UI icon and every enabled egg by its canonical id', () => {
 		for (const id of Object.keys(uiIcons)) {
 			expect(uiImage(id as keyof typeof uiIcons)).toBeDefined();
 		}
-		for (const egg of loadGameData().eggs) expect(eggImage(egg.id)).toBeDefined();
+		for (const egg of loadGameData().eggs.filter((egg) => !egg.disabled))
+			expect(eggImage(egg.id)).toBeDefined();
 		expect(eggImage('unmapped-egg')).toBeUndefined();
 	});
 

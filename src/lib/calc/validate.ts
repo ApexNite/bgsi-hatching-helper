@@ -171,6 +171,8 @@ export function validateGameData(data: GameData): string[] {
 	const ruleById = new Map(data.poolRules.map((r) => [r.id, r]));
 	for (const egg of data.eggs) {
 		const where = `egg ${egg.id}`;
+		if (egg.releaseDate !== undefined && !DATE_RE.test(egg.releaseDate))
+			err(where, `bad release date "${egg.releaseDate}"`);
 		if (egg.disabled !== undefined && typeof egg.disabled !== 'boolean')
 			err(where, 'disabled must be a boolean');
 		checkIds(where, egg.tags, eggTags, 'egg tag');

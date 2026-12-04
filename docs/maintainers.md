@@ -135,6 +135,46 @@ All calculation data lives in [assets/data](../src/lib/assets/data).
 Use stable ids, canonical in-game names, and finite numeric values. Renaming an id requires
 updating its selectors, schedules, source relationships, images, and tests.
 
+### Syncing from bgsi.io
+
+Run `npm run data:sync -- --dry-run` to inspect the proposed summary without writing. A normal
+`npm run data:sync` run reviews each JSON file separately before writing; `--details` prints
+the exact before/after values. Egg candidates are presented one at a time: first add/skip new eggs,
+then update/keep changed existing eggs, and finally review eggs absent from the API for removal.
+Unchanged eggs are not prompted. Use `--list-eggs` to print the complete candidate list before
+reviewing it. During additions, `n` skips remaining additions and moves to updates; `q` stops the
+entire egg review. Unreviewed eggs keep their local state. Within each phase, candidates are
+reviewed newest release date first; API eggs matching a stored state's `gameName` update that state
+under its parent egg. Egg updates requiring pets that were not accepted are skipped with a warning;
+accept those pet additions and run the sync again to review the updates.
+
+`npm run data:sync -- --yes` is the explicit quick bypass. It accepts all API-derived additions,
+updates, and removal candidates in exactly `pets.json`, `pet-stats.json`, `eggs.json`, and
+`injections.json`, and writes only missing pet and egg image files. It does not write other files.
+Review the printed per-file summaries before using this option.
+
+The script uses only the established BGSI endpoints: `/api/v1/value-list`, `/api/v1/eggs`,
+`/api/v1/bounties`, and `/api/v1/assets/{asset_id}`. Egg `release_date` values are stored as
+`releaseDate`; egg pools convert API percentages to fractions. New eggs are disabled and their
+inclusion is always reviewed unless `--yes` is selected. Unknown worlds, unsupported pet data,
+ambiguous API pet names, and id conflicts are skipped or reported. Super Enchant entries are ignored.
+The locally defined Infinity Egg is preserved because the API does not provide it. Item eggs cannot
+be identified without another data source, so this API-only sync does not classify them.
+
+For Secret Bounty, only API records marked `observed` for today or later are applied. Dated schedule
+entries before today (UTC) are proposed for removal; today's, future, and recurring entries are
+preserved when absent from the response. Existing bounty pet definitions are retained. Forecast and
+legacy records are not imported.
+
+Pet and egg images are fetched through BGSI's existing asset endpoint and saved as local 128px
+WebP files using each pet or egg's canonical id. Existing image files are never replaced. This
+downloads local copies; neither the repository nor the API documents uploading or creating Roblox
+assets. Images rejected with HTTP 400 are skipped with a warning. HTTP 502, 503, and 504 image
+responses are retried twice; if the gateway error persists, that image is also skipped with a
+warning. The remaining sync continues, and missing images can be retried later. Other API or image
+errors happen before data files are written. Run
+`node --test scripts/sync-bgsi.test.js` and the relevant engine and image tests.
+
 ### File responsibilities
 
 | File                                    | Maintained information                                                                        |
@@ -665,13 +705,11 @@ to select the artwork from variant tags.
 The path helper does not check file existence. Missing artwork is allowed, so callers must not
 assume every pet has every variant image. Do not remove pet data to satisfy image coverage.
 
-Pet artwork can be downloaded from `https://assetdelivery.roblox.com/v1/asset/?id=<asset-id>`,
-using the ids in `Pets.luau`'s `Image` calls (Normal, Shiny, Mythic, Shiny Mythic).
-Only request variants with source artwork and no local image.
-Download with an authorized Roblox session, save using the pet/variant convention above,
-then run the existing image optimizer when ready. Unauthenticated asset requests return HTTP 401.
-The source's OG Guardian Skull Shiny Mythic asset id (`11138464243842981544627471039`) is malformed;
-it needs a corrected source id before it can download.
+Use the bgsi.io sync above to download missing pet artwork. For artwork not available there,
+use the ids in `Pets.luau`'s `Image` calls and an authorized Roblox session to download from
+`https://assetdelivery.roblox.com/v1/asset/?id=<asset-id>`, then run the image optimizer.
+Unauthenticated asset requests return HTTP 401. The source's OG Guardian Skull Shiny Mythic
+asset id (`11138464243842981544627471039`) is malformed and needs a corrected source id.
 
 Image tests check entity and level mappings, responsive metadata, duplicates, and unused
 bundled assets. When adding a new naming convention, update these checks too.
