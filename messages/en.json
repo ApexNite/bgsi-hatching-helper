@@ -20,7 +20,7 @@
 	"stats_debug": "Debug",
 	"stats_total": "Total",
 	"stats_not_applicable": "Does not apply to the selected egg or is not currently available.",
-	"stats_xl_info": "XL chances by rarity",
+	"stats_xl_info": "XL Chances by Rarity",
 	"stats_xl_description": "The summary shows Secret rarity. These chances are conditional on hatching each rarity.",
 	"stat_shiny_mythic": "Shiny Mythic",
 	"stat_eggs_per_second": "Eggs/second",

@@ -47,10 +47,6 @@
 		{ id: 'hatchSpeed', icons: [image('icons/hatch-speed')] },
 		{ id: 'eggsPerSecond', icons: [uiImage('eggs-per-hatch')] }
 	];
-	const otherXlChances = $derived(
-		summary?.xlChances.filter((entry) => entry.rarity !== 'secret') ?? []
-	);
-
 	function formatStat(id: SummaryStatId, value: number): string {
 		if (
 			id === 'shinyChance' ||
@@ -136,29 +132,24 @@
 										<Item.Group class="gap-2">
 											<Item.Root variant="muted" size="sm" role="listitem">
 												<Item.Content>
-													<Item.Title>{m.stats_xl_info()}</Item.Title>
-													<Item.Description
-														class="!line-clamp-none !overflow-visible whitespace-normal"
-													>
-														{m.stats_xl_description()}
-													</Item.Description>
+													<Item.Title class="w-full justify-center text-center">{m.stats_xl_info()}</Item.Title>
 												</Item.Content>
 											</Item.Root>
 										</Item.Group>
 										<Table.Root>
 											<Table.Body>
-												{#each otherXlChances as entry (entry.rarity)}
+												{#each summary?.xlChances ?? [] as entry (entry.rarity)}
 													<Table.Row>
-														<Table.Cell>{label('rarity', entry.rarity)}</Table.Cell>
+														<Table.Cell>{entry.rarity === 'secret' ? 'Secret+' : label('rarity', entry.rarity)}</Table.Cell>
 														<Table.Cell class="text-right">
 															{formatStat('xlChance', entry.chance)}
 														</Table.Cell>
 													</Table.Row>
 												{/each}
 												{#if !summary}
-													{#each ['common', 'unique', 'rare', 'epic', 'legendary'] as rarity (rarity)}
+													{#each ['common', 'unique', 'rare', 'epic', 'legendary', 'secret'] as rarity (rarity)}
 														<Table.Row>
-															<Table.Cell>{label('rarity', rarity)}</Table.Cell>
+															<Table.Cell>{rarity === 'secret' ? 'Secret+' : label('rarity', rarity)}</Table.Cell>
 															<Table.Cell class="text-right">-</Table.Cell>
 														</Table.Row>
 													{/each}
