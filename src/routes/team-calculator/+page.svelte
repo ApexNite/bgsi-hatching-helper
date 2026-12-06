@@ -308,11 +308,11 @@
 									<strong class="text-foreground">{formatTotal(result.bubblesPerSecond)}</strong>
 								</span>
 							{/if}
-						{/if}
-						{#if stat === 'Bubbles' && result.context.bubbleSpeed > 0}
-							<Badge variant="secondary">
-								{m.team_bubble_speed()} +{numberFormat.format(result.context.bubbleSpeed * 100)}%
-							</Badge>
+							{#if stat === 'Bubbles' && result.context.bubbleSpeed > 0}
+								<Badge variant="secondary">
+									{m.team_bubble_speed()} +{numberFormat.format(result.context.bubbleSpeed * 100)}%
+								</Badge>
+							{/if}
 						{/if}
 					</Card.Description>
 				{/if}
