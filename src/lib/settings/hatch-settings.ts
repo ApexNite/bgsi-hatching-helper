@@ -7,6 +7,7 @@ import {
 	type Selection,
 	type SourceDef
 } from '#lib/calc/index.js';
+import type { HatchTimeMode } from '#lib/hatch-time-options.js';
 
 export type SourceSetting = true | { level: string } | { count: number } | { options: string[] };
 
@@ -14,6 +15,7 @@ export interface HatchSettings {
 	egg: string;
 	infinityWorld: string;
 	eggsPerHatch: number;
+	petTable: HatchTimeMode | '';
 	bounties: Record<string, string | null>;
 	sources: Record<string, SourceSetting>;
 }
@@ -22,6 +24,7 @@ export const DEFAULT_SETTINGS: Readonly<HatchSettings> = {
 	egg: 'infinity-egg',
 	infinityWorld: 'the-overworld',
 	eggsPerHatch: 1,
+	petTable: '',
 	bounties: {},
 	sources: { 'pets-mastery': { level: 'level-6' } }
 };

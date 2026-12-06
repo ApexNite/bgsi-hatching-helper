@@ -5,6 +5,7 @@ import type * as HatchSettingsModule from '../lib/settings/hatch-settings.js';
 import type { HatchSettings } from '../lib/settings/hatch-settings.js';
 import type * as ChanceFormatModule from '../lib/chance-format.js';
 import type * as PetOrderModule from '../lib/pet-order.js';
+import type * as HatchTimeFormatModule from '../lib/hatch-time-format.js';
 
 let engine: Engine;
 let defaultSettings: typeof HatchSettingsModule.defaultSettings;
@@ -12,6 +13,9 @@ let enchantGroups: typeof HatchSettingsModule.enchantGroups;
 let toSelection: typeof HatchSettingsModule.toSelection;
 let formatChance: typeof ChanceFormatModule.formatChance;
 let comparePets: typeof PetOrderModule.comparePets;
+let formatHatchTime: typeof HatchTimeFormatModule.formatHatchTime;
+let meanSecondsToHatch: typeof import('../lib/calc/index.js').meanSecondsToHatch;
+let secondsForConfidence: typeof import('../lib/calc/index.js').secondsForConfidence;
 const day = new Date('2026-11-03T12:00:00Z');
 
 test.beforeAll(async () => {
@@ -19,12 +23,15 @@ test.beforeAll(async () => {
 	// Use Vite's JSON/TypeScript loader, just as the app does.
 	const vite = await createServer({ configFile: false, server: { middlewareMode: true } });
 	try {
+		({ meanSecondsToHatch, secondsForConfidence } =
+			await vite.ssrLoadModule('/src/lib/calc/index.ts'));
 		engine = (await vite.ssrLoadModule('/src/lib/calc/index.ts')).getEngine();
 		({ defaultSettings, enchantGroups, toSelection } = await vite.ssrLoadModule(
 			'/src/lib/settings/hatch-settings.ts'
 		));
 		({ formatChance } = await vite.ssrLoadModule('/src/lib/chance-format.ts'));
 		({ comparePets } = await vite.ssrLoadModule('/src/lib/pet-order.ts'));
+		({ formatHatchTime } = await vite.ssrLoadModule('/src/lib/hatch-time-format.ts'));
 	} finally {
 		await vite.close();
 	}
@@ -128,6 +135,100 @@ async function expectVariants(page: Page, petIds: string[], unlocked: boolean[])
 		}
 	}
 }
+
+test('one hatch time mode applies to every chance and survives reload', async ({ page }) => {
+	await page.clock.setFixedTime(day);
+	await page.goto('/');
+	const settings = defaultSettings();
+	const table = page.getByRole('table', { name: 'Pet Chances' });
+	const row = table.locator('tbody tr').first();
+	await expect(row.getByRole('cell').nth(1).locator('span')).toHaveCount(0);
+
+	await page.getByRole('button', { name: 'Pet table settings' }).click();
+	await expect(page.getByRole('heading', { name: 'Hatching Time', exact: true })).toBeVisible();
+	const group = page.getByRole('group', { name: 'Hatching Time' });
+	await expect(group).toHaveAttribute('data-orientation', 'horizontal');
+
+	async function expectEstimates(name: string) {
+		const selection = toSelection(engine.data, settings, day);
+		const pet = engine.calculateEgg(settings.egg, selection).pets.toSorted(comparePets)[0];
+		const rate = engine.eggsPerSecond(selection, settings.egg);
+		const chances = [pet.chance, pet.combos.shiny, pet.combos.mythic, pet.combos['shiny-mythic']];
+		for (const [index, chance] of chances.entries()) {
+			const time = (seconds: number) => formatHatchTime(seconds, 'en');
+			const estimates: Record<string, string> = {
+				Mean: time(meanSecondsToHatch(chance, rate)),
+				Median: time(secondsForConfidence(chance, rate, 0.5)),
+				Range: `${time(secondsForConfidence(chance, rate, 0.5))} - ${time(secondsForConfidence(chance, rate, 0.9))}`,
+				'99%': time(secondsForConfidence(chance, rate, 0.99))
+			};
+			await expect(
+				row
+					.getByRole('cell')
+					.nth(index + 1)
+					.locator('span')
+			).toHaveText(chance > 0 && rate > 0 ? [estimates[name]] : []);
+		}
+	}
+
+	for (const name of ['Mean', 'Median', 'Range', '99%']) {
+		await group.getByRole('radio', { name, exact: true }).click();
+		await expect(group.getByRole('radio', { checked: true })).toHaveCount(1);
+		await expectEstimates(name);
+	}
+	await page.getByRole('button', { name: 'Pet table settings' }).click();
+	settings.eggsPerHatch = 2;
+	await page.locator('#eggs-per-hatch').fill('2');
+	await expectEstimates('99%');
+	await expect
+		.poll(async () => {
+			const cookie = (await page.context().cookies()).find(
+				(item) => item.name === 'bgsi-hatching-helper-settings'
+			);
+			return cookie && JSON.parse(decodeURIComponent(cookie.value)).settings.petTable;
+		})
+		.toBe('confidence99');
+	await page.reload();
+	await expectEstimates('99%');
+	await page.getByRole('button', { name: 'Pet table settings' }).click();
+	await expect(group.getByRole('radio', { name: '99%', exact: true })).toBeChecked();
+	await group.getByRole('radio', { name: '99%', exact: true }).click();
+	await expect(group.getByRole('radio', { checked: true })).toHaveCount(0);
+	await expect(row.getByRole('cell').nth(1).locator('span')).toHaveCount(0);
+	await expect
+		.poll(async () => {
+			const cookie = (await page.context().cookies()).find(
+				(item) => item.name === 'bgsi-hatching-helper-settings'
+			);
+			return cookie && JSON.parse(decodeURIComponent(cookie.value)).settings.petTable;
+		})
+		.toBe('');
+	await page.reload();
+	await expect(row.getByRole('cell').nth(1).locator('span')).toHaveCount(0);
+});
+
+test('zero-chance cells have no hatch time content', async ({ page }) => {
+	await page.clock.setFixedTime(day);
+	await page.goto('/');
+	await select(page, 'egg', 'Rainbow Egg');
+	await page.getByRole('tab', { name: 'Progress', exact: true }).click();
+	await select(page, 'pets-mastery', 'None');
+	await page.getByRole('button', { name: 'Pet table settings' }).click();
+	const row = page
+		.getByRole('table', { name: 'Pet Chances' })
+		.locator('tbody tr')
+		.filter({
+			has: page.getByText('Red Golem', { exact: true })
+		});
+	for (const name of ['Mean', 'Median', 'Range', '99%']) {
+		await page.getByRole('radio', { name, exact: true }).click();
+		await expect(row.getByRole('cell').nth(1).locator('span')).toHaveCount(1);
+		for (const index of [2, 3, 4]) {
+			await expect(row.getByRole('cell').nth(index)).toHaveText('-');
+			await expect(row.getByRole('cell').nth(index).locator('div')).toHaveCount(0);
+		}
+	}
+});
 
 test('desktop settings card stays content-sized beside the default Infinity pet table', async ({
 	page

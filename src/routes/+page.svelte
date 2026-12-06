@@ -9,6 +9,7 @@
 	import * as Command from '#lib/components/ui/command/index.js';
 	import * as Popover from '#lib/components/ui/popover/index.js';
 	import * as Table from '#lib/components/ui/table/index.js';
+	import * as ToggleGroup from '#lib/components/ui/toggle-group/index.js';
 	import * as Item from '#lib/components/ui/item/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { Badge } from '#lib/components/ui/badge/index.js';
@@ -18,6 +19,7 @@
 	import { formatMenuValue, getEngine, menuInputToStat, type SourceDef } from '#lib/calc/index.js';
 	import { label } from '#lib/i18n/labels.js';
 	import { formatChance } from '#lib/chance-format.js';
+	import { HATCH_TIME_OPTIONS, normalizeHatchTimeMode } from '#lib/hatch-time-options.js';
 	import { comparePets, petRarity } from '#lib/pet-order.js';
 	import PetImage from '#lib/components/PetImage.svelte';
 	import StatsSummary from '#lib/components/StatsSummary.svelte';
@@ -174,6 +176,7 @@
 	});
 	const result = $derived(selection ? engine.calculateEgg(settings.egg, selection) : null);
 	const sortedPets = $derived(result?.pets.toSorted(comparePets) ?? []);
+	const eggsPerSecond = $derived(selection ? engine.eggsPerSecond(selection, settings.egg) : 0);
 
 	$effect(() => {
 		if (!persistenceReady) return;
@@ -190,6 +193,22 @@
 		icon?: Picture;
 	}
 </script>
+
+{#snippet chanceCell(chance: number)}
+	<Table.Cell class="text-right">
+		{formatChance(chance)}
+		{#if settings.petTable && chance > 0 && eggsPerSecond > 0}
+			{#each HATCH_TIME_OPTIONS as option (option.id)}
+				{#if settings.petTable === option.id}
+					{@const estimate = option.format(chance, eggsPerSecond)}
+					{#if estimate}
+						<div class="mt-1 text-xs text-muted-foreground"><span>{estimate}</span></div>
+					{/if}
+				{/if}
+			{/each}
+		{/if}
+	</Table.Cell>
+{/snippet}
 
 {#snippet singleSelect(
 	id: string,
@@ -504,7 +523,31 @@
 			<Card.Root role="listitem" class="w-full min-w-0">
 				<Card.Header>
 					<Card.Title id="pet-chances-heading">{m.pet_chances()}</Card.Title>
-					<Card.Action><PetTableSettings /></Card.Action>
+					<Card.Action>
+						<PetTableSettings>
+							<h3 id="hatching-time-heading" class="text-sm font-medium">
+								{m.pet_time_settings()}
+							</h3>
+							<ToggleGroup.Root
+								type="single"
+								orientation="horizontal"
+								variant="outline"
+								size="sm"
+								class="max-w-full overflow-x-auto"
+								aria-labelledby="hatching-time-heading"
+								bind:value={
+									() => settings.petTable,
+									(value) => (settings.petTable = normalizeHatchTimeMode(value))
+								}
+							>
+								{#each HATCH_TIME_OPTIONS as option (option.id)}
+									<ToggleGroup.Item value={option.id}>
+										{option.label()}
+									</ToggleGroup.Item>
+								{/each}
+							</ToggleGroup.Root>
+						</PetTableSettings>
+					</Card.Action>
 				</Card.Header>
 				<Card.Content>
 					{#if result}
@@ -549,12 +592,10 @@
 													</div>
 												</div>
 											</Table.Cell>
-											<Table.Cell class="text-right">{formatChance(pet.chance)}</Table.Cell>
-											<Table.Cell class="text-right">{formatChance(pet.combos.shiny)}</Table.Cell>
-											<Table.Cell class="text-right">{formatChance(pet.combos.mythic)}</Table.Cell>
-											<Table.Cell class="text-right">
-												{formatChance(pet.combos['shiny-mythic'])}
-											</Table.Cell>
+											{@render chanceCell(pet.chance)}
+											{@render chanceCell(pet.combos.shiny)}
+											{@render chanceCell(pet.combos.mythic)}
+											{@render chanceCell(pet.combos['shiny-mythic'])}
 										</Table.Row>
 									{/each}
 								</Table.Body>

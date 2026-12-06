@@ -43,6 +43,7 @@ describe('settings cookie persistence', () => {
 		saved.settings.sources['luckier-together'] = { count: 2 };
 		saved.settings.sources['aurora-elixir'] = true;
 		saved.settings.bounties['common-egg'] = null;
+		saved.settings.petTable = 'range';
 		saved.mode = 'manual';
 		saved.manualValues.luck = 12.5;
 		saved.manualValues.shinyChance = undefined;
@@ -59,7 +60,8 @@ describe('settings cookie persistence', () => {
 					'luckier-together': { count: 2 },
 					'aurora-elixir': true
 				},
-				bounties: { 'common-egg': null }
+				bounties: { 'common-egg': null },
+				petTable: 'range'
 			},
 			manualValues: { luck: 12.5, shinyChance: undefined }
 		});
