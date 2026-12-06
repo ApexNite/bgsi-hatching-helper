@@ -192,6 +192,9 @@ errors happen before data files are written. Run
 | `menu-display.json`                     | Rules for reproducing the in-game stats menu.                                                 |
 | `pet-stats.json`, `pet-stat-rules.json` | Pet abilities and the stat rules the Team Calculator uses, separate from hatch chances.       |
 
+`poolStatCaps` in `eggs.json` caps the named stat multipliers used by pool rules for that egg. Caps
+affect pool weights, not the displayed stat totals.
+
 Source files include potions, elixirs, enchants, events, event-board, gamepasses, index, rifts,
 runes, fragments, environment-buffs, egg-buffs, shrine-buffs, blessings, season, daily-perks,
 upgrades, masteries, and milestones. Adding an entry to one of these files needs no loader change.

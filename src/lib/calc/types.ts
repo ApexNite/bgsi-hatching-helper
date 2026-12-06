@@ -35,6 +35,7 @@ export interface EggDef {
 	disabled?: boolean;
 	world?: string;
 	tags: string[];
+	poolStatCaps?: Record<string, number>;
 	infinityPool?: string;
 	pets: EggPetEntry[];
 	infinity?: InfinityEggDef;

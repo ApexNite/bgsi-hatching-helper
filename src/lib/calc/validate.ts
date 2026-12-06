@@ -169,12 +169,21 @@ export function validateGameData(data: GameData): string[] {
 	}
 
 	const ruleById = new Map(data.poolRules.map((r) => [r.id, r]));
+	const poolRuleStats = new Set(data.poolRules.map((r) => r.stat));
 	for (const egg of data.eggs) {
 		const where = `egg ${egg.id}`;
 		if (egg.releaseDate !== undefined && !DATE_RE.test(egg.releaseDate))
 			err(where, `bad release date "${egg.releaseDate}"`);
 		if (egg.disabled !== undefined && typeof egg.disabled !== 'boolean')
 			err(where, 'disabled must be a boolean');
+		if (egg.poolStatCaps !== undefined) {
+			for (const [stat, cap] of Object.entries(egg.poolStatCaps)) {
+				if (!statIds.has(stat)) err(where, `unknown stat "${stat}" in poolStatCaps`);
+				else if (!poolRuleStats.has(stat)) err(where, `stat "${stat}" has no pool rule to cap`);
+				if (!Number.isFinite(cap) || cap < 1)
+					err(where, `poolStatCaps.${stat} must be a finite multiplier of at least 1`);
+			}
+		}
 		checkIds(where, egg.tags, eggTags, 'egg tag');
 		if (egg.world && !worldIds.has(egg.world)) err(where, `unknown world "${egg.world}"`);
 		if (egg.infinityPool && !worldIds.has(egg.infinityPool))

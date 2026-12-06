@@ -940,6 +940,7 @@
 		"name": "Santa Egg",
 		"releaseDate": "2026-11-28",
 		"tags": ["star-elixir", "ultra-infinity"],
+		"poolStatCaps": { "luck": 20000, "secretLuck": 3 },
 		"pets": [
 			{
 				"id": "santa-hat-doggy",

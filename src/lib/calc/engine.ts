@@ -170,6 +170,8 @@ export function createEngine(data: GameData): Engine {
 				let value = cache.get(key);
 				if (value === undefined) {
 					value = evaluateStat(getStat(rule.stat), { ...ctx, pet: entry.pet }).value;
+					const cap = ctx.egg?.poolStatCaps?.[rule.stat];
+					if (cap !== undefined) value = Math.min(value, cap);
 					cache.set(key, value);
 				}
 				return value;

@@ -102,6 +102,46 @@ describe('bundled data', () => {
 		expect(validateGameData(data)).toContain('egg infinity-egg: bad release date "not-a-date"');
 	});
 
+	it('rejects invalid egg pool stat caps', () => {
+		const data = structuredClone(loadGameData());
+		Object.assign(data.eggs[0], {
+			poolStatCaps: { luck: 0, secretLuck: Infinity, hatchSpeed: 2, unknownStat: 2 }
+		});
+		const errors = validateGameData(data);
+		expect(errors).toContain(
+			'egg infinity-egg: poolStatCaps.luck must be a finite multiplier of at least 1'
+		);
+		expect(errors).toContain(
+			'egg infinity-egg: poolStatCaps.secretLuck must be a finite multiplier of at least 1'
+		);
+		expect(errors).toContain('egg infinity-egg: stat "hatchSpeed" has no pool rule to cap');
+		expect(errors).toContain('egg infinity-egg: unknown stat "unknownStat" in poolStatCaps');
+	});
+
+	it('caps Santa Egg pool Luck and Secret Luck without capping the displayed stats', () => {
+		const result = real.calculateEgg('santa-egg', {
+			date: PLAIN_DAY,
+			manualStats: { luck: 25_000, secretLuck: 5 }
+		});
+		const commonChance = chanceOf(result, 'santa-hat-doggy');
+		const secretChance = chanceOf(result, 'santa-ghost-spirit');
+		close(secretChance / commonChance / (3e-12 / 0.66), 20_000 * 3);
+		expect(result.stats.luck).toBe(25_000);
+		expect(result.stats.secretLuck).toBe(5);
+	});
+
+	it('applies pool stat caps by stat id, including non-Luck stats', () => {
+		const engine = fixture((data) => {
+			data.eggs.find((egg) => egg.id === 't-secrets')!.poolStatCaps = { voidLuck: 2 };
+		});
+		const result = engine.calculateEgg('t-secrets', {
+			date: PLAIN_DAY,
+			manualStats: { voidLuck: 5 }
+		});
+		close(chanceOf(result, 't-void') / chanceOf(result, 't-common'), 2e-8);
+		expect(result.stats.voidLuck).toBe(5);
+	});
+
 	it('keeps current Christmas elixir targets without disabled egg records', () => {
 		const data = loadGameData();
 		expect(data.eggs.every((egg) => !egg.disabled)).toBe(true);
