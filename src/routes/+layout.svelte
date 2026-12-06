@@ -19,8 +19,7 @@
 	const navItems = [
 		{ label: m.hatching_calculator(), href: '/' },
 		{ label: m.team_calculator(), href: '/team-calculator' },
-		{ label: m.macro(), href: '/macro' },
-		{ label: m.bounties(), href: '/bounties' }
+		{ label: m.macro(), href: '/macro' }
 	] as const;
 </script>
 
