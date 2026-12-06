@@ -60,10 +60,12 @@ async function expectPets(
 					const cells = row.querySelectorAll('td');
 					const img = cells[0].querySelector('img');
 					const frame = img?.closest('[data-slot="pet-image"]');
-					let label = frame?.nextSibling;
-					while (label?.nodeType === Node.COMMENT_NODE) label = label.nextSibling;
+					const nameCell = cells[0].cloneNode(true) as HTMLElement;
+					nameCell.querySelector('[data-slot="badge"]')?.remove();
+					const label = frame?.nextElementSibling;
 					return {
-						name: cells[0].textContent?.trim(),
+						name: nameCell.textContent?.trim(),
+						rarity: cells[0].querySelector('[data-slot="badge"]')?.textContent?.trim(),
 						chances: Array.from(cells)
 							.slice(1)
 							.map((cell) => cell.textContent?.trim()),
@@ -72,7 +74,7 @@ async function expectPets(
 						loading: img?.loading,
 						width: img?.width,
 						height: img?.height,
-						imageBeforeLabel: label?.textContent?.trim() === cells[0].textContent?.trim()
+						imageBeforeLabel: label?.textContent?.includes(nameCell.textContent?.trim() ?? '')
 					};
 				})
 			)
@@ -80,6 +82,9 @@ async function expectPets(
 		.toEqual(
 			result.pets.toSorted(comparePets).map((pet) => ({
 				name: pet.name,
+				rarity: (
+					['void', 'infinity', 'celestial'].find((tag) => pet.tags.includes(tag)) ?? pet.rarity
+				).replace(/^./, (letter) => letter.toUpperCase()),
 				chances: [
 					formatChance(pet.chance),
 					formatChance(pet.combos.shiny),
@@ -101,7 +106,7 @@ async function expectVariants(page: Page, petIds: string[], unlocked: boolean[])
 	for (const id of petIds) {
 		const name = engine.data.pets.find((pet) => pet.id === id)!.name;
 		const row = table.locator('tbody tr').filter({
-			has: page.getByRole('cell', { name, exact: true })
+			has: page.getByText(name, { exact: true })
 		});
 		for (const [index, enabled] of unlocked.entries()) {
 			const cell = row.getByRole('cell').nth(index + 2);
@@ -288,7 +293,13 @@ test('Wintery Egg rows follow rarity, secret tier and descending chance with sta
 			page
 				.getByRole('table')
 				.locator('tbody tr td:first-child')
-				.evaluateAll((cells) => cells.map((cell) => cell.textContent?.trim()))
+				.evaluateAll((cells) =>
+					cells.map((cell) => {
+						const nameCell = cell.cloneNode(true) as HTMLElement;
+						nameCell.querySelector('[data-slot="badge"]')?.remove();
+						return nameCell.textContent?.trim();
+					})
+				)
 		)
 		.toEqual([
 			'Snow Mole',
@@ -471,6 +482,67 @@ test('pet table uses one normal image per pet with all chance columns', async ({
 		)
 	);
 	expect(dimensions).toEqual([{ width: 128, height: 128 }]);
+});
+
+test('rarity badges sit beneath names and share their animated colors', async ({ page }) => {
+	await page.clock.setFixedTime(day);
+	await page.goto('/');
+	await select(page, 'egg', 'Common Egg');
+	const name = page.getByText('Doggy', { exact: true });
+	const badge = name.locator('..').locator('[data-slot="badge"]');
+	await expect(badge).toHaveText('Common');
+	for (const dark of [false, true]) {
+		await page.evaluate((dark) => document.documentElement.classList.toggle('dark', dark), dark);
+		await expect(badge).toHaveCSS('filter', 'none');
+		await expect(badge).toHaveCSS('color', 'rgb(255, 255, 255)');
+		await expect(badge).toHaveCSS('border-top-color', 'rgb(255, 255, 255)');
+	}
+	await expect(badge).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+	expect((await badge.boundingBox())!.y).toBeGreaterThan((await name.boundingBox())!.y);
+
+	await select(page, 'egg', 'Hollygala Egg');
+	const badges = page.getByRole('table').locator('[data-slot="badge"]');
+	for (const rarity of ['Infinity', 'Celestial', 'Void']) {
+		const special = badges.filter({ hasText: rarity }).first();
+		await expect(special).toBeVisible();
+		await expect(special).toHaveCSS('background-clip', 'text');
+		await expect(special).toHaveCSS('border-top-color', 'rgb(102, 102, 255)');
+	}
+	const legendary = badges.filter({ hasText: 'Legendary' });
+	await expect(legendary).toHaveCount(2);
+	const initialColor = await legendary.first().evaluate((item) => getComputedStyle(item).color);
+	await expect
+		.poll(() => legendary.first().evaluate((item) => getComputedStyle(item).color))
+		.not.toBe(initialColor);
+	await expect
+		.poll(() =>
+			legendary.evaluateAll(
+				(items) => new Set(items.map((item) => getComputedStyle(item).color)).size
+			)
+		)
+		.toBe(1);
+	const gradients = badges.filter({ hasText: /^(Infinity|Celestial|Void)$/ });
+	const initial = await gradients
+		.first()
+		.evaluate((item) => getComputedStyle(item).backgroundPosition);
+	await expect
+		.poll(() => gradients.first().evaluate((item) => getComputedStyle(item).backgroundPosition))
+		.not.toBe(initial);
+	expect(
+		new Set(
+			await gradients.evaluateAll((items) =>
+				items.map((item) => getComputedStyle(item).backgroundPosition)
+			)
+		).size
+	).toBe(1);
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	const stopped = await gradients
+		.first()
+		.evaluate((item) => getComputedStyle(item).backgroundPosition);
+	const stoppedColor = await legendary.first().evaluate((item) => getComputedStyle(item).color);
+	await page.waitForTimeout(250);
+	await expect(gradients.first()).toHaveCSS('background-position', stopped);
+	await expect(legendary.first()).toHaveCSS('color', stoppedColor);
 });
 
 test('serves optimized static pet images for every supported variant', async ({ page }) => {

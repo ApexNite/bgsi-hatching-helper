@@ -11,13 +11,14 @@
 	import * as Table from '#lib/components/ui/table/index.js';
 	import * as Item from '#lib/components/ui/item/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
+	import { Badge } from '#lib/components/ui/badge/index.js';
 	import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
 	import { Checkbox } from '#lib/components/ui/checkbox/index.js';
 	import { Input } from '#lib/components/ui/input/index.js';
 	import { formatMenuValue, getEngine, menuInputToStat, type SourceDef } from '#lib/calc/index.js';
 	import { label } from '#lib/i18n/labels.js';
 	import { formatChance } from '#lib/chance-format.js';
-	import { comparePets } from '#lib/pet-order.js';
+	import { comparePets, petRarity } from '#lib/pet-order.js';
 	import PetImage from '#lib/components/PetImage.svelte';
 	import StatsSummary from '#lib/components/StatsSummary.svelte';
 	import {
@@ -505,41 +506,129 @@
 				</Card.Header>
 				<Card.Content>
 					{#if result}
-						<Table.Root aria-labelledby="pet-chances-heading">
-							<Table.Header>
-								<Table.Row>
-									<Table.Head scope="col">{m.pet_name()}</Table.Head>
-									<Table.Head scope="col" class="text-right">{m.normal()}</Table.Head>
-									<Table.Head scope="col" class="text-right">{m.variant_shiny()}</Table.Head>
-									<Table.Head scope="col" class="text-right">{m.variant_mythic()}</Table.Head>
-									<Table.Head scope="col" class="text-right">
-										{m.variant_shiny()}
-										{m.variant_mythic()}
-									</Table.Head>
-								</Table.Row>
-							</Table.Header>
-							<Table.Body>
-								{#each sortedPets as pet (pet.id)}
+						<div class="rarity-animation-clock">
+							<Table.Root aria-labelledby="pet-chances-heading">
+								<Table.Header>
 									<Table.Row>
-										<Table.Cell>
-											<div class="flex items-center gap-2">
-												<PetImage petId={pet.id} />
-												{pet.name}
-											</div>
-										</Table.Cell>
-										<Table.Cell class="text-right">{formatChance(pet.chance)}</Table.Cell>
-										<Table.Cell class="text-right">{formatChance(pet.combos.shiny)}</Table.Cell>
-										<Table.Cell class="text-right">{formatChance(pet.combos.mythic)}</Table.Cell>
-										<Table.Cell class="text-right">
-											{formatChance(pet.combos['shiny-mythic'])}
-										</Table.Cell>
+										<Table.Head scope="col">{m.pet_name()}</Table.Head>
+										<Table.Head scope="col" class="text-right">{m.normal()}</Table.Head>
+										<Table.Head scope="col" class="text-right">{m.variant_shiny()}</Table.Head>
+										<Table.Head scope="col" class="text-right">{m.variant_mythic()}</Table.Head>
+										<Table.Head scope="col" class="text-right">
+											{m.variant_shiny()}
+											{m.variant_mythic()}
+										</Table.Head>
 									</Table.Row>
-								{/each}
-							</Table.Body>
-						</Table.Root>
+								</Table.Header>
+								<Table.Body>
+									{#each sortedPets as pet (pet.id)}
+										{@const rarity = petRarity(pet)}
+										<Table.Row>
+											<Table.Cell>
+												<div class="flex items-center gap-2">
+													<PetImage petId={pet.id} />
+													<div class="flex min-w-0 flex-col items-start gap-1">
+														<span>{pet.name}</span>
+														<Badge
+															variant="outline"
+															class={[
+																`pet-rarity-badge pet-rarity-badge--${rarity} rounded-[4px] border-current bg-transparent px-1.5 py-0.5 text-xs font-bold capitalize transition-none`,
+																{
+																	'text-white': rarity === 'common',
+																	'text-[#fec394]': rarity === 'unique',
+																	'text-[#ff6161]': rarity === 'rare',
+																	'text-[#d166fd]': rarity === 'epic',
+																	'text-[#f700ff]': rarity === 'secret'
+																}
+															]}
+														>
+															{label('rarity', rarity, rarity[0].toUpperCase() + rarity.slice(1))}
+														</Badge>
+													</div>
+												</div>
+											</Table.Cell>
+											<Table.Cell class="text-right">{formatChance(pet.chance)}</Table.Cell>
+											<Table.Cell class="text-right">{formatChance(pet.combos.shiny)}</Table.Cell>
+											<Table.Cell class="text-right">{formatChance(pet.combos.mythic)}</Table.Cell>
+											<Table.Cell class="text-right">
+												{formatChance(pet.combos['shiny-mythic'])}
+											</Table.Cell>
+										</Table.Row>
+									{/each}
+								</Table.Body>
+							</Table.Root>
+						</div>
 					{/if}
 				</Card.Content>
 			</Card.Root>
 		</Item.Group>
 	</div>
 {/if}
+
+<style>
+	@property --rarity-gradient-position {
+		syntax: '<percentage>';
+		inherits: true;
+		initial-value: 0%;
+	}
+
+	@property --rarity-hue-angle {
+		syntax: '<angle>';
+		inherits: true;
+		initial-value: 0deg;
+	}
+
+	.rarity-animation-clock {
+		--rarity-gradient-position: 0%;
+		--rarity-hue-angle: 0deg;
+		animation:
+			rarity-gradient-clock 8s linear infinite,
+			rarity-hue-clock 6s linear infinite;
+	}
+
+	.rarity-animation-clock :global(.pet-rarity-badge--legendary) {
+		color: hsl(var(--rarity-hue-angle) 100% 60%);
+	}
+
+	.rarity-animation-clock :global(.pet-rarity-badge--infinity),
+	.rarity-animation-clock :global(.pet-rarity-badge--celestial),
+	.rarity-animation-clock :global(.pet-rarity-badge--void) {
+		background-position: var(--rarity-gradient-position) 0;
+		background-size: 400% 100%;
+		background-clip: text;
+		border-color: #6666ff;
+		color: transparent;
+		-webkit-background-clip: text;
+		-webkit-text-fill-color: transparent;
+	}
+
+	.rarity-animation-clock :global(.pet-rarity-badge--infinity) {
+		background-image: linear-gradient(90deg, #ff0000, #6401ff, #ff0000);
+	}
+
+	.rarity-animation-clock :global(.pet-rarity-badge--celestial) {
+		background-image: linear-gradient(90deg, #9ddffd, #ff9bf7, #9ddffd);
+	}
+
+	.rarity-animation-clock :global(.pet-rarity-badge--void) {
+		background-image: linear-gradient(90deg, #2b00f7, #e400ff, #2b00f7);
+	}
+
+	@keyframes rarity-gradient-clock {
+		to {
+			--rarity-gradient-position: -400%;
+		}
+	}
+
+	@keyframes rarity-hue-clock {
+		to {
+			--rarity-hue-angle: 360deg;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.rarity-animation-clock {
+			animation: none;
+		}
+	}
+</style>

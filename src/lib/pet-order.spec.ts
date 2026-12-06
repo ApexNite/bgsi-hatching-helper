@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { PetResult, Rarity } from '#lib/calc/index.js';
-import { comparePets } from './pet-order.js';
+import { comparePets, petRarity } from './pet-order.js';
 
 function pet(id: string, rarity: Rarity, chance: number, tags: string[] = []) {
 	return { id, rarity, chance, tags } satisfies Pick<
@@ -10,6 +10,12 @@ function pet(id: string, rarity: Rarity, chance: number, tags: string[] = []) {
 }
 
 describe('comparePets', () => {
+	it('uses the same highest secret tier for display and ignores tags on other rarities', () => {
+		expect(petRarity(pet('multi', 'secret', 1, ['infinity', 'void', 'celestial']))).toBe('void');
+		expect(petRarity(pet('regular', 'secret', 1))).toBe('secret');
+		expect(petRarity(pet('other', 'legendary', 1, ['void']))).toBe('legendary');
+	});
+
 	it('orders every rarity before considering chance', () => {
 		const pets = [
 			pet('secret', 'secret', 1),
