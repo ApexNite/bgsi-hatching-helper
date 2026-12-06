@@ -31,10 +31,6 @@
 			"description": "Constants.RiftEggs: Rift Elixirs apply."
 		},
 		{
-			"id": "halloween26",
-			"description": "Constants.Halloween26Eggs: Sinister Elixirs, Halloween upgrades and milestone apply."
-		},
-		{
 			"id": "ultra-infinity",
 			"description": "Constants.ULTRAINFEGGS: Ultra Infinity Elixir applies."
 		},

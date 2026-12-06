@@ -232,113 +232,38 @@
 		]
 	},
 	{
-		"id": "sinister-elixir",
-		"name": "Sinister Elixir",
-		"levels": [
-			{
-				"id": "i",
-				"name": "Sinister Elixir I"
-			},
-			{
-				"id": "ii",
-				"name": "Sinister Elixir II"
-			},
-			{
-				"id": "iii",
-				"name": "Sinister Elixir III"
-			},
-			{
-				"id": "iv",
-				"name": "Sinister Elixir IV"
-			}
-		],
+		"id": "aurora-elixir",
+		"name": "Aurora Elixir IV",
 		"effects": [
 			{
 				"stat": "luck",
 				"stage": "add",
-				"eggs": {
-					"tags": ["halloween26"]
-				},
-				"value": {
-					"byLevel": {
-						"i": 0.75,
-						"ii": 1,
-						"iii": 1.5,
-						"iv": 2.5
-					}
-				}
+				"eggs": { "ids": ["santa-egg", "starlight-egg", "hollygala-egg"] },
+				"value": 2
 			},
 			{
 				"stat": "shinyChance",
 				"stage": "add",
-				"eggs": {
-					"tags": ["halloween26"]
-				},
-				"value": {
-					"byLevel": {
-						"i": 0.25,
-						"ii": 0.5,
-						"iii": 0.75,
-						"iv": 1.5
-					}
-				}
+				"eggs": { "ids": ["santa-egg", "starlight-egg", "hollygala-egg"] },
+				"value": 0.5
 			},
 			{
 				"stat": "mythicChance",
 				"stage": "add",
-				"eggs": {
-					"tags": ["halloween26"]
-				},
-				"value": {
-					"byLevel": {
-						"i": 0.25,
-						"ii": 0.5,
-						"iii": 0.75,
-						"iv": 1.5
-					}
-				}
+				"eggs": { "ids": ["santa-egg", "starlight-egg", "hollygala-egg"] },
+				"value": 0.5
 			}
 		]
 	},
 	{
-		"id": "sinister-infinity-elixir",
-		"name": "Sinister Infinity Elixir",
+		"id": "aurora-infinity-elixir",
+		"name": "Aurora Infinity Elixir",
 		"scales": [
 			{
-				"source": "sinister-elixir",
+				"source": "aurora-elixir",
 				"factor": 1.5
 			}
 		],
 		"effects": []
-	},
-	{
-		"id": "snowflake-elixir",
-		"name": "Snowflake Elixir",
-		"levels": [
-			{ "id": "i", "name": "Snowflake Elixir I" },
-			{ "id": "ii", "name": "Snowflake Elixir II" },
-			{ "id": "iii", "name": "Snowflake Elixir III" },
-			{ "id": "iv", "name": "Snowflake Elixir IV" }
-		],
-		"effects": [
-			{
-				"stat": "luck",
-				"stage": "add",
-				"eggs": { "ids": ["wintery-egg"] },
-				"value": { "byLevel": { "i": 0.5, "ii": 0.75, "iii": 1, "iv": 2 } }
-			},
-			{
-				"stat": "shinyChance",
-				"stage": "add",
-				"eggs": { "ids": ["wintery-egg"] },
-				"value": 0.5
-			},
-			{
-				"stat": "mythicChance",
-				"stage": "add",
-				"eggs": { "ids": ["wintery-egg"] },
-				"value": 0.5
-			}
-		]
 	}
 ]

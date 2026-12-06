@@ -92,8 +92,26 @@ describe('egg-specific visibility', () => {
 		expect(ids('infinity-egg', eggRows)).toEqual([]);
 		const riftable = data.eggs.find((e) => e.tags.includes('riftable') && e.world) as EggDef;
 		expect(ids(riftable.id, eggRows)).toEqual(['rift', 'index']);
-		expect(ids('wintery-egg', ['egg-buffs'])).toEqual(['wintery-hatchers']);
-		expect(ids('luminant-egg', ['egg-buffs'])).toEqual([]);
+		expect(ids('starlight-egg', ['egg-buffs'])).toEqual(['christmas-hatchers']);
+		expect(ids('hollygala-egg', ['egg-buffs'])).toEqual(['christmas-hatchers']);
+	});
+
+	it('includes all Christmas luck upgrades and applies them only to Christmas eggs', () => {
+		for (const id of [
+			'christmas-luck-upgrade',
+			'christmas-secret-luck-upgrade',
+			'christmas-infinity-luck-upgrade'
+		]) {
+			expect(data.sources.some((source) => source.id === id)).toBe(true);
+		}
+
+		const rows = sectionRows(data, egg('starlight-egg'), ['upgrades']);
+		expect(rows.map((row) => row.id)).toEqual([
+			'christmas-luck-upgrade',
+			'christmas-secret-luck-upgrade',
+			'christmas-infinity-luck-upgrade'
+		]);
+		expect(ids('common-egg', ['upgrades'])).toEqual([]);
 	});
 
 	it('shows Index as one row with Normal and Shiny options', () => {
@@ -132,26 +150,38 @@ describe('egg-specific visibility', () => {
 		expect(rows.map((r) => [r.id, r.kind])).toEqual([['premium-daily-perks', 'checkbox']]);
 	});
 
-	it('shows event upgrades, event milestones and shrines only for matching eggs', () => {
-		const halloween = data.eggs.find((e) => e.tags.includes('halloween26')) as EggDef;
-		const plain = data.eggs.find((e) => e.world && !e.tags.includes('halloween26')) as EggDef;
-		expect(ids(halloween.id, ['upgrades'])).toHaveLength(3);
-		expect(ids(plain.id, ['upgrades'])).toEqual([]);
-		expect(ids(halloween.id, ['milestones'])).toContain('halloween-milestone');
-		expect(ids(plain.id, ['milestones'])).not.toContain('halloween-milestone');
-		expect(ids(halloween.id, ['shrine-buffs'])).toContain('halloween-shrine');
-		expect(ids(plain.id, ['shrine-buffs'])).not.toContain('halloween-shrine');
+	it('omits sources that only applied to removed eggs', () => {
+		const sourceIds = new Set(data.sources.map((source) => source.id));
+		expect(data.eggs.every((egg) => !egg.disabled)).toBe(true);
+		expect(data.eggs.map((egg) => egg.id)).not.toContain('wintery-egg');
+		for (const id of [
+			'halloween-luck-upgrade',
+			'halloween-secret-luck-upgrade',
+			'halloween-infinity-luck-upgrade',
+			'halloween-milestone',
+			'halloween-shrine',
+			'sinister-elixir',
+			'sinister-infinity-elixir',
+			'snowflake-elixir',
+			'leaf-elixir'
+		]) {
+			expect(sourceIds.has(id)).toBe(false);
+		}
 	});
 
-	it('groups on/off boosts into a multiselect and keeps leveled ones separate', () => {
-		const halloween = data.eggs.find((e) => e.tags.includes('halloween26')) as EggDef;
-		const rows = sectionRows(data, halloween, ['elixirs'], true);
+	it('groups Aurora IV and its Infinity boost into the elixir multiselect', () => {
+		const rows = sectionRows(data, egg('starlight-egg'), ['elixirs'], true);
 		const multi = rows.find((r) => r.kind === 'multiselect');
-		expect(multi?.kind === 'multiselect' && multi.sources.map((s) => s.id)).toContain(
-			'sinister-infinity-elixir'
+		if (!multi || multi.kind !== 'multiselect') throw new Error('Expected elixir multiselect');
+		expect(multi.sources.map((s) => s.id)).toEqual(
+			expect.arrayContaining(['aurora-elixir', 'aurora-infinity-elixir'])
 		);
-		expect(rows.map((r) => r.id)).toContain('sinister-elixir');
-		expect(ids('infinity-egg', ['elixirs'], true)).not.toContain('sinister-elixir');
+		expect(multi.sources.find((s) => s.id === 'aurora-elixir')?.name).toBe('Aurora Elixir IV');
+		const infinityRows = sectionRows(data, egg('infinity-egg'), ['elixirs'], true);
+		const infinityMulti = infinityRows.find((r) => r.kind === 'multiselect');
+		expect(
+			infinityMulti?.kind === 'multiselect' && infinityMulti.sources.map((s) => s.id)
+		).not.toContain('aurora-elixir');
 	});
 });
 
@@ -290,13 +320,13 @@ describe('settings to calculation', () => {
 		expect(luck('common-egg', settings)).toBeGreaterThan(luck('common-egg'));
 	});
 
-	it('applies shrine buffs to the selected shrine-eligible egg', () => {
-		const halloween = data.eggs.find((e) => e.tags.includes('halloween26')) as EggDef;
+	it('applies egg-scoped elixirs only to their target eggs', () => {
 		const settings = defaultSettings();
-		settings.egg = halloween.id;
-		const before = luck(halloween.id, settings);
-		settings.sources['halloween-shrine'] = { level: 'luck' };
-		expect(luck(halloween.id, settings)).toBeGreaterThan(before);
+		settings.egg = 'santa-egg';
+		const before = luck('santa-egg', settings);
+		settings.sources['aurora-elixir'] = true;
+		expect(luck('santa-egg', settings)).toBeGreaterThan(before);
+		expect(luck('common-egg', settings)).toBeCloseTo(luck('common-egg'));
 	});
 
 	it('gives Luckier Together +10% per friend and shows it in the menu luck', () => {

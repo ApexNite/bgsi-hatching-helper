@@ -28,9 +28,9 @@ describe('stats summary', () => {
 		const selection = { sources: { rift: { level: '10x' } } };
 		expect(summary('rainbow-egg', selection).values.luck).toBe(1000);
 		expect(summary('rainbow-egg', selection, 'debug').values.luck).toBe(0);
-		const targeted = { sources: { 'sinister-elixir': { level: 'iv' } } };
-		expect(summary('skelly-egg', targeted).values.luck).toBe(250);
-		expect(summary('skelly-egg', targeted, 'debug').values.luck).toBe(0);
+		const targeted = { sources: { 'aurora-elixir': true } };
+		expect(summary('santa-egg', targeted).values.luck).toBe(200);
+		expect(summary('santa-egg', targeted, 'debug').values.luck).toBe(0);
 	});
 
 	it('derives missing debug stats in world context and combines variant probabilities', () => {

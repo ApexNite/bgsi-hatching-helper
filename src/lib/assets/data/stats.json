@@ -59,6 +59,10 @@
 			{
 				"id": "multiply",
 				"op": "multiply"
+			},
+			{
+				"id": "eggUpgrade",
+				"op": "multiply"
 			}
 		]
 	},

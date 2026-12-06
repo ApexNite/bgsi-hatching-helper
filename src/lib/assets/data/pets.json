@@ -13842,6 +13842,12 @@
 		"tags": ["celestial"]
 	},
 	{
+		"id": "festivia",
+		"name": "Festivia",
+		"rarity": "secret",
+		"tags": ["infinity"]
+	},
+	{
 		"id": "festivus-hydra",
 		"name": "Festivus Hydra",
 		"rarity": "secret",
@@ -13962,6 +13968,12 @@
 		"tags": []
 	},
 	{
+		"id": "icystar",
+		"name": "Icystar",
+		"rarity": "secret",
+		"tags": ["infinity"]
+	},
+	{
 		"id": "nightfall",
 		"name": "Nightfall",
 		"rarity": "secret",
@@ -14064,6 +14076,12 @@
 		"tags": ["celestial"]
 	},
 	{
+		"id": "santa-ghost-spirit",
+		"name": "Santa Ghost Spirit",
+		"rarity": "secret",
+		"tags": ["infinity"]
+	},
+	{
 		"id": "shinelight",
 		"name": "Shinelight",
 		"rarity": "legendary",
@@ -14118,6 +14136,12 @@
 		"tags": ["void", "no-mythic"]
 	},
 	{
+		"id": "void-morningstar",
+		"name": "VOID MORNINGSTAR",
+		"rarity": "secret",
+		"tags": ["infinity", "no-mythic"]
+	},
+	{
 		"id": "welcoming-wreath",
 		"name": "Welcoming Wreath",
 		"rarity": "legendary",
@@ -14128,5 +14152,107 @@
 		"name": "Windy Leaf",
 		"rarity": "secret",
 		"tags": ["celestial"]
+	},
+	{
+		"id": "blizzard-angel",
+		"name": "Blizzard Angel",
+		"rarity": "secret",
+		"tags": ["celestial"]
+	},
+	{
+		"id": "blizzard-bat",
+		"name": "Blizzard Bat",
+		"rarity": "rare",
+		"tags": []
+	},
+	{
+		"id": "blizzard-deer",
+		"name": "Blizzard Deer",
+		"rarity": "epic",
+		"tags": []
+	},
+	{
+		"id": "blizzard-elemental",
+		"name": "Blizzard Elemental",
+		"rarity": "legendary",
+		"tags": []
+	},
+	{
+		"id": "blizzard-gem",
+		"name": "Blizzard Gem",
+		"rarity": "secret",
+		"tags": ["infinity"]
+	},
+	{
+		"id": "christmas-treeken",
+		"name": "Christmas Treeken",
+		"rarity": "secret",
+		"tags": []
+	},
+	{
+		"id": "frigidus",
+		"name": "Frigidus",
+		"rarity": "legendary",
+		"tags": []
+	},
+	{
+		"id": "king-cookie",
+		"name": "King Cookie",
+		"rarity": "secret",
+		"tags": ["infinity", "no-mythic"]
+	},
+	{
+		"id": "og-christmas-robot",
+		"name": "OG Christmas Robot",
+		"rarity": "secret",
+		"tags": ["infinity"]
+	},
+	{
+		"id": "og-frosted-dreamer",
+		"name": "OG Frosted Dreamer",
+		"rarity": "secret",
+		"tags": []
+	},
+	{
+		"id": "og-peppermint-leviathan",
+		"name": "OG Peppermint Leviathan",
+		"rarity": "secret",
+		"tags": ["infinity"]
+	},
+	{
+		"id": "og-xmas-bell",
+		"name": "OG Xmas Bell",
+		"rarity": "secret",
+		"tags": ["celestial"]
+	},
+	{
+		"id": "rudolph-shinigami",
+		"name": "Rudolph Shinigami",
+		"rarity": "secret",
+		"tags": ["celestial"]
+	},
+	{
+		"id": "santa-dragon-plushie",
+		"name": "Santa Dragon Plushie",
+		"rarity": "secret",
+		"tags": ["no-mythic"]
+	},
+	{
+		"id": "santa-pufferfish",
+		"name": "Santa Pufferfish",
+		"rarity": "secret",
+		"tags": ["celestial", "no-mythic"]
+	},
+	{
+		"id": "santa-seal",
+		"name": "Santa Seal",
+		"rarity": "secret",
+		"tags": ["no-mythic"]
+	},
+	{
+		"id": "void-electra",
+		"name": "VOID ELECTRA",
+		"rarity": "secret",
+		"tags": ["void", "no-mythic"]
 	}
 ]

@@ -4,41 +4,138 @@
 		"name": "Secret Bounty",
 		"pets": [
 			{
-				"id": "giant-snow-mole",
-				"chance": 4e-9
-			},
-			{
-				"id": "zagreus",
-				"chance": 4e-9
-			},
-			{
-				"id": "thanatos",
-				"chance": 1e-9
-			},
-			{
-				"id": "aquila",
+				"id": "snowflake-specter",
 				"chance": 2e-10
-			},
-			{
-				"id": "nightfall",
-				"chance": 2e-11
 			},
 			{
 				"id": "arctic-tundra",
 				"chance": 4e-11
 			},
 			{
-				"id": "snowflake-specter",
-				"chance": 2e-10
+				"id": "nightfall",
+				"chance": 2e-11
+			},
+			{
+				"id": "og-peppermint-leviathan",
+				"chance": 1e-11
+			},
+			{
+				"id": "og-xmas-bell",
+				"chance": 2.5e-11
 			}
 		],
 		"exemptFrom": ["secret-luck"],
 		"schedule": [
 			{
-				"date": "2026-12-04",
+				"date": "2026-12-06",
+				"pet": "og-peppermint-leviathan",
+				"eggs": {
+					"ids": ["vine-egg"]
+				}
+			},
+			{
+				"date": "2026-12-07",
+				"pet": "snowflake-specter",
+				"eggs": {
+					"ids": ["cyber-egg"]
+				}
+			},
+			{
+				"date": "2026-12-08",
+				"pet": "snowflake-specter",
+				"eggs": {
+					"ids": ["void-egg"]
+				}
+			},
+			{
+				"date": "2026-12-09",
 				"pet": "nightfall",
 				"eggs": {
+					"ids": ["mining-egg"]
+				}
+			},
+			{
+				"date": "2026-12-10",
+				"pet": "arctic-tundra",
+				"eggs": {
+					"ids": ["nightmare-egg"]
+				}
+			},
+			{
+				"date": "2026-12-11",
+				"pet": "og-xmas-bell",
+				"eggs": {
+					"ids": ["mining-egg"]
+				}
+			},
+			{
+				"date": "2026-12-12",
+				"pet": "og-peppermint-leviathan",
+				"eggs": {
+					"ids": ["mining-egg"]
+				}
+			},
+			{
+				"date": "2026-12-13",
+				"pet": "snowflake-specter",
+				"eggs": {
+					"ids": ["magma-egg"]
+				}
+			},
+			{
+				"date": "2026-12-14",
+				"pet": "nightfall",
+				"eggs": {
+					"ids": ["common-egg"]
+				}
+			},
+			{
+				"date": "2026-12-15",
+				"pet": "og-peppermint-leviathan",
+				"eggs": {
 					"ids": ["classic-egg"]
+				}
+			},
+			{
+				"date": "2026-12-16",
+				"pet": "snowflake-specter",
+				"eggs": {
+					"ids": ["lunar-egg"]
+				}
+			},
+			{
+				"date": "2026-12-17",
+				"pet": "og-xmas-bell",
+				"eggs": {
+					"ids": ["santa-egg"]
+				}
+			},
+			{
+				"date": "2026-12-18",
+				"pet": "og-peppermint-leviathan",
+				"eggs": {
+					"ids": ["atlantis-egg"]
+				}
+			},
+			{
+				"date": "2026-12-19",
+				"pet": "og-peppermint-leviathan",
+				"eggs": {
+					"ids": ["starlight-egg"]
+				}
+			},
+			{
+				"date": "2026-12-20",
+				"pet": "snowflake-specter",
+				"eggs": {
+					"ids": ["common-egg"]
+				}
+			},
+			{
+				"date": "2026-12-21",
+				"pet": "arctic-tundra",
+				"eggs": {
+					"ids": ["rainbow-egg"]
 				}
 			}
 		]

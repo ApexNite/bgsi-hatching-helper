@@ -936,502 +936,10 @@
 		"releaseDate": "2026-08-24"
 	},
 	{
-		"id": "skelly-egg",
-		"name": "Skelly Egg",
-		"disabled": true,
-		"tags": ["halloween26"],
-		"pets": [
-			{
-				"id": "skelly-doggy",
-				"chance": 0.66
-			},
-			{
-				"id": "skelly-kitty",
-				"chance": 0.3
-			},
-			{
-				"id": "skelly-bunny",
-				"chance": 0.04
-			},
-			{
-				"id": "durrkin",
-				"chance": 2e-8
-			},
-			{
-				"id": "void-sinister-lord",
-				"chance": 4e-13
-			}
-		],
-		"releaseDate": "2026-10-10"
-	},
-	{
-		"id": "vampire-egg",
-		"name": "Vampire Egg",
-		"disabled": true,
-		"tags": ["halloween26"],
-		"pets": [
-			{
-				"id": "vampire-mouse",
-				"chance": 0.65999
-			},
-			{
-				"id": "vampire-wolf",
-				"chance": 0.3
-			},
-			{
-				"id": "vampire-panda",
-				"chance": 0.04
-			},
-			{
-				"id": "vampire-shock",
-				"chance": 0.00001
-			},
-			{
-				"id": "vampires-goblet",
-				"chance": 5e-10
-			},
-			{
-				"id": "vampires-pendant",
-				"chance": 4e-11
-			},
-			{
-				"id": "mango-bird",
-				"chance": 2.5e-12
-			},
-			{
-				"id": "void-sinister-lord",
-				"chance": 4e-13
-			}
-		],
-		"releaseDate": "2026-10-10"
-	},
-	{
-		"id": "creaking-egg",
-		"name": "Creaking Egg",
-		"disabled": true,
-		"tags": ["halloween26"],
-		"pets": [
-			{
-				"id": "moon-kitty",
-				"chance": 0.65998
-			},
-			{
-				"id": "moon-bunny",
-				"chance": 0.3
-			},
-			{
-				"id": "ghost-skull",
-				"chance": 0.04
-			},
-			{
-				"id": "shadow-phoenix",
-				"chance": 0.000015
-			},
-			{
-				"id": "shadow-squire",
-				"chance": 2e-7
-			},
-			{
-				"id": "unholy-bell",
-				"chance": 8e-10
-			},
-			{
-				"id": "balemoon-nevermare",
-				"chance": 4e-11
-			},
-			{
-				"id": "sinister-lord-20",
-				"chance": 6e-13
-			},
-			{
-				"id": "void-sinister-lord",
-				"chance": 4e-13
-			}
-		],
-		"states": [
-			{
-				"id": "4x-luck",
-				"name": "4x Luck",
-				"gameName": "4x Luck Creaking Egg",
-				"notes": "Unholy Bell is only 3x. Possible bug.",
-				"tags": [],
-				"matchesEggId": false,
-				"pets": [
-					{
-						"id": "moon-kitty",
-						"chance": 0.65994
-					},
-					{
-						"id": "moon-bunny",
-						"chance": 0.3
-					},
-					{
-						"id": "ghost-skull",
-						"chance": 0.04
-					},
-					{
-						"id": "shadow-phoenix",
-						"chance": 0.00006
-					},
-					{
-						"id": "shadow-squire",
-						"chance": 8e-7
-					},
-					{
-						"id": "unholy-bell",
-						"chance": 2.4e-9
-					},
-					{
-						"id": "balemoon-nevermare",
-						"chance": 1.6e-10
-					},
-					{
-						"id": "sinister-lord-20",
-						"chance": 2.4e-12
-					},
-					{
-						"id": "void-sinister-lord",
-						"chance": 4e-13
-					}
-				]
-			}
-		],
-		"releaseDate": "2026-10-10"
-	},
-	{
-		"id": "luminant-egg",
-		"name": "Luminant Egg",
-		"disabled": true,
-		"tags": ["halloween26"],
-		"pets": [
-			{
-				"id": "luminant-doggy",
-				"chance": 0.65999
-			},
-			{
-				"id": "luminant-kitty",
-				"chance": 0.3
-			},
-			{
-				"id": "luminant-cube",
-				"chance": 0.04
-			},
-			{
-				"id": "luminant-kitsune",
-				"chance": 0.00001
-			},
-			{
-				"id": "luminant-guardian",
-				"chance": 1.5e-7
-			},
-			{
-				"id": "luminant-shard",
-				"chance": 4e-10
-			},
-			{
-				"id": "spectral-ghosdeeri",
-				"chance": 1.25e-11
-			},
-			{
-				"id": "effulgency",
-				"chance": 1.25e-11
-			},
-			{
-				"id": "pentagram-shard",
-				"chance": 2e-11
-			},
-			{
-				"id": "vampire-skull",
-				"chance": 2e-11
-			},
-			{
-				"id": "radiant-skull",
-				"chance": 1e-12
-			},
-			{
-				"id": "the-luminance",
-				"chance": 4e-13
-			},
-			{
-				"id": "void-sinister-lord",
-				"chance": 4e-13
-			},
-			{
-				"id": "god-of-the-eternal-void",
-				"chance": 2e-13
-			}
-		],
-		"releaseDate": "2026-10-17"
-	},
-	{
-		"id": "super-halloween-egg",
-		"name": "Super Halloween Egg",
-		"disabled": true,
-		"tags": ["halloween26"],
-		"pets": [
-			{
-				"id": "witch-doggy",
-				"chance": 0.65999
-			},
-			{
-				"id": "demon-spitty",
-				"chance": 0.3
-			},
-			{
-				"id": "demon-spirit",
-				"chance": 0.04
-			},
-			{
-				"id": "killer",
-				"chance": 0.00001
-			},
-			{
-				"id": "cauldron-spirit",
-				"chance": 1.5e-7
-			},
-			{
-				"id": "spirit-lantern",
-				"chance": 4e-10
-			},
-			{
-				"id": "bloodmoon",
-				"chance": 2e-10
-			},
-			{
-				"id": "will-o-the-wisp",
-				"chance": 5e-11
-			},
-			{
-				"id": "dawnfire",
-				"chance": 4e-11
-			},
-			{
-				"id": "giant-demon-spitty",
-				"chance": 2e-11
-			},
-			{
-				"id": "moonlit-shard",
-				"chance": 1e-12
-			},
-			{
-				"id": "nyx",
-				"chance": 5e-13
-			},
-			{
-				"id": "cursed-carving",
-				"chance": 2.5e-13
-			}
-		],
-		"states": [
-			{
-				"id": "5x-luck",
-				"name": "5x Luck",
-				"gameName": "5x Luck Super Halloween Egg",
-				"notes": "Cauldron Spirit is only 4x in the game data.",
-				"tags": ["halloween26"],
-				"matchesEggId": false,
-				"pets": [
-					{
-						"id": "witch-doggy",
-						"chance": 0.65999
-					},
-					{
-						"id": "demon-spitty",
-						"chance": 0.3
-					},
-					{
-						"id": "demon-spirit",
-						"chance": 0.04
-					},
-					{
-						"id": "killer",
-						"chance": 0.00005
-					},
-					{
-						"id": "cauldron-spirit",
-						"chance": 6e-7
-					},
-					{
-						"id": "spirit-lantern",
-						"chance": 2e-9
-					},
-					{
-						"id": "bloodmoon",
-						"chance": 1e-9
-					},
-					{
-						"id": "will-o-the-wisp",
-						"chance": 2.5e-10
-					},
-					{
-						"id": "dawnfire",
-						"chance": 2e-10
-					},
-					{
-						"id": "giant-demon-spitty",
-						"chance": 1e-10
-					},
-					{
-						"id": "moonlit-shard",
-						"chance": 5e-12
-					},
-					{
-						"id": "nyx",
-						"chance": 2.5e-12
-					},
-					{
-						"id": "cursed-carving",
-						"chance": 1.25e-12
-					}
-				]
-			}
-		],
-		"releaseDate": "2026-10-31"
-	},
-	{
-		"id": "wintery-egg",
-		"name": "Wintery Egg",
-		"disabled": true,
-		"tags": ["star-elixir", "xl-rotation"],
-		"pets": [
-			{
-				"id": "snow-mole",
-				"chance": 0.65998
-			},
-			{
-				"id": "frozen-cube",
-				"chance": 0.3
-			},
-			{
-				"id": "cold-judgement",
-				"chance": 0.04
-			},
-			{
-				"id": "frost-jelly",
-				"chance": 0.00002
-			},
-			{
-				"id": "dual-cones",
-				"chance": 8e-7
-			},
-			{
-				"id": "icetide-passerine",
-				"chance": 5e-10
-			},
-			{
-				"id": "og-blizzard-bell",
-				"chance": 7.5e-11
-			},
-			{
-				"id": "blizzard-kitsune",
-				"chance": 5e-11
-			},
-			{
-				"id": "og-wintery-champion",
-				"chance": 1.5e-11
-			},
-			{
-				"id": "ice-queen-seal",
-				"chance": 1.5e-11
-			},
-			{
-				"id": "frostglint-shard",
-				"chance": 1.25e-11
-			},
-			{
-				"id": "the-king-polar-bear",
-				"chance": 1e-12
-			},
-			{
-				"id": "eternal-snow-soul",
-				"chance": 1.75e-12
-			},
-			{
-				"id": "og-snowy-leviathan",
-				"chance": 5e-13
-			}
-		],
-		"releaseDate": "2026-11-07"
-	},
-	{
-		"id": "admin-shadow-egg",
-		"name": "Admin Shadow Egg",
-		"disabled": true,
-		"tags": ["riftable", "xl-always"],
-		"pets": [
-			{
-				"id": "shadow-doggy",
-				"chance": 0.7
-			},
-			{
-				"id": "shadow-kitty",
-				"chance": 0.3
-			},
-			{
-				"id": "shadow-serpent",
-				"chance": 0.000002
-			},
-			{
-				"id": "shadow-hydra",
-				"chance": 0.0000012
-			},
-			{
-				"id": "the-darkenedlord",
-				"chance": 4e-9
-			},
-			{
-				"id": "darkened-skull",
-				"chance": 2.5e-11
-			},
-			{
-				"id": "darkened-shard",
-				"chance": 2e-12
-			}
-		],
-		"releaseDate": "2026-10-17"
-	},
-	{
-		"id": "admin-diy-egg",
-		"name": "Admin DIY Egg",
-		"disabled": true,
-		"tags": ["riftable", "xl-always", "star-elixir", "ultra-infinity"],
-		"pets": [
-			{
-				"id": "diy-doggy",
-				"chance": 0.7
-			},
-			{
-				"id": "diy-kitty",
-				"chance": 0.3
-			},
-			{
-				"id": "diy-inferno-dragon",
-				"chance": 0.000002
-			},
-			{
-				"id": "diy-elemental",
-				"chance": 0.0000012
-			},
-			{
-				"id": "diy-dogcat",
-				"chance": 4e-9
-			},
-			{
-				"id": "diy-king-doggy",
-				"chance": 2.5e-11
-			},
-			{
-				"id": "diy-godly-gem",
-				"chance": 1e-12
-			}
-		],
-		"releaseDate": "2026-11-13"
-	},
-	{
 		"id": "santa-egg",
 		"name": "Santa Egg",
 		"releaseDate": "2026-11-28",
-		"tags": [],
+		"tags": ["star-elixir", "ultra-infinity"],
 		"pets": [
 			{
 				"id": "santa-hat-doggy",
@@ -1452,6 +960,14 @@
 			{
 				"id": "santa-skull",
 				"chance": 4.0000000000000004e-11
+			},
+			{
+				"id": "santa-ghost-spirit",
+				"chance": 3e-12
+			},
+			{
+				"id": "void-morningstar",
+				"chance": 2.5e-13
 			}
 		]
 	},
@@ -1459,7 +975,7 @@
 		"id": "hollygala-egg",
 		"name": "Hollygala Egg",
 		"releaseDate": "2026-11-28",
-		"tags": [],
+		"tags": ["star-elixir", "ultra-infinity"],
 		"pets": [
 			{
 				"id": "hollygala-wolf",
@@ -1500,6 +1016,14 @@
 			{
 				"id": "the-nutcracker",
 				"chance": 7.999999999999999e-13
+			},
+			{
+				"id": "festivia",
+				"chance": 4e-13
+			},
+			{
+				"id": "void-morningstar",
+				"chance": 2.5e-13
 			}
 		]
 	},
@@ -1507,7 +1031,7 @@
 		"id": "starlight-egg",
 		"name": "Starlight Egg",
 		"releaseDate": "2026-11-28",
-		"tags": [],
+		"tags": ["star-elixir", "ultra-infinity"],
 		"pets": [
 			{
 				"id": "starlight-doggy",
@@ -1536,63 +1060,14 @@
 			{
 				"id": "the-northern-star",
 				"chance": 2.0000000000000002e-11
-			}
-		]
-	},
-	{
-		"id": "thanksgiving-egg",
-		"name": "Thanksgiving Egg",
-		"releaseDate": "2026-11-20",
-		"disabled": true,
-		"tags": [],
-		"pets": [
-			{
-				"id": "harvest-kitty",
-				"chance": 0.65998
 			},
 			{
-				"id": "blizzard-leaf",
-				"chance": 7.5e-12
+				"id": "icystar",
+				"chance": 1.25e-12
 			},
 			{
-				"id": "windy-leaf",
-				"chance": 7.5e-12
-			},
-			{
-				"id": "golden-cornucopia",
-				"chance": 5e-13
-			},
-			{
-				"id": "turkey-leg",
-				"chance": 0.3
-			},
-			{
-				"id": "corn-boi",
-				"chance": 0.04
-			},
-			{
-				"id": "blessed-apple",
-				"chance": 0.00002
-			},
-			{
-				"id": "jar-o-cranberry",
-				"chance": 8.000000000000001e-7
-			},
-			{
-				"id": "eternal-corn",
-				"chance": 4.999999999999999e-10
-			},
-			{
-				"id": "apple-pie-pilgrim",
-				"chance": 2.5e-11
-			},
-			{
-				"id": "inferno-leaf",
-				"chance": 7.5e-12
-			},
-			{
-				"id": "electro-leaf",
-				"chance": 7.5e-12
+				"id": "void-morningstar",
+				"chance": 2.5e-13
 			}
 		]
 	}

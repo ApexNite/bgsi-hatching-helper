@@ -269,10 +269,11 @@ function planInjections(local, remote, petsByName, eggs, today) {
 	bounty.schedule = bounty.schedule.filter(
 		(entry) => entry.date === undefined || entry.date >= today
 	);
-	const observed = remote.bounties.filter((entry) => entry?.verification_status === 'observed');
 	const seen = new Set();
-	for (const entry of observed) {
+	const chances = new Map();
+	for (const entry of remote.bounties) {
 		if (
+			!entry ||
 			typeof entry.date !== 'string' ||
 			!/^\d{4}-\d{2}-\d{2}$/.test(entry.date) ||
 			Number.isNaN(Date.parse(`${entry.date}T00:00:00Z`)) ||
@@ -283,21 +284,23 @@ function planInjections(local, remote, petsByName, eggs, today) {
 			entry.chance <= 0 ||
 			entry.chance > 1
 		)
-			throw new Error('Invalid observed BGSI bounty record');
+			throw new Error('Invalid BGSI bounty record');
 		if (entry.date < today) continue;
-		const key = `${entry.date}\0${entry.egg}`;
-		if (seen.has(key)) throw new Error(`Duplicate observed bounty for ${entry.date}: ${entry.egg}`);
-		seen.add(key);
+		if (seen.has(entry.date)) throw new Error(`Duplicate BGSI bounty date: ${entry.date}`);
+		seen.add(entry.date);
 		const pet = petsByName.get(entry.pet);
 		if (!pet) {
 			warnings.push(`Skipped bounty with unknown API pet: ${entry.pet}`);
 			continue;
 		}
+		if (chances.has(pet.id) && chances.get(pet.id) !== entry.chance)
+			throw new Error(`Conflicting BGSI bounty chances for ${entry.pet}`);
+		chances.set(pet.id, entry.chance);
 		const bountyPet = bounty.pets.find((candidate) => candidate.id === pet.id);
 		if (bountyPet) bountyPet.chance = entry.chance;
 		else bounty.pets.push({ id: pet.id, chance: entry.chance });
 	}
-	for (const entry of observed) {
+	for (const entry of remote.bounties) {
 		if (entry.date < today) continue;
 		const pet = petsByName.get(entry.pet);
 		if (!pet) continue;
@@ -306,12 +309,9 @@ function planInjections(local, remote, petsByName, eggs, today) {
 			warnings.push(`Skipped bounty without a matching BGSI egg: ${entry.date} ${entry.egg}`);
 			continue;
 		}
-		const schedule = bounty.schedule.find(
-			(candidate) => candidate.date === entry.date && candidate.eggs?.ids?.includes(egg.id)
-		);
 		const proposed = { date: entry.date, pet: pet.id, eggs: { ids: [egg.id] } };
-		if (schedule) Object.assign(schedule, proposed);
-		else bounty.schedule.push(proposed);
+		bounty.schedule = bounty.schedule.filter((candidate) => candidate.date !== entry.date);
+		bounty.schedule.push(proposed);
 	}
 	bounty.schedule.sort((a, b) => (a.date ?? '').localeCompare(b.date ?? ''));
 	return { before: local.injections, after: injections, warnings };

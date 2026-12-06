@@ -66,10 +66,7 @@ const selection = {
 	eggsPerHatch: 6
 };
 
-const result = engine.calculateEgg('creaking-egg', selection, {
-	state: '4x-luck',
-	variants: { xl: true }
-});
+const result = engine.calculateEgg('starlight-egg', selection, { variants: { xl: true } });
 ```
 
 ### Inputs
@@ -161,10 +158,11 @@ ambiguous API pet names, and id conflicts are skipped or reported. Super Enchant
 The locally defined Infinity Egg is preserved because the API does not provide it. Item eggs cannot
 be identified without another data source, so this API-only sync does not classify them.
 
-For Secret Bounty, only API records marked `observed` for today or later are applied. Dated schedule
-entries before today (UTC) are proposed for removal; today's, future, and recurring entries are
-preserved when absent from the response. Existing bounty pet definitions are retained. Forecast and
-legacy records are not imported.
+For Secret Bounty, the script imports observations and forecasts for today and later (UTC) when
+their pets and eggs exist in the accepted catalog. Past dated entries are removed. A returned date
+replaces the existing assignment for that date; other future, current and recurring entries and
+existing bounty pet definitions are preserved. Missing pets or eggs are reported and skipped.
+Forecasts are predictions and may change on the next sync.
 
 Pet and egg images are fetched through BGSI's existing asset endpoint and saved as local 128px
 WebP files using each pet or egg's canonical id. Existing image files are never replaced. This
@@ -210,28 +208,22 @@ An egg's `world` controls world-targeted bonuses; its `tags` control other eligi
 Do not assign a world just to make a bonus apply. For Infinity pooling, set `infinityPool` on
 the contributing eggs.
 
-Set an egg's `disabled` flag to `true` when it leaves the game. The egg and its states are omitted
-from the egg selector; its pools, states, bonuses, pet catalog and artwork stay available to the
-calculation API. Saved selections of disabled eggs fall back to Infinity Egg without discarding
-other saved settings. Skelly, Vampire, Creaking, Luminant and Super Halloween Eggs are disabled.
+Do not retain eggs that have left the game in the calculator catalog. Remove their egg records,
+artwork, and any sources that only affect those eggs. Persisted selections are sanitized against the
+remaining egg and source catalogs.
 
 Alternate configurations belong in the regular egg's `states`, not in separate selector entries.
 Each state supplies its **complete** tags and pet pool, replacing the parent's values.
 With `matchesEggId: false`, the effective id is `<egg-id>:<state-id>`: rules targeting only the
 parent id no longer match. Use that compound id when placing the state in a slot.
 
-Super Halloween Egg includes its 5x Luck state; Cauldron Spirit receives only 4x in the game
-source. Both states accept Halloween bonuses, but neither Star nor Ultra Infinity Elixir.
-The 4x Creaking state is absent from `Constants.Halloween26Eggs` and receives no Halloween bonuses.
-Wintery Egg accepts Star and Snowflake Elixirs, participates in the daily XL rotation, and receives
-0.025% additive luck per player hatching it. Admin DIY Egg accepts Star and Ultra Infinity Elixirs
-and always allows XL. It has no world or Infinity pool membership.
+Santa, Hollygala, and Starlight Eggs accept Star and Ultra Infinity Elixirs. Starlight and Hollygala
+also receive 0.025% additive luck per player hatching them.
 Inventory-only reward eggs are not in the hatch selector.
 
 The bundled catalog and supported egg pools were synchronized against the supplied Update81
 snapshot (2026-11-14). Preserve exact source pool weights rather than rounding common chances.
 Infinite Season caps at 2500 stars; Guild perks include levels 1-28.
-Halloween Shrine blessings target every `halloween26` egg; only Permanent Shrine uses an egg slot.
 
 ### Sources and effects
 
@@ -247,7 +239,7 @@ This example shows a hypothetical potion affecting only Void pets in one egg:
 		{
 			"stat": "voidLuck",
 			"stage": "add",
-			"eggs": { "ids": ["creaking-egg"] },
+			"eggs": { "ids": ["santa-egg"] },
 			"pets": { "tags": ["void"] },
 			"value": { "byLevel": { "i": 0.25 } }
 		}
@@ -347,11 +339,8 @@ or weekday. A matching pet is added only if not already in the pool.
 `exemptFrom` lists pool-rule ids to skip, at either injection or pet level.
 These schedules apply to regular eggs, not the aggregated Infinity pool.
 
-Update Secret Bounty entries manually from <https://bgsi.io/bounties>. Check dates, egg ids,
-and pet ids, and retain only supported active bounty pets in the injection's pet list.
+Sync Secret Bounty entries from <https://bgsi.io/bounties> using the maintainer script above.
 There is no application-side website fetch. Outside the recorded schedule, no bounty is added.
-The Update81 bounty list includes Giant Snow Mole, Zagreus, Thanatos and Aquila. The recorded
-external dates end on 2026-11-13; later assignments have not been verified or guessed.
 The settings menu shows a **Bounty Pets** dropdown on every egg, listing every pet in
 the Secret Bounty pet list. It defaults to the bounty scheduled for that egg today (or None);
 the user's choice for an egg replaces the schedule for that egg. The Infinity Egg is never
@@ -373,7 +362,7 @@ product(amounts of multiply types) * (1 + sum(amount - 1 for add types))
 ```
 
 Eligibility based on `baseChance` remains unchanged. Non-neutral True Luck on Infinity Eggs is
-unsupported and throws. The 4x Creaking Egg uses an authored pool, not a uniform True Luck factor.
+unsupported and throws.
 
 ### Periodic bonuses and Super Enchants
 
@@ -401,8 +390,9 @@ Its rules live in `menu-display.json`:
 - `fallbackWorld` supplies The Overworld for event eggs without a world. Callers with a known
   player world can pass `{ world }` explicitly.
 - `excludeStages` removes arguments the menu does not receive: rift/board luck uses `postAdd`.
-- `eggByWorld` reproduces the menu's exceptional egg context: Infinity luck uses Wintery Egg
-  in The Overworld.
+- `eggByWorld` provides an egg context only for menu lines that explicitly define one.
+  Infinity Luck uses Hollygala Egg in The Overworld, but excludes the Christmas Infinity upgrade,
+  which applies to hatch rolls rather than the debug menu.
 - `format` defines percent, multiplier, or one-in display and rounding.
 
 `calculateMenuDisplay(engine, selection, { egg?, world? })` returns numeric displayed values
@@ -450,8 +440,8 @@ existing shadcn components without modifying their source.
 `pet-stats.json` contains one `{ id, tier?, stats }` record per catalog pet, with base `Bubbles` and
 available currency abilities such as `Coins` and `Gems`. Keep game currency keys unchanged.
 `tier` is the Legendary egg tier the game derives in `Eggs.luau` from the pet's hatch chance and
-`Constants.LegendaryTiers` (2 at ≤ 0.02%, 3 at ≤ 0.0000909%; the 5x Luck Super Halloween Egg is
-skipped); it is omitted when 1. These values do not participate in chance calculations.
+`Constants.LegendaryTiers` (2 at ≤ 0.02%, 3 at ≤ 0.0000909%); it is omitted when 1. These values
+do not participate in chance calculations.
 
 [team/pet-stats.ts](../src/lib/team/pet-stats.ts) loads both the ability records and
 `pet-stat-rules.json`: additive Shiny/Mythic/max-level scaling, multiplicative XL scaling, enchant
@@ -470,7 +460,7 @@ one record per pet, finite values, and valid Super Enchant references.
 ## Team Calculator
 
 [/team-calculator](../src/routes/team-calculator/+page.svelte) loads inventories from bgsi.io and
-picks the best team for Bubbles, Coins, Gems, Tickets, Pearls or Candycorn26. Edit `TEAM_STATS`
+picks the best team for Bubbles, Coins, Gems, Tickets, Pearls or Candycanes. Edit `TEAM_STATS`
 in [team/team.ts](../src/lib/team/team.ts) to change the list (the first entry is the default);
 old event currencies are left out on purpose.
 
@@ -544,8 +534,7 @@ The checked client formulas are
   It rounds the final power up. These additions and multipliers are excluded from the calculator.
 - **Currencies on this page:** Coins and Tickets can have their own active potion/buff multiplier.
   VIP adds 0.15 to the Coins bonus factor; Double Gems adds 1 to the Gems factor.
-  Halloween 2026 Currency upgrades add to the Candycorn26 factor. All six displayed currencies
-  have `CanBeMultiplied`, so Treasure Day, milestone Currency buffs, shrine Currency blessings,
+  All six displayed currencies have `CanBeMultiplied`, so Treasure Day, milestone Currency buffs, shrine Currency blessings,
   and Infinity also apply. Double Currency adds 2 to the bonus factor for non-Gems currencies;
   Infinity adds 1. Do not treat these as independent multiplicative ×2 bonuses.
   The shrine Currency value is added to the pet/potion subtotal, not multiplied into it.
@@ -593,11 +582,11 @@ it shows. A new source file needs a line there as well as its `data.ts` registra
   effects' `eggs` (or `when.eggs`) can match it; `slot` targets use `slots.json` eligibility.
   Sources without effects are always shown, unless they only `scales` another source, which
   then decides. To hide a setting for an egg, fix the egg's tags or the effect's target.
-- **Sections with no applicable rows are hidden**, such as Event Upgrades and Shrine Buff.
+- **Sections with no applicable rows are hidden.**
 - **Enchants** pair a Super Enchant with its "+" version through the shared `family` in
   `super-enchants.json`; list the base enchant before its "+" version in `enchants.json`.
-- **Egg Selection** shows `rifts`, `index`, and `egg-buffs` (egg-specific counts such as
-  Wintery Egg hatchers). The World row appears for eggs with `infinity` data.
+- **Egg Selection** shows `rifts`, `index`, and `egg-buffs`. The World row appears for eggs with
+  `infinity` data.
 - Row icons come from `source-icons.json` and do not change with the selection. Dropdown
   options show an icon only when the source has level-specific art (`levels` in
   `source-icons.json`), e.g. potions; a single shared icon is not repeated per option.
@@ -745,13 +734,10 @@ provenance or repeat what the configuration already says.
   supplied implementation.
 - **Secret Pets milestone:** the game defines Shiny/Mythic rewards, but the client chance
   getters do not read them. Only the implemented Luck and Secret Chance rewards apply.
-- **Menu differences:** omitted egg buffs, world fallback, and exceptional Infinity context are
-  deliberate. Menu output is not evidence that the underlying hatch chance is the same.
+- **Menu differences:** omitted egg buffs and world fallback are deliberate. Menu output is not
+  evidence that the underlying hatch chance is the same.
 - **Bubble Shrine speed:** the client adds baseline-one values (1.05-1.25) at shrine levels
   20-50. The data follows that literal addition, not an inferred 0.05-0.25 bonus.
-
-Halloween upgrades are confirmed by `Client/Gui/LootPoolViewer.luau`: Secret Luck and the completed
-Infinity Luck are multiplied by their selected upgrade values on Halloween eggs.
 
 ### Manual state and external schedules
 
@@ -775,7 +761,7 @@ Infinity Luck are multiplied by their selected upgrade values on Halloween eggs.
 | Super Palooza             | Uses ×2 from the event card; client stat code does not establish its application.                                                                                                                         |
 | IgnoredMythics            | Fixed 1% Mythic chance, ignoring boosts and the unlock requirement, is reported in-game. The client uses the list only for a tooltip; server-side use is possible.                                        |
 | Infinity Elixir           | Secret Luck ×2 is inferred from the debug menu's explicit doubling; client `GetSecretLuck` omits it.                                                                                                      |
-| Default True Luck targets | Non-Void legendaries and secrets, inferred from the 4x Creaking Egg. Its authored pool is nonuniform: Unholy Bell ×3 and VOID SINISTER LORD unchanged.                                                    |
+| Default True Luck targets | Non-Void legendaries and secrets; server-side application remains unconfirmed.                                                                                                                            |
 | Event-egg menu world      | Falls back to The Overworld unless a world is supplied explicitly.                                                                                                                                        |
 | Menu luck rounding        | Floors the numeric percentage. The game's `FormatSuffix` implementation was not supplied, so exact suffix formatting and rounding are unconfirmed.                                                        |
 | Super Duplication         | Stores values 2.5/10 for reference. Application is server-side and the unit is unconfirmed; no duplication calculation is implemented.                                                                    |

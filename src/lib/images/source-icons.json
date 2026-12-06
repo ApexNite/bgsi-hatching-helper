@@ -71,19 +71,6 @@
 			"omega-iii": "icons/milestones/omega"
 		}
 	},
-	"halloween-milestone": {
-		"default": "icons/candycorn",
-		"levels": {
-			"bronze-i": "icons/milestones/bronze",
-			"silver-i": "icons/milestones/silver",
-			"gold-i": "icons/milestones/gold",
-			"platinum-i": "icons/milestones/platinum",
-			"super-i": "icons/milestones/super",
-			"ultimate-i": "icons/milestones/ultimate",
-			"infinity-i": "icons/milestones/infinity",
-			"omega-i": "icons/milestones/omega"
-		}
-	},
 	"lucky-potion": {
 		"default": "items/potions/lucky-evolved",
 		"levels": {
@@ -145,15 +132,16 @@
 	"super-legendary-elixir": "items/potions/super-legendary-elixir",
 	"super-xl-elixir": "items/potions/super-xl-elixir",
 	"rift-elixir": "items/event-potions/rift-elixir-iv",
-	"sinister-elixir": "items/event-potions/sinister-elixir-iv",
-	"sinister-infinity-elixir": "items/event-potions/sinister-infinity-elixir",
+	"aurora-elixir": "items/event-potions/aurora-elixir-iv",
+	"aurora-infinity-elixir": "items/event-potions/aurora-elixir-iv",
+	"christmas-hatchers": "icons/eggs",
+	"christmas-luck-upgrade": "icons/luck",
+	"christmas-secret-luck-upgrade": "icons/secret-luck",
+	"christmas-infinity-luck-upgrade": "icons/infinity-luck",
 	"green-fragment": "items/fragments/green-fragment",
 	"blue-fragment": "items/fragments/blue-fragment",
 	"purple-fragment": "items/fragments/purple-fragment",
 	"rainbow-fragment": "items/fragments/rainbow-fragment",
-	"halloween-luck-upgrade": "icons/luck",
-	"halloween-secret-luck-upgrade": "icons/secret-pet-luck",
-	"halloween-infinity-luck-upgrade": "icons/infinity-luck",
 	"bubble-shrine-blessing": "icons/bubble-shrine",
 	"dreamer-shrine-blessing": "icons/dreamer-blessing",
 	"infinite-season": "icons/season-stars",

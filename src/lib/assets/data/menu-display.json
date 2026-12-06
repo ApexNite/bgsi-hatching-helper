@@ -10,7 +10,8 @@
 		{
 			"id": "infinityLuck",
 			"stat": "infinityLuck",
-			"eggByWorld": { "the-overworld": "wintery-egg" },
+			"eggByWorld": { "the-overworld": "hollygala-egg" },
+			"excludeStages": ["eggUpgrade"],
 			"format": { "type": "multiplier", "decimals": 2 }
 		},
 		{

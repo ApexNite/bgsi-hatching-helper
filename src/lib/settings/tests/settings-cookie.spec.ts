@@ -41,6 +41,7 @@ describe('settings cookie persistence', () => {
 		const saved = state();
 		saved.settings.sources['lucky-potion'] = { level: 'infinity' };
 		saved.settings.sources['luckier-together'] = { count: 2 };
+		saved.settings.sources['aurora-elixir'] = true;
 		saved.settings.bounties['common-egg'] = null;
 		saved.mode = 'manual';
 		saved.manualValues.luck = 12.5;
@@ -55,7 +56,8 @@ describe('settings cookie persistence', () => {
 			settings: {
 				sources: {
 					'lucky-potion': { level: 'infinity' },
-					'luckier-together': { count: 2 }
+					'luckier-together': { count: 2 },
+					'aurora-elixir': true
 				},
 				bounties: { 'common-egg': null }
 			},
@@ -114,25 +116,32 @@ describe('settings cookie persistence', () => {
 		});
 	});
 
-	it.each(['skelly-egg', 'vampire-egg', 'creaking-egg', 'luminant-egg', 'super-halloween-egg'])(
-		'falls back from the disabled %s while retaining its saved settings and catalog data',
-		(eggId) => {
-			const jar = cookieJar();
-			const saved = state();
-			saved.settings.egg = eggId;
-			saved.settings.bounties[eggId] = 'nightfall';
-			saved.settings.sources['sinister-elixir'] = { level: 'iv' };
-			expect(writeSettingsCookie(jar.access, saved)).toBe('saved');
+	it.each([
+		'skelly-egg',
+		'vampire-egg',
+		'creaking-egg',
+		'luminant-egg',
+		'super-halloween-egg',
+		'wintery-egg',
+		'admin-shadow-egg',
+		'admin-diy-egg',
+		'thanksgiving-egg'
+	])('falls back from removed egg %s and drops its saved settings', (eggId) => {
+		const jar = cookieJar();
+		const saved = state();
+		saved.settings.egg = eggId;
+		saved.settings.bounties[eggId] = 'nightfall';
+		saved.settings.sources['sinister-elixir'] = { level: 'iv' };
+		expect(writeSettingsCookie(jar.access, saved)).toBe('saved');
 
-			const loaded = readSettingsCookie(jar.access, data, manualDefaults);
-			expect(loaded.status).toBe('loaded');
-			if (loaded.status !== 'loaded') throw new Error('Expected saved settings');
-			expect(loaded.settings.egg).toBe(defaultSettings().egg);
-			expect(loaded.settings.bounties[eggId]).toBe('nightfall');
-			expect(loaded.settings.sources['sinister-elixir']).toEqual({ level: 'iv' });
-			expect(data.eggs.find((egg) => egg.id === eggId)?.pets.length).toBeGreaterThan(0);
-		}
-	);
+		const loaded = readSettingsCookie(jar.access, data, manualDefaults);
+		expect(loaded.status).toBe('loaded');
+		if (loaded.status !== 'loaded') throw new Error('Expected saved settings');
+		expect(loaded.settings.egg).toBe(defaultSettings().egg);
+		expect(loaded.settings.bounties).not.toHaveProperty(eggId);
+		expect(loaded.settings.sources).not.toHaveProperty('sinister-elixir');
+		expect(data.eggs.some((egg) => egg.id === eggId)).toBe(false);
+	});
 
 	it.each([undefined, 'level-2', 'level-6'])(
 		'restores saved Pets Mastery %s exactly across repeated reloads',

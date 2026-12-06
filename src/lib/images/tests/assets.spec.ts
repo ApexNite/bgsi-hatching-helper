@@ -39,28 +39,40 @@ describe('bundled images', () => {
 	});
 
 	it('uses representative icons when level-specific art is unavailable', () => {
-		expect(sourceImage('sinister-elixir', 'i')).toBe(
-			image('items/event-potions/sinister-elixir-iv')
-		);
+		expect(sourceImage('aurora-elixir')).toBe(image('items/event-potions/aurora-elixir-iv'));
 		expect(sourceImage('lucky-potion', 'evolved')).toBe(image('items/potions/lucky-evolved'));
 		expect(sourceImage('lucky-potion', 'i')).not.toBe(sourceImage('lucky-potion', 'infinity'));
 		expect(sourceImage('luck-rune', 'iii')).toBe(image('items/runes/luck-iii'));
 		expect(sourceImage('unmapped-source')).toBeUndefined();
 	});
 
-	it('resolves every UI icon and every enabled egg by its canonical id', () => {
+	it('resolves every UI icon and egg by its canonical id', () => {
 		for (const id of Object.keys(uiIcons)) {
 			expect(uiImage(id as keyof typeof uiIcons)).toBeDefined();
 		}
-		for (const egg of loadGameData().eggs.filter((egg) => !egg.disabled))
+		for (const egg of loadGameData().eggs) {
+			expect(egg.disabled).toBeUndefined();
 			expect(eggImage(egg.id)).toBeDefined();
+		}
 		expect(eggImage('unmapped-egg')).toBeUndefined();
 	});
 
-	it('resolves the new regular egg artwork by canonical id', () => {
-		for (const id of ['super-halloween-egg', 'wintery-egg', 'admin-diy-egg']) {
-			expect(eggImage(id)).toBe(image(`eggs/${id}`));
+	it('does not retain assets for removed eggs or elixirs', () => {
+		for (const id of [
+			'skelly-egg',
+			'vampire-egg',
+			'creaking-egg',
+			'luminant-egg',
+			'super-halloween-egg',
+			'wintery-egg',
+			'admin-shadow-egg',
+			'admin-diy-egg',
+			'thanksgiving-egg'
+		]) {
+			expect(eggImage(id)).toBeUndefined();
 		}
+		expect(sourceImage('sinister-elixir')).toBeUndefined();
+		expect(sourceImage('sinister-infinity-elixir')).toBeUndefined();
 	});
 
 	it('keeps every asset associated with a mapping or naming convention', () => {

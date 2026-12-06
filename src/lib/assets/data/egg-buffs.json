@@ -1,7 +1,7 @@
 [
 	{
-		"id": "wintery-hatchers",
-		"name": "Wintery Egg hatchers",
+		"id": "christmas-hatchers",
+		"name": "Egg hatchers",
 		"count": {
 			"label": "Players hatching"
 		},
@@ -9,9 +9,7 @@
 			{
 				"stat": "luck",
 				"stage": "add",
-				"eggs": {
-					"ids": ["wintery-egg"]
-				},
+				"eggs": { "ids": ["starlight-egg", "hollygala-egg"] },
 				"value": {
 					"perCount": 0.00025
 				}

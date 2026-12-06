@@ -200,8 +200,9 @@ export const BOUNTY_INJECTION = 'secret-bounty';
 const bountyInjection = (data: GameData) => data.injections.find((i) => i.id === BOUNTY_INJECTION);
 
 export function bountyPets(data: GameData): PetDef[] {
-	const ids = new Set(bountyInjection(data)?.pets.map((p) => p.id));
-	return data.pets.filter((p) => ids.has(p.id));
+	const ids = bountyInjection(data)?.pets.map((p) => p.id) ?? [];
+	const pets = new Map(data.pets.map((p) => [p.id, p]));
+	return ids.map((id) => pets.get(id)).filter((p): p is PetDef => !!p);
 }
 
 export function scheduledBounty(data: GameData, egg: EggDef, date: Date): string | null {

@@ -35,15 +35,15 @@ describe('debug menu display', () => {
 
 	it('evaluates event eggs as if the player were in The Overworld', () => {
 		const sources = { index: { options: ['normal'] } };
-		expect(menuWorld(engine, {}, { egg: 'skelly-egg' })).toBe('the-overworld');
-		expect(main('luck', sources, 'skelly-egg')).toBe(1);
-		expect(menu(sources, 'skelly-egg').luck).toBe('+50%');
+		expect(menuWorld(engine, {}, { egg: 'santa-egg' })).toBe('the-overworld');
+		expect(main('luck', sources, 'santa-egg')).toBe(1);
+		expect(menu(sources, 'santa-egg').luck).toBe('+50%');
 	});
 
 	it('hides egg-targeted buffs that the real roll applies', () => {
-		const sources = { 'sinister-elixir': { level: 'iv' } };
-		expect(main('luck', sources, 'skelly-egg')).toBeCloseTo(3.5);
-		expect(menu(sources, 'skelly-egg').luck).toBe('+0%');
+		const sources = { 'aurora-elixir': true };
+		expect(main('luck', sources, 'starlight-egg')).toBeCloseTo(3);
+		expect(menu(sources, 'starlight-egg').luck).toBe('+0%');
 	});
 
 	it('never includes rift luck', () => {
@@ -63,14 +63,28 @@ describe('debug menu display', () => {
 		expect(menu(sources, 'infinity-egg', { infinityWorld: 'seven-seas' }).luck).toBe('+50%');
 	});
 
-	it('evaluates infinity luck as the Wintery Egg only in The Overworld', () => {
+	it('uses Hollygala for menu Infinity Luck only in The Overworld', () => {
 		const sources = { 'ultra-infinity-elixir': true };
-		expect(menu(sources, 'common-egg').infinityLuck).toBe('1.00x');
-		expect(menu(sources, 'skelly-egg').infinityLuck).toBe('1.00x');
-		expect(main('infinityLuck', sources, 'admin-diy-egg')).toBe(1.5);
+		expect(menu(sources, 'common-egg').infinityLuck).toBe('1.50x');
+		expect(menu(sources, 'santa-egg').infinityLuck).toBe('1.50x');
+		expect(main('infinityLuck', sources, 'santa-egg')).toBe(1.5);
 		expect(menu(sources, 'showman-egg').infinityLuck).toBe('1.00x');
 		const lines = calculateMenuDisplay(engine, { date: DATE, sources }, { egg: 'common-egg' });
-		expect(lines.find((l) => l.id === 'infinityLuck')!.egg).toBe('wintery-egg');
+		expect(lines.find((l) => l.id === 'infinityLuck')!.egg).toBe('hollygala-egg');
+		expect(menu(sources, 'common-egg', {}, 'seven-seas').infinityLuck).toBe('1.00x');
+	});
+
+	it('excludes Christmas Infinity upgrades from the menu but applies them to rolls and manual readings', () => {
+		const sources = {
+			'ultra-infinity-elixir': true,
+			'christmas-infinity-luck-upgrade': { level: 'level-7' }
+		};
+		expect(menu(sources, 'hollygala-egg').infinityLuck).toBe('1.50x');
+		expect(main('infinityLuck', sources, 'hollygala-egg')).toBeCloseTo(1.95);
+		expect(
+			main('infinityLuck', sources, 'hollygala-egg', { manualStats: { infinityLuck: 1.5 } })
+		).toBeCloseTo(1.95);
+		expect(main('infinityLuck', sources, 'common-egg')).toBe(1);
 	});
 
 	it('shows the Infinity Elixir doubling every line it affects', () => {

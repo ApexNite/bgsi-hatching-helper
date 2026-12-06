@@ -233,31 +233,100 @@ test('ignores super enchants without hiding other duplicate pet names', () => {
 	assert.ok(duplicate.warnings.some((warning) => warning.includes('ambiguous')));
 });
 
-test('removes past bounty dates in UTC while preserving today, future, and recurring entries', async (t) => {
+test('excludes history, imports today and forecasts, and replaces revised dates', async (t) => {
 	const source = structuredClone(local);
 	source.injections[0].schedule.push(
 		{ date: '2026-12-04', pet: 'bear', eggs: { ids: ['common-egg'] } },
 		{ date: '2026-12-05', pet: 'bear', eggs: { ids: ['common-egg'] } },
+		{ date: '2026-12-02', pet: 'bear', eggs: { ids: ['common-egg'] } },
 		{ weekday: 1, pet: 'bear', eggs: { ids: ['common-egg'] } }
 	);
 	const apiData = {
 		...remote,
+		bounties: [
+			{
+				...remote.bounties[0],
+				date: '2026-11-01',
+				pet: 'Unknown Pet',
+				verification_status: 'legacy'
+			},
+			...remote.bounties
+		],
 		pets: remote.pets.map((pet) => ({ name: pet.name, rarity: pet.rarity, stats: pet.stats })),
 		eggs: remote.eggs.map((egg) => ({ ...egg, image: undefined }))
 	};
 	const { directory, data } = await fixture(t, source);
-	await syncBgsi({
+	const result = await syncBgsi({
 		directory,
 		fetcher: fetcherFor(apiData),
-		now: new Date('2026-12-03T23:59:59-06:00'),
+		now: new Date('2026-11-30T23:59:59-06:00'),
 		yes: true
 	});
 	const [bounty] = JSON.parse(await readFile(join(data, 'injections.json'), 'utf8'));
 	assert.deepEqual(
 		bounty.schedule.map((entry) => entry.date ?? 'weekday'),
-		['weekday', '2026-12-04', '2026-12-05']
+		['weekday', '2026-12-01', '2026-12-02', '2026-12-04', '2026-12-05']
 	);
-	assert.ok(bounty.pets.some((pet) => pet.id === 'bear'));
+	assert.deepEqual(
+		bounty.schedule.find((entry) => entry.date === '2026-12-02'),
+		{
+			date: '2026-12-02',
+			pet: 'new-pet',
+			eggs: { ids: ['new-egg'] }
+		}
+	);
+	assert.ok(bounty.pets.some((pet) => pet.id === 'new-pet' && pet.chance === 4e-10));
+	assert.equal(
+		result.warnings.some((warning) => warning.includes('Unknown Pet')),
+		false
+	);
+});
+
+test('rejects duplicate bounty dates and conflicting chances instead of silently corrupting the schedule', async (t) => {
+	const { directory } = await fixture(t);
+	const apiData = {
+		...remote,
+		bounties: [remote.bounties[0], { ...remote.bounties[0], egg: 'New Egg' }]
+	};
+	await assert.rejects(
+		syncBgsi({
+			directory,
+			fetcher: fetcherFor(apiData),
+			now: new Date('2026-12-01T00:00:00Z'),
+			dryRun: true
+		}),
+		/Duplicate BGSI bounty date/
+	);
+	apiData.bounties[1] = { ...apiData.bounties[1], date: '2026-12-03', chance: 1e-10 };
+	await assert.rejects(
+		syncBgsi({
+			directory,
+			fetcher: fetcherFor(apiData),
+			now: new Date('2026-12-01T00:00:00Z'),
+			dryRun: true
+		}),
+		/Conflicting BGSI bounty chances/
+	);
+});
+
+test('reports missing eggs and keeps existing assignments when they cannot be imported', async (t) => {
+	const { directory } = await fixture(t);
+	const apiData = {
+		...remote,
+		bounties: [
+			{ ...remote.bounties[0], date: '2026-10-23', egg: 'Removed Egg' },
+			{ ...remote.bounties[1], pet: 'Unknown Pet' }
+		]
+	};
+	const result = await syncBgsi({
+		directory,
+		fetcher: fetcherFor(apiData),
+		now: new Date('2026-10-23T00:00:00Z'),
+		dryRun: true
+	});
+	assert.deepEqual(result.changes.injections[0].schedule, local.injections[0].schedule);
+	assert.ok(result.warnings.some((warning) => warning.includes('Removed Egg')));
+	assert.ok(result.warnings.some((warning) => warning.includes('Unknown Pet')));
 });
 
 test('updates 4x and 5x egg states under their parent, reviewing newest candidates first', async (t) => {
@@ -596,7 +665,7 @@ test('reviews files separately and supports one-at-a-time egg add, skip, and sto
 	assert.ok(injections.schedule.some((entry) => entry.date === '2026-12-01'));
 	assert.equal(
 		injections.schedule.some((entry) => entry.date === '2026-12-02'),
-		false
+		true
 	);
 });
 
