@@ -58,7 +58,7 @@
 		Gems: m.team_stat_gems,
 		Tickets: m.team_stat_tickets,
 		Pearls: m.team_stat_pearls,
-		Candycorn26: m.team_stat_candycorn26,
+		Candycanes: m.team_stat_candycanes,
 		Bubbles: m.team_stat_bubbles
 	};
 
@@ -67,7 +67,7 @@
 		Gems: uiImage('gems'),
 		Tickets: uiImage('tickets'),
 		Pearls: uiImage('pearls'),
-		Candycorn26: uiImage('candycorn'),
+		Candycanes: uiImage('candycanes'),
 		Bubbles: uiImage('bubbles')
 	};
 

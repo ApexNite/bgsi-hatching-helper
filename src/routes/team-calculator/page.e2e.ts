@@ -193,7 +193,7 @@ test('switches stats promptly with a large stacked inventory', async ({ page }) 
 	await page.getByRole('button', { name: 'Load inventories' }).click();
 	await expect(page.locator('[data-slot="item-title"]')).toHaveCount(15);
 
-	for (const stat of ['Coins', 'Gems', 'Tickets', 'Pearls', 'Candy Corn', 'Bubbles']) {
+	for (const stat of ['Coins', 'Gems', 'Tickets', 'Pearls', 'Candycanes', 'Bubbles']) {
 		const elapsed = await page
 			.getByRole('radio', { name: stat, exact: true })
 			.evaluate(async (button) => {

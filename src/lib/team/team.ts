@@ -3,7 +3,7 @@ import superEnchants from '../assets/data/super-enchants.json';
 import type { PetDef, Rarity } from '../calc/types';
 import { loadPetStats } from './pet-stats';
 
-export const TEAM_STATS = ['Bubbles', 'Coins', 'Gems', 'Tickets', 'Pearls', 'Candycorn26'] as const;
+export const TEAM_STATS = ['Bubbles', 'Coins', 'Gems', 'Tickets', 'Pearls', 'Candycanes'] as const;
 export type TeamStat = (typeof TEAM_STATS)[number];
 
 export interface TeamEnchant {
