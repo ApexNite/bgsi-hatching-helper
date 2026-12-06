@@ -207,6 +207,69 @@ test('one hatch time mode applies to every chance and survives reload', async ({
 	await expect(row.getByRole('cell').nth(1).locator('span')).toHaveCount(0);
 });
 
+test('long hatch-time estimates wrap without increasing pet-table scroll width', async ({
+	page
+}) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.clock.setFixedTime(day);
+	await page.goto('/');
+	const table = page.getByRole('table', { name: 'Pet Chances' });
+	const scrollWidthWithoutEstimates = await table.evaluate(
+		(element) => element.parentElement!.scrollWidth
+	);
+	await page.getByRole('button', { name: 'Pet table settings' }).click();
+	await page
+		.getByRole('group', { name: 'Hatching Time' })
+		.getByRole('radio', { name: 'Mean' })
+		.click();
+
+	const estimate = table.locator('tbody tr').first().getByRole('cell').nth(1).locator('div span');
+	await expect(estimate).toBeVisible();
+	const tableMetrics = await table.evaluate((element) => {
+		const container = element.parentElement!;
+		return { scrollWidth: container.scrollWidth, clientWidth: container.clientWidth };
+	});
+	expect(tableMetrics.scrollWidth).toBeLessThanOrEqual(scrollWidthWithoutEstimates);
+	expect(tableMetrics.scrollWidth).toBeLessThanOrEqual(tableMetrics.clientWidth);
+
+	const normalEstimateMetrics = await estimate.evaluate((element) => {
+		const range = document.createRange();
+		range.selectNodeContents(element);
+		const lineCount = new Set(Array.from(range.getClientRects(), (rect) => Math.round(rect.top)))
+			.size;
+		return { lineCount, containerWidth: element.parentElement!.getBoundingClientRect().width };
+	});
+	expect(normalEstimateMetrics.lineCount).toBe(1);
+	expect(normalEstimateMetrics.containerWidth).toBeLessThanOrEqual(128);
+
+	for (const text of [
+		'An exceptionally long hatch-time estimate with many words and a very distant date',
+		'unbrokenhatchtimevalue'.repeat(80)
+	]) {
+		const metrics = await estimate.evaluate((element, value) => {
+			element.textContent = value;
+			const container = element.parentElement!;
+			const tableElement = element.closest('table')!;
+			const scrollContainer = tableElement.parentElement!;
+			const range = document.createRange();
+			range.selectNodeContents(element);
+			const lineCount = new Set(Array.from(range.getClientRects(), (rect) => Math.round(rect.top)))
+				.size;
+			return {
+				lineCount,
+				scrollWidth: scrollContainer.scrollWidth,
+				clientWidth: scrollContainer.clientWidth,
+				containerWidth: container.getBoundingClientRect().width
+			};
+		}, text);
+
+		expect(metrics.lineCount).toBeGreaterThan(1);
+		expect(metrics.containerWidth).toBeLessThanOrEqual(128);
+		expect(metrics.scrollWidth).toBe(tableMetrics.scrollWidth);
+		expect(metrics.scrollWidth).toBeLessThanOrEqual(metrics.clientWidth);
+	}
+});
+
 test('zero-chance cells have no hatch time content', async ({ page }) => {
 	await page.clock.setFixedTime(day);
 	await page.goto('/');

@@ -195,14 +195,18 @@
 </script>
 
 {#snippet chanceCell(chance: number)}
-	<Table.Cell class="text-right">
+	<Table.Cell class="text-center">
 		{formatChance(chance)}
 		{#if settings.petTable && chance > 0 && eggsPerSecond > 0}
 			{#each HATCH_TIME_OPTIONS as option (option.id)}
 				{#if settings.petTable === option.id}
 					{@const estimate = option.format(chance, eggsPerSecond)}
 					{#if estimate}
-						<div class="mt-1 text-xs text-muted-foreground"><span>{estimate}</span></div>
+						<div
+							class="mx-auto mt-1 max-w-32 text-center text-xs [overflow-wrap:anywhere] whitespace-normal text-muted-foreground"
+						>
+							<span>{estimate}</span>
+						</div>
 					{/if}
 				{/if}
 			{/each}
@@ -556,10 +560,10 @@
 								<Table.Header>
 									<Table.Row>
 										<Table.Head scope="col">{m.pet_name()}</Table.Head>
-										<Table.Head scope="col" class="text-right">{m.normal()}</Table.Head>
-										<Table.Head scope="col" class="text-right">{m.variant_shiny()}</Table.Head>
-										<Table.Head scope="col" class="text-right">{m.variant_mythic()}</Table.Head>
-										<Table.Head scope="col" class="text-right">
+										<Table.Head scope="col" class="text-center">{m.normal()}</Table.Head>
+										<Table.Head scope="col" class="text-center">{m.variant_shiny()}</Table.Head>
+										<Table.Head scope="col" class="text-center">{m.variant_mythic()}</Table.Head>
+										<Table.Head scope="col" class="text-center">
 											{m.variant_shiny()}
 											{m.variant_mythic()}
 										</Table.Head>
