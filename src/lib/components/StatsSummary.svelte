@@ -62,7 +62,7 @@
 		}
 		if (id === 'luck' || id === 'hatchSpeed') return `${numberFormat.format(value)}%`;
 		if (id === 'eggsPerSecond') return numberFormat.format(value);
-		return `${numberFormat.format(value)}×`;
+		return `${numberFormat.format(value)}x`;
 	}
 
 	function onValueChange(value: string) {
