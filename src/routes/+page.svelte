@@ -21,6 +21,7 @@
 	import { comparePets, petRarity } from '#lib/pet-order.js';
 	import PetImage from '#lib/components/PetImage.svelte';
 	import StatsSummary from '#lib/components/StatsSummary.svelte';
+	import PetTableSettings from '#lib/components/PetTableSettings.svelte';
 	import {
 		categoryImage,
 		eggImage,
@@ -503,6 +504,7 @@
 			<Card.Root role="listitem" class="w-full min-w-0">
 				<Card.Header>
 					<Card.Title id="pet-chances-heading">{m.pet_chances()}</Card.Title>
+					<Card.Action><PetTableSettings /></Card.Action>
 				</Card.Header>
 				<Card.Content>
 					{#if result}
