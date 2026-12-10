@@ -262,6 +262,88 @@ describe('luck stat', () => {
 		close(stat('luck', { 'pets-mastery': { level: 'level-11' } }), 1.3);
 	});
 
+	it('only applies Lucky Streak to eggs with a hatchable legendary', () => {
+		const mastered = { date: PLAIN_DAY, sources: MASTERED };
+		const plain = { date: PLAIN_DAY };
+		const common = real.calculateEgg('common-egg', mastered);
+		const commonPlain = real.calculateEgg('common-egg', plain);
+		expect(common.stats.luck).toBe(1);
+		close(petOf(common, 'king-doggy').chance, petOf(commonPlain, 'king-doggy').chance);
+
+		const legendary = real.calculateEgg('spikey-egg', mastered);
+		const legendaryPlain = real.calculateEgg('spikey-egg', plain);
+		close(legendary.stats.luck, 1.3);
+		expect(legendary.pets.find((pet) => pet.rarity === 'legendary')!.chance).toBeGreaterThan(
+			legendaryPlain.pets.find((pet) => pet.rarity === 'legendary')!.chance
+		);
+		for (const [level, expected] of [
+			['level-3', 1],
+			['level-4', 1.2],
+			['level-10', 1.2],
+			['level-11', 1.3]
+		] as const) {
+			const sources = { 'pets-mastery': { level } };
+			close(stat('luck', sources, { egg: 'spikey-egg' }), expected);
+			expect(stat('luck', sources, { egg: 'common-egg' })).toBe(1);
+		}
+		expect(real.evaluateStat('luck', mastered, { egg: 'common-egg' }).value).toBe(1);
+	});
+
+	it('checks Lucky Streak against the selected state and injected pets', () => {
+		const engine = fixture((data) => {
+			data.eggs.find((egg) => egg.id === 't-egg')!.states = [
+				{
+					id: 'no-legendary',
+					name: 'No Legendary',
+					tags: [],
+					matchesEggId: true,
+					pets: [{ id: 't-common', chance: 1 }]
+				}
+			];
+			const injection = data.injections.find((entry) => entry.id === 'secret-bounty')!;
+			injection.pets.push({ id: 't-leg', chance: 0.001 });
+			injection.schedule.push({ date: '2026-10-22', pet: 't-leg', eggs: { ids: ['t-egg'] } });
+		});
+		const selection = {
+			date: PLAIN_DAY,
+			sources: MASTERED,
+			injections: { 'secret-bounty': [] }
+		};
+		const state = { state: 'no-legendary' };
+		close(engine.calculateEgg('t-egg', selection).stats.luck, 1.3);
+		expect(engine.calculateEgg('t-egg', selection, state).stats.luck).toBe(1);
+		close(
+			engine.calculateEgg(
+				't-egg',
+				{ ...selection, injections: { 'secret-bounty': ['t-leg'] } },
+				state
+			).stats.luck,
+			1.3
+		);
+		const scheduled = { ...selection, injections: undefined };
+		close(engine.calculateEgg('t-egg', scheduled, state).stats.luck, 1.3);
+	});
+
+	it('checks Lucky Streak against the selected Infinity world pool', () => {
+		const engine = fixture((data) => {
+			for (const egg of data.eggs) {
+				if (egg.infinityPool === 'seven-seas') delete egg.infinityPool;
+			}
+			const egg = data.eggs.find((entry) => entry.id === 't-egg')!;
+			egg.infinityPool = 'seven-seas';
+			egg.pets = egg.pets.filter((pet) => pet.id !== 't-leg');
+		});
+		const selection = { date: PLAIN_DAY, sources: MASTERED };
+		expect(
+			engine.calculateEgg('infinity-egg', { ...selection, infinityWorld: 'seven-seas' }).stats.luck
+		).toBe(1);
+		close(
+			engine.calculateEgg('infinity-egg', { ...selection, infinityWorld: 'the-overworld' }).stats
+				.luck,
+			1.3
+		);
+	});
+
 	it('applies daily perks on their weekday, with Premium replacing the free perks', () => {
 		const saturday = { date: new Date('2026-10-24T12:00:00Z') };
 		const tuesday = { date: new Date('2026-10-27T12:00:00Z') };

@@ -75,6 +75,7 @@ export interface Condition {
 	minCounts?: Record<string, number>;
 	eggs?: EggSelector;
 	pets?: PetSelector;
+	eggContainsRarities?: Rarity[];
 	weekdays?: number[];
 	dates?: string[];
 	anyOf?: Condition[];

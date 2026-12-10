@@ -134,6 +134,7 @@ export function validateGameData(data: GameData): string[] {
 		}
 		if (c.eggs) checkEggs(where, c.eggs);
 		checkPets(where, c.pets);
+		checkIds(where, c.eggContainsRarities, rarities, 'rarity');
 		for (const d of c.weekdays ?? [])
 			if (!Number.isInteger(d) || d < 0 || d > 6) err(where, `bad weekday ${d}`);
 		for (const d of c.dates ?? []) if (!DATE_RE.test(d)) err(where, `bad date "${d}"`);

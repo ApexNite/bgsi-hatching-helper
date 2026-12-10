@@ -33,6 +33,7 @@ export interface EvalContext {
 	date: Date;
 	egg?: EggDef;
 	pet?: PetContext;
+	eggRarities?: Set<Rarity>;
 	manualKeepStages?: Record<string, string[]>;
 }
 
@@ -190,6 +191,12 @@ export function checkCondition(c: Condition | undefined, ctx: EvalContext): bool
 	}
 	if (c.eggs && !matchEgg(c.eggs, ctx)) return false;
 	if (c.pets && !matchPet(c.pets, ctx.pet)) return false;
+	if (
+		c.eggContainsRarities &&
+		ctx.eggRarities &&
+		!c.eggContainsRarities.some((r) => ctx.eggRarities!.has(r))
+	)
+		return false;
 	if (c.weekdays && !c.weekdays.includes(ctx.date.getUTCDay())) return false;
 	if (c.dates && !c.dates.includes(utcDateString(ctx.date))) return false;
 	if (c.anyOf && !c.anyOf.some((sub) => checkCondition(sub, ctx))) return false;

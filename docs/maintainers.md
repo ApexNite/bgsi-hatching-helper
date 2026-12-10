@@ -295,7 +295,9 @@ Pet selectors accept `ids`, `rarities`, `tags`, `excludeTags`, and `maxBaseChanc
 - Omitting an effect's `pets` means no pet restriction; a pet selector requires pet context.
 
 Conditions support `sourcesActive`, `sourcesInactive`, `minLevels`, `minCounts`, egg and pet
-selectors, `weekdays`, `dates`, and `anyOf`.
+selectors, `eggContainsRarities`, `weekdays`, `dates`, and `anyOf`. `eggContainsRarities` requires
+at least one of the listed rarities in the hatchable pool, including the selected egg state, Infinity world, and injections.
+Without an egg context it does not restrict the condition.
 All specified fields must pass; `anyOf` additionally requires at least one of its subconditions.
 All `sourcesActive` entries must be active, and all `sourcesInactive` entries must be absent.
 Dates use `YYYY-MM-DD`; weekdays use UTC numbering, Sunday = 0.
@@ -787,7 +789,7 @@ provenance or repeat what the configuration already says.
 | Menu luck rounding        | Floors the numeric percentage. The game's `FormatSuffix` implementation was not supplied, so exact suffix formatting and rounding are unconfirmed.                                                        |
 | Super Duplication         | Stores values 2.5/10 for reference. Application is server-side and the unit is unconfirmed; no duplication calculation is implemented.                                                                    |
 | Luckier Together          | Friendship: +5% (Buffs mastery level 4) or +10% (level 8) Luck per friend in the server, added after rifts (`friendAdd` stage). The menu has no Buffs mastery setting and always assumes +10% per friend. |
-| Lucky Streak              | Automatic once Pets mastery reaches level 4 (Lucky II, +20%) or level 11 (Lucky III, +30%); assumed always active since the streak itself is not tracked.                                                 |
+| Lucky Streak              | Automatic once Pets mastery reaches level 4 (Lucky II, +20%) or level 11 (Lucky III, +30%) when the egg can hatch a legendary; assumed active since the streak itself is not tracked.                     |
 
 When stronger evidence changes one of these rules, update the data, the relevant regression test,
 and this limitation together.

@@ -83,7 +83,7 @@ export function createEngine(data: GameData): Engine {
 	}
 
 	function baseContext(selection: Selection, egg?: EggDef): EvalContext {
-		return {
+		const ctx: EvalContext = {
 			selection,
 			active: resolveSources(data, selection),
 			slots: resolveSlots(data, selection),
@@ -91,6 +91,33 @@ export function createEngine(data: GameData): Engine {
 			egg,
 			manualKeepStages
 		};
+		if (egg?.id) {
+			const infinity = egg.infinity;
+			const pool = infinity
+				? data.eggs
+						.filter(
+							(source) =>
+								selection.infinityWorld !== undefined &&
+								source.infinityPool === selection.infinityWorld
+						)
+						.flatMap((source) => source.pets)
+				: egg.pets;
+			const entries = pool.filter(
+				(entry) =>
+					entry.chance > 0 &&
+					(!infinity ||
+						infinity.rarities.some(
+							(row) => row.rarity === pets.get(entry.id)!.rarity && row.chance > 0
+						))
+			);
+			ctx.eggRarities = new Set([
+				...entries.map((entry) => pets.get(entry.id)!.rarity),
+				...injectedEntries(egg, ctx, new Set(pool.map((entry) => entry.id)))
+					.filter((entry) => entry.pet.baseChance > 0)
+					.map((entry) => entry.pet.rarity)
+			]);
+		}
+		return ctx;
 	}
 
 	const petContext = (def: PetDef, baseChance: number): PetContext => ({

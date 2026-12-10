@@ -115,6 +115,7 @@
 				"stage": "add",
 				"eggs": "all",
 				"when": {
+					"eggContainsRarities": ["legendary"],
 					"minLevels": {
 						"pets-mastery": "level-4"
 					}
@@ -126,6 +127,7 @@
 				"stage": "add",
 				"eggs": "all",
 				"when": {
+					"eggContainsRarities": ["legendary"],
 					"minLevels": {
 						"pets-mastery": "level-11"
 					}
