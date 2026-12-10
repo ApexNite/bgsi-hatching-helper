@@ -73,24 +73,6 @@
 		]
 	},
 	{
-		"id": "600m-special-event",
-		"name": "600M Special",
-		"effects": [
-			{
-				"stat": "secretLuck",
-				"stage": "add",
-				"eggs": "all",
-				"value": 0.5
-			},
-			{
-				"stat": "infinityLuck",
-				"stage": "add",
-				"eggs": "all",
-				"value": 0.5
-			}
-		]
-	},
-	{
 		"id": "celestial-special-event",
 		"name": "Celestial Event",
 		"notes": "Client code never reads this event.",
