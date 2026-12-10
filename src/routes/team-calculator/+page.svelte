@@ -47,7 +47,7 @@
 
 	const STORAGE_KEY = 'team-calculator';
 	const FALLBACK_EQUIPS = 15;
-	const MAX_EQUIPS = 99;
+	const MAX_EQUIPS = 19;
 	const SHOW_TEAM_TOTALS = false;
 	const SHOW_PET_ESTIMATE_NOTICE = false;
 	const apiBase = import.meta.env.VITE_BGSI_API_BASE || DEFAULT_BGSI_API_BASE;
