@@ -62,7 +62,7 @@
 	{
 		"id": "xl-special-event",
 		"name": "XL Event",
-		"notes": "Adds 0.25 to the XL divisor, lowering XL chance; possible bug.",
+		"notes": "Lowers XL chance in game. Possible bug.",
 		"effects": [
 			{
 				"stat": "xlChance",
@@ -93,7 +93,7 @@
 	{
 		"id": "celestial-special-event",
 		"name": "Celestial Event",
-		"notes": "Client code never reads this event; value taken from the x1.25 card.",
+		"notes": "Client code never reads this event.",
 		"effects": [
 			{
 				"stat": "celestialLuck",
@@ -106,7 +106,6 @@
 	{
 		"id": "super-palooza",
 		"name": "Super Palooza",
-		"notes": "Client code never reads this event; value taken from the x2 card.",
 		"effects": [
 			{
 				"stat": "superChance",

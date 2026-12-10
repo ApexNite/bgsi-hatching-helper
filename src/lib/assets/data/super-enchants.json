@@ -234,8 +234,7 @@
 			"stat": "secretDuplication",
 			"value": 2.5,
 			"unit": "raw"
-		},
-		"notes": "Applied server-side"
+		}
 	},
 	{
 		"id": "super-duplication-plus",
@@ -246,7 +245,6 @@
 			"stat": "secretDuplication",
 			"value": 10,
 			"unit": "raw"
-		},
-		"notes": "Applied server-side"
+		}
 	}
 ]
