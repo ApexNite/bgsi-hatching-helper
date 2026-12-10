@@ -1,7 +1,9 @@
-@import 'tailwindcss';
-@import "tw-animate-css";
-@import "shadcn-svelte/tailwind.css";
-@import "@fontsource-variable/geist";
+@import 'tailwindcss' source(none);
+@import 'tw-animate-css';
+@import 'shadcn-svelte/tailwind.css';
+@import '@fontsource-variable/geist';
+
+@source '../';
 
 @custom-variant dark (&:is(.dark *));
 

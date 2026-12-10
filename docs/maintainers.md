@@ -45,6 +45,9 @@ Before completing a data change, run the engine tests: they validate the bundled
 calculation behavior. For image or UI changes, also run the build and relevant browser tests.
 Format edited files with Prettier rather than reformatting unrelated files.
 
+Tailwind scans `src` for utility classes. If application templates are added outside `src`, add
+their location as an `@source` in [layout.css](../src/routes/layout.css).
+
 ## Calculation API
 
 [calc/index.ts](../src/lib/calc/index.ts) exports the public API.
