@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { loadGameData } from '#lib/calc/index.js';
-import { defaultSettings } from '../hatch-settings';
+import { createEngine, loadGameData } from '#lib/calc/index.js';
+import { defaultSettings, toSelection } from '../hatch-settings';
 import {
 	readSettingsCookie,
 	SETTINGS_COOKIE_NAME,
@@ -97,6 +97,43 @@ describe('settings cookie persistence', () => {
 			status: 'missing'
 		});
 		expect(defaultSettings().sources).toEqual({ 'pets-mastery': { level: 'level-6' } });
+	});
+
+	it('preserves independent Index options across reloads without enabling other worlds', () => {
+		const jar = cookieJar();
+		const saved = state();
+		saved.settings.sources = {
+			'the-overworld-index': { options: ['normal'] },
+			'minigame-paradise-index': { options: ['shiny'] }
+		};
+		const engine = createEngine(data);
+		expect(writeSettingsCookie(jar.access, saved)).toBe('saved');
+		for (let reload = 0; reload < 2; reload++) {
+			const loaded = readSettingsCookie(jar.access, data, manualDefaults);
+			if (loaded.status !== 'loaded') throw new Error('Expected saved settings');
+			expect(loaded.settings.sources).toEqual(saved.settings.sources);
+			for (const [egg, luck, mythicChance] of [
+				['common-egg', 1.5, 0.01],
+				['showman-egg', 1, 0.015],
+				['atlantis-egg', 1, 0.01]
+			] as const) {
+				loaded.settings.egg = egg;
+				const result = engine.calculateEgg(egg, toSelection(data, loaded.settings));
+				expect(result.stats.luck).toBe(luck);
+				expect(result.stats.mythicChance).toBeCloseTo(mythicChance);
+			}
+			expect(writeSettingsCookie(jar.access, loaded)).toBe('saved');
+		}
+	});
+
+	it('drops the ambiguous legacy global Index without changing unrelated settings', () => {
+		const jar = cookieJar();
+		const saved = state();
+		saved.settings.sources.index = { options: ['normal', 'shiny'] };
+		expect(writeSettingsCookie(jar.access, saved)).toBe('saved');
+		const loaded = readSettingsCookie(jar.access, data, manualDefaults);
+		if (loaded.status !== 'loaded') throw new Error('Expected saved settings');
+		expect(loaded.settings).toEqual(defaultSettings());
 	});
 
 	it('preserves enchant counts and other settings from legacy cookies without retaining selection', () => {

@@ -34,7 +34,7 @@ describe('debug menu display', () => {
 	});
 
 	it('evaluates event eggs as if the player were in The Overworld', () => {
-		const sources = { index: { options: ['normal'] } };
+		const sources = { 'the-overworld-index': { options: ['normal'] } };
 		expect(menuWorld(engine, {}, { egg: 'santa-egg' })).toBe('the-overworld');
 		expect(main('luck', sources, 'santa-egg')).toBe(1);
 		expect(menu(sources, 'santa-egg').luck).toBe('+50%');
@@ -53,14 +53,18 @@ describe('debug menu display', () => {
 	});
 
 	it("uses the world egg's world, the Infinity Egg's selected world, or an explicit world", () => {
-		const sources = { index: { options: ['normal'] } };
+		const sources = { 'minigame-paradise-index': { options: ['normal'] } };
 		expect(menuWorld(engine, {}, { egg: 'showman-egg' })).toBe('minigame-paradise');
 		expect(menuWorld(engine, { infinityWorld: 'seven-seas' }, { egg: 'infinity-egg' })).toBe(
 			'seven-seas'
 		);
 		expect(menuWorld(engine, {}, { egg: 'common-egg', world: 'seven-seas' })).toBe('seven-seas');
 		expect(menu(sources, 'showman-egg').luck).toBe('+50%');
-		expect(menu(sources, 'infinity-egg', { infinityWorld: 'seven-seas' }).luck).toBe('+50%');
+		expect(menu(sources, 'infinity-egg', { infinityWorld: 'seven-seas' }).luck).toBe('+0%');
+		const seas = { 'seven-seas-index': { options: ['normal'] } };
+		expect(menu(seas, 'showman-egg').luck).toBe('+0%');
+		expect(menu(seas, 'infinity-egg', { infinityWorld: 'seven-seas' }).luck).toBe('+50%');
+		expect(menu(seas, 'common-egg', {}, 'seven-seas').luck).toBe('+50%');
 	});
 
 	it('uses Hollygala for menu Infinity Luck only in The Overworld', () => {
@@ -172,7 +176,7 @@ describe('manual stats', () => {
 	it('drives pet chances like the equivalent computed luck', () => {
 		const viaSource = engine.calculateEgg('common-egg', {
 			date: DATE,
-			sources: { index: { options: ['normal'] } }
+			sources: { 'the-overworld-index': { options: ['normal'] } }
 		});
 		const viaManual = engine.calculateEgg('common-egg', {
 			date: DATE,

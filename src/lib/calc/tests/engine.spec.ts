@@ -300,13 +300,21 @@ describe('luck stat', () => {
 		expect(stat('luck', hatchers, { egg: 'santa-egg' })).toBe(1);
 	});
 
-	it('applies index boosts only to eggs of an indexed world', () => {
-		const normal = { index: { options: ['normal'] } };
-		const shiny = { index: { options: ['shiny'] } };
-		expect(stat('luck', normal, { egg: 'common-egg' })).toBe(1.5);
-		expect(stat('luck', normal, { egg: 'infinity-egg' })).toBe(1);
-		expect(stat('luck', shiny, { egg: 'common-egg' })).toBe(1);
-		expect(stat('luck', { index: { options: ['bogus'] } }, { egg: 'common-egg' })).toBe(1);
+	it.each([
+		['the-overworld-index', 'common-egg'],
+		['minigame-paradise-index', 'showman-egg'],
+		['seven-seas-index', 'atlantis-egg']
+	])('applies %s boosts only to its own world', (id, matchingEgg) => {
+		const normal = { [id]: { options: ['normal'] } };
+		const shiny = { [id]: { options: ['shiny'] } };
+		for (const egg of ['common-egg', 'showman-egg', 'atlantis-egg', 'infinity-egg', 'santa-egg']) {
+			const matches = egg === matchingEgg;
+			expect(stat('luck', normal, { egg })).toBe(matches ? 1.5 : 1);
+			close(stat('shinyChance', normal, { egg }), matches ? 0.0375 : 0.025);
+			close(stat('mythicChance', shiny, { egg }), matches ? 0.015 : 0.01);
+			expect(stat('luck', shiny, { egg })).toBe(1);
+		}
+		expect(stat('luck', { [id]: { options: ['bogus'] } }, { egg: matchingEgg })).toBe(1);
 	});
 });
 
@@ -684,7 +692,7 @@ describe('Infinity Egg', () => {
 		const lucky = real.calculateEgg('infinity-egg', {
 			date: PLAIN_DAY,
 			infinityWorld: 'the-overworld',
-			sources: { 'lucky-global-event': true, index: { options: ['normal'] } }
+			sources: { 'lucky-global-event': true, 'the-overworld-index': { options: ['normal'] } }
 		});
 		expect(lucky.stats.luck).toBe(2);
 		const [l, s] = [0.005, 2.5e-8];

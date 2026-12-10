@@ -260,6 +260,11 @@ Source controls:
 - `count: { max?, label }` enables a counted selection.
 - `options: [{ id, name }]` enables independent on/off parts of one source (Index Normal and
   Shiny). An effect with `"option": "<id>"` applies only while that option is ticked.
+- `index.json` has a separate source per world, each with its own option values and
+  single-world effect targets. Source ids keep Normal/Shiny selections independent in saved
+  settings; targets control both row visibility and calculation. Add or adjust a world's
+  Index there, not in the engine. The obsolete global `index` selection is discarded when
+  loading older cookies; other settings are retained.
 - `overrides` disables the listed sources entirely while this source is selected.
 - `scales: [{ source, factor }]` multiplies the other source's resolved effect values, not the
   final stat. Multiple scaling factors multiply.
@@ -515,6 +520,9 @@ old event currencies are left out on purpose.
 
 The equip count defaults to the largest saved team across loaded accounts (15 if none).
 Accounts, stat and equip count persist in `localStorage`.
+Pet locks and ignores also persist per currency. A locked copy stays on that currency's team and
+is excluded from the other currencies; reset ignored pets restores only the selected currency's
+ignored copies. Locks are limited by the equip count and Super equip limit.
 Pet names, secondary badges for Super/Shiny/Mythic/XL variants, and outline enchant badges use the
 existing shadcn Item components; rarity is omitted. Inventory pet counts are not shown.
 Variant and enchant badges wrap in separate rows; pets without variants have no variant row.

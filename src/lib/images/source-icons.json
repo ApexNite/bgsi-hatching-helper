@@ -149,6 +149,8 @@
 	"rift": "icons/rift",
 	"luckier-together": "icons/luckier-together",
 	"custom-rift": "icons/rift",
-	"index": "icons/index",
+	"the-overworld-index": "icons/index",
+	"minigame-paradise-index": "icons/index",
+	"seven-seas-index": "icons/index",
 	"premium-daily-perks": "icons/daily-perks"
 }

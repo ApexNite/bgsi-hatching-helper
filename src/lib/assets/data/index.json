@@ -1,6 +1,6 @@
 [
 	{
-		"id": "index",
+		"id": "the-overworld-index",
 		"name": "Index",
 		"options": [
 			{
@@ -17,7 +17,7 @@
 				"stat": "luck",
 				"stage": "add",
 				"eggs": {
-					"worlds": ["the-overworld", "minigame-paradise", "seven-seas"]
+					"worlds": ["the-overworld"]
 				},
 				"option": "normal",
 				"value": 0.5
@@ -26,7 +26,7 @@
 				"stat": "shinyChance",
 				"stage": "add",
 				"eggs": {
-					"worlds": ["the-overworld", "minigame-paradise", "seven-seas"]
+					"worlds": ["the-overworld"]
 				},
 				"option": "normal",
 				"value": 0.5
@@ -35,7 +35,93 @@
 				"stat": "mythicChance",
 				"stage": "add",
 				"eggs": {
-					"worlds": ["the-overworld", "minigame-paradise", "seven-seas"]
+					"worlds": ["the-overworld"]
+				},
+				"option": "shiny",
+				"value": 0.5
+			}
+		]
+	},
+	{
+		"id": "minigame-paradise-index",
+		"name": "Index",
+		"options": [
+			{
+				"id": "normal",
+				"name": "Normal"
+			},
+			{
+				"id": "shiny",
+				"name": "Shiny"
+			}
+		],
+		"effects": [
+			{
+				"stat": "luck",
+				"stage": "add",
+				"eggs": {
+					"worlds": ["minigame-paradise"]
+				},
+				"option": "normal",
+				"value": 0.5
+			},
+			{
+				"stat": "shinyChance",
+				"stage": "add",
+				"eggs": {
+					"worlds": ["minigame-paradise"]
+				},
+				"option": "normal",
+				"value": 0.5
+			},
+			{
+				"stat": "mythicChance",
+				"stage": "add",
+				"eggs": {
+					"worlds": ["minigame-paradise"]
+				},
+				"option": "shiny",
+				"value": 0.5
+			}
+		]
+	},
+	{
+		"id": "seven-seas-index",
+		"name": "Index",
+		"options": [
+			{
+				"id": "normal",
+				"name": "Normal"
+			},
+			{
+				"id": "shiny",
+				"name": "Shiny"
+			}
+		],
+		"effects": [
+			{
+				"stat": "luck",
+				"stage": "add",
+				"eggs": {
+					"worlds": ["seven-seas"]
+				},
+				"option": "normal",
+				"value": 0.5
+			},
+			{
+				"stat": "shinyChance",
+				"stage": "add",
+				"eggs": {
+					"worlds": ["seven-seas"]
+				},
+				"option": "normal",
+				"value": 0.5
+			},
+			{
+				"stat": "mythicChance",
+				"stage": "add",
+				"eggs": {
+					"worlds": ["seven-seas"]
 				},
 				"option": "shiny",
 				"value": 0.5

@@ -100,7 +100,7 @@ describe('egg-specific visibility', () => {
 		const eggRows = ['rifts', 'index', 'egg-buffs'];
 		expect(ids('infinity-egg', eggRows)).toEqual([]);
 		const riftable = data.eggs.find((e) => e.tags.includes('riftable') && e.world) as EggDef;
-		expect(ids(riftable.id, eggRows)).toEqual(['rift', 'index']);
+		expect(ids(riftable.id, eggRows)).toEqual(['rift', `${riftable.world}-index`]);
 		expect(ids('starlight-egg', ['egg-buffs'])).toEqual(['christmas-hatchers']);
 		expect(ids('hollygala-egg', ['egg-buffs'])).toEqual(['christmas-hatchers']);
 	});
@@ -125,24 +125,50 @@ describe('egg-specific visibility', () => {
 
 	it('shows Index as one row with Normal and Shiny options', () => {
 		const row = sectionRows(data, egg('common-egg'), ['index'])[0];
-		expect(row).toMatchObject({ kind: 'options', id: 'index' });
-		const index = data.sources.find((s) => s.id === 'index') as SourceDef;
+		expect(row).toMatchObject({ kind: 'options', id: 'the-overworld-index' });
+		const index = data.sources.find((s) => s.id === 'the-overworld-index') as SourceDef;
 		expect(index.options?.map((o) => o.id)).toEqual(['normal', 'shiny']);
 
 		const settings = defaultSettings();
 		const stats = () => engine.calculateEgg('common-egg', toSelection(data, settings)).stats;
 		const base = stats();
 		setOption(settings, index, 'shiny', true);
-		expect(settings.sources.index).toEqual({ options: ['shiny'] });
+		expect(settings.sources[index.id]).toEqual({ options: ['shiny'] });
 		expect(stats().luck).toBeCloseTo(base.luck);
 		expect(stats().mythicChance).toBeGreaterThan(base.mythicChance);
 		setOption(settings, index, 'normal', true);
-		expect(settings.sources.index).toEqual({ options: ['normal', 'shiny'] });
-		expect(hasOption(settings, 'index', 'normal')).toBe(true);
+		expect(settings.sources[index.id]).toEqual({ options: ['normal', 'shiny'] });
+		expect(hasOption(settings, index.id, 'normal')).toBe(true);
 		expect(stats().luck).toBeCloseTo(base.luck + 0.5);
 		setOption(settings, index, 'normal', false);
 		setOption(settings, index, 'shiny', false);
 		expect(settings.sources).toEqual({ 'pets-mastery': { level: 'level-6' } });
+	});
+
+	it('keeps Index options independent when switching worlds and shared within a world', () => {
+		const settings = defaultSettings();
+		for (const [eggId, id, option] of [
+			['common-egg', 'the-overworld-index', 'normal'],
+			['showman-egg', 'minigame-paradise-index', 'shiny'],
+			['atlantis-egg', 'seven-seas-index', 'normal']
+		]) {
+			settings.egg = eggId;
+			const rows = sectionRows(data, egg(eggId), ['index']);
+			expect(rows.map((row) => row.id)).toEqual([id]);
+			const row = rows[0];
+			if (row.kind !== 'options') throw new Error('Expected Index options');
+			expect(hasOption(settings, id, option)).toBe(false);
+			setOption(settings, row.source, option, true);
+		}
+
+		for (const target of data.eggs.filter((egg) => egg.world)) {
+			settings.egg = target.id;
+			const rows = sectionRows(data, target, ['index']);
+			expect(rows).toHaveLength(1);
+			const id = rows[0].id;
+			expect(hasOption(settings, id, 'normal')).toBe(target.world !== 'minigame-paradise');
+			expect(hasOption(settings, id, 'shiny')).toBe(target.world === 'minigame-paradise');
+		}
 	});
 
 	it('shows Pet Mastery, Guild Perks and Luckier Together, but not derived Lucky Streak', () => {
