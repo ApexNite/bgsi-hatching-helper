@@ -19,7 +19,7 @@ export function formatChance(
 		const numberFormat = new Intl.NumberFormat(locale, {
 			...(precise
 				? { maximumSignificantDigits: 3 }
-				: { maximumFractionDigits: percent < 10 ? 2 : 0 })
+				: { maximumFractionDigits: percent < 10 ? 2 : 1 })
 		});
 		return `${numberFormat.format(percent)}%`;
 	};
