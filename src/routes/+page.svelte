@@ -17,12 +17,7 @@
 	import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
 	import { Checkbox } from '#lib/components/ui/checkbox/index.js';
 	import { Input } from '#lib/components/ui/input/index.js';
-	import {
-		formatMenuValue,
-		getEngine,
-		menuInputToStat,
-		type SourceDef
-	} from '#lib/calc/index.js';
+	import { formatMenuValue, getEngine, menuInputToStat, type SourceDef } from '#lib/calc/index.js';
 	import { label } from '#lib/i18n/labels.js';
 	import { formatChance } from '#lib/chance-format.js';
 	import { HATCH_TIME_OPTIONS, normalizeHatchTimeMode } from '#lib/hatch-time-options.js';
@@ -43,7 +38,6 @@
 	import SettingsSection from '#lib/settings/SettingsSection.svelte';
 	import SettingField from '#lib/settings/SettingField.svelte';
 	import {
-		NONE,
 		bountyFor,
 		bountyPets,
 		defaultSettings,
@@ -74,6 +68,7 @@
 	let settings = $state(defaultSettings());
 	let persistenceReady = $state(false);
 	let eggOpen = $state(false);
+	let openSingleSelect = $state<string>();
 	let eggTrigger = $state<HTMLButtonElement>(null!);
 	let showXl = $state(false);
 	let showSuper = $state(false);
@@ -260,11 +255,23 @@
 	id: string,
 	options: Option[],
 	value: string,
-	onChange: (value: string) => void
+	onChange: (value: string) => void,
+	placeholder?: string
 )}
-	<Select.Root type="single" bind:value={() => value, onChange}>
+	<Select.Root
+		type="single"
+		allowDeselect={placeholder !== undefined}
+		bind:open={() => openSingleSelect === id, (open) => (openSingleSelect = open ? id : undefined)}
+		bind:value={
+			() => value,
+			(value) => {
+				onChange(value);
+				openSingleSelect = undefined;
+			}
+		}
+	>
 		<Select.Trigger {id} class="w-full">
-			<span class="truncate">{options.find((o) => o.value === value)?.label}</span>
+			<span class="truncate">{options.find((o) => o.value === value)?.label ?? placeholder}</span>
 		</Select.Trigger>
 		<Select.Content>
 			{#each options as option (option.value)}
@@ -334,15 +341,31 @@
 		icon={row.kind === 'multiselect' ? categoryImage(row.category) : sourceImage(row.id)}
 	>
 		{#if row.kind === 'select'}
+			{@const isRift = row.id === 'rift'}
+			{@const noRiftValue = '__no-rift__'}
+			{@const options = selectOptions(row).map((o) => ({
+				value: o.value,
+				label: o.label ?? m.none(),
+				icon: o.level ? levelImage(row.id, o.level) : undefined
+			}))}
 			{@render singleSelect(
 				row.id,
-				selectOptions(row).map((o) => ({
-					value: o.value,
-					label: o.value === NONE && o.label ? label('data_label', o.label) : (o.label ?? m.none()),
-					icon: o.level ? levelImage(row.id, o.level) : undefined
-				})),
-				selectValue(settings, row),
-				(value) => setSelectValue(settings, row, value)
+				isRift
+					? [
+							{
+								value: noRiftValue,
+								label: label('data_label', row.source.noneLabel!)
+							},
+							...options
+						]
+					: options,
+				isRift ? selectValue(settings, row) || noRiftValue : selectValue(settings, row),
+				(value) => setSelectValue(settings, row, isRift && value === noRiftValue ? '' : value),
+				isRift
+					? undefined
+					: row.source.noneLabel
+						? label('data_label', row.source.noneLabel)
+						: m.none()
 			)}
 			{#if row.other && row.other.id in settings.sources}
 				{@render sourceControl(row.other, `${row.id}-other`, 1)}
@@ -461,12 +484,10 @@
 							<SettingField id="bounty" label={m.bounty_pets()} icon={uiImage('bounty-pets')}>
 								{@render singleSelect(
 									'bounty',
-									[
-										{ value: NONE, label: m.none() },
-										...bounties.map((p) => ({ value: p.id, label: p.name }))
-									],
-									bountyFor(data, settings, egg, today) ?? NONE,
-									(pet) => setBounty(data, settings, egg, today, pet === NONE ? null : pet)
+									bounties.map((p) => ({ value: p.id, label: p.name })),
+									bountyFor(data, settings, egg, today) ?? '',
+									(pet) => setBounty(data, settings, egg, today, pet || null),
+									m.none()
 								)}
 							</SettingField>
 						{/if}

@@ -406,7 +406,7 @@ test('zero-chance cells have no hatch time content', async ({ page }) => {
 	await page.goto('/');
 	await select(page, 'egg', 'Rainbow Egg');
 	await page.getByRole('tab', { name: 'Progress', exact: true }).click();
-	await select(page, 'pets-mastery', 'None');
+	await select(page, 'pets-mastery', 'Level 6');
 	await page.getByRole('button', { name: 'Pet table settings' }).click();
 	const row = page
 		.getByRole('table', { name: 'Pet Chances' })
@@ -628,7 +628,7 @@ test('Pets Mastery None, level 2 and level 6 retain variant gates and saved choi
 
 	for (const level of [undefined, 'level-2', 'level-6']) {
 		const label = level ? `Level ${level.slice(6)}` : 'None';
-		await select(page, 'pets-mastery', label);
+		await select(page, 'pets-mastery', level ? label : 'Level 6');
 		if (level) settings.sources['pets-mastery'] = { level };
 		else delete settings.sources['pets-mastery'];
 		const unlocked = [!!level, level === 'level-6', level === 'level-6'];
@@ -647,6 +647,58 @@ test('Pets Mastery None, level 2 and level 6 retain variant gates and saved choi
 		await page.getByRole('tab', { name: 'Progress', exact: true }).click();
 		await expect(page.locator('#pets-mastery')).toContainText(label);
 	}
+});
+
+test('settings select clears an active option by mouse or keyboard', async ({ page }) => {
+	await page.clock.setFixedTime(day);
+	await page.goto('/');
+	await page.getByRole('tab', { name: 'Progress', exact: true }).click();
+	const mastery = page.locator('#pets-mastery');
+	await expect(mastery).toContainText('Level 6');
+	await mastery.click();
+	await expect(page.getByRole('option', { name: 'None', exact: true })).toHaveCount(0);
+	await page.getByRole('option', { name: 'Level 6', exact: true }).click();
+	await expect(mastery).toContainText('None');
+	await select(page, 'pets-mastery', 'Level 2');
+	await mastery.focus();
+	await page.keyboard.press('Enter');
+	await page.keyboard.press('Enter');
+	await expect(mastery).toContainText('None');
+	await page.reload();
+	await page.getByRole('tab', { name: 'Progress', exact: true }).click();
+	await expect(mastery).toContainText('None');
+});
+
+test('rift uses a selectable 1x option while bounty clears to a placeholder', async ({ page }) => {
+	await page.clock.setFixedTime(day);
+	await page.goto('/');
+	await select(page, 'egg', 'Nightmare Egg');
+	const rift = page.locator('#rift');
+	await expect(rift).toContainText('1x');
+	await expect(rift).not.toHaveAttribute('data-placeholder', '');
+	await rift.click();
+	const riftOptions = page.getByRole('option');
+	await expect(riftOptions.first()).toHaveText('1x');
+	await expect(riftOptions.first()).toHaveAttribute('aria-selected', 'true');
+	await riftOptions.getByText('5x', { exact: true }).click();
+	await select(page, 'rift', '5x');
+	await expect(rift).toContainText('5x');
+	await select(page, 'rift', '1x');
+	await expect(rift).toContainText('1x');
+	await select(page, 'rift', 'Other');
+	await expect(page.locator('#rift-other')).toBeVisible();
+	await select(page, 'rift', 'Other');
+	await expect(page.locator('#rift-other')).toBeVisible();
+	await select(page, 'rift', '1x');
+	await expect(page.locator('#rift-other')).toHaveCount(0);
+	await expect(rift).toContainText('1x');
+	await select(page, 'bounty', 'Arctic Tundra');
+	await select(page, 'bounty', 'Arctic Tundra');
+	await expect(page.locator('#bounty')).toContainText('None');
+	await page.reload();
+	await expect(rift).toContainText('1x');
+	await expect(rift).not.toHaveAttribute('data-placeholder', '');
+	await expect(page.locator('#bounty')).toContainText('None');
 });
 
 test('manual menu values drive chances, retain hidden source stages, and survive mode changes and reload', async ({

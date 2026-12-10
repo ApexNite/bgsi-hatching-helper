@@ -571,7 +571,8 @@ The menu is built from the source files; new entries appear without code changes
 Each section of [+page.svelte](../src/routes/+page.svelte) lists the source files (categories)
 it shows. A new source file needs a line there as well as its `data.ts` registration.
 
-- `levels` → dropdown, last level first, "None" after the levels.
+- `levels` → dropdown, last level first; selecting the active level clears it to the "None"
+  placeholder, except for rifts, where the `1x` option clears the selection.
 - `count` → number input; `count.max` is the upper limit.
 - `options` → one row with a checkbox per option, side by side (Index: Normal, Shiny).
 - None of these → checkbox. In the Events and Potions sections, these share one dropdown per file.
@@ -581,8 +582,8 @@ it shows. A new source file needs a line there as well as its `data.ts` registra
   `"minCount": 2`, so a custom multiplier of 1 is the same as `1x` (no rift).
 
 - **Order levels from lowest to highest** in the data. The menu reverses them so the best
-  option is first; `"optionOrder": "ascending"` keeps them lowest first with "None" at the top
-  (the rift). `noneLabel` renames "None" (the rift uses `1x`).
+  option is first; `"optionOrder": "ascending"` keeps them lowest first (the rift).
+  `noneLabel` names the selectable no-effect option for the rift (`1x`).
 - **Applicability comes from effect targets.** A row is hidden for an egg when none of its
   effects' `eggs` (or `when.eggs`) can match it; `slot` targets use `slots.json` eligibility.
   Sources without effects are always shown, unless they only `scales` another source, which

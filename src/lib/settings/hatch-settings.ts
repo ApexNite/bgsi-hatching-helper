@@ -106,25 +106,22 @@ export function sectionRows(
 	});
 }
 
-export const NONE = '__none__';
-
 export function selectOptions(row: SelectRow): { value: string; label?: string; level?: string }[] {
 	const levels = (row.source.levels ?? []).map((l) => ({
 		value: l.id,
 		label: l.name,
 		level: l.id
 	}));
-	const none = { value: NONE, label: row.source.noneLabel };
 	const other = row.other ? [{ value: row.other.id, label: row.other.name }] : [];
 	return row.source.optionOrder === 'ascending'
-		? [none, ...levels, ...other]
-		: [...levels.reverse(), none, ...other];
+		? [...levels, ...other]
+		: [...levels.reverse(), ...other];
 }
 
 export function selectValue(settings: HatchSettings, row: SelectRow): string {
 	if (row.other && row.other.id in settings.sources) return row.other.id;
 	const value = settings.sources[row.id];
-	return typeof value === 'object' && 'level' in value ? value.level : NONE;
+	return typeof value === 'object' && 'level' in value ? value.level : '';
 }
 
 export function setSelectValue(settings: HatchSettings, row: SelectRow, value: string) {
@@ -134,7 +131,7 @@ export function setSelectValue(settings: HatchSettings, row: SelectRow, value: s
 		return;
 	}
 	if (row.other) delete settings.sources[row.other.id];
-	if (value === NONE || !value) delete settings.sources[row.id];
+	if (!value) delete settings.sources[row.id];
 	else settings.sources[row.id] = { level: value };
 }
 

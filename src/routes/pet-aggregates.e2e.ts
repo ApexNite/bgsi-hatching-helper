@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { createServer } from 'vite';
 import type { Engine, PetResult } from '../lib/calc/index.js';
 import type * as Settings from '../lib/settings/hatch-settings.js';
@@ -9,6 +9,16 @@ let defaultSettings: typeof Settings.defaultSettings;
 let toSelection: typeof Settings.toSelection;
 let formatChance: typeof ChanceFormat.formatChance;
 const day = new Date('2026-11-02T12:00:00Z');
+
+async function clearBounty(page: Page) {
+	const trigger = page.locator('#bounty');
+	const selected = (await trigger.innerText()).trim();
+	if (selected === 'None') return;
+	await trigger.click();
+	await expect(page.getByRole('option', { name: 'None', exact: true })).toHaveCount(0);
+	await page.getByRole('option', { name: selected, exact: true }).click();
+	await expect(trigger).toContainText('None');
+}
 
 test.beforeAll(async () => {
 	test.setTimeout(120_000);
@@ -34,8 +44,7 @@ test('aggregate controls display correct sums, suppress duplicate tiers, and per
 	settings.bounties[settings.egg] = null;
 	await page.locator('#egg').click();
 	await page.getByRole('option', { name: 'Hollygala Egg', exact: true }).click();
-	await page.locator('#bounty').click();
-	await page.getByRole('option', { name: 'None', exact: true }).click();
+	await clearBounty(page);
 
 	const trigger = page.getByRole('button', { name: 'Pet table settings' });
 	await trigger.click();
@@ -163,8 +172,7 @@ test('aggregate controls display correct sums, suppress duplicate tiers, and per
 
 	await page.locator('#egg').click();
 	await page.getByRole('option', { name: 'Rainbow Egg', exact: true }).click();
-	await page.locator('#bounty').click();
-	await page.getByRole('option', { name: 'None', exact: true }).click();
+	await clearBounty(page);
 	await expect(row('Any Secret+')).toHaveCount(1);
 	await expect(row('Any Celestial+')).toHaveCount(0);
 	await expect(row('Any Infinity+')).toHaveCount(0);

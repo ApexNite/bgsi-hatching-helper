@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import { createEngine, loadGameData, type EggDef, type SourceDef } from '#lib/calc/index.js';
 import {
 	DEFAULT_SETTINGS,
-	NONE,
 	bountyFor,
 	bountyPets,
 	defaultSettings,
@@ -50,13 +49,13 @@ describe('hatch settings defaults', () => {
 		const mastery = select(settings.egg, ['masteries'], 'pets-mastery');
 		const calc = () => engine.calculateEgg(settings.egg, toSelection(data, settings)).pets;
 		const eligibleIds = ['hexarium', 'vantaknight'];
-		for (const level of [NONE, 'level-2', 'level-6']) {
+		for (const level of ['', 'level-2', 'level-6']) {
 			setSelectValue(settings, mastery, level);
 			const pets = calc();
 			for (const id of eligibleIds) {
 				const pet = pets.find((p) => p.id === id)!;
 				expect(pet.chance).toBeGreaterThan(0);
-				if (level === NONE) expect(pet.combos.shiny).toBe(0);
+				if (!level) expect(pet.combos.shiny).toBe(0);
 				else expect(pet.combos.shiny).toBeGreaterThan(0);
 				for (const combo of ['mythic', 'shiny-mythic']) {
 					if (level === 'level-6') expect(pet.combos[combo]).toBeGreaterThan(0);
@@ -250,7 +249,7 @@ describe('bounty pets', () => {
 });
 
 describe('option ordering', () => {
-	it('lists potions from Infinity down, with none last', () => {
+	it('lists potions from Infinity down without a none option', () => {
 		const options = selectOptions(select('common-egg', ['potions'], 'lucky-potion'));
 		expect(options.map((o) => o.value)).toEqual([
 			'infinity',
@@ -259,8 +258,7 @@ describe('option ordering', () => {
 			'iv',
 			'iii',
 			'ii',
-			'i',
-			NONE
+			'i'
 		]);
 	});
 
@@ -269,7 +267,7 @@ describe('option ordering', () => {
 			const levels = data.sources.find((s) => s.id === id)?.levels ?? [];
 			const options = selectOptions(select('common-egg', ['milestones'], id));
 			expect(options[0].value).toBe(levels.at(-1)?.id);
-			expect(options.at(-2)?.value).toBe(levels[0].id);
+			expect(options.at(-1)?.value).toBe(levels[0].id);
 		}
 	});
 });
@@ -277,11 +275,10 @@ describe('option ordering', () => {
 describe('custom rift', () => {
 	const riftable = data.eggs.find((e) => e.tags.includes('riftable')) as EggDef;
 
-	it('lists 1x first, presets lowest to highest and Other last', () => {
+	it('lists presets lowest to highest and Other last', () => {
 		const row = select(riftable.id, ['rifts'], 'rift');
 		const options = selectOptions(row);
-		expect(options[0]).toMatchObject({ value: NONE, label: '1x' });
-		expect(options.slice(1, -1).map((o) => o.value)).toEqual(row.source.levels?.map((l) => l.id));
+		expect(options.slice(0, -1).map((o) => o.value)).toEqual(row.source.levels?.map((l) => l.id));
 		expect(options.at(-2)?.value).toBe('25x');
 		expect(options.at(-1)).toMatchObject({ value: 'custom-rift' });
 	});
@@ -314,8 +311,9 @@ describe('custom rift', () => {
 		setCount(settings, row.other!, -3);
 		expect(settings.sources['custom-rift']).toEqual({ count: 0 });
 
-		setSelectValue(settings, row, NONE);
+		setSelectValue(settings, row, '');
 		expect(settings.sources).toEqual({ 'pets-mastery': { level: 'level-6' } });
+		expect(selectValue(settings, row)).toBe('');
 	});
 });
 
