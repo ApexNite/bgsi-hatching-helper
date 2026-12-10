@@ -88,7 +88,7 @@ export function calculateStatsSummary(
 		shinyChance: shinyApplies,
 		mythicChance: mythicApplies,
 		shinyMythic: result.pets.some((pet) => pet.combos['shiny-mythic'] > 0),
-		xlChance: result.variants.xl.availableBy.length > 0,
+		xlChance: !!selection.manualStats || result.variants.xl.availableBy.length > 0,
 		hatchSpeed: true,
 		eggsPerSecond: true
 	};
