@@ -5,6 +5,7 @@ import superEnchants from '../../assets/data/super-enchants.json';
 import { fetchPlayer, resolveUserId, BgsiApiError } from '../bgsi-api';
 import {
 	TEAM_STATS,
+	activeConstraints,
 	baseStats,
 	bestEnchants,
 	enchantColor,
@@ -174,6 +175,25 @@ describe('pet stats', () => {
 		expect(result.bubblesPerSecond).toBeCloseTo((result.total * 1.3) / 0.5);
 		expect(evaluateTeam([], 'Bubbles')).toMatchObject({ total: 0, bubblesPerSecond: 0 });
 	});
+
+	it('evaluates bubble totals independently of Team Up pet order', () => {
+		const team = [
+			pet('the-overlord', { enchants: [{ id: 'determination', level: 1 }] }),
+			pet('king-doggy', { super: true, xl: true, enchants: [{ id: 'team-up', level: 1 }] }),
+			pet('the-overlord', {
+				shiny: true,
+				xl: true,
+				enchants: [
+					{ id: 'determination', level: 1 },
+					{ id: 'bubbler', level: 5 }
+				]
+			}),
+			pet('emerald-golem', { super: true, enchants: [{ id: 'team-up', level: 1 }] })
+		];
+		expect(evaluateTeam(team, 'Bubbles').total).toBe(
+			evaluateTeam([...team].reverse(), 'Bubbles').total
+		);
+	});
 });
 
 describe('best enchants', () => {
@@ -229,18 +249,27 @@ describe('best enchants', () => {
 	});
 });
 
-function bruteForce(inventory: TeamPet[], stat: TeamStat, size: number) {
-	const copies = withBestEnchants(inventory, stat, size).map((p) => [
-		p,
-		{ ...p, enchants: bestEnchants(p, stat, false) }
-	]);
+function bruteForce(
+	inventory: TeamPet[],
+	stat: TeamStat,
+	size: number,
+	locked: string[] = [],
+	ignored: string[] = []
+) {
+	const copies = withBestEnchants(inventory, stat, size)
+		.map((p) => [p, { ...p, enchants: bestEnchants(p, stat, false) }])
+		.filter(([p]) => !ignored.includes(p.key));
 	const score = (team: TeamPet[]) => {
 		const result = evaluateTeam(team, stat);
 		return result.bubblesPerSecond ?? result.total;
 	};
-	let best = score([]);
+	let best = -Infinity;
 	const walk = (start: number, team: TeamPet[]) => {
-		if (team.filter((p) => p.super).length <= 3) best = Math.max(best, score(team));
+		if (
+			team.filter((p) => p.super).length <= 3 &&
+			locked.every((key) => team.some((p) => p.key === key))
+		)
+			best = Math.max(best, score(team));
 		if (team.length === size) return;
 		for (let i = start; i < copies.length; i++) {
 			for (const option of copies[i]) walk(i + 1, [...team, option]);
@@ -251,6 +280,99 @@ function bruteForce(inventory: TeamPet[], stat: TeamStat, size: number) {
 }
 
 describe('optimizer', () => {
+	it('keeps equal-value pets in the same order when copies are locked or unlocked', () => {
+		const stack = pet('king-doggy', { key: 'z', amount: 2 });
+		const other = pet('king-doggy', { key: 'a' });
+		const inventory = [stack, other];
+		const initial = optimizeTeam(inventory, 'Coins', 3);
+		const keys = initial.pets.map((p) => p.key);
+		expect(keys).toEqual(['a', 'z', 'z#1']);
+		for (const locked of [['z#1'], ['z#1', 'a'], ['z', 'z#1']]) {
+			const result = optimizeTeam(inventory, 'Coins', 3, { locked, ignored: [] });
+			expect(result.pets.map((p) => p.key)).toEqual(keys);
+			expect(result.values).toEqual(initial.values);
+			expect(result.total).toBeCloseTo(initial.total);
+		}
+	});
+
+	it('counts locked supers towards the limit', () => {
+		const supers = Array.from({ length: 4 }, () => pet('king-doggy', { super: true }));
+		const result = optimizeTeam(supers, 'Coins', 4, {
+			locked: [supers[0].key],
+			ignored: []
+		});
+		expect(result.pets.map((p) => p.key)).toContain(supers[0].key);
+		expect(result.pets.filter((p) => p.super)).toHaveLength(3);
+	});
+
+	it('optimizes locked Team Up and super boosts with the rest of the team', () => {
+		const inventory = [
+			pet('emerald-golem', { rarity: 'legendary' }),
+			pet('king-doggy', { rarity: 'legendary' }),
+			pet('king-doggy', { shiny: true }),
+			pet('the-overlord', { super: true, enchants: [{ id: 'super-bubble-plus', level: 1 }] }),
+			pet('king-doggy', { super: true, enchants: [{ id: 'super-bubble-speed-plus', level: 1 }] })
+		];
+		for (const stat of ['Coins', 'Gems', 'Bubbles'] as const) {
+			for (const locked of [[inventory[0].key], [inventory[0].key, inventory[3].key]]) {
+				const result = optimizeTeam(inventory, stat, 3, { locked, ignored: [] });
+				expect(result.bubblesPerSecond ?? result.total).toBeCloseTo(
+					bruteForce(inventory, stat, 3, locked),
+					5
+				);
+			}
+		}
+	});
+
+	it('validates persisted locks against inventory and enforces cross-currency exclusivity', () => {
+		const stack = pet('king-doggy', { amount: 2 });
+		const supers = Array.from({ length: 4 }, () => pet('king-doggy', { super: true }));
+		const empty = () => ({ locked: [] as string[], ignored: [] as string[] });
+		const constraints = Object.fromEntries(TEAM_STATS.map((s) => [s, empty()])) as Record<
+			TeamStat,
+			ReturnType<typeof empty>
+		>;
+		constraints.Bubbles.locked = [
+			'missing',
+			`${stack.key}#01`,
+			stack.key,
+			...supers.map((p) => p.key)
+		];
+		constraints.Coins.locked = [stack.key, `${stack.key}#1`];
+		const active = activeConstraints([stack, ...supers], constraints, 99);
+		expect(active.Bubbles.locked).toEqual([stack.key, ...supers.slice(0, 3).map((p) => p.key)]);
+		expect(active.Coins.locked).toEqual([`${stack.key}#1`]);
+		expect(activeConstraints([stack, ...supers], constraints, 1).Bubbles.locked).toEqual([
+			stack.key
+		]);
+	});
+
+	it('locks and ignores exact copies from a stack without reusing their identities', () => {
+		const stack = pet('king-doggy', { amount: 3 });
+		const excludedCopy = `${stack.key}#2`;
+		const result = optimizeTeam([stack], 'Coins', 2, {
+			locked: [excludedCopy],
+			ignored: [stack.key, excludedCopy]
+		});
+
+		expect(result.pets.map((p) => p.key).sort()).toEqual([`${stack.key}#1`, excludedCopy].sort());
+		expect(new Set(result.pets.map((p) => p.key)).size).toBe(result.pets.length);
+	});
+
+	it('applies locks and ignores only to the currency they belong to', () => {
+		const regular = pet('king-doggy');
+		const shiny = pet('king-doggy', { shiny: true });
+		const pool = [regular, shiny];
+
+		expect(optimizeTeam(pool, 'Coins', 1, { locked: [regular.key], ignored: [] }).pets[0].key).toBe(
+			regular.key
+		);
+		expect(optimizeTeam(pool, 'Gems', 1, { locked: [], ignored: [shiny.key] }).pets[0].key).toBe(
+			regular.key
+		);
+		expect(optimizeTeam(pool, 'Gems', 1).pets[0].key).toBe(shiny.key);
+	});
+
 	it('prunes huge stacks without losing strong pets or weaker Team Up support', () => {
 		const weak = Array.from({ length: 4000 }, () =>
 			pet('emerald-golem', { rarity: 'epic', amount: 30_000 })
@@ -309,7 +431,9 @@ describe('optimizer', () => {
 		['super-bubble-plus'],
 		['super-bubble-speed'],
 		['super-bubble-speed-plus'],
-		['super-bubble', 'super-bubble-speed-plus']
+		['super-bubble', 'super-bubble-speed-plus'],
+		['team-up'],
+		['looter']
 	];
 
 	it('matches brute force over best-enchanted copies', () => {
@@ -338,6 +462,39 @@ describe('optimizer', () => {
 				expect(result.pets.length).toBeLessThanOrEqual(size);
 				expect(result.pets.filter((p) => p.super).length).toBeLessThanOrEqual(3);
 				expect(result.bubblesPerSecond ?? result.total).toBeCloseTo(bruteForce(inv, stat, size), 0);
+			}
+		}
+	});
+
+	it('matches exhaustive constrained teams, including enchant choices and super effects', () => {
+		let seed = 41;
+		const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+		for (let round = 0; round < 1000; round++) {
+			const inv = Array.from({ length: 6 }, () => {
+				const superPet = rand() < 0.4;
+				return pet(ids[Math.floor(rand() * ids.length)], {
+					rarity: rand() < 0.5 ? 'secret' : 'legendary',
+					shiny: rand() < 0.5,
+					xl: rand() < 0.3,
+					super: superPet,
+					enchants: superPet
+						? superPool[Math.floor(rand() * superPool.length)].map((id) => ({ id, level: 1 }))
+						: []
+				});
+			});
+			const locked = [
+				inv[0].key,
+				...(rand() < 0.5 ? [inv[1].key] : []),
+				...(rand() < 0.25 ? [inv[2].key] : [])
+			];
+			const ignored = rand() < 0.5 ? [inv[5].key] : [];
+			for (const stat of ['Coins', 'Bubbles', 'Gems', 'Tickets'] as const) {
+				const result = optimizeTeam(inv, stat, 4, { locked, ignored });
+				expect(result.pets.map((p) => p.key)).toEqual(expect.arrayContaining(locked));
+				expect(result.bubblesPerSecond ?? result.total, `round ${round}, ${stat}`).toBeCloseTo(
+					bruteForce(inv, stat, 4, locked, ignored),
+					5
+				);
 			}
 		}
 	});

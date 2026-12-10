@@ -41,7 +41,43 @@ export interface TeamResult {
 	context: TeamContext;
 }
 
+export interface TeamConstraints {
+	locked: readonly string[];
+	ignored: readonly string[];
+}
+
+export function activeConstraints(
+	inventory: readonly TeamPet[],
+	constraints: Record<TeamStat, TeamConstraints>,
+	maxLocks: number
+): Record<TeamStat, TeamConstraints> {
+	const byKey = new Map(inventory.map((pet) => [pet.key, pet]));
+	const find = (key: string) => findPetCopy(byKey, key)?.pet;
+	const used = new Set<string>();
+	const active = {} as Record<TeamStat, TeamConstraints>;
+	for (const stat of TEAM_STATS) {
+		const locked: string[] = [];
+		let supers = 0;
+		for (const key of constraints[stat].locked) {
+			const pet = find(key);
+			if (!pet || used.has(key) || locked.length >= maxLocks) continue;
+			if (pet.super && supers >= MAX_SUPERS_EQUIPPED) continue;
+			locked.push(key);
+			used.add(key);
+			if (pet.super) supers++;
+		}
+		active[stat] = {
+			locked,
+			ignored: [...new Set(constraints[stat].ignored.filter((key) => !!find(key)))].filter(
+				(key) => !locked.includes(key)
+			)
+		};
+	}
+	return active;
+}
+
 const { pets: statRecords, rules } = loadPetStats();
+export const MAX_SUPERS_EQUIPPED = rules.maxSupersEquipped;
 const catalog = pets as PetDef[];
 const statsById = new Map(statRecords.map((s) => [s.id, s.stats]));
 const tierById = new Map(statRecords.map((s) => [s.id, s.tier ?? 1]));
@@ -136,16 +172,21 @@ export function superBubbleSpeed(pet: Pick<TeamPet, 'super' | 'enchants'>): numb
 }
 
 export function teamContext(team: readonly TeamPet[]): TeamContext {
-	let teamMultiplier = 1;
+	// Sum integer percentages so sorting a team cannot change rounded bubble values.
+	let teamBonus = 0;
 	const seen = new Set<string>();
 	for (const pet of team) {
 		if (seen.has(pet.key)) continue;
 		seen.add(pet.key);
-		teamMultiplier += teamUpBonus(pet) ?? 0;
+		teamBonus += Math.round((teamUpBonus(pet) ?? 0) * 100);
 	}
-	const bubbleBoost = team.reduce((sum, pet) => sum + superBubbleBoost(pet), 0);
-	const bubbleSpeed = team.reduce((sum, pet) => sum + superBubbleSpeed(pet), 0);
-	return { teamMultiplier, bubbleBoost, bubbleSpeed };
+	const bubbleBoost = team.reduce((sum, pet) => sum + Math.round(superBubbleBoost(pet) * 100), 0);
+	const bubbleSpeed = team.reduce((sum, pet) => sum + Math.round(superBubbleSpeed(pet) * 100), 0);
+	return {
+		teamMultiplier: 1 + teamBonus / 100,
+		bubbleBoost: bubbleBoost / 100,
+		bubbleSpeed: bubbleSpeed / 100
+	};
 }
 
 export function petStat(pet: TeamPet, stat: TeamStat, ctx: TeamContext): number | undefined {
@@ -296,14 +337,16 @@ function sortedResult(team: TeamPet[], stat: TeamStat): TeamResult {
 	const result = evaluateTeam(team, stat);
 	const order = result.pets
 		.map((pet, i) => ({ pet, value: result.values[i] }))
-		.sort((x, y) => y.value - x.value);
+		.sort(
+			(x, y) => y.value - x.value || (x.pet.key < y.pet.key ? -1 : x.pet.key > y.pet.key ? 1 : 0)
+		);
 	return { ...result, pets: order.map((o) => o.pet), values: order.map((o) => o.value) };
 }
 
 function superChoices(pool: Candidate[], stat: TeamStat, max: number): Candidate[][] {
 	const groups = new Map<string, Candidate[]>();
 	for (const c of pool.filter((c) => c.pet.super)) {
-		const key = stat === 'Bubbles' ? `${superBubbleBoost(c.pet)}|${superBubbleSpeed(c.pet)}` : '';
+		const key = `${teamUpBonus(c.pet)}|${c.l}|${stat === 'Bubbles' ? `${superBubbleBoost(c.pet)}|${superBubbleSpeed(c.pet)}` : ''}`;
 		const group = groups.get(key);
 		if (group) group.push(c);
 		else groups.set(key, [c]);
@@ -319,10 +362,11 @@ function superChoices(pool: Candidate[], stat: TeamStat, max: number): Candidate
 	return out;
 }
 
-export function optimizeTeam(
+function optimizeTeamCore(
 	inventory: readonly TeamPet[],
 	stat: TeamStat,
-	size: number
+	size: number,
+	locked: readonly TeamPet[] = []
 ): TeamResult {
 	const n = Math.max(0, Math.floor(size));
 	const offset = stat === 'Bubbles' ? 0 : 1;
@@ -330,7 +374,11 @@ export function optimizeTeam(
 		candidate({ ...pet, enchants: bestEnchants(pet, stat) }, stat)
 	);
 	const regular = pool.filter((c) => !c.pet.super);
-	const own = (c: Candidate, factor: number) => (c.has ? c.a * factor - offset : 0);
+	const own = (c: Candidate, factor: number) => {
+		if (!c.has) return 0;
+		const value = baseStats(c.pet.petId)[stat] * factor * variantMultiplier(c.pet);
+		return (stat === 'Bubbles' ? Math.round(value) : value) - offset;
+	};
 
 	let best = { value: -Infinity, team: [] as TeamPet[] };
 
@@ -349,51 +397,184 @@ export function optimizeTeam(
 	const count = (groups: Candidate[][]) => groups.reduce((sum, g) => sum + g.length, 0);
 	const plain = takeCopies(
 		inventory
-			.filter((p) => !p.super && !p.shiny && p.rarity !== 'secret')
+			.filter((p) => !p.super)
 			.map((pet) => candidate({ ...pet, enchants: bestEnchants(pet, stat, false) }, stat))
 			.filter((c) => c.has)
 			.sort(byA),
 		n
 	);
 
-	for (const chosenSupers of superChoices(pool, stat, Math.min(rules.maxSupersEquipped, n))) {
-		const ks = chosenSupers.length;
+	const fixedSupers = locked.filter((p) => p.super).map((p) => candidate(p, stat));
+	const fixedRegular = locked.filter((p) => !p.super);
+	const remainingSupers = Math.max(0, MAX_SUPERS_EQUIPPED - fixedSupers.length);
+	for (const optionalSupers of superChoices(pool, stat, Math.min(remainingSupers, n))) {
+		const chosenSupers = [...fixedSupers, ...optionalSupers];
+		const ks = optionalSupers.length;
 		const sum = (f: (pet: TeamPet) => number) =>
-			stat === 'Bubbles' ? chosenSupers.reduce((total, c) => total + f(c.pet), 0) : 0;
+			stat === 'Bubbles'
+				? chosenSupers.reduce((total, c) => total + Math.round(f(c.pet) * 100), 0) / 100
+				: 0;
 		const boost = sum(superBubbleBoost);
 		const rate = 1 + sum(superBubbleSpeed);
 		const consider = (value: number, team: Candidate[]) => {
 			if (value * rate > best.value + 1e-9)
 				best = { value: value * rate, team: team.map((c) => c.pet) };
 		};
-		const superValue = chosenSupers.reduce((sum, c) => sum + own(c, 1 + boost), 0);
+		const superBonus = chosenSupers.reduce((sum, c) => sum + (teamUpBonus(c.pet) ?? 0), 0);
+		const support = fixedRegular.map((p) =>
+			candidate({ ...p, enchants: bestEnchants(p, stat) }, stat)
+		);
+		const supportBonus = support.reduce((sum, c) => sum + (teamUpBonus(c.pet) ?? 0), 0);
 		for (let s = 0; s <= Math.min(count(secrets), n - ks); s++) {
 			for (let t = 0; t <= Math.min(count(others), n - ks - s); t++) {
-				const factor = 1 + s * secretBonus + t * otherBonus + boost;
-				const value = (c: Candidate) => own(c, factor + c.l);
+				const factor =
+					1 +
+					Math.round((superBonus + supportBonus + s * secretBonus + t * otherBonus) * 100) / 100;
+				const value = (c: Candidate) => own(c, factor + c.l + boost);
 				const top = takeTop(secrets, s, value);
 				const rest = takeTop(others, t, value);
 				if (top && rest) {
-					consider(superValue + top.sum + rest.sum, [
-						...chosenSupers,
-						...top.picked,
-						...rest.picked
-					]);
+					const fixedValue = [...chosenSupers, ...support].reduce(
+						(sum, c) => sum + own(c, (teamUpBonus(c.pet) === null ? 1 : factor) + c.l + boost),
+						0
+					);
+					const regularValue = (c: Candidate) => own(c, factor + c.l + boost);
+					consider(
+						fixedValue +
+							[...top.picked, ...rest.picked].reduce((sum, c) => sum + regularValue(c), 0),
+						[...chosenSupers, ...support, ...top.picked, ...rest.picked]
+					);
 				}
 			}
 		}
 
+		const plainFixed = fixedRegular.map((p) =>
+			candidate({ ...p, enchants: bestEnchants(p, stat, false) }, stat)
+		);
 		const plainValues = plain
 			.map((c) => ({ c, value: own(c, 1 + c.l + boost) }))
 			.filter((p) => p.value > 0)
 			.slice(0, n - ks);
-		consider(superValue + plainValues.reduce((sum, p) => sum + p.value, 0), [
+		const fixedPlainValue = [...chosenSupers, ...plainFixed].reduce(
+			(sum, c) =>
+				sum +
+				own(
+					c,
+					(teamUpBonus(c.pet) === null ? 1 : 1 + Math.round(superBonus * 100) / 100) + c.l + boost
+				),
+			0
+		);
+		consider(fixedPlainValue + plainValues.reduce((sum, p) => sum + p.value, 0), [
 			...chosenSupers,
+			...plainFixed,
 			...plainValues.map((p) => p.c)
 		]);
 	}
 
 	return sortedResult(best.team, stat);
+}
+
+function copyIndex(key: string, copyKey: string): number | undefined {
+	if (copyKey === key) return 0;
+	if (!copyKey.startsWith(`${key}#`)) return undefined;
+	const suffix = copyKey.slice(key.length + 1);
+	const index = Number(suffix);
+	return Number.isSafeInteger(index) && index > 0 && String(index) === suffix ? index : undefined;
+}
+
+function instanceKey(key: string, index: number): string {
+	return index === 0 ? key : `${key}#${index}`;
+}
+
+function findPetCopy(
+	byKey: ReadonlyMap<string, TeamPet>,
+	key: string
+): { pet: TeamPet; index: number } | undefined {
+	const direct = byKey.get(key);
+	if (direct && direct.amount >= 1) return { pet: direct, index: 0 };
+	const split = key.lastIndexOf('#');
+	if (split < 0) return undefined;
+	const pet = byKey.get(key.slice(0, split));
+	const index = pet && copyIndex(pet.key, key);
+	return pet && index !== undefined && index < pet.amount ? { pet, index } : undefined;
+}
+
+export function optimizeTeam(
+	inventory: readonly TeamPet[],
+	stat: TeamStat,
+	size: number,
+	constraints: TeamConstraints = { locked: [], ignored: [] }
+): TeamResult {
+	if (!constraints.locked.length && !constraints.ignored.length)
+		return optimizeTeamCore(inventory, stat, size);
+
+	const counts = new Map<string, number>();
+	const matching = new Map<string, { pet: TeamPet; index: number }>();
+	const byKey = new Map(inventory.map((pet) => [pet.key, pet]));
+	for (const pet of inventory) {
+		const count = Math.max(0, Math.floor(pet.amount));
+		counts.set(pet.key, count);
+	}
+	for (const key of [...constraints.locked, ...constraints.ignored]) {
+		const match = findPetCopy(byKey, key);
+		if (match) matching.set(key, match);
+	}
+
+	const lockedKeys = new Set(constraints.locked.filter((key) => matching.has(key)));
+	const ignoredKeys = new Set(
+		constraints.ignored.filter((key) => matching.has(key) && !lockedKeys.has(key))
+	);
+	const teamSize = Math.max(0, Math.floor(size));
+	const locked: { key: string; pet: TeamPet; index: number }[] = [];
+	const seenLocked = new Set<string>();
+	let lockedSupers = 0;
+	for (const key of constraints.locked) {
+		const match = matching.get(key);
+		if (!match || seenLocked.has(key) || locked.length >= teamSize) continue;
+		if (match.pet.super && lockedSupers >= MAX_SUPERS_EQUIPPED) continue;
+		locked.push({ key, ...match });
+		seenLocked.add(key);
+		if (match.pet.super) lockedSupers++;
+	}
+
+	const reserved = new Map<string, Set<number>>();
+	for (const { pet, index } of locked) {
+		const indices = reserved.get(pet.key) ?? new Set<number>();
+		indices.add(index);
+		reserved.set(pet.key, indices);
+	}
+	for (const key of ignoredKeys) {
+		const { pet, index } = matching.get(key)!;
+		const indices = reserved.get(pet.key) ?? new Set<number>();
+		indices.add(index);
+		reserved.set(pet.key, indices);
+	}
+
+	const available: TeamPet[] = [];
+	const availableKeys = new Map<string, string[]>();
+	for (const pet of inventory) {
+		const count = counts.get(pet.key) ?? 0;
+		const excluded = reserved.get(pet.key) ?? new Set<number>();
+		const amount = count - excluded.size;
+		if (amount <= 0) continue;
+
+		const keys: string[] = [];
+		for (let i = 0; i < count && keys.length < Math.min(amount, teamSize); i++) {
+			if (!excluded.has(i)) keys.push(instanceKey(pet.key, i));
+		}
+		const temporaryKey = `\0${available.length}`;
+		available.push({ ...pet, key: temporaryKey, amount });
+		availableKeys.set(temporaryKey, keys);
+	}
+
+	const lockedPets = locked.map(({ key, pet }) => ({ ...pet, key, amount: 1 }));
+	const result = optimizeTeamCore(available, stat, teamSize - locked.length, lockedPets);
+	const optimizedPets = result.pets.map((pet) => {
+		const [source, suffix] = pet.key.split('#');
+		const keys = availableKeys.get(source);
+		return keys ? { ...pet, key: keys[suffix ? Number(suffix) : 0] } : pet;
+	});
+	return sortedResult(optimizedPets, stat);
 }
 
 export interface RawPet {

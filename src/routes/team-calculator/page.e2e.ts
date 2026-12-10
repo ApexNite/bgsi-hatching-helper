@@ -160,6 +160,156 @@ test('omits the variant row for a normal pet', async ({ page }) => {
 	]);
 });
 
+test('locking an equally valued pet keeps its displayed position', async ({ page }) => {
+	await page.addInitScript(() =>
+		localStorage.setItem('team-calculator', JSON.stringify({ queries: ['42', '43'] }))
+	);
+	await page.route('**/players/*', (route) => {
+		const id = route.request().url().split('/').pop()!;
+		return route.fulfill({
+			json: {
+				profile: { user_id: Number(id), username: `Player${id}` },
+				inventory: {
+					data: {
+						Pets: [{ Id: 'regular', Name: 'King Doggy' }],
+						Teams: [{ Pets: ['regular', 'regular'] }]
+					}
+				}
+			}
+		});
+	});
+	await page.goto('/team-calculator');
+	const items = page.locator('[data-slot="item"]');
+	const names = items.locator('[data-slot="item-description"]');
+	await expect(names).toHaveText(['@Player42', '@Player43']);
+	await items.nth(1).getByRole('button', { name: 'Lock King Doggy for Bubbles' }).click();
+	await expect(names).toHaveText(['@Player42', '@Player43']);
+	await expect(
+		items.nth(1).getByRole('button', { name: 'Unlock King Doggy for Bubbles' })
+	).toHaveAttribute('aria-pressed', 'true');
+	await items.nth(1).getByRole('button', { name: 'Unlock King Doggy for Bubbles' }).click();
+	await expect(names).toHaveText(['@Player42', '@Player43']);
+});
+
+test('keeps locks and ignored pets per currency and resets ignores', async ({ page }) => {
+	await page.route('**/players/42', (route) =>
+		route.fulfill({
+			json: {
+				profile: { user_id: 42, username: 'TeamConstraints' },
+				inventory: {
+					data: {
+						Pets: [
+							{ Id: 'regular', Name: 'King Doggy' },
+							{ Id: 'shiny', Name: 'King Doggy', Shiny: true }
+						],
+						Teams: [{ Pets: ['regular', 'shiny'] }]
+					}
+				}
+			}
+		})
+	);
+	await page.goto('/team-calculator');
+	await page.locator('#account-0').fill('42');
+	await page.getByRole('button', { name: 'Load inventories' }).click();
+
+	const best = page
+		.getByText('Best Team', { exact: true })
+		.locator('xpath=ancestor::*[@data-slot="card"][1]');
+	const items = best.locator('[data-slot="item"]');
+	await expect(items).toHaveCount(2);
+	const reset = page.getByRole('button', { name: 'Reset ignored pets (0)' });
+	await expect(reset).toBeDisabled();
+	await expect(reset.locator('svg')).toHaveCount(1);
+	await expect(reset).toHaveText('');
+	for (const width of [1280, 390]) {
+		await page.setViewportSize({ width, height: 900 });
+		const inputBox = await page.locator('#equips').boundingBox();
+		const resetBox = await reset.boundingBox();
+		expect(inputBox).not.toBeNull();
+		expect(resetBox).not.toBeNull();
+		expect(resetBox!.y).toBeGreaterThanOrEqual(inputBox!.y);
+		expect(resetBox!.y + resetBox!.height).toBeLessThanOrEqual(inputBox!.y + inputBox!.height);
+		expect(resetBox!.width).toBeLessThanOrEqual(32);
+	}
+	await page.getByRole('radio', { name: 'Coins', exact: true }).click();
+	await expect(items).toHaveCount(2);
+	await items.nth(1).getByRole('button', { name: 'Lock King Doggy for Coins' }).click();
+	await expect(
+		items.nth(1).getByRole('button', { name: 'Unlock King Doggy for Coins' })
+	).toHaveAttribute('aria-pressed', 'true');
+
+	await page.getByRole('radio', { name: 'Gems', exact: true }).click();
+	await expect(items.getByRole('button', { name: 'Lock King Doggy for Gems' })).toHaveCount(1);
+	await items.first().getByRole('button', { name: 'Ignore King Doggy for Gems' }).click();
+	await expect(items).toHaveCount(0);
+	await expect(page.getByRole('button', { name: 'Reset ignored pets (1)' })).toBeEnabled();
+
+	await page.reload();
+	await expect(page.getByRole('button', { name: 'Reset ignored pets (1)' })).toBeEnabled();
+	await expect(items).toHaveCount(0);
+	await page.getByRole('radio', { name: 'Coins', exact: true }).click();
+	await expect(items).toHaveCount(2);
+	await expect(page.getByRole('button', { name: 'Reset ignored pets (0)' })).toBeDisabled();
+	await page.getByRole('radio', { name: 'Gems', exact: true }).click();
+	await page.getByRole('button', { name: 'Reset ignored pets (1)' }).click();
+	await expect(items).toHaveCount(1);
+
+	await page.getByRole('radio', { name: 'Coins', exact: true }).click();
+	await expect(items.getByRole('button', { name: 'Unlock King Doggy for Coins' })).toHaveCount(1);
+	await items.getByRole('button', { name: 'Unlock King Doggy for Coins' }).click();
+	await page.getByRole('radio', { name: 'Gems', exact: true }).click();
+	await expect(items).toHaveCount(2);
+	await page.getByRole('radio', { name: 'Coins', exact: true }).click();
+	await items.nth(1).getByRole('button', { name: 'Lock King Doggy for Coins' }).click();
+	await page.reload();
+	await expect(items).toHaveCount(2);
+	await expect(items.getByRole('button', { name: 'Unlock King Doggy for Coins' })).toHaveCount(1);
+});
+
+test('invalid saved locks do not inflate equips or lock the same pet twice', async ({ page }) => {
+	await page.addInitScript(() => {
+		localStorage.setItem(
+			'team-calculator',
+			JSON.stringify({
+				queries: ['42'],
+				stat: 'Gems',
+				equips: 1,
+				constraints: {
+					Coins: { locked: ['42:regular'], ignored: [] },
+					Gems: {
+						locked: [...Array.from({ length: 150 }, (_, i) => `gone:${i}`), '42:regular'],
+						ignored: []
+					}
+				}
+			})
+		);
+	});
+	await page.route('**/players/42', (route) =>
+		route.fulfill({
+			json: {
+				profile: { user_id: 42, username: 'SavedConstraints' },
+				inventory: {
+					data: {
+						Pets: [
+							{ Id: 'regular', Name: 'King Doggy' },
+							{ Id: 'shiny', Name: 'King Doggy', Shiny: true }
+						],
+						Teams: [{ Pets: ['regular'] }]
+					}
+				}
+			}
+		})
+	);
+	await page.goto('/team-calculator');
+	await expect(page.locator('[data-slot="item"]')).toHaveCount(1);
+	await expect(page.locator('#equips')).toHaveValue('1');
+	await expect(page.getByRole('button', { name: 'Lock King Doggy for Gems' })).toBeEnabled();
+	await page.getByRole('button', { name: 'Lock King Doggy for Gems' }).click();
+	await expect(page.getByRole('button', { name: 'Unlock King Doggy for Gems' })).toBeVisible();
+	await page.getByRole('radio', { name: 'Coins', exact: true }).click();
+	await expect(page.getByRole('button', { name: 'Unlock King Doggy for Coins' })).toBeVisible();
+});
+
 test('switches stats promptly with a large stacked inventory', async ({ page }) => {
 	await page.route('**/players/42', (route) =>
 		route.fulfill({

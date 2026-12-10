@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { SvelteSet } from 'svelte/reactivity';
 	import PlusIcon from '@lucide/svelte/icons/plus';
+	import RotateCcwIcon from '@lucide/svelte/icons/rotate-ccw';
 	import XIcon from '@lucide/svelte/icons/x';
 	import UsersIcon from '@lucide/svelte/icons/users';
 	import CircleAlertIcon from '@lucide/svelte/icons/circle-alert';
@@ -29,7 +31,9 @@
 		type BgsiProfile
 	} from '#lib/team/bgsi-api.js';
 	import {
+		MAX_SUPERS_EQUIPPED,
 		TEAM_STATS,
+		activeConstraints,
 		baseStats,
 		enchantColor,
 		enchantLabel,
@@ -37,6 +41,7 @@
 		parseInventory,
 		type ParsedInventory,
 		type TeamPet,
+		type TeamConstraints,
 		type TeamStat
 	} from '#lib/team/team.js';
 
@@ -71,8 +76,20 @@
 		Bubbles: uiImage('bubbles')
 	};
 
+	function emptyConstraints(): Record<TeamStat, { locked: string[]; ignored: string[] }> {
+		return {
+			Coins: { locked: [], ignored: [] },
+			Gems: { locked: [], ignored: [] },
+			Tickets: { locked: [], ignored: [] },
+			Pearls: { locked: [], ignored: [] },
+			Candycanes: { locked: [], ignored: [] },
+			Bubbles: { locked: [], ignored: [] }
+		};
+	}
+
 	let queries = $state<string[]>(['']);
 	let stat = $state<TeamStat>(TEAM_STATS[0]);
+	let constraints = $state(emptyConstraints());
 	let equipsOverride = $state<number | null>(null);
 	let accounts = $state.raw<Account[]>([]);
 	let errors = $state.raw<string[]>([]);
@@ -80,11 +97,26 @@
 	let ready = $state(false);
 
 	const pool = $derived(accounts.flatMap((a) => a.inventory?.pets ?? []));
+	const active = $derived(activeConstraints(pool, constraints, MAX_EQUIPS));
+	const maxLockedCount = $derived(Math.max(0, ...TEAM_STATS.map((s) => active[s].locked.length)));
 	const defaultEquips = $derived(
-		Math.max(0, ...accounts.map((a) => a.inventory?.largestTeam ?? 0)) || FALLBACK_EQUIPS
+		Math.min(MAX_EQUIPS, Math.max(0, ...accounts.map((a) => a.inventory?.largestTeam ?? 0))) ||
+			FALLBACK_EQUIPS
 	);
-	const equips = $derived(equipsOverride ?? defaultEquips);
-	const result = $derived(pool.length ? optimizeTeam(pool, stat, equips) : null);
+	const equips = $derived(Math.max(equipsOverride ?? defaultEquips, maxLockedCount));
+	const lockedKeys = $derived(new Set(active[stat].locked));
+	const ignoredCount = $derived(constraints[stat].ignored.length);
+	const result = $derived(
+		pool.length
+			? optimizeTeam(pool, stat, equips, {
+					locked: active[stat].locked,
+					ignored: [
+						...active[stat].ignored,
+						...TEAM_STATS.filter((s) => s !== stat).flatMap((s) => active[s].locked)
+					]
+				} satisfies TeamConstraints)
+			: null
+	);
 	const accountNames = $derived(
 		new Map(accounts.map((a) => [String(a.profile.user_id), a.profile.username]))
 	);
@@ -131,6 +163,61 @@
 		return m.team_error_network({ query });
 	}
 
+	function updateConstraints(saved: unknown) {
+		if (!saved || typeof saved !== 'object') return;
+		const claimed = new SvelteSet<string>();
+		for (const currency of TEAM_STATS) {
+			const value = (saved as Record<string, unknown>)[currency];
+			if (!value || typeof value !== 'object') continue;
+			const { locked, ignored } = value as Record<string, unknown>;
+			const lockedKeys: string[] = [];
+			if (Array.isArray(locked)) {
+				for (const key of locked) {
+					if (typeof key !== 'string' || claimed.has(key)) continue;
+					claimed.add(key);
+					lockedKeys.push(key);
+				}
+			}
+			const lockedSet = new Set(lockedKeys);
+			const ignoredKeys = Array.isArray(ignored)
+				? [
+						...new Set(
+							ignored.filter((key): key is string => typeof key === 'string' && !lockedSet.has(key))
+						)
+					]
+				: [];
+			constraints[currency] = { locked: lockedKeys, ignored: ignoredKeys };
+		}
+	}
+
+	function toggleLock(pet: TeamPet) {
+		const current = constraints[stat];
+		if (lockedKeys.has(pet.key)) {
+			current.locked = current.locked.filter((key) => key !== pet.key);
+			return;
+		}
+		for (const currency of TEAM_STATS)
+			constraints[currency].locked = constraints[currency].locked.filter((key) => key !== pet.key);
+		current.ignored = current.ignored.filter((key) => key !== pet.key);
+		current.locked = [...current.locked, pet.key];
+	}
+
+	function toggleIgnore(pet: TeamPet) {
+		const current = constraints[stat];
+		current.locked = current.locked.filter((key) => key !== pet.key);
+		if (!current.ignored.includes(pet.key)) current.ignored = [...current.ignored, pet.key];
+	}
+
+	function lockDisabled(pet: TeamPet): boolean {
+		if (lockedKeys.has(pet.key)) return false;
+		if (active[stat].locked.length >= equips) return true;
+		return (
+			pet.super &&
+			(result?.pets.filter((candidate) => lockedKeys.has(candidate.key) && candidate.super)
+				.length ?? 0) >= MAX_SUPERS_EQUIPPED
+		);
+	}
+
 	async function load() {
 		const list = [...new Set(queries.map((q) => q.trim()).filter(Boolean))];
 		if (!list.length) return;
@@ -159,7 +246,8 @@
 
 	function setEquips(value: unknown) {
 		const n = Math.round(Number(value));
-		equipsOverride = Number.isFinite(n) && n > 0 ? Math.min(n, MAX_EQUIPS) : null;
+		equipsOverride =
+			Number.isFinite(n) && n > 0 ? Math.max(maxLockedCount, Math.min(n, MAX_EQUIPS)) : null;
 	}
 
 	onMount(() => {
@@ -168,6 +256,7 @@
 			if (Array.isArray(saved?.queries) && saved.queries.length)
 				queries = saved.queries.map(String);
 			if (TEAM_STATS.includes(saved?.stat)) stat = saved.stat;
+			updateConstraints(saved?.constraints);
 			if (typeof saved?.equips === 'number') setEquips(saved.equips);
 		} catch {
 			// Ignore corrupt saved state.
@@ -180,7 +269,12 @@
 		if (!ready) return;
 		localStorage.setItem(
 			STORAGE_KEY,
-			JSON.stringify({ queries: $state.snapshot(queries), stat, equips: equipsOverride })
+			JSON.stringify({
+				queries: $state.snapshot(queries),
+				stat,
+				equips: equipsOverride,
+				constraints: $state.snapshot(constraints)
+			})
 		);
 	});
 </script>
@@ -343,15 +437,27 @@
 					</Field.Field>
 					<Field.Field class="w-48">
 						<Field.FieldLabel for="equips">{m.team_pet_equips()}</Field.FieldLabel>
-						<Input
-							id="equips"
-							type="number"
-							inputmode="numeric"
-							min={1}
-							max={MAX_EQUIPS}
-							step={1}
-							bind:value={() => equips, setEquips}
-						/>
+						<div class="flex items-center gap-2">
+							<Input
+								id="equips"
+								type="number"
+								inputmode="numeric"
+								min={1}
+								max={MAX_EQUIPS}
+								step={1}
+								bind:value={() => equips, setEquips}
+							/>
+							<Button
+								variant="outline"
+								size="icon"
+								aria-label="{m.team_reset_ignored()} ({ignoredCount})"
+								title="{m.team_reset_ignored()} ({ignoredCount})"
+								disabled={!ignoredCount}
+								onclick={() => (constraints[stat].ignored = [])}
+							>
+								<RotateCcwIcon />
+							</Button>
+						</div>
 					</Field.Field>
 				</div>
 
@@ -416,15 +522,43 @@
 										</div>
 									{/if}
 								</Item.ItemContent>
-								<Item.ItemActions class="flex-col items-end gap-0">
+								<Item.ItemActions class="flex-col items-end gap-1">
 									{#if gives}
-										<span class="flex items-center gap-1 font-semibold tabular-nums">
+										<span
+											class="flex items-center gap-1 font-semibold whitespace-nowrap tabular-nums"
+										>
 											<enhanced:img class="size-5" src={statIcons[stat]} alt={statLabels[stat]()} />
 											{formatAmount(result.values[i])}
 										</span>
 									{:else}
 										<span class="text-xs text-muted-foreground">{m.team_boosts_team()}</span>
 									{/if}
+									<div class="flex gap-1">
+										<Button
+											variant="ghost"
+											size="icon-xs"
+											aria-label={lockedKeys.has(pet.key)
+												? m.team_unlock_pet({ name: pet.name, stat: statLabels[stat]() })
+												: m.team_lock_pet({ name: pet.name, stat: statLabels[stat]() })}
+											aria-pressed={lockedKeys.has(pet.key)}
+											disabled={lockDisabled(pet)}
+											onclick={() => toggleLock(pet)}
+										>
+											<enhanced:img
+												class="size-4"
+												src={uiImage(lockedKeys.has(pet.key) ? 'locked' : 'unlocked')}
+												alt=""
+											/>
+										</Button>
+										<Button
+											variant="ghost"
+											size="icon-xs"
+											aria-label={m.team_ignore_pet({ name: pet.name, stat: statLabels[stat]() })}
+											onclick={() => toggleIgnore(pet)}
+										>
+											<XIcon />
+										</Button>
+									</div>
 								</Item.ItemActions>
 							</Item.Item>
 						{/each}

@@ -29,5 +29,7 @@
 	"tickets": "icons/tickets",
 	"pearls": "icons/pearls",
 	"candycanes": "icons/candycanes",
-	"bubbles": "icons/bubbles"
+	"bubbles": "icons/bubbles",
+	"locked": "icons/locked",
+	"unlocked": "icons/unlocked"
 }
