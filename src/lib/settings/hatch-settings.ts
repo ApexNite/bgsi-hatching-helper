@@ -20,6 +20,8 @@ export interface HatchSettings {
 	chanceDisplay: ChanceDisplayMode;
 	petTable: HatchTimeMode | '';
 	petAggregates: PetAggregateId[];
+	hideNonSpecialPets: boolean;
+	hideLegendaryPets: boolean;
 	bounties: Record<string, string | null>;
 	sources: Record<string, SourceSetting>;
 }
@@ -31,6 +33,8 @@ export const DEFAULT_SETTINGS: Readonly<HatchSettings> = {
 	chanceDisplay: 'auto',
 	petTable: '',
 	petAggregates: [],
+	hideNonSpecialPets: false,
+	hideLegendaryPets: false,
 	bounties: {},
 	sources: { 'pets-mastery': { level: 'level-6' } }
 };

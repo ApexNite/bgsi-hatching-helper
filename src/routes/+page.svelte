@@ -15,6 +15,7 @@
 	import { Toggle } from '#lib/components/ui/toggle/index.js';
 	import { Badge } from '#lib/components/ui/badge/index.js';
 	import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
+	import FilterIcon from '@lucide/svelte/icons/filter';
 	import { Checkbox } from '#lib/components/ui/checkbox/index.js';
 	import { Input } from '#lib/components/ui/input/index.js';
 	import { formatMenuValue, getEngine, menuInputToStat, type SourceDef } from '#lib/calc/index.js';
@@ -196,8 +197,21 @@
 	);
 	const petTableRows = $derived.by(() => {
 		return [
-			...sortedPets.map((pet) => ({ type: 'pet' as const, pet })),
-			...aggregateRows.map((aggregate) => ({ type: 'aggregate' as const, aggregate }))
+			...sortedPets
+				.map((pet) => ({
+					type: 'pet' as const,
+					pet,
+					isSuper: showSuper && pet.variantChances.super > 0
+				}))
+				.filter(
+					({ pet, isSuper }) =>
+						(!settings.hideNonSpecialPets ||
+							!['common', 'unique', 'rare', 'epic'].includes(pet.rarity)) &&
+						(!settings.hideLegendaryPets || pet.rarity !== 'legendary' || isSuper)
+				),
+			...aggregateRows
+				.filter((aggregate) => !settings.hideLegendaryPets || aggregate.id !== 'legendary')
+				.map((aggregate) => ({ type: 'aggregate' as const, aggregate }))
 		].toSorted(comparePetTableRows);
 	});
 	const eggsPerSecond = $derived(selection ? engine.eggsPerSecond(selection, settings.egg) : 0);
@@ -597,6 +611,55 @@
 						<Toggle variant="outline" size="sm" bind:pressed={showSuper}>
 							{m.pet_variant_super_legendary()}
 						</Toggle>
+						<Popover.Root>
+							<Popover.Trigger>
+								{#snippet child({ props })}
+									<Button
+										{...props}
+										variant="ghost"
+										size="icon-sm"
+										aria-label={m.pet_table_filters()}
+										title={m.pet_table_filters()}
+									>
+										<FilterIcon />
+									</Button>
+								{/snippet}
+							</Popover.Trigger>
+							<Popover.Content
+								align="end"
+								role="dialog"
+								aria-label={m.pet_table_filters()}
+								class="flex max-h-[min(24rem,var(--bits-popover-content-available-height))] w-72 max-w-[calc(100vw-2rem)] flex-col gap-2 overflow-y-auto"
+							>
+								<ToggleGroup.Root
+									type="multiple"
+									orientation="vertical"
+									variant="outline"
+									size="sm"
+									spacing={1}
+									class="w-full gap-1"
+									aria-label={m.pet_table_filters()}
+									bind:value={
+										() =>
+											[
+												settings.hideNonSpecialPets && 'non-special',
+												settings.hideLegendaryPets && 'legendary'
+											].filter((value): value is string => typeof value === 'string'),
+										(value) => {
+											settings.hideNonSpecialPets = value.includes('non-special');
+											settings.hideLegendaryPets = value.includes('legendary');
+										}
+									}
+								>
+									<ToggleGroup.Item value="non-special" class="h-auto min-h-8 whitespace-normal">
+										{m.pet_filter_non_special()}
+									</ToggleGroup.Item>
+									<ToggleGroup.Item value="legendary" class="h-auto min-h-8 whitespace-normal">
+										{m.pet_filter_legendary()}
+									</ToggleGroup.Item>
+								</ToggleGroup.Root>
+							</Popover.Content>
+						</Popover.Root>
 						<PetTableSettings>
 							<h3 id="chance-display-heading" class="text-sm font-medium">
 								{m.pet_chance_display_settings()}
@@ -688,7 +751,7 @@
 										{@const rarity = row.type === 'pet' ? petRarity(row.pet) : row.aggregate.id}
 										{#if row.type === 'pet'}
 											{@const pet = row.pet}
-											{@const isSuper = showSuper && pet.variantChances.super > 0}
+											{@const isSuper = row.isSuper}
 											{@const suffix = `${showXl ? '-xl' : ''}${isSuper ? '-super' : ''}`}
 											<Table.Row>
 												<Table.Cell>

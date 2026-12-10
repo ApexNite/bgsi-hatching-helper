@@ -46,6 +46,8 @@ describe('settings cookie persistence', () => {
 		saved.settings.chanceDisplay = 'fraction';
 		saved.settings.petTable = 'range';
 		saved.settings.petAggregates = ['secret', 'infinity'];
+		saved.settings.hideNonSpecialPets = true;
+		saved.settings.hideLegendaryPets = true;
 		saved.mode = 'manual';
 		saved.manualValues.luck = 12.5;
 		saved.manualValues.shinyChance = undefined;
@@ -69,7 +71,9 @@ describe('settings cookie persistence', () => {
 				bounties: { 'common-egg': null },
 				chanceDisplay: 'fraction',
 				petTable: 'range',
-				petAggregates: ['secret', 'infinity']
+				petAggregates: ['secret', 'infinity'],
+				hideNonSpecialPets: true,
+				hideLegendaryPets: true
 			},
 			manualValues: { luck: 12.5, shinyChance: undefined }
 		});
@@ -199,6 +203,8 @@ describe('settings cookie persistence', () => {
 				},
 				bounties: { 'not-an-egg': 'not-a-pet' },
 				petAggregates: ['secret', 'secret', 'not-an-option', 1],
+				hideNonSpecialPets: 'true',
+				hideLegendaryPets: true,
 				enchants: ['not-an-enchant']
 			},
 			mode: 'not-a-mode',
@@ -223,6 +229,8 @@ describe('settings cookie persistence', () => {
 		});
 		expect(loaded.settings.bounties).toEqual({});
 		expect(loaded.settings.petAggregates).toEqual(['secret']);
+		expect(loaded.settings.hideNonSpecialPets).toBe(false);
+		expect(loaded.settings.hideLegendaryPets).toBe(true);
 		expect(loaded.settings).not.toHaveProperty('enchants');
 		expect(loaded.mode).toBe('calculated');
 		expect(loaded).toMatchObject({ showXl: false, showSuper: true });

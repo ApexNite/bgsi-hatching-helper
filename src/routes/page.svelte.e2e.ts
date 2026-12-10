@@ -227,6 +227,44 @@ test('XL and Super Legendary toggles update eligible pets and combined chances',
 	await expectDisplay(false, false);
 });
 
+test('hiding legendaries keeps only the super variant and its chances', async ({ page }) => {
+	await page.clock.setFixedTime(day);
+	await page.goto('/');
+	const settings = defaultSettings();
+	settings.egg = 'void-egg';
+	await select(page, 'egg', 'Void Egg');
+
+	const pet = engine
+		.calculateEgg(settings.egg, toSelection(engine.data, settings, day))
+		.pets.find((entry) => entry.id === 'nullvoid')!;
+	const table = page.getByRole('table', { name: 'Pet Chances' });
+	const row = table.locator('tbody tr').filter({ has: page.getByText(pet.name, { exact: true }) });
+	await expect(row.getByRole('cell').nth(1)).toHaveText(formatChance(pet.chance));
+	await expect(row.locator('[data-slot="pet-super-badge"]')).toHaveCount(0);
+
+	await page.getByRole('button', { name: 'Super Legendary', exact: true }).click();
+	await page.getByRole('button', { name: 'Pet table filters' }).click();
+	await page.getByRole('button', { name: 'Hide legendary pets' }).click();
+	await page.keyboard.press('Escape');
+
+	await expect(row).toHaveCount(1);
+	await expect(row.locator('[data-slot="badge"]')).toContainText('Super');
+	await expect(row.locator('[data-slot="pet-super-badge"]')).toHaveCount(1);
+	await expect(table.getByText('Dark Phoenix', { exact: true })).toHaveCount(0);
+	for (const [index, key] of [
+		'super',
+		'shiny-super',
+		'mythic-super',
+		'shiny-mythic-super'
+	].entries()) {
+		await expect(row.getByRole('cell').nth(index + 1)).toHaveText(formatChance(pet.combos[key]));
+	}
+	expect(formatChance(pet.combos.super)).not.toBe(formatChance(pet.chance));
+
+	await page.getByRole('button', { name: 'Super Legendary', exact: true }).click();
+	await expect(row).toHaveCount(0);
+});
+
 test('XL and Super Legendary choices survive reload independently', async ({ page }) => {
 	await page.clock.setFixedTime(day);
 	await page.goto('/');

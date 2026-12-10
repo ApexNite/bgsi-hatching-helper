@@ -62,6 +62,8 @@ function sanitizeSettings(raw: Record<string, unknown>, data: GameData): HatchSe
 		CHANCE_DISPLAY_MODES.find((mode) => mode === raw.chanceDisplay) ?? 'auto';
 	settings.petTable = normalizeHatchTimeMode(raw.petTable);
 	settings.petAggregates = sanitizePetAggregates(raw.petAggregates);
+	settings.hideNonSpecialPets = raw.hideNonSpecialPets === true;
+	settings.hideLegendaryPets = raw.hideLegendaryPets === true;
 
 	if (isRecord(raw.sources)) {
 		settings.sources = {};
