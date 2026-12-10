@@ -68,7 +68,7 @@
 </script>
 
 <Card.Root role="listitem" class="w-full min-w-0 gap-2 py-3">
-	<Card.Header class="px-3">
+	<Card.Header class="flex flex-wrap items-center justify-between gap-2 px-3">
 		<Card.Title>{m.current_stats()}</Card.Title>
 		<Card.Action>
 			<ToggleGroup.Root
@@ -79,10 +79,10 @@
 				size="sm"
 				aria-label={m.current_stats()}
 			>
-				<ToggleGroup.Item value="total" aria-label={`${m.stats_total()}}`} disabled={manualMode}>
+				<ToggleGroup.Item value="total" aria-label={m.stats_total()} disabled={manualMode}>
 					{m.stats_total()}
 				</ToggleGroup.Item>
-				<ToggleGroup.Item value="debug" aria-label={`${m.stats_debug()}`} disabled={manualMode}>
+				<ToggleGroup.Item value="debug" aria-label={m.stats_debug()} disabled={manualMode}>
 					{m.stats_debug()}
 				</ToggleGroup.Item>
 			</ToggleGroup.Root>
@@ -90,7 +90,7 @@
 	</Card.Header>
 	<Card.Content class="@container px-3">
 		<Item.Group
-			class="grid grid-cols-1 gap-1 @min-[500px]:grid-flow-col @min-[500px]:grid-cols-2 @min-[500px]:grid-rows-5 @min-[720px]:grid-cols-5 @min-[720px]:grid-rows-2"
+			class="grid grid-cols-2 gap-1 @min-[500px]:grid-flow-col @min-[500px]:grid-rows-5 @min-[720px]:grid-cols-5 @min-[720px]:grid-rows-2"
 		>
 			{#each stats as stat (stat.id)}
 				{@const statLabel = label('stat', stat.id)}
@@ -99,9 +99,7 @@
 					summary && !summary.applicable[stat.id] ? m.stats_not_applicable() : undefined}
 				<Item.Root
 					role="listitem"
-					class={reason
-						? 'min-w-0 flex-nowrap gap-1 p-1.5 opacity-50'
-						: 'min-w-0 flex-nowrap gap-1 p-1.5'}
+					class={['min-w-0 flex-nowrap gap-1 p-1.5', { 'opacity-50': reason }]}
 					title={reason}
 					aria-label={reason ? `${statLabel}: ${value}. ${reason}` : `${statLabel}: ${value}`}
 				>
@@ -110,10 +108,11 @@
 							<enhanced:img class="size-7" src={icon} alt="" />
 						{/each}
 					</Item.Media>
-					<Item.Content class="min-w-0 gap-0">
-						<Item.Title class="truncate">{statLabel}</Item.Title>
-						<Item.Actions class="gap-1">
-							<span class="font-medium tabular-nums">{value}</span>
+					<Item.Content class="min-w-0 gap-0 max-md:self-start">
+						<div
+							class="flex min-w-0 items-center gap-1 text-xs leading-snug font-medium max-md:min-h-8 max-md:items-end max-md:leading-4 @min-[500px]:text-sm"
+						>
+							<span>{statLabel}</span>
 							{#if stat.id === 'xlChance'}
 								<Popover.Root>
 									<Popover.Trigger>
@@ -122,6 +121,7 @@
 												{...props}
 												variant="ghost"
 												size="icon-xs"
+												class="size-4"
 												aria-label={m.stats_xl_info()}
 												title={m.stats_xl_info()}
 											>
@@ -129,37 +129,46 @@
 											</Button>
 										{/snippet}
 									</Popover.Trigger>
-									<Popover.Content class="w-72" aria-label={m.stats_xl_info()}>
+									<Popover.Content
+										class="w-72 max-w-[calc(100vw-2rem)]"
+										aria-label={m.stats_xl_info()}
+									>
 										<Item.Group class="gap-2">
 											<Item.Root variant="muted" size="sm" role="listitem">
 												<Item.Content>
-													<Item.Title class="w-full justify-center text-center">{m.stats_xl_info()}</Item.Title>
+													<Item.Title class="w-full justify-center text-center"
+														>{m.stats_xl_info()}</Item.Title
+													>
 												</Item.Content>
 											</Item.Root>
 										</Item.Group>
 										<Table.Root>
 											<Table.Body>
-												{#each summary?.xlChances ?? [] as entry (entry.rarity)}
+												{@const xlChances =
+													summary?.xlChances ??
+													['common', 'unique', 'rare', 'epic', 'legendary', 'secret'].map(
+														(rarity) => ({ rarity, chance: null })
+													)}
+												{#each xlChances as entry (entry.rarity)}
 													<Table.Row>
-														<Table.Cell>{entry.rarity === 'secret' ? 'Secret+' : label('rarity', entry.rarity)}</Table.Cell>
+														<Table.Cell
+															>{entry.rarity === 'secret'
+																? 'Secret+'
+																: label('rarity', entry.rarity)}</Table.Cell
+														>
 														<Table.Cell class="text-right">
-															{formatStat('xlChance', entry.chance)}
+															{entry.chance === null ? '-' : formatStat('xlChance', entry.chance)}
 														</Table.Cell>
 													</Table.Row>
 												{/each}
-												{#if !summary}
-													{#each ['common', 'unique', 'rare', 'epic', 'legendary', 'secret'] as rarity (rarity)}
-														<Table.Row>
-															<Table.Cell>{rarity === 'secret' ? 'Secret+' : label('rarity', rarity)}</Table.Cell>
-															<Table.Cell class="text-right">-</Table.Cell>
-														</Table.Row>
-													{/each}
-												{/if}
 											</Table.Body>
 										</Table.Root>
 									</Popover.Content>
 								</Popover.Root>
 							{/if}
+						</div>
+						<Item.Actions class="min-w-0">
+							<span class="font-medium tabular-nums">{value}</span>
 						</Item.Actions>
 					</Item.Content>
 				</Item.Root>

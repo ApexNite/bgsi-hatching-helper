@@ -12,7 +12,7 @@
 		bind:ref
 		data-slot="command-input"
 		class={cn(
-			'h-9 w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground',
+			'h-9 w-full bg-transparent text-base outline-none placeholder:text-muted-foreground md:text-sm',
 			className
 		)}
 		{...props}

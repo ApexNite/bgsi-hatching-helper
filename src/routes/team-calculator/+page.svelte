@@ -284,7 +284,9 @@
 		<Spinner class="size-8 text-muted-foreground" aria-label={m.loading()} />
 	</div>
 {:else}
-	<div class="mx-auto grid w-full grid-cols-1 gap-4 p-4 lg:grid-cols-[24rem_minmax(0,1fr)]">
+	<div
+		class="mx-auto grid w-full grid-cols-1 gap-4 p-4 max-sm:gap-3 max-sm:p-3 lg:grid-cols-[24rem_minmax(0,1fr)]"
+	>
 		<div class="flex flex-col gap-4 self-start">
 			<Card.Root>
 				<Card.Header>
@@ -302,9 +304,10 @@
 							<Field.Field>
 								<Field.FieldLabel for="account-0">{m.team_accounts()}</Field.FieldLabel>
 								{#each queries, i (i)}
-									<div class="flex gap-2">
+									<div class="flex gap-2 max-sm:min-w-0">
 										<Input
 											id="account-{i}"
+											class="max-sm:min-h-11 max-sm:min-w-0 max-sm:text-base"
 											autocomplete="off"
 											data-1p-ignore
 											data-lpignore="true"
@@ -316,6 +319,7 @@
 										<Button
 											variant="ghost"
 											size="icon"
+											class="max-sm:size-11"
 											aria-label={m.team_remove_account()}
 											disabled={queries.length === 1}
 											onclick={() => queries.splice(i, 1)}
@@ -325,12 +329,22 @@
 									</div>
 								{/each}
 							</Field.Field>
-							<div class="flex gap-2">
-								<Button variant="outline" onclick={() => queries.push('')}>
+							<div
+								class="flex gap-2 max-sm:grid max-sm:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] max-[25rem]:grid-cols-1"
+							>
+								<Button
+									class="max-sm:h-auto max-sm:min-h-11 max-sm:min-w-0 max-sm:py-2 max-sm:whitespace-normal"
+									variant="outline"
+									onclick={() => queries.push('')}
+								>
 									<PlusIcon data-icon="inline-start" />
 									{m.team_add_account()}
 								</Button>
-								<Button type="submit" class="flex-1" disabled={loading}>
+								<Button
+									type="submit"
+									class="flex-1 max-sm:h-auto max-sm:min-h-11 max-sm:min-w-0 max-sm:py-2 max-sm:whitespace-normal"
+									disabled={loading}
+								>
 									{#if loading}<Spinner data-icon="inline-start" />{/if}
 									{m.team_load()}
 								</Button>
@@ -416,7 +430,7 @@
 				{/if}
 			</Card.Header>
 			<Card.Content class="flex flex-col gap-4">
-				<div class="flex flex-wrap items-start gap-4">
+				<div class="flex flex-wrap items-start gap-4 max-sm:grid max-sm:grid-cols-1">
 					<Field.Field class="w-auto min-w-0">
 						<Field.FieldLabel id="stat-label">{m.team_optimize_for()}</Field.FieldLabel>
 						<ToggleGroup.ToggleGroup
@@ -428,18 +442,19 @@
 							bind:value={() => stat, (v) => v && (stat = v as TeamStat)}
 						>
 							{#each TEAM_STATS as s (s)}
-								<ToggleGroup.ToggleGroupItem value={s}>
+								<ToggleGroup.ToggleGroupItem value={s} class="max-sm:min-h-11">
 									<enhanced:img class="size-5" src={statIcons[s]} alt="" />
 									{statLabels[s]()}
 								</ToggleGroup.ToggleGroupItem>
 							{/each}
 						</ToggleGroup.ToggleGroup>
 					</Field.Field>
-					<Field.Field class="w-48">
+					<Field.Field class="w-48 max-w-full">
 						<Field.FieldLabel for="equips">{m.team_pet_equips()}</Field.FieldLabel>
 						<div class="flex items-center gap-2">
 							<Input
 								id="equips"
+								class="max-sm:min-h-11 max-sm:min-w-0 max-sm:text-base"
 								type="number"
 								inputmode="numeric"
 								min={1}
@@ -450,6 +465,7 @@
 							<Button
 								variant="outline"
 								size="icon"
+								class="max-sm:size-11"
 								aria-label="{m.team_reset_ignored()} ({ignoredCount})"
 								title="{m.team_reset_ignored()} ({ignoredCount})"
 								disabled={!ignoredCount}
@@ -486,7 +502,10 @@
 						{#each result.pets as pet, i (`${pet.key}:${i}`)}
 							{@const tags = variants(pet)}
 							{@const gives = baseStats(pet.petId)[stat] !== undefined}
-							<Item.Item variant="outline" class="min-w-0">
+							<Item.Item
+								variant="outline"
+								class="min-w-0 max-sm:grid max-sm:grid-cols-[auto_minmax(0,1fr)]"
+							>
 								<Item.ItemMedia>
 									<PetImage
 										petId={pet.petId}
@@ -522,7 +541,9 @@
 										</div>
 									{/if}
 								</Item.ItemContent>
-								<Item.ItemActions class="flex-col items-end gap-1">
+								<Item.ItemActions
+									class="flex-col items-end gap-1 max-sm:col-span-full max-sm:flex-row max-sm:flex-wrap max-sm:items-center max-sm:justify-between"
+								>
 									{#if gives}
 										<span
 											class="flex items-center gap-1 font-semibold whitespace-nowrap tabular-nums"
@@ -537,6 +558,7 @@
 										<Button
 											variant="ghost"
 											size="icon-xs"
+											class="max-sm:size-11"
 											aria-label={lockedKeys.has(pet.key)
 												? m.team_unlock_pet({ name: pet.name, stat: statLabels[stat]() })
 												: m.team_lock_pet({ name: pet.name, stat: statLabels[stat]() })}
@@ -553,6 +575,7 @@
 										<Button
 											variant="ghost"
 											size="icon-xs"
+											class="max-sm:size-11"
 											aria-label={m.team_ignore_pet({ name: pet.name, stat: statLabels[stat]() })}
 											onclick={() => toggleIgnore(pet)}
 										>

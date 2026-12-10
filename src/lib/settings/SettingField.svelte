@@ -11,10 +11,25 @@
 	}: { id: string; label: string; icon?: Picture; children: Snippet } = $props();
 </script>
 
-<div class="grid grid-cols-2 items-center gap-3 py-1">
-	<label for={id} class="flex min-w-0 items-center gap-2 text-sm font-medium">
-		<enhanced:img class="size-8 shrink-0" src={icon ?? uiImage('icon-placeholder')} alt="" />
-		<span class="wrap-anywhere">{label}</span>
-	</label>
-	<div class="flex min-w-0 gap-2">{@render children()}</div>
+<div class="@container">
+	<div
+		class="setting-row grid grid-cols-1 items-center gap-2 py-1.5 @min-[360px]:grid-cols-2 @min-[360px]:gap-3"
+	>
+		<label for={id} class="flex min-w-0 items-center gap-2 self-stretch text-sm font-medium">
+			<enhanced:img class="size-8 shrink-0" src={icon ?? uiImage('icon-placeholder')} alt="" />
+			<span class="wrap-anywhere">{label}</span>
+		</label>
+		<div
+			class="setting-controls flex min-w-0 items-center gap-2 has-[>label]:flex-wrap has-[>label]:gap-x-4"
+		>
+			{@render children()}
+		</div>
+	</div>
 </div>
+
+<style>
+	.setting-row:has(> .setting-controls > :global([data-slot='checkbox']:only-child)) {
+		min-height: 2.75rem;
+		grid-template-columns: minmax(0, 1fr) auto;
+	}
+</style>

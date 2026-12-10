@@ -15,6 +15,7 @@
 				{...props}
 				variant="ghost"
 				size="icon-sm"
+				class="max-md:size-11"
 				aria-label={m.pet_table_settings()}
 				title={m.pet_table_settings()}
 			>
@@ -28,8 +29,6 @@
 		aria-label={m.pet_table_settings()}
 		class="flex max-h-[min(24rem,var(--bits-popover-content-available-height))] w-72 max-w-[calc(100vw-2rem)] flex-col gap-2 overflow-y-auto"
 	>
-		{#if children}
-			{@render children()}
-		{/if}
+		{@render children?.()}
 	</Popover.Content>
 </Popover.Root>

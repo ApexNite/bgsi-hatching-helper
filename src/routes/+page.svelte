@@ -253,9 +253,16 @@
 	}
 </script>
 
-{#snippet chanceCell(chance: number)}
-	<Table.Cell class="text-center">
-		{formatChance(chance, undefined, settings.chanceDisplay)}
+{#snippet chanceCell(chance: number, columnLabel: string)}
+	<Table.Cell
+		role="cell"
+		class="min-w-0 text-center break-normal wrap-normal whitespace-normal max-md:before:block max-md:before:text-xs max-md:before:text-muted-foreground max-md:before:content-[attr(data-label)]"
+		data-label={columnLabel}
+	>
+		<span class={{ 'wrap-anywhere': settings.chanceDisplay === 'percent' }}
+			>{#each formatChance(chance, undefined, settings.chanceDisplay).split(',') as group, index (index)}{#if index > 0},<wbr
+					/>{/if}{group}{/each}</span
+		>
 		{#if settings.petTable && chance > 0 && eggsPerSecond > 0}
 			{#each HATCH_TIME_OPTIONS as option (option.id)}
 				{#if settings.petTable === option.id}
@@ -292,8 +299,13 @@
 			}
 		}
 	>
-		<Select.Trigger {id} class="w-full">
-			<span class="truncate">{options.find((o) => o.value === value)?.label ?? placeholder}</span>
+		<Select.Trigger
+			{id}
+			class="w-full max-md:data-[size=default]:h-auto max-md:data-[size=default]:min-h-11 @max-[359px]:text-left @max-[359px]:whitespace-normal @max-[359px]:data-[size=default]:h-auto"
+		>
+			<span class="truncate @max-[359px]:wrap-anywhere @max-[359px]:whitespace-normal"
+				>{options.find((o) => o.value === value)?.label ?? placeholder}</span
+			>
 		</Select.Trigger>
 		<Select.Content>
 			{#each options as option (option.value)}
@@ -313,7 +325,10 @@
 	onChange: (value: string[]) => void
 )}
 	<Select.Root type="multiple" bind:value={() => value, onChange}>
-		<Select.Trigger {id} class="w-full">
+		<Select.Trigger
+			{id}
+			class="w-full max-md:data-[size=default]:h-auto max-md:data-[size=default]:min-h-11"
+		>
 			<span class="truncate">
 				{options
 					.filter((o) => value.includes(o.value))
@@ -336,6 +351,7 @@
 	{#if source.count}
 		<Input
 			{id}
+			class="max-md:min-h-11 max-md:text-base"
 			type="number"
 			inputmode="numeric"
 			{min}
@@ -394,7 +410,7 @@
 			{/if}
 		{:else if row.kind === 'options'}
 			{#each row.source.options ?? [] as option (option.id)}
-				<label class="flex items-center gap-2 text-sm">
+				<label class="flex min-h-11 items-center gap-2 text-sm md:min-h-8">
 					<Checkbox
 						id="{row.id}-{option.id}"
 						bind:checked={
@@ -423,15 +439,19 @@
 		<Spinner class="size-8 text-muted-foreground" aria-label={m.loading()} />
 	</div>
 {:else}
-	<div class="grid grid-cols-1 gap-4 p-4 lg:grid-cols-[28rem_minmax(0,1fr)]">
-		<Card.Root class="self-start">
+	<div class="grid grid-cols-1 gap-4 p-3 sm:p-4 xl:grid-cols-[26rem_minmax(0,1fr)]">
+		<Card.Root class="min-w-0 self-start">
 			<Tabs.Root bind:value={mode}>
-				<Card.Header>
+				<Card.Header class="flex flex-wrap items-center justify-between gap-2">
 					<Card.Title>{m.hatching_settings()}</Card.Title>
 					<Card.Action>
-						<Tabs.List>
-							<Tabs.Trigger value="calculated">{m.calculated()}</Tabs.Trigger>
-							<Tabs.Trigger value="manual">{m.manual()}</Tabs.Trigger>
+						<Tabs.List class="grid grid-cols-2 group-data-horizontal/tabs:h-auto">
+							<Tabs.Trigger class="h-auto min-h-11 px-2 md:min-h-8" value="calculated"
+								>{m.calculated()}</Tabs.Trigger
+							>
+							<Tabs.Trigger class="h-auto min-h-11 px-2 md:min-h-8" value="manual"
+								>{m.manual()}</Tabs.Trigger
+							>
 						</Tabs.List>
 					</Card.Action>
 				</Card.Header>
@@ -446,7 +466,7 @@
 											{...props}
 											id="egg"
 											variant="outline"
-											class="w-full justify-between font-normal"
+											class="w-full justify-between font-normal max-md:min-h-11 @max-[359px]:h-auto @max-[359px]:text-left @max-[359px]:whitespace-normal"
 											role="combobox"
 											aria-expanded={eggOpen}
 										>
@@ -455,7 +475,9 @@
 										</Button>
 									{/snippet}
 								</Popover.Trigger>
-								<Popover.Content class="w-[var(--bits-popover-anchor-width)] p-0">
+								<Popover.Content
+									class="w-[var(--bits-popover-anchor-width)] max-w-[calc(100vw-2rem)] p-0"
+								>
 									<Command.Root label={m.egg()}>
 										<Command.Input placeholder={m.egg_search_placeholder()} />
 										<Command.List>
@@ -521,6 +543,7 @@
 						>
 							<Input
 								id="eggs-per-hatch"
+								class="max-md:min-h-11 max-md:text-base"
 								type="number"
 								inputmode="numeric"
 								min={1}
@@ -535,11 +558,17 @@
 
 					<Tabs.Content value="calculated">
 						<Tabs.Root value={tabs[0].id}>
-							<Tabs.List class="w-full">
+							<Tabs.List class="grid w-full grid-cols-3 group-data-horizontal/tabs:h-auto">
 								{#each tabs as tab (tab.id)}
-									<Tabs.Trigger value={tab.id}>{tab.title()}</Tabs.Trigger>
+									<Tabs.Trigger
+										class="h-auto min-h-11 min-w-0 text-center wrap-anywhere whitespace-normal md:min-h-8"
+										value={tab.id}>{tab.title()}</Tabs.Trigger
+									>
 								{/each}
-								<Tabs.Trigger value="enchants">{m.enchants()}</Tabs.Trigger>
+								<Tabs.Trigger
+									class="h-auto min-h-11 min-w-0 text-center wrap-anywhere whitespace-normal md:min-h-8"
+									value="enchants">{m.enchants()}</Tabs.Trigger
+								>
 							</Tabs.List>
 							{#each tabs as tab (tab.id)}
 								<Tabs.Content value={tab.id}>
@@ -564,10 +593,10 @@
 										icon={sourceImage(group.id)}
 									>
 										{#if group.plus}
-											<label class="flex flex-1 flex-col gap-1 text-xs">
+											<label class="flex min-w-0 flex-1 flex-col gap-1 text-xs">
 												{m.base()}{@render sourceControl(group.base, `${group.id}-base`)}
 											</label>
-											<label class="flex flex-1 flex-col gap-1 text-xs">
+											<label class="flex min-w-0 flex-1 flex-col gap-1 text-xs">
 												{m.plus()}{@render sourceControl(group.plus)}
 											</label>
 										{:else}
@@ -589,15 +618,13 @@
 								>
 									<Input
 										id={field.id}
+										class="max-md:min-h-11 max-md:text-base"
 										type="number"
 										inputmode="decimal"
 										min={field.oneIn ? 1 : 0}
 										step={field.oneIn ? 1 : 'any'}
 										placeholder="0"
 										aria-invalid={invalidManualFields.some((invalid) => invalid.id === field.id)}
-										aria-describedby={invalidManualFields.some((invalid) => invalid.id === field.id)
-											? 'manual-input-error'
-											: undefined}
 										value={Number.isFinite(manualValues[field.id]) ? manualValues[field.id] : null}
 										oninput={(event) => {
 											const input = event.currentTarget;
@@ -618,14 +645,26 @@
 		<Item.Group class="self-start">
 			<StatsSummary {engine} {selection} {egg} {result} manualMode={mode === 'manual'} />
 			<Card.Root role="listitem" class="w-full min-w-0">
-				<Card.Header>
+				<Card.Header class="flex flex-wrap items-center justify-between gap-2">
 					<Card.Title id="pet-chances-heading">{m.pet_chances()}</Card.Title>
-					<Card.Action class="flex flex-wrap items-center justify-end gap-2">
-						<Toggle variant="outline" size="sm" bind:pressed={showXl}>
+					<Card.Action class="flex w-full items-center gap-1 md:w-auto md:justify-end md:gap-2">
+						<Toggle
+							class="max-md:min-h-11 max-md:min-w-11"
+							variant="outline"
+							size="sm"
+							bind:pressed={showXl}
+						>
 							{m.pet_variant_xl()}
 						</Toggle>
-						<Toggle variant="outline" size="sm" bind:pressed={showSuper}>
-							{m.pet_variant_super_legendary()}
+						<Toggle
+							class="max-md:min-h-11"
+							variant="outline"
+							size="sm"
+							bind:pressed={showSuper}
+							aria-label={m.pet_variant_super_legendary()}
+						>
+							<span class="min-[360px]:hidden">{m.variant_super()}</span>
+							<span class="hidden min-[360px]:inline">{m.pet_variant_super_legendary()}</span>
 						</Toggle>
 						<Popover.Root>
 							<Popover.Trigger>
@@ -634,6 +673,7 @@
 										{...props}
 										variant="ghost"
 										size="icon-sm"
+										class="max-md:size-11"
 										aria-label={m.pet_table_filters()}
 										title={m.pet_table_filters()}
 									>
@@ -667,10 +707,16 @@
 										}
 									}
 								>
-									<ToggleGroup.Item value="non-special" class="h-auto min-h-8 whitespace-normal">
+									<ToggleGroup.Item
+										value="non-special"
+										class="h-auto min-h-11 whitespace-normal md:min-h-8"
+									>
 										{m.pet_filter_non_special()}
 									</ToggleGroup.Item>
-									<ToggleGroup.Item value="legendary" class="h-auto min-h-8 whitespace-normal">
+									<ToggleGroup.Item
+										value="legendary"
+										class="h-auto min-h-11 whitespace-normal md:min-h-8"
+									>
 										{m.pet_filter_legendary()}
 									</ToggleGroup.Item>
 								</ToggleGroup.Root>
@@ -690,9 +736,15 @@
 								aria-labelledby="chance-display-heading"
 								bind:value={settings.chanceDisplay}
 							>
-								<ToggleGroup.Item value="auto">{m.chance_display_auto()}</ToggleGroup.Item>
-								<ToggleGroup.Item value="percent">{m.chance_display_percent()}</ToggleGroup.Item>
-								<ToggleGroup.Item value="fraction">{m.chance_display_fraction()}</ToggleGroup.Item>
+								<ToggleGroup.Item class="max-md:min-h-11" value="auto"
+									>{m.chance_display_auto()}</ToggleGroup.Item
+								>
+								<ToggleGroup.Item class="max-md:min-h-11" value="percent"
+									>{m.chance_display_percent()}</ToggleGroup.Item
+								>
+								<ToggleGroup.Item class="max-md:min-h-11" value="fraction"
+									>{m.chance_display_fraction()}</ToggleGroup.Item
+								>
 							</ToggleGroup.Root>
 							<h3 id="hatching-time-heading" class="text-sm font-medium">
 								{m.pet_time_settings()}
@@ -713,7 +765,7 @@
 								{#each HATCH_TIME_OPTIONS as option (option.id)}
 									<ToggleGroup.Item
 										value={option.id}
-										class="h-auto min-h-8 min-w-0 text-center [overflow-wrap:anywhere] whitespace-normal"
+										class="h-auto min-h-11 min-w-0 text-center [overflow-wrap:anywhere] whitespace-normal md:min-h-8"
 									>
 										{option.label()}
 									</ToggleGroup.Item>
@@ -737,7 +789,7 @@
 								{#each petAggregateOptions as option (option.id)}
 									<ToggleGroup.Item
 										value={option.id}
-										class="h-auto min-h-8 min-w-0 text-center [overflow-wrap:anywhere] whitespace-normal"
+										class="h-auto min-h-11 min-w-0 text-center [overflow-wrap:anywhere] whitespace-normal md:min-h-8"
 									>
 										{option.label()}
 									</ToggleGroup.Item>
@@ -749,28 +801,46 @@
 				<Card.Content>
 					{#if result}
 						<div class="rarity-animation-clock">
-							<Table.Root aria-labelledby="pet-chances-heading">
-								<Table.Header>
-									<Table.Row>
-										<Table.Head scope="col">{m.pet_name()}</Table.Head>
-										<Table.Head scope="col" class="text-center">{m.normal()}</Table.Head>
-										<Table.Head scope="col" class="text-center">{m.variant_shiny()}</Table.Head>
-										<Table.Head scope="col" class="text-center">{m.variant_mythic()}</Table.Head>
-										<Table.Head scope="col" class="text-center">
+							<Table.Root
+								role="table"
+								class="max-md:block md:table-fixed"
+								aria-labelledby="pet-chances-heading"
+							>
+								<Table.Header role="rowgroup" class="max-md:sr-only">
+									<Table.Row role="row">
+										<Table.Head scope="col" class="w-[36%] whitespace-normal"
+											>{m.pet_name()}</Table.Head
+										>
+										<Table.Head scope="col" class="text-center wrap-anywhere whitespace-normal"
+											>{m.normal()}</Table.Head
+										>
+										<Table.Head scope="col" class="text-center wrap-anywhere whitespace-normal"
+											>{m.variant_shiny()}</Table.Head
+										>
+										<Table.Head scope="col" class="text-center wrap-anywhere whitespace-normal"
+											>{m.variant_mythic()}</Table.Head
+										>
+										<Table.Head scope="col" class="text-center wrap-anywhere whitespace-normal">
 											{m.variant_shiny()}
 											{m.variant_mythic()}
 										</Table.Head>
 									</Table.Row>
 								</Table.Header>
-								<Table.Body>
+								<Table.Body role="rowgroup" class="max-md:block">
 									{#each petTableRows as row (`${row.type}-${row.type === 'pet' ? row.pet.id : row.aggregate.id}`)}
 										{@const rarity = row.type === 'pet' ? petRarity(row.pet) : row.aggregate.id}
 										{#if row.type === 'pet'}
 											{@const pet = row.pet}
 											{@const isSuper = row.isSuper}
 											{@const suffix = `${showXl ? '-xl' : ''}${isSuper ? '-super' : ''}`}
-											<Table.Row>
-												<Table.Cell>
+											<Table.Row
+												role="row"
+												class="max-md:mb-2 max-md:grid max-md:grid-cols-2 max-md:rounded-lg max-md:border"
+											>
+												<Table.Cell
+													role="cell"
+													class="wrap-anywhere whitespace-normal max-md:col-span-2"
+												>
 													<div class="flex items-center gap-2">
 														<PetImage petId={pet.id} xl={showXl} super={isSuper} />
 														<div class="flex min-w-0 flex-col items-start gap-1">
@@ -789,18 +859,30 @@
 														</div>
 													</div>
 												</Table.Cell>
-												{@render chanceCell(suffix ? pet.combos[suffix.slice(1)] : pet.chance)}
-												{@render chanceCell(pet.combos[`shiny${suffix}`])}
-												{@render chanceCell(pet.combos[`mythic${suffix}`])}
-												{@render chanceCell(pet.combos[`shiny-mythic${suffix}`])}
+												{@render chanceCell(
+													suffix ? pet.combos[suffix.slice(1)] : pet.chance,
+													m.normal()
+												)}
+												{@render chanceCell(pet.combos[`shiny${suffix}`], m.variant_shiny())}
+												{@render chanceCell(pet.combos[`mythic${suffix}`], m.variant_mythic())}
+												{@render chanceCell(
+													pet.combos[`shiny-mythic${suffix}`],
+													`${m.variant_shiny()} ${m.variant_mythic()}`
+												)}
 											</Table.Row>
 										{:else}
 											{@const aggregate = row.aggregate}
 											{@const option = petAggregateOptions.find(
 												(entry) => entry.id === aggregate.id
 											)!}
-											<Table.Row>
-												<Table.Cell>
+											<Table.Row
+												role="row"
+												class="max-md:mb-2 max-md:grid max-md:grid-cols-2 max-md:rounded-lg max-md:border"
+											>
+												<Table.Cell
+													role="cell"
+													class="wrap-anywhere whitespace-normal max-md:col-span-2"
+												>
 													<div class="flex items-center gap-2">
 														<span
 															aria-hidden="true"
@@ -817,10 +899,13 @@
 														</div>
 													</div>
 												</Table.Cell>
-												{@render chanceCell(aggregate.chance)}
-												{@render chanceCell(aggregate.shiny)}
-												{@render chanceCell(aggregate.mythic)}
-												{@render chanceCell(aggregate.shinyMythic)}
+												{@render chanceCell(aggregate.chance, m.normal())}
+												{@render chanceCell(aggregate.shiny, m.variant_shiny())}
+												{@render chanceCell(aggregate.mythic, m.variant_mythic())}
+												{@render chanceCell(
+													aggregate.shinyMythic,
+													`${m.variant_shiny()} ${m.variant_mythic()}`
+												)}
 											</Table.Row>
 										{/if}
 									{/each}
