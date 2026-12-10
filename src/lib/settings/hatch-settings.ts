@@ -8,6 +8,7 @@ import {
 	type SourceDef
 } from '#lib/calc/index.js';
 import type { HatchTimeMode } from '#lib/hatch-time-options.js';
+import { sanitizePetAggregates, type PetAggregateId } from '#lib/pet-aggregates.js';
 
 export type SourceSetting = true | { level: string } | { count: number } | { options: string[] };
 
@@ -16,6 +17,7 @@ export interface HatchSettings {
 	infinityWorld: string;
 	eggsPerHatch: number;
 	petTable: HatchTimeMode | '';
+	petAggregates: PetAggregateId[];
 	bounties: Record<string, string | null>;
 	sources: Record<string, SourceSetting>;
 }
@@ -25,6 +27,7 @@ export const DEFAULT_SETTINGS: Readonly<HatchSettings> = {
 	infinityWorld: 'the-overworld',
 	eggsPerHatch: 1,
 	petTable: '',
+	petAggregates: [],
 	bounties: {},
 	sources: { 'pets-mastery': { level: 'level-6' } }
 };
@@ -176,6 +179,10 @@ export function setCount(
 
 export function sanitizeEggsPerHatch(value: number | null | undefined): number {
 	return Math.max(1, Math.trunc(Number(value) || 1));
+}
+
+export function setPetAggregates(settings: HatchSettings, ids: readonly string[]) {
+	settings.petAggregates = sanitizePetAggregates(ids);
 }
 
 export interface EnchantGroup {

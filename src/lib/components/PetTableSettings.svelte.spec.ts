@@ -4,13 +4,14 @@ import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import PetTableSettings from '#lib/components/PetTableSettings.svelte';
 
-test('opens the empty settings and returns focus on Escape', async () => {
-	await render(PetTableSettings);
+test('opens settings and returns focus on Escape', async () => {
+	const children = createRawSnippet(() => ({ render: () => '<p>Settings content</p>' }));
+	await render(PetTableSettings, { children });
 	const trigger = page.getByRole('button', { name: 'Pet table settings' });
 	await trigger.click();
 	const content = page.getByRole('dialog', { name: 'Pet table settings' });
 	await expect.element(content).toBeVisible();
-	await expect.element(page.getByText('No table settings available yet.')).toBeVisible();
+	await expect.element(page.getByText('Settings content')).toBeVisible();
 
 	await userEvent.keyboard('{Escape}');
 	await expect.element(content).not.toBeInTheDocument();

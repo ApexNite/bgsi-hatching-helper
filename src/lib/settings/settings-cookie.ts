@@ -2,6 +2,7 @@ import { bountyPets, defaultSettings, sanitizeEggsPerHatch, setCount } from './h
 import type { GameData } from '#lib/calc/index.js';
 import type { HatchSettings } from './hatch-settings';
 import { normalizeHatchTimeMode } from '#lib/hatch-time-options.js';
+import { sanitizePetAggregates } from '#lib/pet-aggregates.js';
 
 export const SETTINGS_COOKIE_NAME = 'bgsi-hatching-helper-settings';
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
@@ -57,6 +58,7 @@ function sanitizeSettings(raw: Record<string, unknown>, data: GameData): HatchSe
 		settings.eggsPerHatch = sanitizeEggsPerHatch(raw.eggsPerHatch);
 	}
 	settings.petTable = normalizeHatchTimeMode(raw.petTable);
+	settings.petAggregates = sanitizePetAggregates(raw.petAggregates);
 
 	if (isRecord(raw.sources)) {
 		settings.sources = {};

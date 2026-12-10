@@ -16,6 +16,7 @@ import {
 	setBounty,
 	setCount,
 	setOption,
+	setPetAggregates,
 	setSelectValue,
 	toSelection,
 	type SelectRow
@@ -83,6 +84,14 @@ describe('hatch settings defaults', () => {
 		expect(sanitizeEggsPerHatch(null)).toBe(1);
 		expect(sanitizeEggsPerHatch(7.9)).toBe(7);
 		expect(sanitizeEggsPerHatch(500)).toBe(500);
+	});
+
+	it('stores only valid aggregate selections', () => {
+		const settings = defaultSettings();
+		setPetAggregates(settings, ['infinity', 'unknown', 'infinity']);
+		expect(settings.petAggregates).toEqual(['infinity']);
+		setPetAggregates(settings, []);
+		expect(settings.petAggregates).toEqual([]);
 	});
 });
 

@@ -44,6 +44,7 @@ describe('settings cookie persistence', () => {
 		saved.settings.sources['aurora-elixir'] = true;
 		saved.settings.bounties['common-egg'] = null;
 		saved.settings.petTable = 'range';
+		saved.settings.petAggregates = ['secret', 'infinity'];
 		saved.mode = 'manual';
 		saved.manualValues.luck = 12.5;
 		saved.manualValues.shinyChance = undefined;
@@ -65,7 +66,8 @@ describe('settings cookie persistence', () => {
 					'aurora-elixir': true
 				},
 				bounties: { 'common-egg': null },
-				petTable: 'range'
+				petTable: 'range',
+				petAggregates: ['secret', 'infinity']
 			},
 			manualValues: { luck: 12.5, shinyChance: undefined }
 		});
@@ -193,6 +195,7 @@ describe('settings cookie persistence', () => {
 					'luckier-together': { count: -12 }
 				},
 				bounties: { 'not-an-egg': 'not-a-pet' },
+				petAggregates: ['secret', 'secret', 'not-an-option', 1],
 				enchants: ['not-an-enchant']
 			},
 			mode: 'not-a-mode',
@@ -215,6 +218,7 @@ describe('settings cookie persistence', () => {
 			count: 0
 		});
 		expect(loaded.settings.bounties).toEqual({});
+		expect(loaded.settings.petAggregates).toEqual(['secret']);
 		expect(loaded.settings).not.toHaveProperty('enchants');
 		expect(loaded.mode).toBe('calculated');
 		expect(loaded).toMatchObject({ showXl: false, showSuper: true });

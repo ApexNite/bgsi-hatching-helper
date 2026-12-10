@@ -17,10 +17,16 @@
 	import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
 	import { Checkbox } from '#lib/components/ui/checkbox/index.js';
 	import { Input } from '#lib/components/ui/input/index.js';
-	import { formatMenuValue, getEngine, menuInputToStat, type SourceDef } from '#lib/calc/index.js';
+	import {
+		formatMenuValue,
+		getEngine,
+		menuInputToStat,
+		type SourceDef
+	} from '#lib/calc/index.js';
 	import { label } from '#lib/i18n/labels.js';
 	import { formatChance } from '#lib/chance-format.js';
 	import { HATCH_TIME_OPTIONS, normalizeHatchTimeMode } from '#lib/hatch-time-options.js';
+	import { calculatePetAggregates, comparePetTableRows } from '#lib/pet-aggregates.js';
 	import { comparePets, petRarity } from '#lib/pet-order.js';
 	import PetImage from '#lib/components/PetImage.svelte';
 	import StatsSummary from '#lib/components/StatsSummary.svelte';
@@ -51,6 +57,7 @@
 		setBounty,
 		setCount,
 		setOption,
+		setPetAggregates,
 		setSelectValue,
 		setToggle,
 		setToggles,
@@ -104,6 +111,12 @@
 	const egg = $derived(data.eggs.find((e) => e.id === settings.egg) ?? data.eggs[0]);
 
 	const eggCategories = ['rifts', 'index', 'egg-buffs'];
+	const petAggregateOptions = [
+		{ id: 'legendary', label: m.pet_aggregate_legendary },
+		{ id: 'secret', label: m.pet_aggregate_secret },
+		{ id: 'celestial', label: m.pet_aggregate_celestial },
+		{ id: 'infinity', label: m.pet_aggregate_infinity }
+	] as const;
 	const tabs = [
 		{
 			id: 'boosts',
@@ -183,7 +196,29 @@
 		selection ? engine.calculateEgg(settings.egg, selection, { variants: { xl: showXl } }) : null
 	);
 	const sortedPets = $derived(result?.pets.toSorted(comparePets) ?? []);
+	const aggregateRows = $derived(
+		calculatePetAggregates(sortedPets, settings.petAggregates, { xl: showXl, super: showSuper })
+	);
+	const petTableRows = $derived.by(() => {
+		return [
+			...sortedPets.map((pet) => ({ type: 'pet' as const, pet })),
+			...aggregateRows.map((aggregate) => ({ type: 'aggregate' as const, aggregate }))
+		].toSorted(comparePetTableRows);
+	});
 	const eggsPerSecond = $derived(selection ? engine.eggsPerSecond(selection, settings.egg) : 0);
+
+	function rarityBadgeClasses(rarity: ReturnType<typeof petRarity>) {
+		return [
+			`pet-rarity-badge pet-rarity-badge--${rarity} gap-1 rounded-[4px] border-current bg-transparent px-1.5 py-0.5 text-xs font-bold capitalize transition-none`,
+			{
+				'text-white': rarity === 'common',
+				'text-[#fec394]': rarity === 'unique',
+				'text-[#ff6161]': rarity === 'rare',
+				'text-[#d166fd]': rarity === 'epic',
+				'text-[#f700ff]': rarity === 'secret'
+			}
+		];
+	}
 
 	$effect(() => {
 		if (!persistenceReady) return;
@@ -550,7 +585,8 @@
 								orientation="horizontal"
 								variant="outline"
 								size="sm"
-								class="max-w-full overflow-x-auto"
+								spacing={1}
+								class="grid w-full grid-cols-2 gap-1"
 								aria-labelledby="hatching-time-heading"
 								bind:value={
 									() => settings.petTable,
@@ -558,7 +594,34 @@
 								}
 							>
 								{#each HATCH_TIME_OPTIONS as option (option.id)}
-									<ToggleGroup.Item value={option.id}>
+									<ToggleGroup.Item
+										value={option.id}
+										class="h-auto min-h-8 min-w-0 text-center [overflow-wrap:anywhere] whitespace-normal"
+									>
+										{option.label()}
+									</ToggleGroup.Item>
+								{/each}
+							</ToggleGroup.Root>
+							<h3 id="pet-aggregate-heading" class="text-sm font-medium">
+								{m.pet_aggregate_heading()}
+							</h3>
+							<ToggleGroup.Root
+								type="multiple"
+								orientation="horizontal"
+								variant="outline"
+								size="sm"
+								spacing={1}
+								class="grid w-full grid-cols-2 gap-1"
+								aria-labelledby="pet-aggregate-heading"
+								bind:value={
+									() => settings.petAggregates, (value) => setPetAggregates(settings, value)
+								}
+							>
+								{#each petAggregateOptions as option (option.id)}
+									<ToggleGroup.Item
+										value={option.id}
+										class="h-auto min-h-8 min-w-0 text-center [overflow-wrap:anywhere] whitespace-normal"
+									>
 										{option.label()}
 									</ToggleGroup.Item>
 								{/each}
@@ -583,47 +646,66 @@
 									</Table.Row>
 								</Table.Header>
 								<Table.Body>
-									{#each sortedPets as pet (pet.id)}
-										{@const rarity = petRarity(pet)}
-										{@const isSuper = showSuper && pet.variantChances.super > 0}
-										{@const suffix = `${showXl ? '-xl' : ''}${isSuper ? '-super' : ''}`}
-										<Table.Row>
-											<Table.Cell>
-												<div class="flex items-center gap-2">
-													<PetImage petId={pet.id} xl={showXl} super={isSuper} />
-													<div class="flex min-w-0 flex-col items-start gap-1">
-														<span>{pet.name}</span>
-														<Badge
-															variant="outline"
-															class={[
-																`pet-rarity-badge pet-rarity-badge--${rarity} gap-1 rounded-[4px] border-current bg-transparent px-1.5 py-0.5 text-xs font-bold capitalize transition-none`,
-																{
-																	'text-white': rarity === 'common',
-																	'text-[#fec394]': rarity === 'unique',
-																	'text-[#ff6161]': rarity === 'rare',
-																	'text-[#d166fd]': rarity === 'epic',
-																	'text-[#f700ff]': rarity === 'secret'
-																}
-															]}
-														>
-															{#if isSuper}<span>{m.variant_super()}</span>{/if}
-															<span
-																>{label(
-																	'rarity',
-																	rarity,
-																	rarity[0].toUpperCase() + rarity.slice(1)
-																)}</span
-															>
-															{#if showXl}<strong>{m.variant_xl()}</strong>{/if}
-														</Badge>
+									{#each petTableRows as row (`${row.type}-${row.type === 'pet' ? row.pet.id : row.aggregate.id}`)}
+										{@const rarity = row.type === 'pet' ? petRarity(row.pet) : row.aggregate.id}
+										{#if row.type === 'pet'}
+											{@const pet = row.pet}
+											{@const isSuper = showSuper && pet.variantChances.super > 0}
+											{@const suffix = `${showXl ? '-xl' : ''}${isSuper ? '-super' : ''}`}
+											<Table.Row>
+												<Table.Cell>
+													<div class="flex items-center gap-2">
+														<PetImage petId={pet.id} xl={showXl} super={isSuper} />
+														<div class="flex min-w-0 flex-col items-start gap-1">
+															<span>{pet.name}</span>
+															<Badge variant="outline" class={rarityBadgeClasses(rarity)}>
+																{#if isSuper}<span>{m.variant_super()}</span>{/if}
+																<span>
+																	{label(
+																		'rarity',
+																		rarity,
+																		rarity[0].toUpperCase() + rarity.slice(1)
+																	)}
+																</span>
+																{#if showXl}<strong>{m.variant_xl()}</strong>{/if}
+															</Badge>
+														</div>
 													</div>
-												</div>
-											</Table.Cell>
-											{@render chanceCell(suffix ? pet.combos[suffix.slice(1)] : pet.chance)}
-											{@render chanceCell(pet.combos[`shiny${suffix}`])}
-											{@render chanceCell(pet.combos[`mythic${suffix}`])}
-											{@render chanceCell(pet.combos[`shiny-mythic${suffix}`])}
-										</Table.Row>
+												</Table.Cell>
+												{@render chanceCell(suffix ? pet.combos[suffix.slice(1)] : pet.chance)}
+												{@render chanceCell(pet.combos[`shiny${suffix}`])}
+												{@render chanceCell(pet.combos[`mythic${suffix}`])}
+												{@render chanceCell(pet.combos[`shiny-mythic${suffix}`])}
+											</Table.Row>
+										{:else}
+											{@const aggregate = row.aggregate}
+											{@const option = petAggregateOptions.find(
+												(entry) => entry.id === aggregate.id
+											)!}
+											<Table.Row>
+												<Table.Cell>
+													<div class="flex items-center gap-2">
+														<span
+															aria-hidden="true"
+															class={[
+																`pet-rarity-badge--${rarity} grid size-10 shrink-0 place-items-center text-4xl leading-none`,
+																{ 'text-[#f700ff]': rarity === 'secret' }
+															]}>◯</span
+														>
+														<div class="flex min-w-0 flex-col items-start gap-1">
+															<span>{option.label()}</span>
+															<Badge variant="outline" class={rarityBadgeClasses(rarity)}>
+																{label('rarity', rarity, rarity[0].toUpperCase() + rarity.slice(1))}
+															</Badge>
+														</div>
+													</div>
+												</Table.Cell>
+												{@render chanceCell(aggregate.chance)}
+												{@render chanceCell(aggregate.shiny)}
+												{@render chanceCell(aggregate.mythic)}
+												{@render chanceCell(aggregate.shinyMythic)}
+											</Table.Row>
+										{/if}
 									{/each}
 								</Table.Body>
 							</Table.Root>

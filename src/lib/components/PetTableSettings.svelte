@@ -26,7 +26,7 @@
 		align="end"
 		role="dialog"
 		aria-label={m.pet_table_settings()}
-		class="flex max-h-[min(24rem,var(--bits-popover-content-available-height))] w-max max-w-[calc(100vw-2rem)] flex-col gap-4 overflow-y-auto"
+		class="flex max-h-[min(24rem,var(--bits-popover-content-available-height))] w-72 max-w-[calc(100vw-2rem)] flex-col gap-2 overflow-y-auto"
 	>
 		{#if children}
 			{@render children()}
