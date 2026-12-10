@@ -192,6 +192,18 @@ describe('egg-specific visibility', () => {
 			infinityMulti?.kind === 'multiselect' && infinityMulti.sources.map((s) => s.id)
 		).not.toContain('aurora-elixir');
 	});
+
+	it('shows Rift Elixir IV as a special potion only for Rift-potion eggs', () => {
+		const rows = sectionRows(data, egg('doodle-egg'), ['elixirs'], true);
+		const multi = rows.find((r) => r.kind === 'multiselect');
+		if (!multi || multi.kind !== 'multiselect') throw new Error('Expected elixir multiselect');
+		expect(multi.sources.find((s) => s.id === 'rift-elixir')?.name).toBe('Rift Elixir IV');
+		expect(
+			sectionRows(data, egg('common-egg'), ['elixirs'], true).flatMap((row) =>
+				row.kind === 'multiselect' ? row.sources.map((source) => source.id) : [row.id]
+			)
+		).not.toContain('rift-elixir');
+	});
 });
 
 describe('bounty pets', () => {

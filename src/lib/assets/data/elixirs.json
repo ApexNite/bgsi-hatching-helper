@@ -170,25 +170,7 @@
 	},
 	{
 		"id": "rift-elixir",
-		"name": "Rift Elixir",
-		"levels": [
-			{
-				"id": "i",
-				"name": "Rift Elixir I"
-			},
-			{
-				"id": "ii",
-				"name": "Rift Elixir II"
-			},
-			{
-				"id": "iii",
-				"name": "Rift Elixir III"
-			},
-			{
-				"id": "iv",
-				"name": "Rift Elixir IV"
-			}
-		],
+		"name": "Rift Elixir IV",
 		"effects": [
 			{
 				"stat": "luck",
@@ -196,14 +178,7 @@
 				"eggs": {
 					"tags": ["rift-potion"]
 				},
-				"value": {
-					"byLevel": {
-						"i": 0.75,
-						"ii": 1,
-						"iii": 1.5,
-						"iv": 2.5
-					}
-				}
+				"value": 2.5
 			},
 			{
 				"stat": "shinyChance",
@@ -211,14 +186,7 @@
 				"eggs": {
 					"tags": ["rift-potion"]
 				},
-				"value": {
-					"byLevel": {
-						"i": 0.25,
-						"ii": 0.5,
-						"iii": 0.75,
-						"iv": 1.5
-					}
-				}
+				"value": 1.5
 			},
 			{
 				"stat": "mythicChance",
@@ -226,14 +194,7 @@
 				"eggs": {
 					"tags": ["rift-potion"]
 				},
-				"value": {
-					"byLevel": {
-						"i": 0.25,
-						"ii": 0.5,
-						"iii": 0.75,
-						"iv": 1.5
-					}
-				}
+				"value": 1.5
 			}
 		]
 	},
