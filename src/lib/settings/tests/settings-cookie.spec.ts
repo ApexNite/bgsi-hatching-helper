@@ -43,6 +43,7 @@ describe('settings cookie persistence', () => {
 		saved.settings.sources['luckier-together'] = { count: 2 };
 		saved.settings.sources['aurora-elixir'] = true;
 		saved.settings.bounties['common-egg'] = null;
+		saved.settings.chanceDisplay = 'fraction';
 		saved.settings.petTable = 'range';
 		saved.settings.petAggregates = ['secret', 'infinity'];
 		saved.mode = 'manual';
@@ -66,6 +67,7 @@ describe('settings cookie persistence', () => {
 					'aurora-elixir': true
 				},
 				bounties: { 'common-egg': null },
+				chanceDisplay: 'fraction',
 				petTable: 'range',
 				petAggregates: ['secret', 'infinity']
 			},
@@ -189,6 +191,7 @@ describe('settings cookie persistence', () => {
 				egg: 'not-an-egg',
 				infinityWorld: 'not-a-world',
 				eggsPerHatch: -2,
+				chanceDisplay: 'not-a-mode',
 				sources: {
 					'not-a-source': true,
 					'lucky-potion': { level: 'not-a-level' },
@@ -211,6 +214,7 @@ describe('settings cookie persistence', () => {
 		expect(loaded.settings.egg).toBe(defaultSettings().egg);
 		expect(loaded.settings.infinityWorld).toBe(defaultSettings().infinityWorld);
 		expect(loaded.settings.eggsPerHatch).toBe(1);
+		expect(loaded.settings.chanceDisplay).toBe('auto');
 		expect(loaded.settings.sources['not-a-source']).toBeUndefined();
 		expect(loaded.settings.sources['pets-mastery']).toBeUndefined();
 		expect(loaded.settings.sources['lucky-potion']).toBeUndefined();

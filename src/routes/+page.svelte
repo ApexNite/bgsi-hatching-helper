@@ -233,7 +233,7 @@
 
 {#snippet chanceCell(chance: number)}
 	<Table.Cell class="text-center">
-		{formatChance(chance)}
+		{formatChance(chance, undefined, settings.chanceDisplay)}
 		{#if settings.petTable && chance > 0 && eggsPerSecond > 0}
 			{#each HATCH_TIME_OPTIONS as option (option.id)}
 				{#if settings.petTable === option.id}
@@ -598,6 +598,23 @@
 							{m.pet_variant_super_legendary()}
 						</Toggle>
 						<PetTableSettings>
+							<h3 id="chance-display-heading" class="text-sm font-medium">
+								{m.pet_chance_display_settings()}
+							</h3>
+							<ToggleGroup.Root
+								type="single"
+								orientation="horizontal"
+								variant="outline"
+								size="sm"
+								spacing={1}
+								class="grid w-full grid-cols-3 gap-1"
+								aria-labelledby="chance-display-heading"
+								bind:value={settings.chanceDisplay}
+							>
+								<ToggleGroup.Item value="auto">{m.chance_display_auto()}</ToggleGroup.Item>
+								<ToggleGroup.Item value="percent">{m.chance_display_percent()}</ToggleGroup.Item>
+								<ToggleGroup.Item value="fraction">{m.chance_display_fraction()}</ToggleGroup.Item>
+							</ToggleGroup.Root>
 							<h3 id="hatching-time-heading" class="text-sm font-medium">
 								{m.pet_time_settings()}
 							</h3>

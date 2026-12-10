@@ -33,4 +33,15 @@ describe('formatChance', () => {
 		expect(formatChance(0.001234, 'de-DE')).toBe('0,12%');
 		expect(formatChance(0.001, 'de-DE')).toBe('1 / 1.000');
 	});
+
+	it('forces percent or fraction formatting when selected', () => {
+		expect(formatChance(0.0001, 'en', 'percent')).toBe('0.01%');
+		expect(formatChance(0.001, 'en', 'percent')).toBe('0.1%');
+		expect(formatChance(0.000000001, 'en', 'percent')).toBe('0.0000001%');
+		expect(formatChance(0.123456789, 'en', 'percent')).toBe('12.3%');
+		expect(formatChance(0.1, 'en', 'fraction')).toBe('1 / 10');
+		expect(formatChance(1, 'en', 'fraction')).toBe('1 / 1');
+		expect(formatChance(0, 'en', 'percent')).toBe('-');
+		expect(formatChance(0, 'en', 'fraction')).toBe('-');
+	});
 });

@@ -7,6 +7,7 @@ import {
 	type Selection,
 	type SourceDef
 } from '#lib/calc/index.js';
+import type { ChanceDisplayMode } from '../chance-format.js';
 import type { HatchTimeMode } from '#lib/hatch-time-options.js';
 import { sanitizePetAggregates, type PetAggregateId } from '#lib/pet-aggregates.js';
 
@@ -16,6 +17,7 @@ export interface HatchSettings {
 	egg: string;
 	infinityWorld: string;
 	eggsPerHatch: number;
+	chanceDisplay: ChanceDisplayMode;
 	petTable: HatchTimeMode | '';
 	petAggregates: PetAggregateId[];
 	bounties: Record<string, string | null>;
@@ -26,6 +28,7 @@ export const DEFAULT_SETTINGS: Readonly<HatchSettings> = {
 	egg: 'infinity-egg',
 	infinityWorld: 'the-overworld',
 	eggsPerHatch: 1,
+	chanceDisplay: 'auto',
 	petTable: '',
 	petAggregates: [],
 	bounties: {},

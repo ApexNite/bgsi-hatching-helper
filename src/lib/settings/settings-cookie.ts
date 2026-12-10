@@ -1,4 +1,5 @@
 import { bountyPets, defaultSettings, sanitizeEggsPerHatch, setCount } from './hatch-settings';
+import { CHANCE_DISPLAY_MODES } from '../chance-format.js';
 import type { GameData } from '#lib/calc/index.js';
 import type { HatchSettings } from './hatch-settings';
 import { normalizeHatchTimeMode } from '#lib/hatch-time-options.js';
@@ -57,6 +58,8 @@ function sanitizeSettings(raw: Record<string, unknown>, data: GameData): HatchSe
 	) {
 		settings.eggsPerHatch = sanitizeEggsPerHatch(raw.eggsPerHatch);
 	}
+	settings.chanceDisplay =
+		CHANCE_DISPLAY_MODES.find((mode) => mode === raw.chanceDisplay) ?? 'auto';
 	settings.petTable = normalizeHatchTimeMode(raw.petTable);
 	settings.petAggregates = sanitizePetAggregates(raw.petAggregates);
 
