@@ -172,10 +172,10 @@
 		manualFields.filter((field) => {
 			const value = manualValues[field.id];
 			return (
-				value === undefined ||
-				!Number.isFinite(value) ||
-				value < (field.oneIn ? 1 : 0) ||
-				(field.oneIn && !Number.isInteger(value))
+				value !== undefined &&
+				(!Number.isFinite(value) ||
+					value < (field.oneIn ? 1 : 0) ||
+					(field.oneIn && !Number.isInteger(value)))
 			);
 		})
 	);
@@ -185,10 +185,12 @@
 			if (invalidManualFields.length) return null;
 			selection.manualStats = Object.fromEntries(
 				manualFields.map((field) => {
-					const value = manualValues[field.id]!;
+					const value = manualValues[field.id];
+					if (value === undefined && field.oneIn) return [field.id, 0];
 					const line = data.menuDisplay.lines.find((line) => line.stat === field.id);
-					if (field.id === 'xlChance') return [field.id, 1 / value / baseSecretXlChance];
-					return [field.id, line ? menuInputToStat(line, value) : field.oneIn ? 1 / value : value];
+					const input = value ?? 0;
+					if (field.id === 'xlChance') return [field.id, 1 / input / baseSecretXlChance];
+					return [field.id, line ? menuInputToStat(line, input) : field.oneIn ? 1 / input : input];
 				})
 			);
 		}
@@ -596,7 +598,15 @@
 										aria-describedby={invalidManualFields.some((invalid) => invalid.id === field.id)
 											? 'manual-input-error'
 											: undefined}
-										bind:value={manualValues[field.id]}
+										value={Number.isFinite(manualValues[field.id]) ? manualValues[field.id] : null}
+										oninput={(event) => {
+											const input = event.currentTarget;
+											manualValues[field.id] = input.validity.badInput
+												? NaN
+												: input.value === ''
+													? undefined
+													: input.valueAsNumber;
+										}}
 									/>
 								</SettingField>
 							{/each}

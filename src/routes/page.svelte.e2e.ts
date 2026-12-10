@@ -828,6 +828,92 @@ test('manual menu values drive chances, retain hidden source stages, and survive
 	await expectPets(page, settings, manualStats);
 });
 
+test('blank manual stats behave as zero and remain blank after reload', async ({ page }) => {
+	await page.clock.setFixedTime(day);
+	await page.goto('/');
+	await page.getByRole('tab', { name: 'Manual', exact: true }).click();
+	const settings = defaultSettings();
+	settings.egg = 'common-egg';
+	await select(page, 'egg', 'Common Egg');
+	await page.getByRole('button', { name: 'Pet table settings' }).click();
+	const range = page.getByRole('radio', { name: 'Range', exact: true });
+	if (await range.isChecked()) await range.click();
+	await page.keyboard.press('Escape');
+	const values = {
+		luck: { input: '250', stat: 3.5, blank: 1 },
+		secretLuck: { input: '3', stat: 3, blank: 0 },
+		infinityLuck: { input: '2', stat: 2, blank: 0 },
+		celestialLuck: { input: '4', stat: 4, blank: 0 },
+		shinyChance: { input: '20', stat: 1 / 20, blank: 0 },
+		mythicChance: { input: '50', stat: 1 / 50, blank: 0 },
+		xlChance: {
+			input: '10',
+			stat:
+				1 / 10 / engine.data.variants.find((variant) => variant.id === 'xl')!.baseByRarity!.secret!,
+			blank: 0
+		},
+		hatchSpeed: { input: '150', stat: 1.5, blank: 0 }
+	};
+	const manualStats = Object.fromEntries(
+		Object.entries(values).map(([id, value]) => [id, value.stat])
+	);
+	for (const [id, value] of Object.entries(values)) {
+		await page.locator(`#${id}`).fill(value.input);
+	}
+	await expectPets(page, settings, manualStats);
+	for (const [id, value] of Object.entries(values)) {
+		const input = page.locator(`#${id}`);
+		await input.fill('');
+		manualStats[id] = value.blank;
+		await expect(input).toHaveAttribute('aria-invalid', 'false');
+		await expectPets(page, settings, manualStats);
+		if (id === 'xlChance') {
+			await expect(page.getByRole('listitem', { name: /^XL Chance: -/ })).toBeVisible();
+		}
+		if (id === 'hatchSpeed') {
+			await expect(page.getByRole('listitem', { name: /^Hatch Speed: 0%/ })).toBeVisible();
+			await expect(page.getByRole('listitem', { name: /^Eggs\/second: 0/ })).toBeVisible();
+		}
+		await input.fill(value.input);
+		manualStats[id] = value.stat;
+	}
+	for (const [id, value] of Object.entries(values)) {
+		await page.locator(`#${id}`).fill('');
+		manualStats[id] = value.blank;
+	}
+	await expectPets(page, settings, manualStats);
+	await page.getByRole('tab', { name: 'Calculated', exact: true }).click();
+	await expectPets(page, settings);
+	await page.getByRole('tab', { name: 'Manual', exact: true }).click();
+	await expectPets(page, settings, manualStats);
+	await expect
+		.poll(async () => {
+			const cookie = (await page.context().cookies()).find(
+				(item) => item.name === 'bgsi-hatching-helper-settings'
+			);
+			return cookie && JSON.parse(decodeURIComponent(cookie.value)).manualValues;
+		})
+		.toEqual(Object.fromEntries(Object.keys(values).map((id) => [id, null])));
+	await page.reload();
+	for (const id of Object.keys(values)) {
+		await expect(page.locator(`#${id}`)).toHaveValue('');
+	}
+	await expectPets(page, settings, manualStats);
+	for (const [id, invalid] of [
+		['luck', '1e309'],
+		['shinyChance', '0']
+	]) {
+		const input = page.locator(`#${id}`);
+		await input.fill(invalid);
+		await expect(input).toHaveAttribute('aria-invalid', 'true');
+		await expect(page.getByRole('table', { name: 'Pet Chances' })).toHaveCount(0);
+		await input.press('Control+A');
+		await input.press('Backspace');
+		await expect(input).toHaveAttribute('aria-invalid', 'false');
+		await expectPets(page, settings, manualStats);
+	}
+});
+
 test('invalid manual inputs hide results and expose accessible feedback instead of stale odds', async ({
 	page
 }) => {
@@ -847,7 +933,7 @@ test('invalid manual inputs hide results and expose accessible feedback instead 
 	for (const [id, valid] of Object.entries(fields)) {
 		const input = page.locator(`#${id}`);
 		const oneIn = ['shinyChance', 'mythicChance', 'xlChance'].includes(id);
-		for (const invalid of ['', '-1', '1e309', ...(oneIn ? ['0', '1.5'] : [])]) {
+		for (const invalid of ['-1', '1e309', ...(oneIn ? ['0', '1.5'] : [])]) {
 			await input.fill(invalid);
 			await expect(input).toHaveAttribute('aria-invalid', 'true');
 			await expect(input).toHaveAttribute('aria-describedby', 'manual-input-error');
@@ -859,7 +945,7 @@ test('invalid manual inputs hide results and expose accessible feedback instead 
 			await expect(page.getByRole('table')).toBeVisible();
 		}
 	}
-	await page.locator('#luck').fill('');
+	await page.locator('#luck').fill('-1');
 	await page.getByRole('tab', { name: 'Calculated', exact: true }).click();
 	await expectPets(page, defaultSettings());
 	await page.getByRole('tab', { name: 'Manual', exact: true }).click();
