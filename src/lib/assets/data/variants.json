@@ -45,7 +45,7 @@
 			"rare": 0.000013333333333333333,
 			"epic": 0.00004,
 			"legendary": 0.0005,
-			"secret": 0.005319148936170213
+			"secret": 0.004
 		},
 		"eligible": "all",
 		"optIn": true,

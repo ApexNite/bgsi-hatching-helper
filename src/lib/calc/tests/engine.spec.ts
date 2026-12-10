@@ -206,7 +206,7 @@ describe('bundled data', () => {
 
 	it('uses the updated Secret XL chance without changing common XL odds', () => {
 		const result = real.calculateEgg('common-egg', { date: PLAIN_DAY }, { variants: { xl: true } });
-		close(petOf(result, 'king-doggy').variantChances.xl, 0.5319148936170213 / 100);
+		close(petOf(result, 'king-doggy').variantChances.xl, 0.4 / 100);
 		close(petOf(result, 'doggy').variantChances.xl, 0.0002 / 100);
 	});
 });
