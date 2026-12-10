@@ -96,10 +96,34 @@ describe('debug menu display', () => {
 			mythicChance: '1 / 50',
 			hatchSpeed: '200%'
 		});
+		expect(menu({ 'infinity-elixir': true, 'secret-elixir': true }, 'common-egg').secretLuck).toBe(
+			'4x'
+		);
+		expect(
+			menu({ 'infinity-elixir': true, 'super-secret-elixir': true }, 'common-egg').secretLuck
+		).toBe('4x');
 	});
 
 	it('ignores manual stats', () => {
 		expect(menu({}, 'common-egg', { manualStats: { luck: 5 } }).luck).toBe('+0%');
+	});
+
+	it('uses the configured Infinity Elixir effects for display and manual correction', () => {
+		const data = structuredClone(loadGameData());
+		const elixir = data.sources.find((source) => source.id === 'infinity-elixir')!;
+		for (const effect of elixir.effects.filter((effect) => effect.stat === 'secretLuck')) {
+			effect.value = 3;
+		}
+		const configured = createEngine(data);
+		const selection = { date: DATE, sources: { 'infinity-elixir': true } };
+		const line = calculateMenuDisplay(configured, selection, { egg: 'common-egg' }).find(
+			(entry) => entry.id === 'secretLuck'
+		)!;
+		expect(line.text).toBe('3x');
+		expect(configured.evaluateStat('secretLuck', selection).value).toBe(1);
+		expect(
+			configured.evaluateStat('secretLuck', { ...selection, manualStats: { secretLuck: 3 } }).value
+		).toBe(1);
 	});
 });
 
@@ -136,6 +160,13 @@ describe('manual stats', () => {
 		expect(main('luck', rift, 'rainbow-egg', manual)).toBeCloseTo(13.5);
 		expect(main('luck', rift, 'common-egg', manual)).toBeCloseTo(3.5);
 		expect(main('shinyChance', { 'infinity-elixir': true }, 'common-egg', manual)).toBe(0.05);
+	});
+
+	it('removes the debug-only Infinity Elixir multiplier from manual Secret Luck', () => {
+		const manual: Selection = { manualStats: { secretLuck: 4 } };
+		const sources = { 'infinity-elixir': true, 'secret-elixir': true };
+		expect(main('secretLuck', sources, 'common-egg', manual)).toBe(2);
+		expect(main('secretLuck', {}, 'common-egg', manual)).toBe(4);
 	});
 
 	it('drives pet chances like the equivalent computed luck', () => {

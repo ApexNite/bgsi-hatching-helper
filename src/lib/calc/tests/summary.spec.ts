@@ -33,6 +33,15 @@ describe('stats summary', () => {
 		expect(summary('santa-egg', targeted, 'debug').values.luck).toBe(0);
 	});
 
+	it('shows Infinity Elixir Secret Luck only in debug readings', () => {
+		const sources = { 'infinity-elixir': true, 'secret-elixir': true };
+		expect(summary('common-egg', { sources }).values.secretLuck).toBe(2);
+		expect(summary('common-egg', { sources }, 'debug').values.secretLuck).toBe(4);
+		const manualStats = { secretLuck: 4 };
+		expect(summary('common-egg', { sources, manualStats }).values.secretLuck).toBe(2);
+		expect(summary('common-egg', { sources, manualStats }, 'debug').values.secretLuck).toBe(4);
+	});
+
 	it('derives missing debug stats in world context and combines variant probabilities', () => {
 		const total = summary('common-egg');
 		const debug = summary('common-egg', {}, 'debug');

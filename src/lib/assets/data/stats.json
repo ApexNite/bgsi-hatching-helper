@@ -40,6 +40,10 @@
 			{
 				"id": "multiply",
 				"op": "multiply"
+			},
+			{
+				"id": "debugCorrection",
+				"op": "divide"
 			}
 		]
 	},

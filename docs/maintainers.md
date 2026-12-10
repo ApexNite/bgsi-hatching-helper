@@ -397,6 +397,8 @@ Its rules live in `menu-display.json`:
   Infinity Luck uses Hollygala Egg in The Overworld, but excludes the Christmas Infinity upgrade,
   which applies to hatch rolls rather than the debug menu.
 - `format` defines percent, multiplier, or one-in display and rounding.
+- Infinity Elixir doubles displayed Secret Luck. Its matching `debugCorrection` divide stage
+  cancels that effect for hatch calculations and corrects manual readings; the menu excludes it.
 
 `calculateMenuDisplay(engine, selection, { egg?, world? })` returns numeric displayed values
 and formatted text. It ignores manual overrides so the prediction still comes from selected buffs.
@@ -763,7 +765,7 @@ provenance or repeat what the configuration already says.
 | Celestial Board event     | Uses the event card's ×1.25 as a +0.25 Celestial Luck contribution. Client stat code never reads this event; server effect is unconfirmed.                                                                |
 | Super Palooza             | Uses ×2 from the event card; client stat code does not establish its application.                                                                                                                         |
 | IgnoredMythics            | Fixed 1% Mythic chance, ignoring boosts and the unlock requirement, is reported in-game. The client uses the list only for a tooltip; server-side use is possible.                                        |
-| Infinity Elixir           | Secret Luck ×2 is inferred from the debug menu's explicit doubling; client `GetSecretLuck` omits it.                                                                                                      |
+| Infinity Elixir           | The debug menu doubles Secret Luck, but client `GetSecretLuck` omits this multiplier; hatch calculations follow the getter.                                                                               |
 | Default True Luck targets | Non-Void legendaries and secrets; server-side application remains unconfirmed.                                                                                                                            |
 | Event-egg menu world      | Falls back to The Overworld unless a world is supplied explicitly.                                                                                                                                        |
 | Menu luck rounding        | Floors the numeric percentage. The game's `FormatSuffix` implementation was not supplied, so exact suffix formatting and rounding are unconfirmed.                                                        |

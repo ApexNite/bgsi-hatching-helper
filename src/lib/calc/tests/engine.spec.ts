@@ -335,14 +335,29 @@ describe('elixirs', () => {
 		close(stat('mythicChance', { 'secret-elixir': true }), 0.01 / 5);
 	});
 
-	it('Infinity Elixir doubles secret luck and cancels its mythic bonus with a Secret Elixir', () => {
+	it('Infinity Elixir leaves secret luck unchanged and cancels its mythic bonus with a Secret Elixir', () => {
 		const inf = { 'infinity-elixir': true } as const;
-		expect(stat('secretLuck', inf)).toBe(2);
+		expect(stat('secretLuck', inf)).toBe(1);
+		expect(stat('secretLuck', { ...inf, 'secret-elixir': true })).toBe(2);
+		expect(stat('secretLuck', { ...inf, 'super-secret-elixir': true })).toBe(2);
 		close(stat('mythicChance', inf), 0.02);
 		close(stat('shinyChance', inf), 0.05);
 		expect(stat('luck', inf)).toBe(2);
 		close(stat('mythicChance', { ...inf, 'secret-elixir': true }), 0.01 / 5);
 		close(stat('mythicChance', { ...inf, 'super-secret-elixir': true }), 0.01);
+	});
+
+	it('uses actual Secret Luck for hatches, including manual debug readings', () => {
+		const engine = fixture();
+		const sources = { 'infinity-elixir': true, 'secret-elixir': true };
+		const calculated = engine.calculateEgg('t-secrets', { date: PLAIN_DAY, sources });
+		const manual = engine.calculateEgg('t-secrets', {
+			date: PLAIN_DAY,
+			sources,
+			manualStats: { secretLuck: 4 }
+		});
+		close(chanceOf(calculated, 't-secret') / chanceOf(calculated, 't-common'), 4e-8);
+		close(chanceOf(manual, 't-secret'), chanceOf(calculated, 't-secret'));
 	});
 
 	it('Star and Ultra Infinity elixirs only affect their egg lists', () => {

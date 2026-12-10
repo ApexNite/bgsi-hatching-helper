@@ -17,6 +17,7 @@
 		{
 			"id": "secretLuck",
 			"stat": "secretLuck",
+			"excludeStages": ["debugCorrection"],
 			"format": { "type": "multiplier", "decimals": 3, "trimZeros": true }
 		},
 		{

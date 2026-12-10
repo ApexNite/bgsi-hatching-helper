@@ -2,7 +2,7 @@
 	{
 		"id": "infinity-elixir",
 		"name": "Infinity Elixir",
-		"notes": "Secret luck x2 is inferred from the debug menu; client GetSecretLuck omits it.",
+		"notes": "Only the debug menu doubles Secret Luck.",
 		"effects": [
 			{
 				"stat": "luck",
@@ -13,6 +13,12 @@
 			{
 				"stat": "secretLuck",
 				"stage": "multiply",
+				"eggs": "all",
+				"value": 2
+			},
+			{
+				"stat": "secretLuck",
+				"stage": "debugCorrection",
 				"eggs": "all",
 				"value": 2
 			},
