@@ -16,6 +16,8 @@ export interface PersistedCalculatorState {
 	settings: HatchSettings;
 	mode: 'calculated' | 'manual';
 	manualValues: Record<string, number | undefined>;
+	showXl?: boolean;
+	showSuper?: boolean;
 }
 
 export type SettingsCookieLoad =
@@ -124,6 +126,8 @@ function isValidPayload(value: unknown): value is {
 	settings: Record<string, unknown>;
 	mode?: unknown;
 	manualValues?: unknown;
+	showXl?: unknown;
+	showSuper?: unknown;
 } {
 	return (
 		isRecord(value) &&
@@ -161,7 +165,9 @@ export function readSettingsCookie(
 		status: 'loaded',
 		settings: sanitizeSettings(payload.settings, data),
 		mode: payload.mode === 'manual' ? 'manual' : 'calculated',
-		manualValues: sanitizeManualValues(payload.manualValues, manualDefaults)
+		manualValues: sanitizeManualValues(payload.manualValues, manualDefaults),
+		showXl: payload.showXl === true,
+		showSuper: payload.showSuper === true
 	};
 }
 
@@ -173,6 +179,8 @@ export function writeSettingsCookie(
 		version: 1,
 		settings: state.settings,
 		mode: state.mode,
+		showXl: state.showXl === true,
+		showSuper: state.showSuper === true,
 		manualValues: Object.fromEntries(
 			Object.entries(state.manualValues).map(([id, value]) => [id, value ?? null])
 		)

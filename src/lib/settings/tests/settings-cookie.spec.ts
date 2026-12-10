@@ -47,6 +47,8 @@ describe('settings cookie persistence', () => {
 		saved.mode = 'manual';
 		saved.manualValues.luck = 12.5;
 		saved.manualValues.shinyChance = undefined;
+		saved.showXl = true;
+		saved.showSuper = true;
 
 		expect(writeSettingsCookie(jar.access, saved)).toBe('saved');
 		const reloaded = readSettingsCookie(jar.access, data, manualDefaults);
@@ -54,6 +56,8 @@ describe('settings cookie persistence', () => {
 		if (reloaded.status !== 'loaded') return;
 		expect(reloaded).toMatchObject({
 			mode: 'manual',
+			showXl: true,
+			showSuper: true,
 			settings: {
 				sources: {
 					'lucky-potion': { level: 'infinity' },
@@ -109,6 +113,7 @@ describe('settings cookie persistence', () => {
 		expect(loaded.status).toBe('loaded');
 		if (loaded.status !== 'loaded') throw new Error('Expected legacy settings');
 		expect(loaded.settings.egg).toBe('common-egg');
+		expect(loaded).toMatchObject({ showXl: false, showSuper: false });
 		expect(loaded.settings.sources).toEqual(legacy.settings.sources);
 		expect(loaded.settings).not.toHaveProperty('enchants');
 		expect(writeSettingsCookie(jar.access, loaded)).toBe('saved');
@@ -191,6 +196,8 @@ describe('settings cookie persistence', () => {
 				enchants: ['not-an-enchant']
 			},
 			mode: 'not-a-mode',
+			showXl: 'true',
+			showSuper: true,
 			manualValues: { luck: -1, shinyChance: 250 }
 		};
 		jar.access.write(`${SETTINGS_COOKIE_NAME}=${encodeURIComponent(JSON.stringify(payload))}`);
@@ -210,6 +217,7 @@ describe('settings cookie persistence', () => {
 		expect(loaded.settings.bounties).toEqual({});
 		expect(loaded.settings).not.toHaveProperty('enchants');
 		expect(loaded.mode).toBe('calculated');
+		expect(loaded).toMatchObject({ showXl: false, showSuper: true });
 		expect(loaded.manualValues).toEqual({ luck: 1, shinyChance: 250 });
 	});
 

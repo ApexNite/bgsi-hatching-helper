@@ -227,6 +227,46 @@ test('XL and Super Legendary toggles update eligible pets and combined chances',
 	await expectDisplay(false, false);
 });
 
+test('XL and Super Legendary choices survive reload independently', async ({ page }) => {
+	await page.clock.setFixedTime(day);
+	await page.goto('/');
+	await select(page, 'egg', 'Void Egg');
+
+	const cookieValue = async () =>
+		(await page.context().cookies()).find(
+			(cookie) => cookie.name === 'bgsi-hatching-helper-settings'
+		)?.value;
+	await expect
+		.poll(async () => {
+			const value = await cookieValue();
+			return value && JSON.parse(decodeURIComponent(value)).settings.egg;
+		})
+		.toBe('void-egg');
+
+	const xl = page.getByRole('button', { name: 'XL', exact: true });
+	const superLegendary = page.getByRole('button', { name: 'Super Legendary', exact: true });
+	const petName = engine.data.pets.find((pet) => pet.id === 'nullvoid')!.name;
+	const row = page.getByRole('row').filter({ has: page.getByText(petName, { exact: true }) });
+
+	for (const [toggle, xlEnabled, superEnabled] of [
+		[xl, true, false],
+		[superLegendary, true, true],
+		[xl, false, true],
+		[superLegendary, false, false]
+	] as const) {
+		const previousCookie = await cookieValue();
+		await toggle.click();
+		await expect.poll(cookieValue).not.toBe(previousCookie);
+		await page.reload();
+		await expect(xl).toHaveAttribute('aria-pressed', String(xlEnabled));
+		await expect(superLegendary).toHaveAttribute('aria-pressed', String(superEnabled));
+		await expect(row.locator('[data-slot="badge"]').getByText('XL', { exact: true })).toHaveCount(
+			xlEnabled ? 1 : 0
+		);
+		await expect(row.locator('[data-slot="pet-super-badge"]')).toHaveCount(superEnabled ? 1 : 0);
+	}
+});
+
 test('one hatch time mode applies to every chance and survives reload', async ({ page }) => {
 	await page.clock.setFixedTime(day);
 	await page.goto('/');

@@ -81,6 +81,8 @@
 			settings = restored.settings;
 			mode = restored.mode;
 			manualValues = restored.manualValues;
+			showXl = restored.showXl === true;
+			showSuper = restored.showSuper === true;
 		}
 		persistenceReady = true;
 
@@ -188,7 +190,7 @@
 
 		writeSettingsCookie(
 			{ read: () => document.cookie, write: (value) => (document.cookie = value) },
-			{ settings, mode, manualValues }
+			{ settings, mode, manualValues, showXl, showSuper }
 		);
 	});
 
