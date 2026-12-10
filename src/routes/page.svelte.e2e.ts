@@ -750,6 +750,9 @@ test('manual menu values drive chances, retain hidden source stages, and survive
 	await select(page, 'egg', engine.data.eggs.find((e) => e.id === settings.egg)!.name);
 	await select(page, 'rift', '5x');
 	await page.getByRole('tab', { name: 'Manual', exact: true }).click();
+	const xlBases = engine.data.variants.find((variant) => variant.id === 'xl')!.baseByRarity!;
+	const baseSecretXlChance = xlBases.secret!;
+	await expect(page.locator('#xlChance')).toHaveValue(String(Math.round(1 / baseSecretXlChance)));
 	await page.locator('#luck').fill('250');
 	const manualStats = {
 		luck: 3.5,
@@ -762,6 +765,24 @@ test('manual menu values drive chances, retain hidden source stages, and survive
 		hatchSpeed: 1
 	};
 	await expectPets(page, settings, manualStats);
+
+	async function expectXlChances(secretChance: number) {
+		await page.getByRole('button', { name: 'XL', exact: true }).click();
+		const result = engine.calculateEgg(settings.egg, {
+			...toSelection(engine.data, settings, day),
+			manualStats
+		});
+		const table = page.getByRole('table', { name: 'Pet Chances' });
+		for (const pet of result.pets) {
+			const xlChance = Math.min(1, (secretChance * xlBases[pet.rarity]!) / baseSecretXlChance);
+			const row = table.locator('tbody tr').filter({
+				has: page.getByText(pet.name, { exact: true })
+			});
+			await expect(row.getByRole('cell').nth(1)).toHaveText(formatChance(pet.chance * xlChance));
+		}
+		await page.getByRole('button', { name: 'XL', exact: true }).click();
+	}
+	await expectXlChances(baseSecretXlChance);
 
 	const entries = {
 		secretLuck: '3',
@@ -781,10 +802,11 @@ test('manual menu values drive chances, retain hidden source stages, and survive
 		celestialLuck: 4,
 		shinyChance: 1 / 20,
 		mythicChance: 1 / 50,
-		xlChance: 1 / 10,
+		xlChance: 1 / 10 / baseSecretXlChance,
 		hatchSpeed: 1.5
 	});
 	await expectPets(page, settings, manualStats);
+	await expectXlChances(1 / 10);
 	await page.getByRole('tab', { name: 'Calculated', exact: true }).click();
 	await expectPets(page, settings);
 	await page.getByRole('tab', { name: 'Manual', exact: true }).click();

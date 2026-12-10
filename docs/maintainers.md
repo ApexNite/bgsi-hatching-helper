@@ -418,6 +418,10 @@ inputs before calling it, including a positive denominator for one-in values.
 Manual values replace normal stat evaluation; only the stages hidden by the menu are added
 on top. Egg-specific bonuses inside replaced stages cannot be reconstructed from a menu value.
 
+Manual XL Chance is the Secret-rarity `1 / N` chance. Its default denominator comes from
+`variants.json`'s `xl.baseByRarity.secret`. The UI converts it to the engine's XL multiplier
+as `(1 / N) / baseByRarity.secret`, preserving the data-defined ratios for all other rarities.
+
 ### Current Stats summary
 
 The box above Pet Chances has an independent **Total / Debug** display toggle. Total uses

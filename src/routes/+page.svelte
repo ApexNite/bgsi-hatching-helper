@@ -140,6 +140,8 @@
 	];
 	const enchants = $derived(enchantGroups(data, egg, 'enchants'));
 	const bounties = bountyPets(data);
+	const baseSecretXlChance = data.variants.find((variant) => variant.id === 'xl')!.baseByRarity!
+		.secret!;
 	const manualFields = [
 		{ id: 'luck', unit: '%', oneIn: false, icon: 'icons/luck' },
 		{ id: 'secretLuck', unit: 'x', oneIn: false, icon: 'icons/secret-luck' },
@@ -155,6 +157,9 @@
 			manualFields.map((field) => {
 				const stat = data.stats.find((stat) => stat.id === field.id)!;
 				const line = data.menuDisplay.lines.find((line) => line.stat === field.id);
+				if (field.id === 'xlChance') {
+					return [field.id, Math.round(1 / baseSecretXlChance)];
+				}
 				return [
 					field.id,
 					line ? formatMenuValue(line.format, stat.initial, stat.scale).value : stat.initial
@@ -182,6 +187,7 @@
 				manualFields.map((field) => {
 					const value = manualValues[field.id]!;
 					const line = data.menuDisplay.lines.find((line) => line.stat === field.id);
+					if (field.id === 'xlChance') return [field.id, 1 / value / baseSecretXlChance];
 					return [field.id, line ? menuInputToStat(line, value) : field.oneIn ? 1 / value : value];
 				})
 			);
