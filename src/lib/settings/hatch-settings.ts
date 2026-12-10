@@ -31,7 +31,7 @@ export const DEFAULT_SETTINGS: Readonly<HatchSettings> = {
 	infinityWorld: 'the-overworld',
 	eggsPerHatch: 1,
 	chanceDisplay: 'auto',
-	petTable: '',
+	petTable: 'range',
 	petAggregates: [],
 	hideNonSpecialPets: false,
 	hideLegendaryPets: false,

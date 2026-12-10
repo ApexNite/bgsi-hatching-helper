@@ -38,6 +38,7 @@ describe('hatch settings defaults', () => {
 		expect(settings).not.toBe(DEFAULT_SETTINGS);
 		expect(settings.sources).toEqual({ 'pets-mastery': { level: 'level-6' } });
 		expect(settings.sources).not.toBe(DEFAULT_SETTINGS.sources);
+		expect(settings.petTable).toBe('range');
 		expect(data.eggs.some((e) => e.id === settings.egg && e.infinity)).toBe(true);
 		expect(data.worlds.map((w) => w.id)).toContain(settings.infinityWorld);
 		expect(JSON.parse(JSON.stringify(settings))).toEqual(settings);
