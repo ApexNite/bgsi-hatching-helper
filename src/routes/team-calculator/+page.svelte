@@ -212,6 +212,10 @@
 										<Input
 											id="account-{i}"
 											autocomplete="off"
+											data-1p-ignore
+											data-lpignore="true"
+											data-bwignore
+											data-form-type="other"
 											placeholder={m.team_account_placeholder()}
 											bind:value={queries[i]}
 										/>
