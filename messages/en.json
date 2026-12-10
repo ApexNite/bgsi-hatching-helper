@@ -28,6 +28,8 @@
 	"stat_eggs_per_second": "Eggs/second",
 	"pet_chances": "Pet Chances",
 	"pet_table_settings": "Pet table settings",
+	"pet_variant_xl": "XL",
+	"pet_variant_super_legendary": "Super Legendary",
 	"pet_time_mean": "Mean",
 	"pet_time_median": "Median",
 	"pet_time_range": "Range",

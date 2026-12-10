@@ -12,6 +12,7 @@
 	import * as ToggleGroup from '#lib/components/ui/toggle-group/index.js';
 	import * as Item from '#lib/components/ui/item/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
+	import { Toggle } from '#lib/components/ui/toggle/index.js';
 	import { Badge } from '#lib/components/ui/badge/index.js';
 	import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
 	import { Checkbox } from '#lib/components/ui/checkbox/index.js';
@@ -67,6 +68,8 @@
 	let persistenceReady = $state(false);
 	let eggOpen = $state(false);
 	let eggTrigger = $state<HTMLButtonElement>(null!);
+	let showXl = $state(false);
+	let showSuper = $state(false);
 
 	onMount(() => {
 		const restored = readSettingsCookie(
@@ -174,7 +177,9 @@
 		}
 		return selection;
 	});
-	const result = $derived(selection ? engine.calculateEgg(settings.egg, selection) : null);
+	const result = $derived(
+		selection ? engine.calculateEgg(settings.egg, selection, { variants: { xl: showXl } }) : null
+	);
 	const sortedPets = $derived(result?.pets.toSorted(comparePets) ?? []);
 	const eggsPerSecond = $derived(selection ? engine.eggsPerSecond(selection, settings.egg) : 0);
 
@@ -527,7 +532,13 @@
 			<Card.Root role="listitem" class="w-full min-w-0">
 				<Card.Header>
 					<Card.Title id="pet-chances-heading">{m.pet_chances()}</Card.Title>
-					<Card.Action>
+					<Card.Action class="flex flex-wrap items-center justify-end gap-2">
+						<Toggle variant="outline" size="sm" bind:pressed={showXl}>
+							{m.pet_variant_xl()}
+						</Toggle>
+						<Toggle variant="outline" size="sm" bind:pressed={showSuper}>
+							{m.pet_variant_super_legendary()}
+						</Toggle>
 						<PetTableSettings>
 							<h3 id="hatching-time-heading" class="text-sm font-medium">
 								{m.pet_time_settings()}
@@ -572,16 +583,18 @@
 								<Table.Body>
 									{#each sortedPets as pet (pet.id)}
 										{@const rarity = petRarity(pet)}
+										{@const isSuper = showSuper && pet.variantChances.super > 0}
+										{@const suffix = `${showXl ? '-xl' : ''}${isSuper ? '-super' : ''}`}
 										<Table.Row>
 											<Table.Cell>
 												<div class="flex items-center gap-2">
-													<PetImage petId={pet.id} />
+													<PetImage petId={pet.id} xl={showXl} super={isSuper} />
 													<div class="flex min-w-0 flex-col items-start gap-1">
 														<span>{pet.name}</span>
 														<Badge
 															variant="outline"
 															class={[
-																`pet-rarity-badge pet-rarity-badge--${rarity} rounded-[4px] border-current bg-transparent px-1.5 py-0.5 text-xs font-bold capitalize transition-none`,
+																`pet-rarity-badge pet-rarity-badge--${rarity} gap-1 rounded-[4px] border-current bg-transparent px-1.5 py-0.5 text-xs font-bold capitalize transition-none`,
 																{
 																	'text-white': rarity === 'common',
 																	'text-[#fec394]': rarity === 'unique',
@@ -591,15 +604,23 @@
 																}
 															]}
 														>
-															{label('rarity', rarity, rarity[0].toUpperCase() + rarity.slice(1))}
+															{#if isSuper}<span>{m.variant_super()}</span>{/if}
+															<span
+																>{label(
+																	'rarity',
+																	rarity,
+																	rarity[0].toUpperCase() + rarity.slice(1)
+																)}</span
+															>
+															{#if showXl}<strong>{m.variant_xl()}</strong>{/if}
 														</Badge>
 													</div>
 												</div>
 											</Table.Cell>
-											{@render chanceCell(pet.chance)}
-											{@render chanceCell(pet.combos.shiny)}
-											{@render chanceCell(pet.combos.mythic)}
-											{@render chanceCell(pet.combos['shiny-mythic'])}
+											{@render chanceCell(suffix ? pet.combos[suffix.slice(1)] : pet.chance)}
+											{@render chanceCell(pet.combos[`shiny${suffix}`])}
+											{@render chanceCell(pet.combos[`mythic${suffix}`])}
+											{@render chanceCell(pet.combos[`shiny-mythic${suffix}`])}
 										</Table.Row>
 									{/each}
 								</Table.Body>

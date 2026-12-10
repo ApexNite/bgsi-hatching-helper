@@ -136,6 +136,97 @@ async function expectVariants(page: Page, petIds: string[], unlocked: boolean[])
 	}
 }
 
+test('XL and Super Legendary toggles update eligible pets and combined chances', async ({
+	page
+}) => {
+	await page.clock.setFixedTime(day);
+	await page.goto('/');
+	const settings = defaultSettings();
+	settings.egg = 'void-egg';
+	await select(page, 'egg', 'Void Egg');
+
+	const table = page.getByRole('table', { name: 'Pet Chances' });
+	const xlToggle = page.getByRole('button', { name: 'XL', exact: true });
+	const superToggle = page.getByRole('button', { name: 'Super Legendary', exact: true });
+	const selection = toSelection(engine.data, settings, day);
+
+	async function expectDisplay(xl: boolean, superLegendary: boolean) {
+		const result = engine.calculateEgg(settings.egg, selection, { variants: { xl } });
+		for (const id of ['void-kitty', 'nullvoid']) {
+			const pet = result.pets.find((entry) => entry.id === id)!;
+			const isSuper = superLegendary && pet.variantChances.super > 0;
+			const suffix = `${xl ? '-xl' : ''}${isSuper ? '-super' : ''}`;
+			const chances = [
+				suffix ? pet.combos[suffix.slice(1)] : pet.chance,
+				pet.combos[`shiny${suffix}`],
+				pet.combos[`mythic${suffix}`],
+				pet.combos[`shiny-mythic${suffix}`]
+			];
+			const row = table.locator('tbody tr').filter({
+				has: page.getByText(pet.name, { exact: true })
+			});
+			const badge = row.locator('[data-slot="badge"]');
+			const rarity = (
+				['void', 'infinity', 'celestial'].find((tag) => pet.tags.includes(tag)) ?? pet.rarity
+			).replace(/^./, (letter) => letter.toUpperCase());
+			await expect(badge).toContainText(rarity);
+			if (isSuper) await expect(badge).toContainText('Super');
+			else await expect(badge).not.toContainText('Super');
+			const xlLabel = badge.getByText('XL', { exact: true });
+			await expect(xlLabel).toHaveCount(xl ? 1 : 0);
+			if (xl) {
+				expect(
+					await xlLabel.evaluate((element) => Number(getComputedStyle(element).fontWeight))
+				).toBeGreaterThanOrEqual(700);
+			}
+			await expect(row.getByRole('cell').locator('[data-slot="pet-super-badge"]')).toHaveCount(
+				isSuper ? 1 : 0
+			);
+			await expect
+				.poll(() =>
+					row
+						.locator('[data-slot="pet-artwork"]')
+						.evaluate((art) => art.getBoundingClientRect().width)
+				)
+				.toBe(xl ? 80 : 40);
+			for (const [index, chance] of chances.entries()) {
+				await expect(row.getByRole('cell').nth(index + 1)).toHaveText(formatChance(chance));
+			}
+		}
+	}
+
+	await expectDisplay(false, false);
+	await xlToggle.click();
+	await expectDisplay(true, false);
+	await superToggle.click();
+	await expectDisplay(true, true);
+
+	await page.getByRole('button', { name: 'Pet table settings' }).click();
+	await page.getByRole('radio', { name: 'Mean', exact: true }).click();
+	await page.keyboard.press('Escape');
+	const nullvoid = engine
+		.calculateEgg(settings.egg, selection, { variants: { xl: true } })
+		.pets.find((pet) => pet.id === 'nullvoid')!;
+	const estimate = meanSecondsToHatch(
+		nullvoid.combos['xl-super'],
+		engine.eggsPerSecond(selection, settings.egg)
+	);
+	const row = table.locator('tbody tr').filter({
+		has: page.getByText(nullvoid.name, { exact: true })
+	});
+	await expect(row.getByRole('cell').nth(1).locator('span')).toHaveText(
+		formatHatchTime(estimate, 'en')
+	);
+	await page.getByRole('button', { name: 'Pet table settings' }).click();
+	await page.getByRole('radio', { name: 'Mean', exact: true }).click();
+	await page.keyboard.press('Escape');
+
+	await xlToggle.click();
+	await expectDisplay(false, true);
+	await superToggle.click();
+	await expectDisplay(false, false);
+});
+
 test('one hatch time mode applies to every chance and survives reload', async ({ page }) => {
 	await page.clock.setFixedTime(day);
 	await page.goto('/');
