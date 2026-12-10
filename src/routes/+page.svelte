@@ -591,6 +591,7 @@
 										id={group.plus ? `${group.id}-base` : group.id}
 										label={group.base.name}
 										icon={sourceImage(group.id)}
+										showPlaceholder={false}
 									>
 										{#if group.plus}
 											<label class="flex min-w-0 flex-1 flex-col gap-1 text-xs">

@@ -506,6 +506,19 @@ test('pet table follows the default egg, infinity world, egg and luck source', a
 	await expect(page.getByRole('table').locator('caption')).toContainText('including all variants');
 });
 
+test('enchant rows without dedicated icons have no image', async ({ page }) => {
+	await page.goto('/');
+	await select(page, 'egg', 'Common Egg');
+	await page.getByRole('tab', { name: 'Enchants', exact: true }).click();
+
+	await expect(
+		page
+			.locator('.setting-row')
+			.filter({ has: page.locator('#high-roller') })
+			.locator('img')
+	).toHaveCount(0);
+});
+
 test('all enchant controls are visible and legacy counts survive edits and reload', async ({
 	page
 }) => {
