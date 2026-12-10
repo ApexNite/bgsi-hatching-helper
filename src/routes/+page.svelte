@@ -606,7 +606,7 @@
 			</Tabs.Root>
 		</Card.Root>
 		<Item.Group class="self-start">
-			<StatsSummary {engine} {selection} {egg} {result} />
+			<StatsSummary {engine} {selection} {egg} {result} manualMode={mode === 'manual'} />
 			<Card.Root role="listitem" class="w-full min-w-0">
 				<Card.Header>
 					<Card.Title id="pet-chances-heading">{m.pet_chances()}</Card.Title>

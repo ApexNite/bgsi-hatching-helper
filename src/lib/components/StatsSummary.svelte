@@ -24,9 +24,10 @@
 		selection: Selection | null;
 		egg: EggDef;
 		result: EggResult | null;
+		manualMode: boolean;
 	}
 
-	let { engine, selection, egg, result }: Props = $props();
+	let { engine, selection, egg, result, manualMode }: Props = $props();
 	let view = $state<SummaryView>('total');
 
 	const summary = $derived(
@@ -78,10 +79,10 @@
 				size="sm"
 				aria-label={m.current_stats()}
 			>
-				<ToggleGroup.Item value="total" aria-label={`${m.stats_total()}}`}>
+				<ToggleGroup.Item value="total" aria-label={`${m.stats_total()}}`} disabled={manualMode}>
 					{m.stats_total()}
 				</ToggleGroup.Item>
-				<ToggleGroup.Item value="debug" aria-label={`${m.stats_debug()}`}>
+				<ToggleGroup.Item value="debug" aria-label={`${m.stats_debug()}`} disabled={manualMode}>
 					{m.stats_debug()}
 				</ToggleGroup.Item>
 			</ToggleGroup.Root>
