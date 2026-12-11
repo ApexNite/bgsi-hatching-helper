@@ -800,7 +800,7 @@
 						<div class="rarity-animation-clock">
 							<Table.Root
 								role="table"
-								class="max-md:block md:table-fixed"
+								class="max-md:block md:table-fixed [&_td]:px-1 [&_th]:px-1"
 								aria-labelledby="pet-chances-heading"
 							>
 								<Table.Header role="rowgroup" class="max-md:sr-only">
