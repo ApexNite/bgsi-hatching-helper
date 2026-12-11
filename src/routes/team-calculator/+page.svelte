@@ -520,17 +520,15 @@
 								</Item.ItemMedia>
 								<Item.ItemContent class="min-w-0">
 									<Item.ItemTitle class="line-clamp-none block w-auto min-w-0 break-words">
+										{#if tags.length}
+											{#each tags as tag, index (tag)}
+												{#if index > 0}&nbsp;{/if}{label('variant', tag)}
+											{/each}
+										{/if}
 										{pet.name}
 									</Item.ItemTitle>
 									{#if accounts.length > 1}
 										<Item.ItemDescription>@{accountNames.get(pet.account)}</Item.ItemDescription>
-									{/if}
-									{#if tags.length}
-										<div class="flex flex-wrap gap-1" data-badge-group="variants">
-											{#each tags as tag (tag)}
-												<Badge variant="secondary">{label('variant', tag)}</Badge>
-											{/each}
-										</div>
 									{/if}
 									{#if pet.enchants.length}
 										<div class="flex flex-wrap gap-1" data-badge-group="enchants">
