@@ -121,7 +121,7 @@
 												{...props}
 												variant="ghost"
 												size="icon-xs"
-												class="size-4"
+												class="size-4 cursor-pointer dark:hover:bg-muted"
 												aria-label={m.stats_xl_info()}
 												title={m.stats_xl_info()}
 											>
