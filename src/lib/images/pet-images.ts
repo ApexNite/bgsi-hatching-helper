@@ -3,7 +3,7 @@ import { asset } from '$app/paths';
 export type PetImageVariant = 'normal' | 'shiny' | 'mythic' | 'shiny-mythic';
 
 export function petImagePath(petId: string, variant: PetImageVariant = 'normal'): string {
-	return `/images/pets/${petId}/${variant}.webp`;
+	return `images/pets/${petId}/${variant}.webp`;
 }
 
 export function petImageVariant(variants: readonly string[]): PetImageVariant {
