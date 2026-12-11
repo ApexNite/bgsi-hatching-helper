@@ -22,7 +22,7 @@
 	import { label } from '#lib/i18n/labels.js';
 	import { settingOptionLabel, settingSourceLabel } from '#lib/i18n/settings.js';
 	import { formatChance } from '#lib/chance-format.js';
-	import { HATCH_TIME_OPTIONS, normalizeHatchTimeMode } from '#lib/hatch-time-options.js';
+	import { HATCH_TIME_OPTIONS } from '#lib/hatch-time-options.js';
 	import { calculatePetAggregates, comparePetTableRows } from '#lib/pet-aggregates.js';
 	import { comparePets, petRarity } from '#lib/pet-order.js';
 	import PetImage from '#lib/components/PetImage.svelte';
@@ -53,7 +53,6 @@
 		setBounty,
 		setCount,
 		setOption,
-		setPetAggregates,
 		setSelectValue,
 		setToggle,
 		setToggles,
@@ -734,80 +733,7 @@
 								</ToggleGroup.Root>
 							</Popover.Content>
 						</Popover.Root>
-						<PetTableSettings>
-							<h3 id="chance-display-heading" class="text-sm font-medium">
-								{m.pet_chance_display_settings()}
-							</h3>
-							<ToggleGroup.Root
-								type="single"
-								orientation="horizontal"
-								variant="outline"
-								size="sm"
-								spacing={1}
-								class="grid w-full grid-cols-3 gap-1"
-								aria-labelledby="chance-display-heading"
-								bind:value={settings.chanceDisplay}
-							>
-								<ToggleGroup.Item class="max-md:min-h-11" value="auto"
-									>{m.chance_display_auto()}</ToggleGroup.Item
-								>
-								<ToggleGroup.Item class="max-md:min-h-11" value="percent"
-									>{m.chance_display_percent()}</ToggleGroup.Item
-								>
-								<ToggleGroup.Item class="max-md:min-h-11" value="fraction"
-									>{m.chance_display_fraction()}</ToggleGroup.Item
-								>
-							</ToggleGroup.Root>
-							<h3 id="hatching-time-heading" class="text-sm font-medium">
-								{m.pet_time_settings()}
-							</h3>
-							<ToggleGroup.Root
-								type="single"
-								orientation="horizontal"
-								variant="outline"
-								size="sm"
-								spacing={1}
-								class="grid w-full grid-cols-2 gap-1"
-								aria-labelledby="hatching-time-heading"
-								bind:value={
-									() => settings.petTable,
-									(value) => (settings.petTable = normalizeHatchTimeMode(value))
-								}
-							>
-								{#each HATCH_TIME_OPTIONS as option (option.id)}
-									<ToggleGroup.Item
-										value={option.id}
-										class="h-auto min-h-11 min-w-0 text-center [overflow-wrap:anywhere] whitespace-normal md:min-h-8"
-									>
-										{option.label()}
-									</ToggleGroup.Item>
-								{/each}
-							</ToggleGroup.Root>
-							<h3 id="pet-aggregate-heading" class="text-sm font-medium">
-								{m.pet_aggregate_heading()}
-							</h3>
-							<ToggleGroup.Root
-								type="multiple"
-								orientation="horizontal"
-								variant="outline"
-								size="sm"
-								spacing={1}
-								class="grid w-full grid-cols-2 gap-1"
-								aria-labelledby="pet-aggregate-heading"
-								bind:value={
-									() => settings.petAggregates, (value) => setPetAggregates(settings, value)
-								}
-							>
-								{#each petAggregateOptions as option (option.id)}
-									<ToggleGroup.Item
-										value={option.id}
-										class="h-auto min-h-11 min-w-0 text-center [overflow-wrap:anywhere] whitespace-normal md:min-h-8"
-									>
-										{option.label()}
-									</ToggleGroup.Item>
-								{/each}
-							</ToggleGroup.Root>
-						</PetTableSettings>
+						<PetTableSettings bind:settings />
 					</Card.Action>
 				</Card.Header>
 				<Card.Content>
