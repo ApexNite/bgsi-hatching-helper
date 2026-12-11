@@ -940,7 +940,10 @@
 		"name": "Santa Egg",
 		"releaseDate": "2026-11-28",
 		"tags": ["star-elixir", "ultra-infinity"],
-		"poolStatCaps": { "luck": 20000, "secretLuck": 3 },
+		"poolStatCaps": {
+			"luck": 20000,
+			"secretLuck": 3
+		},
 		"pets": [
 			{
 				"id": "santa-hat-doggy",
@@ -961,14 +964,6 @@
 			{
 				"id": "santa-skull",
 				"chance": 4.0000000000000004e-11
-			},
-			{
-				"id": "santa-ghost-spirit",
-				"chance": 3e-12
-			},
-			{
-				"id": "void-morningstar",
-				"chance": 2.5e-13
 			}
 		]
 	},
@@ -1017,14 +1012,6 @@
 			{
 				"id": "the-nutcracker",
 				"chance": 7.999999999999999e-13
-			},
-			{
-				"id": "festivia",
-				"chance": 4e-13
-			},
-			{
-				"id": "void-morningstar",
-				"chance": 2.5e-13
 			}
 		]
 	},
@@ -1061,14 +1048,59 @@
 			{
 				"id": "the-northern-star",
 				"chance": 2.0000000000000002e-11
+			}
+		]
+	},
+	{
+		"id": "northern-egg",
+		"name": "Northern Egg",
+		"releaseDate": "2026-12-11",
+		"disabled": true,
+		"tags": [],
+		"pets": [
+			{
+				"id": "aurora-fox",
+				"chance": 0.65998
 			},
 			{
-				"id": "icystar",
-				"chance": 1.25e-12
+				"id": "northernlight-leviathan",
+				"chance": 4e-14
 			},
 			{
-				"id": "void-morningstar",
-				"chance": 2.5e-13
+				"id": "void-seal",
+				"chance": 1.9999999999999998e-13
+			},
+			{
+				"id": "aurora-cube",
+				"chance": 0.3
+			},
+			{
+				"id": "aurora-golem",
+				"chance": 0.04
+			},
+			{
+				"id": "aurora-serpent",
+				"chance": 0.000011999999999999999
+			},
+			{
+				"id": "auroraburst",
+				"chance": 2.0000000000000002e-7
+			},
+			{
+				"id": "wintertide",
+				"chance": 2e-10
+			},
+			{
+				"id": "abyssmal-flake",
+				"chance": 4.0000000000000004e-11
+			},
+			{
+				"id": "winter-s-vesper",
+				"chance": 1.25e-11
+			},
+			{
+				"id": "winter-solstice",
+				"chance": 9.999999999999999e-14
 			}
 		]
 	}

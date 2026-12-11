@@ -18887,5 +18887,243 @@
 			"Gems": 155,
 			"Gifts": 10
 		}
+	},
+	{
+		"id": "abominable-snow-monster",
+		"stats": {
+			"Bubbles": 50000,
+			"Gems": 185,
+			"IceCrystal": 125
+		}
+	},
+	{
+		"id": "abyssmal-flake",
+		"stats": {
+			"Bubbles": 155000,
+			"Gems": 225,
+			"IceCrystal": 375
+		}
+	},
+	{
+		"id": "aurora-cube",
+		"stats": {
+			"Bubbles": 16,
+			"Gems": 12,
+			"IceCrystal": 6
+		}
+	},
+	{
+		"id": "aurora-fox",
+		"stats": {
+			"Bubbles": 10,
+			"Gems": 10,
+			"IceCrystal": 3
+		}
+	},
+	{
+		"id": "aurora-golem",
+		"stats": {
+			"Bubbles": 24,
+			"Gems": 16,
+			"IceCrystal": 10
+		}
+	},
+	{
+		"id": "aurora-serpent",
+		"stats": {
+			"Bubbles": 18000,
+			"Gems": 95,
+			"IceCrystal": 65
+		}
+	},
+	{
+		"id": "auroraburst",
+		"stats": {
+			"Bubbles": 50000,
+			"Gems": 150,
+			"IceCrystal": 100
+		}
+	},
+	{
+		"id": "christmas-snowglobe",
+		"stats": {
+			"Bubbles": 200000,
+			"Gems": 225,
+			"IceCrystal": 500
+		}
+	},
+	{
+		"id": "frozaken",
+		"stats": {
+			"Bubbles": 75000,
+			"Gems": 250,
+			"IceCrystal": 300
+		}
+	},
+	{
+		"id": "giant-snowglobe-hexarium",
+		"stats": {
+			"Bubbles": 200000,
+			"Gems": 155,
+			"Gifts": 5
+		}
+	},
+	{
+		"id": "giant-winter-phantom",
+		"stats": {
+			"Bubbles": 100000,
+			"Gems": 200,
+			"IceCrystal": 225
+		}
+	},
+	{
+		"id": "holy-tamer",
+		"stats": {
+			"Bubbles": 40000,
+			"Gems": 185,
+			"IceCrystal": 125
+		}
+	},
+	{
+		"id": "ice-queen-leviathan",
+		"stats": {
+			"Bubbles": 60000,
+			"Gems": 185,
+			"IceCrystal": 250
+		}
+	},
+	{
+		"id": "icy-omen",
+		"stats": {
+			"Bubbles": 50000,
+			"Gems": 185,
+			"IceCrystal": 100
+		}
+	},
+	{
+		"id": "icy-revenant",
+		"stats": {
+			"Bubbles": 200000,
+			"Gems": 155,
+			"IceCrystal": 250
+		}
+	},
+	{
+		"id": "king-peppermint",
+		"stats": {
+			"Bubbles": 150000,
+			"Gems": 195,
+			"IceCrystal": 250
+		}
+	},
+	{
+		"id": "little-peppermint",
+		"stats": {
+			"Bubbles": 7000,
+			"Gems": 75,
+			"IceCrystal": 30
+		}
+	},
+	{
+		"id": "northernlight-leviathan",
+		"stats": {
+			"Bubbles": 333333,
+			"Gems": 333,
+			"IceCrystal": 3333
+		}
+	},
+	{
+		"id": "og-frosted-duality",
+		"stats": {
+			"Bubbles": 175000,
+			"Gems": 250,
+			"Gifts": 3
+		}
+	},
+	{
+		"id": "peppermint-catcher",
+		"stats": {
+			"Bubbles": 7500,
+			"Gems": 120,
+			"IceCrystal": 50
+		}
+	},
+	{
+		"id": "peppermint-challenger",
+		"stats": {
+			"Bubbles": 160000,
+			"Gems": 200,
+			"IceCrystal": 300
+		}
+	},
+	{
+		"id": "peppermint-doggy",
+		"stats": {
+			"Bubbles": 44,
+			"IceCrystal": 3
+		}
+	},
+	{
+		"id": "peppermint-hydra",
+		"stats": {
+			"Bubbles": 14000,
+			"Gems": 145,
+			"IceCrystal": 140
+		}
+	},
+	{
+		"id": "peppermint-kitty",
+		"stats": {
+			"Bubbles": 100,
+			"IceCrystal": 12
+		}
+	},
+	{
+		"id": "santa-bongo-kitty",
+		"stats": {
+			"Bubbles": 3000,
+			"Gems": 40,
+			"IceCrystal": 30
+		}
+	},
+	{
+		"id": "void-seal",
+		"stats": {
+			"Bubbles": 300000,
+			"Gems": 500,
+			"Gifts": 4
+		}
+	},
+	{
+		"id": "winter-butterfly",
+		"stats": {
+			"Bubbles": 80000,
+			"Gems": 225,
+			"IceCrystal": 225
+		}
+	},
+	{
+		"id": "winter-solstice",
+		"stats": {
+			"Bubbles": 250000,
+			"Gems": 300,
+			"IceCrystal": 1000
+		}
+	},
+	{
+		"id": "winter-s-vesper",
+		"stats": {
+			"Bubbles": 180000,
+			"Gems": 250,
+			"IceCrystal": 500
+		}
+	},
+	{
+		"id": "wintertide",
+		"stats": {
+			"Bubbles": 130000,
+			"Gems": 225,
+			"IceCrystal": 250
+		}
 	}
 ]

@@ -14139,7 +14139,7 @@
 		"id": "void-morningstar",
 		"name": "VOID MORNINGSTAR",
 		"rarity": "secret",
-		"tags": ["infinity", "no-mythic"]
+		"tags": ["void", "no-mythic"]
 	},
 	{
 		"id": "welcoming-wreath",
@@ -14254,5 +14254,185 @@
 		"name": "VOID ELECTRA",
 		"rarity": "secret",
 		"tags": ["void", "no-mythic"]
+	},
+	{
+		"id": "abominable-snow-monster",
+		"name": "Abominable Snow Monster",
+		"rarity": "secret",
+		"tags": []
+	},
+	{
+		"id": "abyssmal-flake",
+		"name": "Abyssmal Flake",
+		"rarity": "secret",
+		"tags": ["celestial"]
+	},
+	{
+		"id": "aurora-cube",
+		"name": "Aurora Cube",
+		"rarity": "rare",
+		"tags": []
+	},
+	{
+		"id": "aurora-fox",
+		"name": "Aurora Fox",
+		"rarity": "common",
+		"tags": []
+	},
+	{
+		"id": "aurora-golem",
+		"name": "Aurora Golem",
+		"rarity": "epic",
+		"tags": []
+	},
+	{
+		"id": "aurora-serpent",
+		"name": "Aurora Serpent",
+		"rarity": "legendary",
+		"tags": []
+	},
+	{
+		"id": "auroraburst",
+		"name": "Auroraburst",
+		"rarity": "legendary",
+		"tags": []
+	},
+	{
+		"id": "christmas-snowglobe",
+		"name": "Christmas Snowglobe",
+		"rarity": "secret",
+		"tags": ["infinity"]
+	},
+	{
+		"id": "frozaken",
+		"name": "Frozaken",
+		"rarity": "secret",
+		"tags": ["infinity", "no-mythic"]
+	},
+	{
+		"id": "giant-snowglobe-hexarium",
+		"name": "Giant Snowglobe Hexarium",
+		"rarity": "secret",
+		"tags": ["infinity", "no-mythic"]
+	},
+	{
+		"id": "giant-winter-phantom",
+		"name": "Giant Winter Phantom",
+		"rarity": "secret",
+		"tags": ["infinity", "no-mythic"]
+	},
+	{
+		"id": "holy-tamer",
+		"name": "Holy Tamer",
+		"rarity": "secret",
+		"tags": ["celestial", "no-mythic"]
+	},
+	{
+		"id": "ice-queen-leviathan",
+		"name": "Ice Queen Leviathan",
+		"rarity": "secret",
+		"tags": ["celestial", "no-mythic"]
+	},
+	{
+		"id": "icy-omen",
+		"name": "Icy Omen",
+		"rarity": "secret",
+		"tags": ["celestial", "no-mythic"]
+	},
+	{
+		"id": "icy-revenant",
+		"name": "Icy Revenant",
+		"rarity": "secret",
+		"tags": ["infinity"]
+	},
+	{
+		"id": "king-peppermint",
+		"name": "King Peppermint",
+		"rarity": "secret",
+		"tags": ["celestial"]
+	},
+	{
+		"id": "little-peppermint",
+		"name": "Little Peppermint",
+		"rarity": "legendary",
+		"tags": []
+	},
+	{
+		"id": "northernlight-leviathan",
+		"name": "Northernlight Leviathan",
+		"rarity": "secret",
+		"tags": ["infinity"]
+	},
+	{
+		"id": "og-frosted-duality",
+		"name": "OG Frosted Duality",
+		"rarity": "secret",
+		"tags": ["celestial"]
+	},
+	{
+		"id": "peppermint-catcher",
+		"name": "Peppermint Catcher",
+		"rarity": "legendary",
+		"tags": ["no-mythic"]
+	},
+	{
+		"id": "peppermint-challenger",
+		"name": "Peppermint Challenger",
+		"rarity": "secret",
+		"tags": ["infinity"]
+	},
+	{
+		"id": "peppermint-doggy",
+		"name": "Peppermint Doggy",
+		"rarity": "rare",
+		"tags": []
+	},
+	{
+		"id": "peppermint-hydra",
+		"name": "Peppermint Hydra",
+		"rarity": "legendary",
+		"tags": []
+	},
+	{
+		"id": "peppermint-kitty",
+		"name": "Peppermint Kitty",
+		"rarity": "epic",
+		"tags": []
+	},
+	{
+		"id": "santa-bongo-kitty",
+		"name": "Santa Bongo Kitty",
+		"rarity": "legendary",
+		"tags": ["no-mythic"]
+	},
+	{
+		"id": "void-seal",
+		"name": "VOID SEAL",
+		"rarity": "secret",
+		"tags": ["void", "no-mythic"]
+	},
+	{
+		"id": "winter-butterfly",
+		"name": "Winter Butterfly",
+		"rarity": "secret",
+		"tags": ["celestial"]
+	},
+	{
+		"id": "winter-solstice",
+		"name": "Winter Solstice",
+		"rarity": "secret",
+		"tags": ["infinity"]
+	},
+	{
+		"id": "winter-s-vesper",
+		"name": "Winter's Vesper",
+		"rarity": "secret",
+		"tags": ["celestial"]
+	},
+	{
+		"id": "wintertide",
+		"name": "Wintertide",
+		"rarity": "secret",
+		"tags": []
 	}
 ]
