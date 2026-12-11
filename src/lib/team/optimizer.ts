@@ -17,6 +17,62 @@ import {
 	type TeamStat
 } from './evaluation';
 
+export function emptyTeamConstraints(): Record<TeamStat, TeamConstraints> {
+	const result = {} as Record<TeamStat, TeamConstraints>;
+	for (const stat of TEAM_STATS) result[stat] = { locked: [], ignored: [] };
+	return result;
+}
+
+export function sanitizeTeamConstraints(saved: unknown): Record<TeamStat, TeamConstraints> {
+	const result = emptyTeamConstraints();
+	if (!saved || typeof saved !== 'object') return result;
+	const claimed = new Set<string>();
+	for (const stat of TEAM_STATS) {
+		const value = (saved as Record<string, unknown>)[stat];
+		if (!value || typeof value !== 'object') continue;
+		const { locked, ignored } = value as Record<string, unknown>;
+		const lockedKeys: string[] = [];
+		if (Array.isArray(locked)) {
+			for (const key of locked) {
+				if (typeof key !== 'string' || claimed.has(key)) continue;
+				claimed.add(key);
+				lockedKeys.push(key);
+			}
+		}
+		const lockedSet = new Set(lockedKeys);
+		const ignoredKeys = Array.isArray(ignored)
+			? [
+					...new Set(
+						ignored.filter((key): key is string => typeof key === 'string' && !lockedSet.has(key))
+					)
+				]
+			: [];
+		result[stat] = { locked: lockedKeys, ignored: ignoredKeys };
+	}
+	return result;
+}
+
+export function removeTeamConstraintKey(
+	constraints: Record<TeamStat, TeamConstraints>,
+	key: string,
+	options: { locked?: boolean; ignored?: boolean } = {}
+): void {
+	const removeLocked = options.locked !== false;
+	const removeIgnored = options.ignored === true;
+	for (const stat of TEAM_STATS) {
+		if (removeLocked)
+			constraints[stat] = {
+				...constraints[stat],
+				locked: constraints[stat].locked.filter((id) => id !== key)
+			};
+		if (removeIgnored)
+			constraints[stat] = {
+				...constraints[stat],
+				ignored: constraints[stat].ignored.filter((id) => id !== key)
+			};
+	}
+}
+
 export function activeConstraints(
 	inventory: readonly TeamPet[],
 	constraints: Record<TeamStat, TeamConstraints>,

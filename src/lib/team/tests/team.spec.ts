@@ -15,6 +15,8 @@ import {
 	optimizeTeam,
 	parseInventory,
 	petStat,
+	removeTeamConstraintKey,
+	sanitizeTeamConstraints,
 	teamContext,
 	teamUpBonus,
 	variantMultiplier,
@@ -154,6 +156,21 @@ describe('optimizer', () => {
 				);
 			}
 		}
+	});
+
+	it('sanitizes persisted constraints and removes a key across all lock categories', () => {
+		const saved = {
+			Bubbles: { locked: ['pet:1', 'pet:1', 'other'], ignored: ['ignored', 'pet:1', 42] },
+			Coins: { locked: ['pet:1', 'pet:2'], ignored: ['pet:2'] }
+		};
+		const constraints = sanitizeTeamConstraints(saved);
+		expect(constraints.Bubbles.locked).toEqual(['pet:1', 'other']);
+		expect(constraints.Bubbles.ignored).toEqual(['ignored']);
+		expect(constraints.Coins.locked).toEqual(['pet:2']);
+		expect(constraints.Coins.ignored).toEqual([]);
+
+		removeTeamConstraintKey(constraints, 'pet:2');
+		expect(constraints.Coins.locked).toEqual([]);
 	});
 
 	it('resolves persisted locks to valid copies and prevents cross-stat reuse', () => {

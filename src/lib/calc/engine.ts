@@ -10,6 +10,7 @@ import {
 import type { EvalContext, PetContext } from './context';
 import { applyGuarantee, batchStates, type PeriodicState } from './periodic';
 import { evaluateStat, type EvaluateOptions } from './stats';
+import { clamp } from '#lib/utils.js';
 import type {
 	CalculateView,
 	EggDef,
@@ -66,15 +67,16 @@ export function createEngine(data: GameData): Engine {
 	const stats = new Map(data.stats.map((s) => [s.id, s]));
 	const rules = new Map(data.poolRules.map((r) => [r.id, r]));
 
+	const requiredLookup = <T>(map: Map<string, T>, id: string, kind: string): T => {
+		const value = map.get(id);
+		if (!value) throw new Error(`Unknown ${kind} "${id}"`);
+		return value;
+	};
 	const getStat = (id: string): StatDef => {
-		const stat = stats.get(id);
-		if (!stat) throw new Error(`Unknown stat "${id}"`);
-		return stat;
+		return requiredLookup(stats, id, 'stat');
 	};
 	const getEgg = (id: string): EggDef => {
-		const egg = eggs.get(id);
-		if (!egg) throw new Error(`Unknown egg "${id}"`);
-		return egg;
+		return requiredLookup(eggs, id, 'egg');
 	};
 
 	const manualKeepStages: Record<string, string[]> = {};
@@ -352,7 +354,7 @@ export function createEngine(data: GameData): Engine {
 				chance += p;
 				const vc = data.variants.map((v, k) => {
 					const m = fixed.has(k) ? 1 : (state.multipliers[v.chanceStat] ?? 1);
-					let c = Math.min(1, Math.max(0, baseVariant[k] * m));
+					let c = clamp(baseVariant[k] * m, 0, 1);
 					for (const g of guarantees) {
 						if (g.effect.type === 'guaranteeVariant' && g.effect.variant === v.id && available[k]) {
 							c = applyGuarantee(c, g.every);
@@ -404,8 +406,7 @@ export function createEngine(data: GameData): Engine {
 			const egg = context.egg ? effectiveEgg(getEgg(context.egg), context.state) : undefined;
 			const ctx = baseContext(selection, egg);
 			if (context.pet) {
-				const def = pets.get(context.pet);
-				if (!def) throw new Error(`Unknown pet "${context.pet}"`);
+				const def = requiredLookup(pets, context.pet, 'pet');
 				const baseChance = egg?.pets.find((e) => e.id === def.id)?.chance ?? NaN;
 				ctx.pet = petContext(def, baseChance);
 			}

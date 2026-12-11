@@ -1,5 +1,6 @@
 import { checkCondition, matchEgg, matchPet, type ActiveSource, type EvalContext } from './context';
 import type { Contribution, EffectDef, StatDef, StatResult, ValueSpec } from './types';
+import { clamp } from '#lib/utils.js';
 
 export function resolveValue(value: ValueSpec, source: ActiveSource): number | undefined {
 	if (typeof value === 'number') return value;
@@ -7,7 +8,7 @@ export function resolveValue(value: ValueSpec, source: ActiveSource): number | u
 		return source.level === undefined ? undefined : value.byLevel[source.level];
 	if ('perCount' in value) return value.perCount * source.count;
 	const { from, to } = value.lerp;
-	const t = Math.min(1, Math.max(0, (source.count - from[0]) / (to[0] - from[0])));
+	const t = clamp((source.count - from[0]) / (to[0] - from[0]), 0, 1);
 	return from[1] + t * (to[1] - from[1]);
 }
 

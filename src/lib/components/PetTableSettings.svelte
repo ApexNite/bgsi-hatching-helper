@@ -4,16 +4,12 @@
 	import * as Popover from '#lib/components/ui/popover/index.js';
 	import * as ToggleGroup from '#lib/components/ui/toggle-group/index.js';
 	import { HATCH_TIME_OPTIONS, normalizeHatchTimeMode } from '#lib/hatch-time-options.js';
+	import { PET_AGGREGATE_OPTIONS } from '#lib/pet-aggregates.js';
 	import { setPetAggregates, type HatchSettings } from '#lib/settings/hatch-settings.js';
+	import { petAggregateLabel } from '#lib/i18n/settings.js';
 	import { m } from '#lib/paraglide/messages.js';
 
 	let { settings = $bindable() }: { settings: HatchSettings } = $props();
-	const petAggregateOptions = [
-		{ id: 'legendary', label: m.pet_aggregate_legendary },
-		{ id: 'secret', label: m.pet_aggregate_secret },
-		{ id: 'celestial', label: m.pet_aggregate_celestial },
-		{ id: 'infinity', label: m.pet_aggregate_infinity }
-	] as const;
 </script>
 
 <Popover.Root>
@@ -97,12 +93,12 @@
 			aria-labelledby="pet-aggregate-heading"
 			bind:value={() => settings.petAggregates, (value) => setPetAggregates(settings, value)}
 		>
-			{#each petAggregateOptions as option (option.id)}
+			{#each PET_AGGREGATE_OPTIONS as id (id)}
 				<ToggleGroup.Item
-					value={option.id}
+					value={id}
 					class="h-auto min-h-11 min-w-0 text-center [overflow-wrap:anywhere] whitespace-normal md:min-h-8"
 				>
-					{option.label()}
+					{petAggregateLabel(id)()}
 				</ToggleGroup.Item>
 			{/each}
 		</ToggleGroup.Root>

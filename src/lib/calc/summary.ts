@@ -2,6 +2,7 @@ import { matchPet } from './context';
 import type { Engine } from './engine';
 import { calculateMenuDisplay, menuInputToStat, menuWorld } from './menu';
 import { RARITIES, type EggDef, type EggResult, type Selection } from './types';
+import { clamp } from '#lib/utils.js';
 
 export type SummaryView = 'debug' | 'total';
 export type SummaryStatId =
@@ -40,13 +41,12 @@ export function calculateStatsSummary(
 		}
 	}
 
-	const probability = (value: number) => Math.min(1, Math.max(0, value));
-	const shiny = probability(stats.shinyChance);
-	const mythic = probability(stats.mythicChance);
+	const shiny = clamp(stats.shinyChance, 0, 1);
+	const mythic = clamp(stats.mythicChance, 0, 1);
 	const xl = data.variants.find((variant) => variant.id === 'xl')!;
 	const xlChances = RARITIES.map((rarity) => ({
 		rarity,
-		chance: probability(stats.xlChance * (xl.baseByRarity?.[rarity] ?? 0))
+		chance: clamp(stats.xlChance * (xl.baseByRarity?.[rarity] ?? 0), 0, 1)
 	}));
 	const values: Record<SummaryStatId, number> = {
 		luck: (stats.luck - 1) * 100,

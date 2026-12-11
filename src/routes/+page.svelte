@@ -20,7 +20,7 @@
 	import { Input } from '#lib/components/ui/input/index.js';
 	import { formatMenuValue, getEngine, menuInputToStat, type SourceDef } from '#lib/calc/index.js';
 	import { label } from '#lib/i18n/labels.js';
-	import { settingOptionLabel, settingSourceLabel } from '#lib/i18n/settings.js';
+	import { petAggregateLabel, settingOptionLabel, settingSourceLabel } from '#lib/i18n/settings.js';
 	import { formatChance } from '#lib/chance-format.js';
 	import { HATCH_TIME_OPTIONS } from '#lib/hatch-time-options.js';
 	import { calculatePetAggregates, comparePetTableRows } from '#lib/pet-aggregates.js';
@@ -106,12 +106,6 @@
 	const egg = $derived(data.eggs.find((e) => e.id === settings.egg) ?? data.eggs[0]);
 
 	const eggCategories = ['rifts', 'index', 'egg-buffs'];
-	const petAggregateOptions = [
-		{ id: 'legendary', label: m.pet_aggregate_legendary },
-		{ id: 'secret', label: m.pet_aggregate_secret },
-		{ id: 'celestial', label: m.pet_aggregate_celestial },
-		{ id: 'infinity', label: m.pet_aggregate_infinity }
-	] as const;
 	const tabs = [
 		{
 			id: 'boosts',
@@ -809,9 +803,6 @@
 											</Table.Row>
 										{:else}
 											{@const aggregate = row.aggregate}
-											{@const option = petAggregateOptions.find(
-												(entry) => entry.id === aggregate.id
-											)!}
 											<Table.Row
 												role="row"
 												class="max-md:mb-2 max-md:grid max-md:grid-cols-2 max-md:rounded-lg max-md:border"
@@ -829,7 +820,7 @@
 															]}>◯</span
 														>
 														<div class="flex min-w-0 flex-col items-start gap-1">
-															<span>{option.label()}</span>
+															<span>{petAggregateLabel(aggregate.id)()}</span>
 															<Badge variant="outline" class={rarityBadgeClasses(rarity)}>
 																{label('rarity', rarity, rarity[0].toUpperCase() + rarity.slice(1))}
 															</Badge>

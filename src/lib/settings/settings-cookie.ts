@@ -4,6 +4,7 @@ import type { GameData } from '#lib/calc/index.js';
 import type { HatchSettings } from './hatch-settings';
 import { normalizeHatchTimeMode } from '#lib/hatch-time-options.js';
 import { sanitizePetAggregates } from '#lib/pet-aggregates.js';
+import { clamp } from '#lib/utils.js';
 
 export const SETTINGS_COOKIE_NAME = 'bgsi-hatching-helper-settings';
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
@@ -32,6 +33,14 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 	return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
+function finiteString(value: unknown): string | undefined {
+	return typeof value === 'string' ? value : undefined;
+}
+
+function finiteNumber(value: unknown): number | undefined {
+	return typeof value === 'number' && Number.isFinite(value) ? value : undefined;
+}
+
 function getCookieValue(cookieString: string): string | undefined {
 	const prefix = `${SETTINGS_COOKIE_NAME}=`;
 	return cookieString
@@ -47,16 +56,13 @@ function sanitizeSettings(raw: Record<string, unknown>, data: GameData): HatchSe
 	const worldIds = new Set(data.worlds.map((world) => world.id));
 	const sourceById = new Map(data.sources.map((source) => [source.id, source]));
 
-	if (typeof raw.egg === 'string' && eggIds.has(raw.egg)) settings.egg = raw.egg;
-	if (typeof raw.infinityWorld === 'string' && worldIds.has(raw.infinityWorld)) {
-		settings.infinityWorld = raw.infinityWorld;
-	}
-	if (
-		typeof raw.eggsPerHatch === 'number' &&
-		Number.isFinite(raw.eggsPerHatch) &&
-		raw.eggsPerHatch <= Number.MAX_SAFE_INTEGER
-	) {
-		settings.eggsPerHatch = sanitizeEggsPerHatch(raw.eggsPerHatch);
+	const egg = finiteString(raw.egg);
+	if (egg && eggIds.has(egg)) settings.egg = egg;
+	const world = finiteString(raw.infinityWorld);
+	if (world && worldIds.has(world)) settings.infinityWorld = world;
+	const eggsPerHatch = finiteNumber(raw.eggsPerHatch);
+	if (eggsPerHatch !== undefined && eggsPerHatch <= Number.MAX_SAFE_INTEGER) {
+		settings.eggsPerHatch = sanitizeEggsPerHatch(clamp(eggsPerHatch, 1, Number.MAX_SAFE_INTEGER));
 	}
 	settings.chanceDisplay =
 		CHANCE_DISPLAY_MODES.find((mode) => mode === raw.chanceDisplay) ?? 'auto';
@@ -77,14 +83,14 @@ function sanitizeSettings(raw: Record<string, unknown>, data: GameData): HatchSe
 			}
 			if (!isRecord(value) || Object.keys(value).length !== 1) continue;
 
-			if (
-				typeof value.level === 'string' &&
-				source.levels?.some((level) => level.id === value.level)
-			) {
-				settings.sources[id] = { level: value.level };
-			} else if (typeof value.count === 'number' && Number.isFinite(value.count) && source.count) {
-				setCount(settings, source, value.count);
-			} else if (Array.isArray(value.options) && source.options) {
+			const level = finiteString(value.level);
+			if (level && source.levels?.some((entry) => entry.id === level)) {
+				settings.sources[id] = { level };
+			} else {
+				const count = finiteNumber(value.count);
+				if (count !== undefined && source.count) setCount(settings, source, count);
+			}
+			if (Array.isArray(value.options) && source.options) {
 				const validOptions = new Set(source.options.map((option) => option.id));
 				const options = [
 					...new Set(
@@ -121,8 +127,9 @@ function sanitizeManualValues(
 	for (const id of Object.keys(defaults)) {
 		const value = raw[id];
 		if (value === null) values[id] = undefined;
-		else if (typeof value === 'number' && Number.isFinite(value) && value >= 0) {
-			values[id] = value;
+		else {
+			const number = finiteNumber(value);
+			if (number !== undefined && number >= 0) values[id] = number;
 		}
 	}
 	return values;

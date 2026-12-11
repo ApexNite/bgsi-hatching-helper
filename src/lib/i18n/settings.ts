@@ -1,5 +1,6 @@
 import { m } from '#lib/paraglide/messages.js';
 import { getLocale } from '#lib/paraglide/runtime.js';
+import type { PetAggregateId } from '#lib/pet-aggregates.js';
 
 const milestoneTiers: Record<string, () => string> = {
 	bronze: m.milestone_bronze,
@@ -30,6 +31,17 @@ const sourceLabels: Record<string, () => string> = {
 	'world-eggs-milestone': m.settings_world_eggs_milestone,
 	rift: m.settings_rift
 };
+
+const petAggregateLabels: Record<PetAggregateId, () => string> = {
+	legendary: m.pet_aggregate_legendary,
+	secret: m.pet_aggregate_secret,
+	celestial: m.pet_aggregate_celestial,
+	infinity: m.pet_aggregate_infinity
+};
+
+export function petAggregateLabel(id: PetAggregateId): () => string {
+	return petAggregateLabels[id];
+}
 
 export function settingSourceLabel(category: string, id: string, name: string): string {
 	if (category === 'index') return m.category_index();

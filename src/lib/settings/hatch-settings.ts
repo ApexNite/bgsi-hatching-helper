@@ -10,6 +10,7 @@ import {
 import type { ChanceDisplayMode } from '../chance-format.js';
 import type { HatchTimeMode } from '#lib/hatch-time-options.js';
 import { sanitizePetAggregates, type PetAggregateId } from '#lib/pet-aggregates.js';
+import { clamp } from '#lib/utils.js';
 
 export type SourceSetting = true | { level: string } | { count: number } | { options: string[] };
 
@@ -174,10 +175,7 @@ export function setCount(
 	source: SourceDef,
 	value: number | null | undefined
 ) {
-	const count = Math.min(
-		Math.max(Math.trunc(Number(value) || 0), 0),
-		source.count?.max ?? Infinity
-	);
+	const count = clamp(Math.trunc(Number(value) || 0), 0, source.count?.max ?? Infinity);
 	settings.sources[source.id] = { count };
 }
 

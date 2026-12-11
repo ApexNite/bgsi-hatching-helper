@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { SvelteSet } from 'svelte/reactivity';
 	import PlusIcon from '@lucide/svelte/icons/plus';
 	import RotateCcwIcon from '@lucide/svelte/icons/rotate-ccw';
 	import XIcon from '@lucide/svelte/icons/x';
@@ -39,6 +38,9 @@
 		enchantLabel,
 		optimizeTeam,
 		parseInventory,
+		emptyTeamConstraints,
+		removeTeamConstraintKey,
+		sanitizeTeamConstraints,
 		type ParsedInventory,
 		type TeamPet,
 		type TeamConstraints,
@@ -78,21 +80,9 @@
 		Bubbles: uiImage('bubbles')
 	};
 
-	function emptyConstraints(): Record<TeamStat, { locked: string[]; ignored: string[] }> {
-		return {
-			Coins: { locked: [], ignored: [] },
-			Gems: { locked: [], ignored: [] },
-			Tickets: { locked: [], ignored: [] },
-			Pearls: { locked: [], ignored: [] },
-			Candycanes: { locked: [], ignored: [] },
-			Iceshards: { locked: [], ignored: [] },
-			Bubbles: { locked: [], ignored: [] }
-		};
-	}
-
 	let queries = $state<string[]>(['']);
 	let stat = $state<TeamStat>(TEAM_STATS[0]);
-	let constraints = $state(emptyConstraints());
+	let constraints = $state(emptyTeamConstraints());
 	let equipsOverride = $state<number | null>(null);
 	let accounts = $state.raw<Account[]>([]);
 	let errors = $state.raw<string[]>([]);
@@ -169,42 +159,18 @@
 	}
 
 	function updateConstraints(saved: unknown) {
-		if (!saved || typeof saved !== 'object') return;
-		const claimed = new SvelteSet<string>();
-		for (const currency of TEAM_STATS) {
-			const value = (saved as Record<string, unknown>)[currency];
-			if (!value || typeof value !== 'object') continue;
-			const { locked, ignored } = value as Record<string, unknown>;
-			const lockedKeys: string[] = [];
-			if (Array.isArray(locked)) {
-				for (const key of locked) {
-					if (typeof key !== 'string' || claimed.has(key)) continue;
-					claimed.add(key);
-					lockedKeys.push(key);
-				}
-			}
-			const lockedSet = new Set(lockedKeys);
-			const ignoredKeys = Array.isArray(ignored)
-				? [
-						...new Set(
-							ignored.filter((key): key is string => typeof key === 'string' && !lockedSet.has(key))
-						)
-					]
-				: [];
-			constraints[currency] = { locked: lockedKeys, ignored: ignoredKeys };
-		}
+		constraints = sanitizeTeamConstraints(saved);
 	}
 
 	function toggleLock(pet: TeamPet) {
-		const current = constraints[stat];
 		if (lockedKeys.has(pet.key)) {
-			current.locked = current.locked.filter((key) => key !== pet.key);
+			removeTeamConstraintKey(constraints, pet.key);
 			return;
 		}
-		for (const currency of TEAM_STATS)
-			constraints[currency].locked = constraints[currency].locked.filter((key) => key !== pet.key);
-		current.ignored = current.ignored.filter((key) => key !== pet.key);
-		current.locked = [...current.locked, pet.key];
+		removeTeamConstraintKey(constraints, pet.key);
+		const updated = constraints[stat];
+		updated.ignored = updated.ignored.filter((key) => key !== pet.key);
+		updated.locked = [...updated.locked, pet.key];
 	}
 
 	function toggleIgnore(pet: TeamPet) {
