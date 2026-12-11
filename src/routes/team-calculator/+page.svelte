@@ -521,7 +521,7 @@
 									/>
 								</Item.ItemMedia>
 								<Item.ItemContent class="min-w-0">
-									<Item.ItemTitle class="line-clamp-none block w-auto min-w-0 break-words">
+									<Item.ItemTitle class="line-clamp-none block w-auto min-w-0 wrap-break-word">
 										{#if tags.length}
 											{#each tags as tag, index (tag)}
 												{#if index > 0}&nbsp;{/if}{label('variant', tag)}

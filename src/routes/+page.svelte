@@ -268,7 +268,7 @@
 					{@const estimate = option.format(chance, eggsPerSecond)}
 					{#if estimate}
 						<div
-							class="mx-auto mt-1 max-w-32 text-center text-xs [overflow-wrap:anywhere] whitespace-normal text-muted-foreground"
+							class="mx-auto mt-1 max-w-32 text-center text-xs wrap-anywhere whitespace-normal text-muted-foreground"
 						>
 							<span>{estimate}</span>
 						</div>
@@ -479,7 +479,7 @@
 									{/snippet}
 								</Popover.Trigger>
 								<Popover.Content
-									class="w-[var(--bits-popover-anchor-width)] max-w-[calc(100vw-2rem)] p-0"
+									class="w-(--bits-popover-anchor-width) max-w-[calc(100vw-2rem)] p-0"
 								>
 									<Command.Root label={m.egg_label()}>
 										<Command.Input placeholder={m.egg_search_placeholder()} />
