@@ -4,7 +4,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import sharp from 'sharp';
-import { planSync, summarizeChanges, syncBgsi } from './sync-bgsi.js';
+import { planSync, summarizeChanges } from '../sync-bgsi-plan.js';
+import { syncBgsi } from '../sync-bgsi.js';
 
 const local = {
 	pets: [

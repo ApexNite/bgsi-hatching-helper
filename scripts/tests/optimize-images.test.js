@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import sharp from 'sharp';
-import { optimizeImages } from './optimize-images.js';
+import { optimizeImages } from '../optimize-images.js';
 
 async function fixture(t) {
 	const directory = await mkdtemp(join(tmpdir(), 'bgsi-images-'));

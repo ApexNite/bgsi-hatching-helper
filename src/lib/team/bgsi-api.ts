@@ -1,4 +1,4 @@
-import type { RawInventory } from './team';
+import type { RawInventory } from './inventory';
 
 export const DEFAULT_BGSI_API_BASE = '/bgsi-api';
 

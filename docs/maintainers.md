@@ -26,6 +26,7 @@ The application uses SvelteKit, TypeScript, npm, and Paraglide. Application impo
 | `npm run dev`                     | Start the development server.                               |
 | `npm run check`                   | Check Svelte and TypeScript.                                |
 | `npx vitest run --project server` | Run engine, data, image, localization, and pet-stat tests.  |
+| `npm run test:scripts`            | Run maintenance-script tests.                               |
 | `npm run build`                   | Build and prerender the static application.                 |
 | `npx playwright test`             | Build, start a preview server, and run browser tests.       |
 | `npm run lint`                    | Check repository formatting and lint rules.                 |
@@ -38,8 +39,14 @@ npx vitest run --project server src/lib/images/tests
 ```
 
 Engine tests are in [calc/tests](../src/lib/calc/tests); other modules have their own `tests`
-directories. Browser tests live alongside routes. Add a regression test when changing a
+directories. Maintenance-script tests live in [scripts/tests](../scripts/tests); browser tests
+live alongside routes. Add a regression test when changing a
 calculation rule, including both a matching and a nonmatching target where applicable.
+
+Hatching-specific presentation helpers currently live directly under `src/lib`, with settings in
+`src/lib/settings` and home-page components in `src/lib/components`. A future organization
+could group these under `src/lib/hatching`; keep components used by multiple features shared.
+This is a proposed organization, not the current layout.
 
 Before completing a data change, run the engine tests: they validate the bundled data as well as
 calculation behavior. For image or UI changes, also run the build and relevant browser tests.
@@ -174,7 +181,9 @@ assets. Images rejected with HTTP 400 are skipped with a warning. HTTP 502, 503,
 responses are retried twice; if the gateway error persists, that image is also skipped with a
 warning. The remaining sync continues, and missing images can be retried later. Other API or image
 errors happen before data files are written. Run
-`node --test scripts/sync-bgsi.test.js` and the relevant engine and image tests.
+`npm run test:scripts` and the relevant engine and image tests. Sync planning is separated into
+[sync-bgsi-plan.js](../scripts/sync-bgsi-plan.js); [sync-bgsi.js](../scripts/sync-bgsi.js)
+handles review, downloads, and transactional writes.
 
 ### File responsibilities
 
@@ -480,10 +489,11 @@ one record per pet, finite values, and valid Super Enchant references.
 
 [/team-calculator](../src/routes/team-calculator/+page.svelte) loads inventories from bgsi.io and
 picks the best team for Bubbles, Coins, Gems, Tickets, Pearls or Candycanes. Edit `TEAM_STATS`
-in [team/team.ts](../src/lib/team/team.ts) to change the list (the first entry is the default);
+in [team/evaluation.ts](../src/lib/team/evaluation.ts) to change the list (the first entry is the default);
 old event currencies are left out on purpose.
 
-[team/team.ts](../src/lib/team/team.ts) mirrors the game:
+The [team module](../src/lib/team/team.ts) exports evaluation, optimization, and inventory
+parsing from separate files:
 
 - `petStat` follows `PetUtil.GetStats`: base × factor × variant multiplier. Every pet is assumed
   max level (Power Orbs make XP irrelevant), so the level bonus is always the full `maxLevel`
@@ -531,9 +541,8 @@ ignored copies. Locks are limited by the equip count and Super equip limit.
 Pet names, secondary badges for Super/Shiny/Mythic/XL variants, and outline enchant badges use the
 existing shadcn Item components; rarity is omitted. Inventory pet counts are not shown.
 Variant and enchant badges wrap in separate rows; pets without variants have no variant row.
-Enchant text uses `enchantColors` in `pet-stat-rules.json`, copied exactly from every
-`:Color(Color3.fromRGB(...))` in `game-code/Shared/Data/Enchants.luau` (normal and Super ids).
-The game applies this color to `Title.TextColor3` in `Client/Gui/Frames/Enchants.luau:635–636`.
+Enchant text uses the normal and Super colors in `enchantColors` in `pet-stat-rules.json`.
+The game applies this color to the enchant title text.
 `enchantColor` returns `undefined` for unknown external ids, leaving their text color inherited.
 These game-authored text colors intentionally override semantic colors, even where contrast is low.
 
@@ -546,9 +555,8 @@ Match the recommended normal enchants
 (not the inventory's current ones) and max-level assumption before testing. Actual Super
 enchants, including Bubble Machine and Faster Bubbling, are included.
 
-The checked client formulas are
-[`StatsUtil.GetBubblePower`](../game-code/Shared/Utils/Stats/StatsUtil.luau),
-`GetBubbleBlowInterval`, and `GetCurrencyMultiplier`:
+The checked client formulas are `StatsUtil.GetBubblePower`, `GetBubbleBlowInterval`, and
+`GetCurrencyMultiplier`:
 
 - **Bubbles:** the game adds the equipped flavor's base bubbles before multiplying by Bubble Day,
   active shrine Bubbles blessings, milestone Bubbles buffs, Bubbles runes, the global Bubbling
@@ -692,7 +700,7 @@ Run `npm run images:optimize` after adding PNG artwork. The
 `static/images` and `src/lib/assets/images` with the settings above, preserving filenames
 and aspect ratios. It validates each saved WebP before removing its source PNG and refuses
 to overwrite existing WebPs. Existing WebPs and other formats are left unchanged.
-Run `node --test scripts/optimize-images.test.js` to test the converter.
+Run `npm run test:scripts` to test the converter and sync script.
 
 ### Pet images
 

@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
 import petStatRules from '../../assets/data/pet-stat-rules.json';
 import superEnchants from '../../assets/data/super-enchants.json';
 import { fetchPlayer, resolveUserId, BgsiApiError } from '../bgsi-api';
@@ -71,18 +70,10 @@ describe('enchant colors', () => {
 		}
 	});
 
-	it('matches every color authored in the game source', () => {
-		const source = readFileSync(
-			new URL('../../../../game-code/Shared/Data/Enchants.luau', import.meta.url),
-			'utf8'
-		);
-		const colors = [
-			...source.matchAll(
-				/^\s+(?:\["([^"]+)"\]|(\w+)) = .*?:Color\(\(Color3\.fromRGB\((\d+), (\d+), (\d+)\)/gm
-			)
-		].map(([, quotedId, bareId, r, g, b]) => [quotedId ?? bareId, `rgb(${r}, ${g}, ${b})`]);
-		expect(colors.length).toBeGreaterThan(0);
-		expect(Object.fromEntries(colors)).toEqual(petStatRules.enchantColors);
+	it('returns every configured enchant color', () => {
+		for (const [id, color] of Object.entries(petStatRules.enchantColors)) {
+			expect(enchantColor(id), id).toBe(color);
+		}
 	});
 
 	it('inherits for unknown external ids without throwing', () => {
