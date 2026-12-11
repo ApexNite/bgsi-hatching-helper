@@ -172,22 +172,12 @@
 			{
 				"id": "black-sparkletime",
 				"chance": 4e-11
-			},
-			{
-				"id": "queen-spitty",
-				"chance": 2e-11,
-				"exemptFrom": ["secret-luck"]
 			}
 		],
 		"schedule": [
 			{
 				"weekday": 2,
 				"pet": "black-sparkletime",
-				"eggs": "all"
-			},
-			{
-				"weekday": 5,
-				"pet": "queen-spitty",
 				"eggs": "all"
 			}
 		]
