@@ -29,7 +29,6 @@
 
 	let { engine, selection, egg, result, manualMode }: Props = $props();
 	let view = $state<SummaryView>('total');
-
 	const summary = $derived(
 		selection && result ? calculateStatsSummary(engine, selection, egg, result, view) : null
 	);
@@ -55,11 +54,15 @@
 			id === 'shinyMythic' ||
 			id === 'xlChance'
 		) {
-			return value === 0 ? '-' : `1 / ${numberFormat.format(1 / value)}`;
+			return value === 0 ? '-' : m.format_fraction({ value: numberFormat.format(1 / value) });
 		}
-		if (id === 'luck' || id === 'hatchSpeed') return `${numberFormat.format(value)}%`;
+		if (id === 'luck' || id === 'hatchSpeed')
+			return new Intl.NumberFormat(getLocale(), {
+				style: 'percent',
+				maximumSignificantDigits: 6
+			}).format(value / 100);
 		if (id === 'eggsPerSecond') return numberFormat.format(value);
-		return `${numberFormat.format(value)}x`;
+		return m.format_multiplier({ value: numberFormat.format(value) });
 	}
 
 	function onValueChange(value: string) {
@@ -69,7 +72,7 @@
 
 <Card.Root role="listitem" class="w-full min-w-0 gap-2 py-3">
 	<Card.Header class="flex flex-wrap items-center justify-between gap-2 px-3">
-		<Card.Title>{m.current_stats()}</Card.Title>
+		<Card.Title>{m.stats_current()}</Card.Title>
 		<Card.Action>
 			<ToggleGroup.Root
 				type="single"
@@ -77,7 +80,7 @@
 				{onValueChange}
 				variant="outline"
 				size="sm"
-				aria-label={m.current_stats()}
+				aria-label={m.stats_current()}
 			>
 				<ToggleGroup.Item value="total" aria-label={m.stats_total()} disabled={manualMode}>
 					{m.stats_total()}
@@ -153,7 +156,7 @@
 													<Table.Row>
 														<Table.Cell
 															>{entry.rarity === 'secret'
-																? 'Secret+'
+																? m.variant_secret_plus()
 																: label('rarity', entry.rarity)}</Table.Cell
 														>
 														<Table.Cell class="text-right">

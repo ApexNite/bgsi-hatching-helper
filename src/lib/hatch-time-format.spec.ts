@@ -32,8 +32,9 @@ describe('formatHatchTime', () => {
 	});
 
 	it('uses locale formatting for grouped numbers and fractional seconds', () => {
-		expect(formatHatchTime(1_234 * 31_536_000 + 3 * 86_400, 'de')).toBe('1.234y 3d');
-		expect(formatHatchTime(6.9, 'de')).toBe('6,9s');
+		expect(formatHatchTime(1_234 * 31_536_000 + 3 * 86_400, 'de')).toBe('1.234 J 3 T');
+		expect(formatHatchTime(6.9, 'de')).toBe('6,9 Sek.');
+		expect(formatHatchTime(90, 'fr')).toBe('1min 30s');
 	});
 
 	it('keeps very large finite durations finite', () => {

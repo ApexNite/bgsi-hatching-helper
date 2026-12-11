@@ -1,4 +1,5 @@
-import { getLocale } from '#lib/paraglide/runtime.js';
+import { getLocale, isLocale } from '#lib/paraglide/runtime.js';
+import { m } from '#lib/paraglide/messages.js';
 
 export const CHANCE_DISPLAY_MODES = ['auto', 'percent', 'fraction'] as const;
 export type ChanceDisplayMode = (typeof CHANCE_DISPLAY_MODES)[number];
@@ -17,14 +18,18 @@ export function formatChance(
 	const percent = chance * 100;
 	const formatPercent = (precise = false) => {
 		const numberFormat = new Intl.NumberFormat(locale, {
+			style: 'percent',
 			...(precise
 				? { maximumSignificantDigits: 3 }
 				: { maximumFractionDigits: percent < 10 ? 2 : 1 })
 		});
-		return `${numberFormat.format(percent)}%`;
+		return numberFormat.format(chance);
 	};
 	const formatFraction = () =>
-		`1 / ${new Intl.NumberFormat(locale).format(Math.round(1 / chance))}`;
+		m.format_fraction(
+			{ value: new Intl.NumberFormat(locale).format(Math.round(1 / chance)) },
+			{ locale: isLocale(locale) ? locale : getLocale() }
+		);
 
 	if (display === 'percent') return formatPercent(true);
 	if (display === 'fraction') return formatFraction();

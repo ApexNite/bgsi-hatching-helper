@@ -133,12 +133,14 @@
 
 	function formatTotal(value: number): string {
 		const text = value >= 1e6 ? compactFormat.format(value) : numberFormat.format(value);
-		return stat === 'Bubbles' ? text : `x${text}`;
+		return stat === 'Bubbles' ? text : m.format_multiplier_prefix({ value: text });
 	}
 
 	function formatAmount(value: number): string {
 		const text = value >= 1e6 ? compactFormat.format(value) : numberFormat.format(value);
-		return stat === 'Bubbles' ? `+${text}` : `x${text}`;
+		return stat === 'Bubbles'
+			? m.format_bonus({ value: text })
+			: m.format_multiplier_prefix({ value: text });
 	}
 
 	function variants(pet: TeamPet): string[] {
@@ -284,7 +286,7 @@
 
 {#if !ready}
 	<div class="flex justify-center p-16">
-		<Spinner class="size-8 text-muted-foreground" aria-label={m.loading()} />
+		<Spinner class="size-8 text-muted-foreground" aria-label={m.common_loading()} />
 	</div>
 {:else}
 	<div
@@ -483,7 +485,7 @@
 				{#if !result}
 					{#if loading}
 						<div class="flex justify-center p-16">
-							<Spinner class="size-8 text-muted-foreground" aria-label={m.loading()} />
+							<Spinner class="size-8 text-muted-foreground" aria-label={m.common_loading()} />
 						</div>
 					{:else}
 						<Empty.Empty class="border">

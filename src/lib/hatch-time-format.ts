@@ -1,12 +1,12 @@
 import { getLocale } from '#lib/paraglide/runtime.js';
 
 const units = [
-	['y', 31_536_000],
-	['w', 604_800],
-	['d', 86_400],
-	['h', 3_600],
-	['m', 60],
-	['s', 1]
+	['year', 31_536_000],
+	['week', 604_800],
+	['day', 86_400],
+	['hour', 3_600],
+	['minute', 60],
+	['second', 1]
 ] as const;
 
 export function formatHatchTime(seconds: number, locale: string = getLocale()): string {
@@ -14,10 +14,13 @@ export function formatHatchTime(seconds: number, locale: string = getLocale()): 
 
 	if (seconds < 60) {
 		if (seconds < 59.95) {
-			return `${new Intl.NumberFormat(locale, {
+			return new Intl.NumberFormat(locale, {
+				style: 'unit',
+				unit: 'second',
+				unitDisplay: 'narrow',
 				minimumFractionDigits: 1,
 				maximumFractionDigits: 1
-			}).format(seconds)}s`;
+			}).format(seconds);
 		}
 		seconds = 60;
 	}
@@ -32,12 +35,18 @@ export function formatHatchTime(seconds: number, locale: string = getLocale()): 
 		seconds += Math.round(remainder / second[1]) * second[1] - remainder;
 	}
 
-	const formatter = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
 	const parts: string[] = [];
 	for (const [unit, size] of units) {
 		const count = Math.floor(seconds / size);
 		if (count > 0) {
-			parts.push(`${formatter.format(count)}${unit}`);
+			parts.push(
+				new Intl.NumberFormat(locale, {
+					style: 'unit',
+					unit,
+					unitDisplay: 'narrow',
+					maximumFractionDigits: 0
+				}).format(count)
+			);
 			seconds %= size;
 			if (parts.length === 2) break;
 		}

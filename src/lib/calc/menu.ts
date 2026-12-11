@@ -1,6 +1,7 @@
 import type { Engine } from './engine';
 import type { EggDef, MenuFormat, MenuLineDef, Selection } from './types';
-import { getLocale } from '#lib/paraglide/runtime.js';
+import { getLocale, isLocale } from '#lib/paraglide/runtime.js';
+import { m } from '#lib/paraglide/messages.js';
 
 export interface MenuLineResult {
 	id: string;
@@ -40,23 +41,47 @@ export function formatMenuValue(
 	scale = 1,
 	locale: string = getLocale()
 ): { value: number; text: string } {
+	const messageLocale = isLocale(locale) ? locale : getLocale();
 	switch (format.type) {
 		case 'percentAboveOne': {
 			const value = round((multiplier * scale - 1) * 100, format.rounding);
-			return { value, text: `+${value}%` };
+			return {
+				value,
+				text: new Intl.NumberFormat(locale, {
+					style: 'percent',
+					signDisplay: 'always',
+					maximumFractionDigits: 0
+				}).format(value / 100)
+			};
 		}
 		case 'multiplier': {
-			let text = (multiplier * scale).toFixed(format.decimals);
-			if (format.trimZeros) text = text.replace(/0+$/, '').replace(/\.$/, '');
-			return { value: Number(text), text: `${text}x` };
+			const value = Number((multiplier * scale).toFixed(format.decimals));
+			const text = new Intl.NumberFormat(locale, {
+				minimumFractionDigits: format.trimZeros ? 0 : format.decimals,
+				maximumFractionDigits: format.decimals,
+				useGrouping: false
+			}).format(value);
+			return { value, text: m.format_multiplier({ value: text }, { locale: messageLocale }) };
 		}
 		case 'oneIn': {
 			const value = Math.floor(100 / (percentBase(scale) * multiplier));
-			return { value, text: `1 / ${value}` };
+			return {
+				value,
+				text: m.format_fraction(
+					{ value: new Intl.NumberFormat(locale).format(value) },
+					{ locale: messageLocale }
+				)
+			};
 		}
 		case 'percent': {
 			const value = round(multiplier * scale * 100, format.rounding);
-			return { value, text: `${value.toLocaleString(locale)}%` };
+			return {
+				value,
+				text: new Intl.NumberFormat(locale, {
+					style: 'percent',
+					maximumFractionDigits: 0
+				}).format(value / 100)
+			};
 		}
 	}
 }

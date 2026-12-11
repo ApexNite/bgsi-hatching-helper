@@ -21,6 +21,9 @@ describe('labels', () => {
 			...data.stats.map((s) => ['stat', s.id] as [LabelKind, string]),
 			...data.variants.map((v) => ['variant', v.id] as [LabelKind, string]),
 			...RARITIES.map((r) => ['rarity', r] as [LabelKind, string]),
+			...(['void', 'celestial', 'infinity'] as const).map(
+				(r) => ['rarity', r] as [LabelKind, string]
+			),
 			...[...new Set(data.sources.map((s) => s.category))].map(
 				(c) => ['category', c] as [LabelKind, string]
 			),

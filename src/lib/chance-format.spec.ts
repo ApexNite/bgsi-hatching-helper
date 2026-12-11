@@ -5,7 +5,7 @@ describe('formatChance', () => {
 	it.each([
 		[0, '-'],
 		[1, '100%'],
-		[0.123456789, '12%'],
+		[0.123456789, '12.3%'],
 		[0.1, '10%'],
 		[0.09999, '10%'],
 		[0.098765, '9.88%'],
@@ -28,9 +28,9 @@ describe('formatChance', () => {
 	});
 
 	it('formats numbers using the selected locale', () => {
-		expect(formatChance(0.123456789, 'de-DE')).toBe('12%');
-		expect(formatChance(0.095, 'de-DE')).toBe('9,5%');
-		expect(formatChance(0.001234, 'de-DE')).toBe('0,12%');
+		expect(formatChance(0.123456789, 'de-DE')).toBe('12,3 %');
+		expect(formatChance(0.095, 'de-DE')).toBe('9,5 %');
+		expect(formatChance(0.001234, 'de-DE')).toBe('0,12 %');
 		expect(formatChance(0.001, 'de-DE')).toBe('1 / 1.000');
 	});
 

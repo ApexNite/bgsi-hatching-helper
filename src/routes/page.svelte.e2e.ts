@@ -700,6 +700,14 @@ test('Pets Mastery None, level 2 and level 6 retain variant gates and saved choi
 	}
 });
 
+test('mastery select displays generic levels including the maximum', async ({ page }) => {
+	await page.clock.setFixedTime(day);
+	await page.goto('/');
+	await page.getByRole('tab', { name: 'Progress', exact: true }).click();
+	await select(page, 'pets-mastery', 'Level 23 (Max)');
+	await expect(page.locator('#pets-mastery')).toContainText('Level 23 (Max)');
+});
+
 test('settings select clears an active option by mouse or keyboard', async ({ page }) => {
 	await page.clock.setFixedTime(day);
 	await page.goto('/');

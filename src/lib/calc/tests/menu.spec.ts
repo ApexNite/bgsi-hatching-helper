@@ -142,7 +142,10 @@ describe('menu formatting', () => {
 		expect(formatMenuValue({ type: 'oneIn' }, 3, 0.025).text).toBe('1 / 13');
 		expect(formatMenuValue({ type: 'percent', rounding: 'round' }, 15).text).toBe('1,500%');
 		expect(formatMenuValue({ type: 'percent', rounding: 'round' }, 15, 1, 'de-DE').text).toBe(
-			'1.500%'
+			'1.500 %'
+		);
+		expect(formatMenuValue({ type: 'multiplier', decimals: 2 }, 1.25, 1, 'de-DE').text).toBe(
+			'1,25x'
 		);
 		expect(formatMenuValue({ type: 'percentAboveOne', rounding: 'floor' }, 1.239).value).toBe(23);
 	});

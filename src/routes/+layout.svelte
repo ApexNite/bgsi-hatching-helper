@@ -17,9 +17,9 @@
 	} as const;
 
 	const navItems = [
-		{ label: m.hatching_calculator(), href: '/' },
-		{ label: m.team_calculator(), href: '/team-calculator' },
-		{ label: m.macro(), href: '/macro' }
+		{ label: m.nav_hatching_calculator(), href: '/' },
+		{ label: m.nav_team_calculator(), href: '/team-calculator' },
+		{ label: m.nav_macro(), href: '/macro' }
 	] as const;
 </script>
 
@@ -43,10 +43,10 @@
 	>
 		<div class="contents md:flex md:items-center md:gap-6">
 			<a class="flex items-center gap-2" href={resolve('/')}>
-				<enhanced:img class="size-8" src={uiImage('logo')} alt={m.egg_icon()} />
+				<enhanced:img class="size-8" src={uiImage('logo')} alt={m.app_egg_icon()} />
 				<span class="flex flex-col font-bold text-primary"
-					>{m.hatching_helper()}<small class="text-xs font-light text-muted-foreground"
-						>{m.bgsi()}</small
+					>{m.app_name()}<small class="text-xs font-light text-muted-foreground"
+						>{m.app_game_name()}</small
 					></span
 				>
 			</a>
@@ -77,9 +77,9 @@
 				rel="noopener noreferrer"
 				size="icon"
 				class="size-11 md:size-8"
-				aria-label={m.discord()}
+				aria-label={m.social_discord()}
 				variant="ghost"
-				><enhanced:img class="size-6" src={uiImage('discord')} alt={m.discord()} /></Button
+				><enhanced:img class="size-6" src={uiImage('discord')} alt={m.social_discord()} /></Button
 			>
 			<Button
 				href="https://github.com/ApexNite/bgsi-hatching-helper"
@@ -87,9 +87,9 @@
 				rel="noopener noreferrer"
 				size="icon"
 				class="size-11 md:size-8"
-				aria-label={m.github()}
+				aria-label={m.social_github()}
 				variant="ghost"
-				><enhanced:img class="size-6" src={uiImage('github')} alt={m.github()} /></Button
+				><enhanced:img class="size-6" src={uiImage('github')} alt={m.social_github()} /></Button
 			>
 		</div>
 	</header>

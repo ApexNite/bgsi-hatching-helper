@@ -1,4 +1,5 @@
 import pets from '../assets/data/pets.json';
+import enchants from '../assets/data/enchants.json';
 import superEnchants from '../assets/data/super-enchants.json';
 import type { PetDef, Rarity } from '../calc/types';
 import { loadPetStats } from './pet-stats';
@@ -99,7 +100,17 @@ const superBubbleValue = superValues(rules.teamBubbleSuperEnchants);
 const superSpeedValue = superValues(rules.bubbleSpeedSuperEnchants);
 
 const teamUpRules = rules.enchants.teamUp as Record<string, number[]>;
-const superEnchantNames = new Map(superEnchants.map((e) => [e.id, e.name]));
+const enchantNames = new Map([
+	['team-up', 'Team Up'],
+	['gleaming', 'Gleaming'],
+	['looter', 'Looter'],
+	['bubbler', 'Bubbler'],
+	['infinity', 'Infinity'],
+	['magnetism', 'Magnetism'],
+	['determination', 'Determination'],
+	...enchants.map((e): [string, string] => [e.id, e.name]),
+	...superEnchants.map((e): [string, string] => [e.id, e.name])
+]);
 
 const enchantMaxLevels = rules.enchantMaxLevels as Record<string, number>;
 const enchantColors = rules.enchantColors as Record<string, string | undefined>;
@@ -110,13 +121,7 @@ export function enchantColor(id: string): string | undefined {
 }
 
 export function enchantName(id: string): string {
-	return (
-		superEnchantNames.get(id) ??
-		id
-			.split('-')
-			.map((w) => (w ? w[0].toUpperCase() + w.slice(1) : w))
-			.join(' ')
-	);
+	return enchantNames.get(id) ?? id;
 }
 
 export function enchantLabel(enchant: TeamEnchant): string {

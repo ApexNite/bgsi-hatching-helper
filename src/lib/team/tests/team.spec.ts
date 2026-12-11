@@ -89,7 +89,7 @@ describe('enchant colors', () => {
 		for (const id of ['unknown-enchant', '__proto__', 'toString', '']) {
 			expect(enchantColor(id)).toBeUndefined();
 		}
-		expect(enchantLabel({ id: 'unknown-enchant', level: 1 })).toBe('Unknown Enchant');
+		expect(enchantLabel({ id: 'unknown-enchant', level: 1 })).toBe('unknown-enchant');
 	});
 });
 

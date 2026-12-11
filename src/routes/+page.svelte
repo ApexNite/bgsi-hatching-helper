@@ -20,6 +20,7 @@
 	import { Input } from '#lib/components/ui/input/index.js';
 	import { formatMenuValue, getEngine, menuInputToStat, type SourceDef } from '#lib/calc/index.js';
 	import { label } from '#lib/i18n/labels.js';
+	import { settingOptionLabel, settingSourceLabel } from '#lib/i18n/settings.js';
 	import { formatChance } from '#lib/chance-format.js';
 	import { HATCH_TIME_OPTIONS, normalizeHatchTimeMode } from '#lib/hatch-time-options.js';
 	import { calculatePetAggregates, comparePetTableRows } from '#lib/pet-aggregates.js';
@@ -64,7 +65,6 @@
 	const engine = getEngine();
 	const data = engine.data;
 	let today = $state(new Date());
-
 	let mode = $state<'calculated' | 'manual'>('calculated');
 	let settings = $state(defaultSettings());
 	let persistenceReady = $state(false);
@@ -116,25 +116,25 @@
 	const tabs = [
 		{
 			id: 'boosts',
-			title: m.boosts,
+			title: m.settings_boosts,
 			sections: [
-				{ title: m.events, categories: ['event-board', 'events'], multiselect: true },
-				{ title: m.potions, categories: ['potions', 'elixirs'], multiselect: true },
-				{ title: m.runes, categories: ['runes'] },
-				{ title: m.environment, categories: ['environment-buffs'] }
+				{ title: m.settings_events, categories: ['event-board', 'events'], multiselect: true },
+				{ title: m.settings_potions, categories: ['potions', 'elixirs'], multiselect: true },
+				{ title: m.settings_runes, categories: ['runes'] },
+				{ title: m.settings_environment, categories: ['environment-buffs'] }
 			]
 		},
 		{
 			id: 'progress',
-			title: m.progress,
+			title: m.settings_progress,
 			sections: [
-				{ title: m.milestones, categories: ['milestones'] },
-				{ title: m.mastery, categories: ['masteries'] },
-				{ title: m.leveled_buffs, categories: ['blessings', 'season'] },
-				{ title: m.event_upgrades, categories: ['upgrades'] },
-				{ title: m.shrine_buff, categories: ['shrine-buffs'] },
-				{ title: m.fragments, categories: ['fragments'] },
-				{ title: m.paid, categories: ['gamepasses', 'daily-perks'] }
+				{ title: m.settings_milestones, categories: ['milestones'] },
+				{ title: m.settings_mastery, categories: ['masteries'] },
+				{ title: m.settings_leveled_buffs, categories: ['blessings', 'season'] },
+				{ title: m.settings_event_upgrades, categories: ['upgrades'] },
+				{ title: m.settings_shrine_buff, categories: ['shrine-buffs'] },
+				{ title: m.settings_fragments, categories: ['fragments'] },
+				{ title: m.settings_paid, categories: ['gamepasses', 'daily-perks'] }
 			]
 		}
 	];
@@ -143,14 +143,14 @@
 	const baseSecretXlChance = data.variants.find((variant) => variant.id === 'xl')!.baseByRarity!
 		.secret!;
 	const manualFields = [
-		{ id: 'luck', unit: '%', oneIn: false, icon: 'icons/luck' },
-		{ id: 'secretLuck', unit: 'x', oneIn: false, icon: 'icons/secret-luck' },
-		{ id: 'infinityLuck', unit: 'x', oneIn: false, icon: 'icons/infinity-luck' },
-		{ id: 'celestialLuck', unit: 'x', oneIn: false, icon: 'icons/celestial-luck' },
-		{ id: 'shinyChance', unit: m.one_in(), oneIn: true, icon: 'icons/shiny' },
-		{ id: 'mythicChance', unit: m.one_in(), oneIn: true, icon: 'icons/mythic' },
-		{ id: 'xlChance', unit: m.one_in(), oneIn: true, icon: 'icons/xl' },
-		{ id: 'hatchSpeed', unit: '%', oneIn: false, icon: 'icons/hatch-speed' }
+		{ id: 'luck', unit: m.unit_percent(), oneIn: false, icon: 'icons/luck' },
+		{ id: 'secretLuck', unit: m.unit_multiplier(), oneIn: false, icon: 'icons/secret-luck' },
+		{ id: 'infinityLuck', unit: m.unit_multiplier(), oneIn: false, icon: 'icons/infinity-luck' },
+		{ id: 'celestialLuck', unit: m.unit_multiplier(), oneIn: false, icon: 'icons/celestial-luck' },
+		{ id: 'shinyChance', unit: m.chance_one_in(), oneIn: true, icon: 'icons/shiny' },
+		{ id: 'mythicChance', unit: m.chance_one_in(), oneIn: true, icon: 'icons/mythic' },
+		{ id: 'xlChance', unit: m.chance_one_in(), oneIn: true, icon: 'icons/xl' },
+		{ id: 'hatchSpeed', unit: m.unit_percent(), oneIn: false, icon: 'icons/hatch-speed' }
 	] as const;
 	let manualValues = $state<Record<string, number | undefined>>(
 		Object.fromEntries(
@@ -333,7 +333,7 @@
 				{options
 					.filter((o) => value.includes(o.value))
 					.map((o) => o.label)
-					.join(', ') || m.none()}
+					.join(', ') || m.common_none()}
 			</span>
 		</Select.Trigger>
 		<Select.Content>
@@ -375,7 +375,9 @@
 	{@const fieldId = row.kind === 'options' ? `${row.id}-${row.source.options?.[0].id}` : row.id}
 	<SettingField
 		id={fieldId}
-		label={row.kind === 'multiselect' ? label('category', row.category) : row.source.name}
+		label={row.kind === 'multiselect'
+			? label('category', row.category)
+			: settingSourceLabel(row.source.category, row.id, row.source.name)}
 		icon={row.kind === 'multiselect' ? categoryImage(row.category) : sourceImage(row.id)}
 	>
 		{#if row.kind === 'select'}
@@ -383,7 +385,9 @@
 			{@const noRiftValue = '__no-rift__'}
 			{@const options = selectOptions(row).map((o) => ({
 				value: o.value,
-				label: o.label ?? m.none(),
+				label: o.label
+					? settingOptionLabel(row.source.category, o.value, o.label)
+					: m.common_none(),
 				icon: o.level ? levelImage(row.id, o.level) : undefined
 			}))}
 			{@render singleSelect(
@@ -403,7 +407,7 @@
 					? undefined
 					: row.source.noneLabel
 						? label('data_label', row.source.noneLabel)
-						: m.none()
+						: m.common_none()
 			)}
 			{#if row.other && row.other.id in settings.sources}
 				{@render sourceControl(row.other, `${row.id}-other`, 1)}
@@ -418,7 +422,7 @@
 							(on) => setOption(settings, row.source, option.id, on)
 						}
 					/>
-					{option.name}
+					{settingOptionLabel(row.source.category, option.id, option.name)}
 				</label>
 			{/each}
 		{:else if row.kind === 'multiselect'}
@@ -436,25 +440,29 @@
 
 {#if !persistenceReady}
 	<div class="flex justify-center p-16">
-		<Spinner class="size-8 text-muted-foreground" aria-label={m.loading()} />
+		<Spinner class="size-8 text-muted-foreground" aria-label={m.common_loading()} />
 	</div>
 {:else}
 	<div class="grid grid-cols-1 gap-4 p-3 sm:p-4 xl:grid-cols-[26rem_minmax(0,1fr)]">
 		<Card.Root class="min-w-0 self-start">
 			<Tabs.Root bind:value={mode}>
 				<Card.Header class="flex flex-wrap items-center justify-between gap-2">
-					<Card.Title>{m.hatching_settings()}</Card.Title>
+					<Card.Title>{m.settings_title()}</Card.Title>
 					<Card.Action>
 						<Tabs.List class="group-data-horizontal/tabs:h-auto">
-							<Tabs.Trigger class="flex-none" value="calculated">{m.calculated()}</Tabs.Trigger>
-							<Tabs.Trigger class="flex-none" value="manual">{m.manual()}</Tabs.Trigger>
+							<Tabs.Trigger class="flex-none" value="calculated"
+								>{m.settings_mode_calculated()}</Tabs.Trigger
+							>
+							<Tabs.Trigger class="flex-none" value="manual"
+								>{m.settings_mode_manual()}</Tabs.Trigger
+							>
 						</Tabs.List>
 					</Card.Action>
 				</Card.Header>
 
 				<Card.Content>
-					<SettingsSection title={m.egg_selection()}>
-						<SettingField id="egg" label={m.egg()} icon={eggImage(egg.id)}>
+					<SettingsSection title={m.settings_egg_selection()}>
+						<SettingField id="egg" label={m.egg_label()} icon={eggImage(egg.id)}>
 							<Popover.Root bind:open={eggOpen}>
 								<Popover.Trigger bind:ref={eggTrigger}>
 									{#snippet child({ props })}
@@ -474,7 +482,7 @@
 								<Popover.Content
 									class="w-[var(--bits-popover-anchor-width)] max-w-[calc(100vw-2rem)] p-0"
 								>
-									<Command.Root label={m.egg()}>
+									<Command.Root label={m.egg_label()}>
 										<Command.Input placeholder={m.egg_search_placeholder()} />
 										<Command.List>
 											<Command.Empty class="py-6 text-center text-sm"
@@ -505,7 +513,11 @@
 							</Popover.Root>
 						</SettingField>
 						{#if egg.infinity}
-							<SettingField id="world" label={m.world()} icon={worldImage(settings.infinityWorld)}>
+							<SettingField
+								id="world"
+								label={m.egg_world()}
+								icon={worldImage(settings.infinityWorld)}
+							>
 								{@render singleSelect(
 									'world',
 									data.worlds.map((w) => ({ value: w.id, label: w.name, icon: worldImage(w.id) })),
@@ -521,20 +533,20 @@
 
 						<!-- Bounty Pets: self-contained; remove this block (and `bounties` in the settings) to drop it. -->
 						{#if bounties.length}
-							<SettingField id="bounty" label={m.bounty_pets()} icon={uiImage('bounty-pets')}>
+							<SettingField id="bounty" label={m.egg_bounty_pets()} icon={uiImage('bounty-pets')}>
 								{@render singleSelect(
 									'bounty',
 									bounties.map((p) => ({ value: p.id, label: p.name })),
 									bountyFor(data, settings, egg, today) ?? '',
 									(pet) => setBounty(data, settings, egg, today, pet || null),
-									m.none()
+									m.common_none()
 								)}
 							</SettingField>
 						{/if}
 
 						<SettingField
 							id="eggs-per-hatch"
-							label={m.eggs_per_hatch()}
+							label={m.egg_count_per_hatch()}
 							icon={uiImage('eggs-per-hatch')}
 						>
 							<Input
@@ -563,7 +575,7 @@
 								{/each}
 								<Tabs.Trigger
 									class="h-auto min-h-11 min-w-0 text-center wrap-anywhere whitespace-normal md:min-h-8"
-									value="enchants">{m.enchants()}</Tabs.Trigger
+									value="enchants">{m.settings_enchants()}</Tabs.Trigger
 								>
 							</Tabs.List>
 							{#each tabs as tab (tab.id)}
@@ -591,10 +603,13 @@
 									>
 										{#if group.plus}
 											<label class="flex min-w-0 flex-1 flex-col gap-1 text-xs">
-												{m.base()}{@render sourceControl(group.base, `${group.id}-base`)}
+												{m.settings_source_base()}{@render sourceControl(
+													group.base,
+													`${group.id}-base`
+												)}
 											</label>
 											<label class="flex min-w-0 flex-1 flex-col gap-1 text-xs">
-												{m.plus()}{@render sourceControl(group.plus)}
+												{m.settings_source_plus()}{@render sourceControl(group.plus)}
 											</label>
 										{:else}
 											{@render sourceControl(group.base)}
@@ -606,7 +621,7 @@
 					</Tabs.Content>
 
 					<Tabs.Content value="manual">
-						<SettingsSection title={m.manual_stats()}>
+						<SettingsSection title={m.settings_manual_stats()}>
 							{#each manualFields as field (field.id)}
 								<SettingField
 									id={field.id}
@@ -643,7 +658,7 @@
 			<StatsSummary {engine} {selection} {egg} {result} manualMode={mode === 'manual'} />
 			<Card.Root role="listitem" class="w-full min-w-0">
 				<Card.Header class="flex flex-wrap items-center justify-between gap-2">
-					<Card.Title id="pet-chances-heading">{m.pet_chances()}</Card.Title>
+					<Card.Title id="pet-chances-heading">{m.pet_chances_title()}</Card.Title>
 					<Card.Action class="flex w-full items-center gap-1 md:w-auto md:justify-end md:gap-2">
 						<Toggle
 							class="max-md:min-h-11 max-md:min-w-11"
@@ -809,7 +824,7 @@
 											>{m.pet_name()}</Table.Head
 										>
 										<Table.Head scope="col" class="text-center wrap-anywhere whitespace-normal"
-											>{m.normal()}</Table.Head
+											>{m.pet_variant_normal()}</Table.Head
 										>
 										<Table.Head scope="col" class="text-center wrap-anywhere whitespace-normal"
 											>{m.variant_shiny()}</Table.Head
@@ -818,8 +833,7 @@
 											>{m.variant_mythic()}</Table.Head
 										>
 										<Table.Head scope="col" class="text-center wrap-anywhere whitespace-normal">
-											{m.variant_shiny()}
-											{m.variant_mythic()}
+											{m.variant_shiny_mythic()}
 										</Table.Head>
 									</Table.Row>
 								</Table.Header>
@@ -858,13 +872,13 @@
 												</Table.Cell>
 												{@render chanceCell(
 													suffix ? pet.combos[suffix.slice(1)] : pet.chance,
-													m.normal()
+													m.pet_variant_normal()
 												)}
 												{@render chanceCell(pet.combos[`shiny${suffix}`], m.variant_shiny())}
 												{@render chanceCell(pet.combos[`mythic${suffix}`], m.variant_mythic())}
 												{@render chanceCell(
 													pet.combos[`shiny-mythic${suffix}`],
-													`${m.variant_shiny()} ${m.variant_mythic()}`
+													m.variant_shiny_mythic()
 												)}
 											</Table.Row>
 										{:else}
@@ -896,13 +910,10 @@
 														</div>
 													</div>
 												</Table.Cell>
-												{@render chanceCell(aggregate.chance, m.normal())}
+												{@render chanceCell(aggregate.chance, m.pet_variant_normal())}
 												{@render chanceCell(aggregate.shiny, m.variant_shiny())}
 												{@render chanceCell(aggregate.mythic, m.variant_mythic())}
-												{@render chanceCell(
-													aggregate.shinyMythic,
-													`${m.variant_shiny()} ${m.variant_mythic()}`
-												)}
+												{@render chanceCell(aggregate.shinyMythic, m.variant_shiny_mythic())}
 											</Table.Row>
 										{/if}
 									{/each}

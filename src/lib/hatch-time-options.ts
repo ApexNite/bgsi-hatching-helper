@@ -26,7 +26,7 @@ export const HATCH_TIME_OPTIONS = [
 		format: (chance, eggsPerSecond) => {
 			const low = formatHatchTime(secondsForConfidence(chance, eggsPerSecond, 0.5));
 			const high = formatHatchTime(secondsForConfidence(chance, eggsPerSecond, 0.9));
-			return low && high ? `${low} - ${high}` : '';
+			return low && high ? m.format_range({ start: low, end: high }) : '';
 		}
 	},
 	{
