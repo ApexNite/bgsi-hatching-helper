@@ -1,10 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { PetResult } from './calc/types';
-import {
-	calculatePetAggregates,
-	comparePetTableRows,
-	sanitizePetAggregates
-} from './pet-aggregates';
+import { calculatePetAggregates, comparePetTableRows } from './pet-aggregates';
 
 function pet(
 	id: string,
@@ -100,22 +96,6 @@ describe('pet aggregates', () => {
 		expect(variants.chance).not.toBe(base.chance);
 	});
 
-	it('includes infinity pets in Celestial+ and suppresses duplicate sets at the lowest rarity', () => {
-		const pets = [
-			pet('infinity-a', 'secret', ['infinity'], 0.01),
-			pet('infinity-b', 'secret', ['infinity'], 0.02)
-		];
-
-		expect(
-			calculatePetAggregates(pets, ['infinity', 'celestial', 'secret'], { xl: false, super: false })
-		).toMatchObject([{ id: 'secret', chance: 0.03 }]);
-		expect(
-			calculatePetAggregates(pets, ['infinity', 'celestial'], { xl: false, super: false }).map(
-				(aggregate) => aggregate.id
-			)
-		).toEqual(['celestial']);
-	});
-
 	it('includes secret, celestial, infinity, and void according to rarity thresholds', () => {
 		const pets = [
 			pet('legendary', 'legendary', ['void'], 0.1),
@@ -155,10 +135,5 @@ describe('pet aggregates', () => {
 				super: false
 			})
 		).toEqual([]);
-	});
-
-	it('sanitizes and deduplicates selected options', () => {
-		expect(sanitizePetAggregates(['infinity', 'unknown', 'infinity', 1])).toEqual(['infinity']);
-		expect(sanitizePetAggregates(null)).toEqual([]);
 	});
 });

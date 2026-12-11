@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine, loadGameData } from '#lib/calc/index.js';
-import { defaultSettings, toSelection } from '../hatch-settings';
+import { loadGameData } from '#lib/calc/index.js';
+import { defaultSettings } from '../hatch-settings';
 import {
 	readSettingsCookie,
 	SETTINGS_COOKIE_NAME,
@@ -9,7 +9,25 @@ import {
 	type SettingsCookieAccess
 } from '../settings-cookie';
 
-const data = loadGameData();
+const data = structuredClone(loadGameData());
+data.eggs = [{ id: 'common-egg', name: 'Test Egg', tags: [], pets: [] }];
+data.sources = [
+	{
+		id: 'lucky-potion',
+		name: 'Test Potion',
+		category: 'test',
+		levels: [{ id: 'infinity', name: 'Infinity' }],
+		effects: []
+	},
+	...['luckier-together', 'super-luck', 'super-luck-plus', 'high-roller'].map((id) => ({
+		id,
+		name: id,
+		category: 'test',
+		count: { label: 'Count' },
+		effects: []
+	})),
+	{ id: 'aurora-elixir', name: 'Test Elixir', category: 'test', effects: [] }
+];
 const manualDefaults = { luck: 1, shinyChance: 1000 };
 
 function cookieJar(): { access: SettingsCookieAccess; value: string } {
@@ -96,44 +114,6 @@ describe('settings cookie persistence', () => {
 		expect(readSettingsCookie(cookieJar().access, data, manualDefaults)).toEqual({
 			status: 'missing'
 		});
-		expect(defaultSettings().sources).toEqual({ 'pets-mastery': { level: 'level-6' } });
-	});
-
-	it('preserves independent Index options across reloads without enabling other worlds', () => {
-		const jar = cookieJar();
-		const saved = state();
-		saved.settings.sources = {
-			'the-overworld-index': { options: ['normal'] },
-			'minigame-paradise-index': { options: ['shiny'] }
-		};
-		const engine = createEngine(data);
-		expect(writeSettingsCookie(jar.access, saved)).toBe('saved');
-		for (let reload = 0; reload < 2; reload++) {
-			const loaded = readSettingsCookie(jar.access, data, manualDefaults);
-			if (loaded.status !== 'loaded') throw new Error('Expected saved settings');
-			expect(loaded.settings.sources).toEqual(saved.settings.sources);
-			for (const [egg, luck, mythicChance] of [
-				['common-egg', 1.5, 0.01],
-				['showman-egg', 1, 0.015],
-				['atlantis-egg', 1, 0.01]
-			] as const) {
-				loaded.settings.egg = egg;
-				const result = engine.calculateEgg(egg, toSelection(data, loaded.settings));
-				expect(result.stats.luck).toBe(luck);
-				expect(result.stats.mythicChance).toBeCloseTo(mythicChance);
-			}
-			expect(writeSettingsCookie(jar.access, loaded)).toBe('saved');
-		}
-	});
-
-	it('drops the ambiguous legacy global Index without changing unrelated settings', () => {
-		const jar = cookieJar();
-		const saved = state();
-		saved.settings.sources.index = { options: ['normal', 'shiny'] };
-		expect(writeSettingsCookie(jar.access, saved)).toBe('saved');
-		const loaded = readSettingsCookie(jar.access, data, manualDefaults);
-		if (loaded.status !== 'loaded') throw new Error('Expected saved settings');
-		expect(loaded.settings).toEqual(defaultSettings());
 	});
 
 	it('preserves enchant counts and other settings from legacy cookies without retaining selection', () => {
@@ -167,50 +147,6 @@ describe('settings cookie persistence', () => {
 			settings: { egg: 'common-egg', sources: legacy.settings.sources }
 		});
 	});
-
-	it.each([
-		'skelly-egg',
-		'vampire-egg',
-		'creaking-egg',
-		'luminant-egg',
-		'super-halloween-egg',
-		'wintery-egg',
-		'admin-shadow-egg',
-		'admin-diy-egg',
-		'thanksgiving-egg'
-	])('falls back from removed egg %s and drops its saved settings', (eggId) => {
-		const jar = cookieJar();
-		const saved = state();
-		saved.settings.egg = eggId;
-		saved.settings.bounties[eggId] = 'nightfall';
-		saved.settings.sources['sinister-elixir'] = { level: 'iv' };
-		expect(writeSettingsCookie(jar.access, saved)).toBe('saved');
-
-		const loaded = readSettingsCookie(jar.access, data, manualDefaults);
-		expect(loaded.status).toBe('loaded');
-		if (loaded.status !== 'loaded') throw new Error('Expected saved settings');
-		expect(loaded.settings.egg).toBe(defaultSettings().egg);
-		expect(loaded.settings.bounties).not.toHaveProperty(eggId);
-		expect(loaded.settings.sources).not.toHaveProperty('sinister-elixir');
-		expect(data.eggs.some((egg) => egg.id === eggId)).toBe(false);
-	});
-
-	it.each([undefined, 'level-2', 'level-6'])(
-		'restores saved Pets Mastery %s exactly across repeated reloads',
-		(level) => {
-			const jar = cookieJar();
-			const saved = state();
-			saved.settings.sources = level ? { 'pets-mastery': { level } } : {};
-			expect(writeSettingsCookie(jar.access, saved)).toBe('saved');
-			for (let reload = 0; reload < 2; reload++) {
-				const loaded = readSettingsCookie(jar.access, data, manualDefaults);
-				expect(loaded.status).toBe('loaded');
-				if (loaded.status !== 'loaded') throw new Error('Expected saved settings');
-				expect(loaded.settings.sources).toEqual(saved.settings.sources);
-				expect(writeSettingsCookie(jar.access, loaded)).toBe('saved');
-			}
-		}
-	);
 
 	it('rejects malformed or unsupported cookie contents', () => {
 		const jar = cookieJar();

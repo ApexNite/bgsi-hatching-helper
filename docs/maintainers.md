@@ -25,7 +25,7 @@ The application uses SvelteKit, TypeScript, npm, and Paraglide. Application impo
 | `npm install`                     | Install dependencies after checkout or a dependency change. |
 | `npm run dev`                     | Start the development server.                               |
 | `npm run check`                   | Check Svelte and TypeScript.                                |
-| `npx vitest run --project server` | Run engine, data, image, localization, and pet-stat tests.  |
+| `npx vitest run --project server` | Run calculation, settings, and utility tests.               |
 | `npm run test:scripts`            | Run maintenance-script tests.                               |
 | `npm run build`                   | Build and prerender the static application.                 |
 | `npx playwright test`             | Build, start a preview server, and run browser tests.       |
@@ -35,7 +35,7 @@ Use the smallest relevant test set while editing. For example:
 
 ```sh
 npx vitest run --project server src/lib/calc/tests
-npx vitest run --project server src/lib/images/tests
+npx vitest run --project server src/lib/settings/tests
 ```
 
 Engine tests are in [calc/tests](../src/lib/calc/tests); other modules have their own `tests`
@@ -175,7 +175,7 @@ assets. Images rejected with HTTP 400 are skipped with a warning. HTTP 502, 503,
 responses are retried twice; if the gateway error persists, that image is also skipped with a
 warning. The remaining sync continues, and missing images can be retried later. Other API or image
 errors happen before data files are written. Run
-`npm run test:scripts` and the relevant engine and image tests. Sync planning is separated into
+`npm run test:scripts` and the relevant engine tests. Sync planning is separated into
 [sync-bgsi-plan.js](../scripts/sync-bgsi-plan.js); [sync-bgsi.js](../scripts/sync-bgsi.js)
 handles review, downloads, and transactional writes.
 

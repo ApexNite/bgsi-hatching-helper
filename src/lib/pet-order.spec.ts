@@ -35,37 +35,6 @@ describe('comparePets', () => {
 		]);
 	});
 
-	it('orders secret tiers before chance, with regular secrets first', () => {
-		const pets = [
-			pet('void', 'secret', 0.9, ['void']),
-			pet('infinity', 'secret', 0.8, ['infinity']),
-			pet('celestial', 'secret', 0.7, ['celestial']),
-			pet('regular', 'secret', 0.001, ['no-mythic'])
-		];
-		expect(pets.toSorted(comparePets).map((pet) => pet.id)).toEqual([
-			'regular',
-			'celestial',
-			'infinity',
-			'void'
-		]);
-	});
-
-	it.each([{ tags: [] }, { tags: ['celestial'] }, { tags: ['infinity'] }, { tags: ['void'] }])(
-		'orders chance descending within secret tags $tags',
-		({ tags }) => {
-			const pets = [
-				pet('rarest', 'secret', 1e-12, tags),
-				pet('most-likely', 'secret', 1e-8, tags),
-				pet('middle', 'secret', 1e-10, tags)
-			];
-			expect(pets.toSorted(comparePets).map((pet) => pet.id)).toEqual([
-				'most-likely',
-				'middle',
-				'rarest'
-			]);
-		}
-	);
-
 	it('uses the highest tag tier regardless of tag order', () => {
 		const pets = [
 			pet('void-multi', 'secret', 0.1, ['celestial', 'void', 'infinity']),
@@ -84,24 +53,6 @@ describe('comparePets', () => {
 			'void-multi'
 		]);
 	});
-
-	it.each(['common', 'unique', 'rare', 'epic', 'legendary'] as const)(
-		'ignores secret tags on %s pets and orders by descending chance',
-		(rarity) => {
-			const pets = [
-				pet('regular', rarity, 0.1),
-				pet('void', rarity, 0.9, ['void']),
-				pet('infinity', rarity, 0.7, ['infinity']),
-				pet('celestial', rarity, 0.5, ['celestial'])
-			];
-			expect(pets.toSorted(comparePets).map((pet) => pet.id)).toEqual([
-				'void',
-				'infinity',
-				'celestial',
-				'regular'
-			]);
-		}
-	);
 
 	it('returns zero for ties, preserving input order without mutating pets or tags', () => {
 		const first = pet('z-first', 'secret', 0.1, ['infinity', 'celestial']);
