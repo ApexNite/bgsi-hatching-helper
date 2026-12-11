@@ -445,13 +445,9 @@
 				<Card.Header class="flex flex-wrap items-center justify-between gap-2">
 					<Card.Title>{m.hatching_settings()}</Card.Title>
 					<Card.Action>
-						<Tabs.List class="grid grid-cols-2 group-data-horizontal/tabs:h-auto">
-							<Tabs.Trigger class="h-auto min-h-11 px-2 md:min-h-8" value="calculated"
-								>{m.calculated()}</Tabs.Trigger
-							>
-							<Tabs.Trigger class="h-auto min-h-11 px-2 md:min-h-8" value="manual"
-								>{m.manual()}</Tabs.Trigger
-							>
+						<Tabs.List class="group-data-horizontal/tabs:h-auto">
+							<Tabs.Trigger class="flex-none" value="calculated">{m.calculated()}</Tabs.Trigger>
+							<Tabs.Trigger class="flex-none" value="manual">{m.manual()}</Tabs.Trigger>
 						</Tabs.List>
 					</Card.Action>
 				</Card.Header>
