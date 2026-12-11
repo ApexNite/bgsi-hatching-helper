@@ -64,6 +64,7 @@
 		Tickets: m.team_stat_tickets,
 		Pearls: m.team_stat_pearls,
 		Candycanes: m.team_stat_candycanes,
+		Iceshards: m.team_stat_iceshards,
 		Bubbles: m.team_stat_bubbles
 	};
 
@@ -73,6 +74,7 @@
 		Tickets: uiImage('tickets'),
 		Pearls: uiImage('pearls'),
 		Candycanes: uiImage('candycanes'),
+		Iceshards: uiImage('iceshards'),
 		Bubbles: uiImage('bubbles')
 	};
 
@@ -83,6 +85,7 @@
 			Tickets: { locked: [], ignored: [] },
 			Pearls: { locked: [], ignored: [] },
 			Candycanes: { locked: [], ignored: [] },
+			Iceshards: { locked: [], ignored: [] },
 			Bubbles: { locked: [], ignored: [] }
 		};
 	}
