@@ -81,32 +81,15 @@ async function fetchJson(url, fetcher) {
 	return response.json();
 }
 
-function describeChanges(name, before, after, details) {
+function describeChanges(name, before, after) {
 	const changes = compareChanges(before, after);
 	console.log(
 		`${name}.json: ${changes.added.length} added, ${changes.updated.length} updated, ${changes.removed.length} removal candidates`
 	);
-	if (!details) return changes;
-	for (const entry of changes.added) console.log(`  + ${JSON.stringify(entry)}`);
-	for (const entry of changes.updated) {
-		const old = before.find((item) => item.id === entry.id);
-		console.log(
-			`  ~ ${entry.id}\n    local: ${JSON.stringify(old)}\n    API:   ${JSON.stringify(entry)}`
-		);
-	}
-	for (const entry of changes.removed) console.log(`  - ${entry.id}: ${JSON.stringify(entry)}`);
 	return changes;
 }
 
-function listEggCandidates(plan) {
-	for (const candidate of plan.candidates)
-		console.log(
-			`  ${candidate.stored ? 'stored' : 'new'}: ${candidate.name}${candidate.releaseDate ? ` (release ${candidate.releaseDate})` : ''}${candidate.kind === 'update' ? ' [changes]' : ''}`
-		);
-	for (const egg of plan.removals) console.log(`  not returned by API: ${egg.name}`);
-}
-
-async function reviewEggs(plan, { yes, prompt, listAll, allowedPetIds }) {
+async function reviewEggs(plan, { yes, prompt, allowedPetIds }) {
 	const decisions = new Map();
 	if (yes) {
 		for (let i = 0; i < plan.candidates.length; i++) {
@@ -116,7 +99,6 @@ async function reviewEggs(plan, { yes, prompt, listAll, allowedPetIds }) {
 		}
 		for (const egg of plan.removals) decisions.set(`removal:${egg.id}`, 'remove');
 	} else {
-		if (listAll) listEggCandidates(plan);
 		let answerStopped = false;
 		const candidates = plan.candidates
 			.map((candidate, index) => ({ candidate, index }))
@@ -142,10 +124,10 @@ async function reviewEggs(plan, { yes, prompt, listAll, allowedPetIds }) {
 			const release = candidate.releaseDate ? `; release ${candidate.releaseDate}` : '';
 			const options =
 				candidate.kind === 'add'
-					? '[a]dd, [s]kip, [n]ext phase, [l]ist all, [q] stop egg review'
+					? '[a]dd, [s]kip, [n]ext phase, [q] stop egg review'
 					: candidate.parentId
-						? '[u]pdate pool, [k]eep, [l]ist all, [q] stop egg review'
-						: '[u]pdate, [k]eep, [r]emove, [l]ist all, [q] stop egg review';
+						? '[u]pdate pool, [k]eep, [q] stop egg review'
+						: '[u]pdate, [k]eep, [r]emove, [q] stop egg review';
 			while (true) {
 				const answer = (
 					await prompt(
@@ -154,10 +136,6 @@ async function reviewEggs(plan, { yes, prompt, listAll, allowedPetIds }) {
 				)
 					.trim()
 					.toLowerCase();
-				if (answer === 'l' || answer === 'list') {
-					listEggCandidates(plan);
-					continue;
-				}
 				if (answer === 'q' || answer === 'stop') {
 					answerStopped = true;
 					break;
@@ -188,15 +166,11 @@ async function reviewEggs(plan, { yes, prompt, listAll, allowedPetIds }) {
 				while (true) {
 					const answer = (
 						await prompt(
-							`Egg not returned by API: ${egg.name} [k]eep, [r]emove, [l]ist all, [q] stop egg review `
+							`Egg not returned by API: ${egg.name} [k]eep, [r]emove, [q] stop egg review `
 						)
 					)
 						.trim()
 						.toLowerCase();
-					if (answer === 'l' || answer === 'list') {
-						listEggCandidates(plan);
-						continue;
-					}
 					if (answer === 'q' || answer === 'stop') {
 						answerStopped = true;
 						break;
@@ -204,7 +178,7 @@ async function reviewEggs(plan, { yes, prompt, listAll, allowedPetIds }) {
 					if (['r', 'remove'].includes(answer)) decisions.set(`removal:${egg.id}`, 'remove');
 					else if (['k', 'keep'].includes(answer)) break;
 					else {
-						console.log('Choose k, r, l or q.');
+						console.log('Choose k, r or q.');
 						continue;
 					}
 					break;
@@ -306,8 +280,6 @@ export async function syncBgsi({
 	now = new Date(),
 	dryRun = false,
 	yes = false,
-	details = false,
-	listEggs = false,
 	prompt,
 	confirmFile
 } = {}) {
@@ -343,14 +315,14 @@ export async function syncBgsi({
 	if (!yes && !dryRun) {
 		if (!prompt || !confirmFile)
 			throw new Error('Interactive review is required; provide review prompts or use --yes.');
-		const petChanges = describeChanges('pets', plan.pets.before, plan.pets.after, details);
+		const petChanges = describeChanges('pets', plan.pets.before, plan.pets.after);
 		accepted.pets =
 			!petChanges.total || (await confirmFile('pets', petChanges))
 				? plan.pets.after
 				: plan.pets.before;
 		const petIds = new Set(accepted.pets.map((pet) => pet.id));
 		const statsAfter = plan.stats.after.filter((record) => petIds.has(record.id));
-		const statsChanges = describeChanges('pet-stats', plan.stats.before, statsAfter, details);
+		const statsChanges = describeChanges('pet-stats', plan.stats.before, statsAfter);
 		accepted.stats =
 			!statsChanges.total || (await confirmFile('pet-stats', statsChanges))
 				? statsAfter
@@ -361,10 +333,9 @@ export async function syncBgsi({
 		const eggProposed = await reviewEggs(plan.eggs, {
 			yes,
 			prompt,
-			listAll: listEggs,
 			allowedPetIds: eggPetIds
 		});
-		const eggChanges = describeChanges('eggs', eggs, eggProposed, details);
+		const eggChanges = describeChanges('eggs', eggs, eggProposed);
 		accepted.eggs =
 			!eggChanges.total || (await confirmFile('eggs', eggChanges)) ? eggProposed : eggs;
 	}
@@ -378,7 +349,7 @@ export async function syncBgsi({
 	);
 	const injectionChanges =
 		!dryRun && !yes
-			? describeChanges('injections', injections, injectionPlan.after, details)
+			? describeChanges('injections', injections, injectionPlan.after)
 			: compareChanges(injections, injectionPlan.after);
 	if (dryRun || yes) accepted.injections = injectionPlan.after;
 	else
@@ -439,14 +410,14 @@ export async function syncBgsi({
 			: await downloadImages(missingCount, fetcher, directory);
 	if (yes) {
 		for (const key of ['pets', 'stats', 'eggs', 'injections'])
-			describeChanges(key === 'stats' ? 'pet-stats' : key, local[key], selectedData[key], details);
+			describeChanges(key === 'stats' ? 'pet-stats' : key, local[key], selectedData[key]);
 		console.log(
 			'--yes accepts every API-derived add, update and removal candidate in pets.json, pet-stats.json, eggs.json and injections.json; it also writes missing local pet/egg images. No other files are written.'
 		);
 	}
 	if (dryRun) {
 		for (const key of ['pets', 'stats', 'eggs', 'injections'])
-			describeChanges(key === 'stats' ? 'pet-stats' : key, local[key], selectedData[key], details);
+			describeChanges(key === 'stats' ? 'pet-stats' : key, local[key], selectedData[key]);
 		console.log(`Missing image files: ${missingCount.length}. Dry run writes nothing.`);
 		return {
 			changes: selectedData,
@@ -482,16 +453,8 @@ export async function syncBgsi({
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
 	const args = process.argv.slice(2);
-	const allowed = new Set(['--dry-run', '--yes', '--details', '--list-eggs']);
-	if (args.some((arg) => !allowed.has(arg)) || new Set(args).size !== args.length)
-		throw new Error('Usage: npm run data:sync -- [--dry-run] [--details] [--list-eggs] [--yes]');
-	const dryRun = args.includes('--dry-run');
-	const yes = args.includes('--yes');
-	if (dryRun && yes) throw new Error('Use either --dry-run or --yes, not both');
-	if (!dryRun && !yes && !process.stdin.isTTY)
-		throw new Error(
-			'Interactive review needs a terminal. Use --dry-run or the explicit --yes bypass.'
-		);
+	if (args.length) throw new Error('Usage: npm run data:sync');
+	if (!process.stdin.isTTY) throw new Error('Interactive review needs a terminal.');
 	let prompt;
 	const ask = async (message) => {
 		prompt ??= createInterface({ input: process.stdin, output: process.stdout });
@@ -509,10 +472,6 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
 	let result;
 	try {
 		result = await syncBgsi({
-			dryRun,
-			yes,
-			details: args.includes('--details'),
-			listEggs: args.includes('--list-eggs'),
 			prompt: ask,
 			confirmFile
 		});
@@ -520,7 +479,5 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
 		prompt?.close();
 	}
 	for (const warning of result.warnings) console.warn(warning);
-	console.log(
-		`${dryRun ? 'Dry run: ' : ''}${result.imagesMissing} missing image files. ${dryRun ? 'No files changed.' : 'Review complete.'}`
-	);
+	console.log(`${result.imagesMissing} missing image files. Review complete.`);
 }

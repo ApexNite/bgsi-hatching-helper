@@ -144,26 +144,20 @@ updating its selectors, schedules, source relationships, images, and tests.
 
 ### Syncing from bgsi.io
 
-Run `npm run data:sync -- --dry-run` to inspect the proposed summary without writing. A normal
-`npm run data:sync` run reviews each JSON file separately before writing; `--details` prints
-the exact before/after values. Egg candidates are presented one at a time: first add/skip new eggs,
+Run `npm run data:sync` in a terminal to review each JSON file separately before writing. Egg
+candidates are presented one at a time: first add/skip new eggs,
 then update/keep changed existing eggs, and finally review eggs absent from the API for removal.
-Unchanged eggs are not prompted. Use `--list-eggs` to print the complete candidate list before
-reviewing it. During additions, `n` skips remaining additions and moves to updates; `q` stops the
+Unchanged eggs are not prompted. During additions, `n` skips remaining additions and moves to
+updates; `q` stops the
 entire egg review. Unreviewed eggs keep their local state. Within each phase, candidates are
 reviewed newest release date first; API eggs matching a stored state's `gameName` update that state
 under its parent egg. Egg updates requiring pets that were not accepted are skipped with a warning;
 accept those pet additions and run the sync again to review the updates.
 
-`npm run data:sync -- --yes` is the explicit quick bypass. It accepts all API-derived additions,
-updates, and removal candidates in exactly `pets.json`, `pet-stats.json`, `eggs.json`, and
-`injections.json`, and writes only missing pet and egg image files. It does not write other files.
-Review the printed per-file summaries before using this option.
-
 The script uses only the established BGSI endpoints: `/api/v1/value-list`, `/api/v1/eggs`,
 `/api/v1/bounties`, and `/api/v1/assets/{asset_id}`. Egg `release_date` values are stored as
 `releaseDate`; egg pools convert API percentages to fractions. New eggs are disabled and their
-inclusion is always reviewed unless `--yes` is selected. Unknown worlds, unsupported pet data,
+inclusion is always reviewed. Unknown worlds, unsupported pet data,
 ambiguous API pet names, and id conflicts are skipped or reported. Super Enchant entries are ignored.
 The locally defined Infinity Egg is preserved because the API does not provide it. Item eggs cannot
 be identified without another data source, so this API-only sync does not classify them.
@@ -731,9 +725,7 @@ use the ids in `Pets.luau`'s `Image` calls and an authorized Roblox session to d
 Unauthenticated asset requests return HTTP 401. The source's OG Guardian Skull Shiny Mythic
 asset id (`11138464243842981544627471039`) is malformed and needs a corrected source id.
 
-Image tests check entity and level mappings, responsive metadata, duplicates, and unused
-bundled assets. When adding a new naming convention, update these checks too.
-Browser tests verify rendered icons, document icons, and representative pet-image decoding.
+Check new image mappings and artwork when updating game data.
 Favicons remain PNGs in `static` and use SvelteKit's `asset()` for deployment-aware URLs.
 
 ## Localization
@@ -744,7 +736,6 @@ Canonical pet, egg, and buff names remain in data. Translate interface vocabular
 [i18n/labels.ts](../src/lib/i18n/labels.ts) maps calculator vocabulary to
 `<stat|variant|rarity|category>_<snake_case_id>`, for example `secretLuck` → `stat_secret_luck`.
 Pass the data name as the fallback when using `label`; without a supplied fallback, it uses the id.
-Tests require base-locale messages for every current vocabulary id.
 
 Add messages when introducing stats, variants, rarities, or source categories.
 Locale configuration is in [project.inlang/settings.json](../project.inlang/settings.json).
