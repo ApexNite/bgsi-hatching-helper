@@ -21,6 +21,11 @@
 		{ label: m.nav_team_calculator(), href: '/team-calculator' },
 		{ label: m.nav_macro(), href: '/macro' }
 	] as const;
+	const buildDate = import.meta.env.PUBLIC_BUILD_DATE;
+	const formattedBuildDate = new Intl.DateTimeFormat(getLocale(), {
+		dateStyle: 'long',
+		timeZone: 'UTC'
+	}).format(new Date(`${buildDate}T00:00:00Z`));
 </script>
 
 <svelte:head>
@@ -96,6 +101,19 @@
 	<main class="flex flex-1 flex-col">
 		{@render children()}
 	</main>
+
+	<footer
+		class="flex flex-col items-center gap-1 border-t px-4 py-3 text-center text-sm text-muted-foreground sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-4 sm:gap-y-1"
+	>
+		<p>{m.footer_last_updated()} <time datetime={buildDate}>{formattedBuildDate}</time></p>
+		<p>
+			{m.footer_data_source()}
+			<a class="underline underline-offset-4" href="https://bgsi.io">bgsi.io</a>.
+		</p>
+		<p>
+			{m.footer_attribution()}
+		</p>
+	</footer>
 
 	<div style="display:none">
 		{#each locales as locale (locale)}

@@ -48,6 +48,9 @@
 	"egg_state": "Egg State",
 	"egg_state_default": "Normal Odds",
 	"egg_world": "World",
+	"footer_data_source": "Player data is provided by",
+	"footer_last_updated": "Last updated",
+	"footer_attribution": "Created by ApexLite with help from Emberdoor, 0szysza, JaysF10, KumokoQT, and vtxp4nd4.",
 	"format_above": ">{value}",
 	"format_bonus": "+{value}",
 	"format_fraction": "1 / {value}",
@@ -120,7 +123,6 @@
 	"settings_hatching_milestone": "Hatching",
 	"settings_leveled_buffs": "Leveled Buffs",
 	"settings_manual_stats": "Manual Stats",
-
 	"settings_mastery": "Mastery",
 	"settings_milestones": "Milestones",
 	"settings_mode_calculated": "Calculated",

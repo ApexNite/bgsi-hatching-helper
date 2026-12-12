@@ -15,6 +15,9 @@ const bgsiProxy = {
 };
 
 export default defineConfig({
+	define: {
+		'import.meta.env.PUBLIC_BUILD_DATE': JSON.stringify(new Date().toISOString().slice(0, 10))
+	},
 	server: { proxy: bgsiProxy },
 	preview: { proxy: bgsiProxy },
 	plugins: [
