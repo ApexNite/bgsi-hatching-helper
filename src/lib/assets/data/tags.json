@@ -41,14 +41,6 @@
 		{
 			"id": "permanent-shrine",
 			"description": "Can be chosen as the Permanent Shrine egg."
-		},
-		{
-			"id": "xl-rotation",
-			"description": "Constants.XLEggs: may be a daily XL egg."
-		},
-		{
-			"id": "xl-always",
-			"description": "XL always available (admin eggs / AlwaysAllowXL)."
 		}
 	]
 }

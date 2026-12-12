@@ -124,7 +124,7 @@ Each entry in `result.pets` includes:
 - `injectedBy` and `variantOverrides`, when a schedule or fixed variant rule applies.
 - `trueLuck`: the combined True Luck factor applied to that pet.
 
-`result.variants` reports enabled toggles and matching availability rules.
+`result.variants` reports whether each opt-in variant is enabled for the calculation.
 `result.stats` contains egg-level stats; pet-targeted effects are evaluated separately for each
 pet, so this is not a complete explanation of every pet's final chance.
 `result.states` describes the weighted periodic-bonus states used in the average.
@@ -362,10 +362,8 @@ A variant defines `chanceStat`, `eligible`, and optional unlock conditions in `r
 `baseByRarity`, when present, multiplies the chance stat by a rarity-specific base.
 Missing rarity entries give zero. Conditional variant chances are clamped to `[0, 1]`.
 
-`optIn` requires the caller to enable the variant explicitly. `availability` is informational:
-it reports matching rules but does **not** gate calculation. This lets users inspect XL on eggs
-that are not currently active. The global XL event reports availability on every egg, including
-eggs outside the daily rotation list.
+`optIn` requires the caller to enable the variant explicitly. XL is treated as available on every
+egg; its opt-in only controls whether XL results are included in a calculation.
 
 Fixed `overrides` apply to matching eligible pets; the first matching override wins.
 `ignoresRequires` bypasses unlock conditions, not eligibility. Fixed chances ignore stat boosts.
@@ -800,8 +798,8 @@ provenance or repeat what the configuration already says.
 
 - Global-event checks read server-written `workspace` timestamps. Special and purchased events
   also depend on runtime state unavailable to this application. Event selection remains manual.
-- Daily XL and Secret Bounty selection use seeded Roblox engine RNG. The application does not
-  reproduce it or claim to know the current daily XL eggs. Rotation tags identify candidates only.
+- Daily XL and Secret Bounty selection use seeded Roblox engine RNG. The application treats XL as
+  available on every egg and does not model the game's current daily XL selection.
 - Bounty dates and egg assignments come from bgsi.io. Pet identities and base chances agree with
   the supplied constants, but the client's egg list differs from the website. Treat the website's
   egg assignments as external evidence, not client-confirmed behavior.

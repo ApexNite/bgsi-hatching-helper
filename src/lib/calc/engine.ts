@@ -316,12 +316,7 @@ export function createEngine(data: GameData): Engine {
 		const enabled = data.variants.map((v) => !v.optIn || view.variants?.[v.id] === true);
 		const variantInfo: Record<string, VariantInfo> = {};
 		data.variants.forEach((v, k) => {
-			variantInfo[v.id] = {
-				enabled: enabled[k],
-				availableBy: (v.availability ?? [])
-					.filter((a) => checkCondition(a.when, ctx))
-					.map((a) => a.id)
-			};
+			variantInfo[v.id] = { enabled: enabled[k] };
 		});
 
 		const petResults: PetResult[] = entries.map((entry, i) => {

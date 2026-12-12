@@ -308,14 +308,6 @@ export function validateGameData(data: GameData): string[] {
 		if (variant.optIn !== undefined && typeof variant.optIn !== 'boolean')
 			err(where, 'optIn must be a boolean');
 		unique(
-			`${where} availability`,
-			(variant.availability ?? []).map((a) => a.id)
-		);
-		for (const a of variant.availability ?? []) {
-			if (!a.when) err(`${where} availability ${a.id}`, 'needs a when condition');
-			checkCondition(`${where} availability ${a.id}`, a.when);
-		}
-		unique(
 			`${where} overrides`,
 			(variant.overrides ?? []).map((o) => o.id)
 		);

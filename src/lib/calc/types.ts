@@ -142,13 +142,6 @@ export interface PoolRuleDef {
 	redistributeTo?: PetSelector;
 }
 
-export interface VariantAvailabilityDef {
-	id: string;
-	name: string;
-	notes?: string;
-	when: Condition;
-}
-
 export interface VariantOverrideDef {
 	id: string;
 	name: string;
@@ -166,7 +159,6 @@ export interface VariantDef {
 	eligible: 'all' | PetSelector;
 	requires?: Condition;
 	optIn?: boolean;
-	availability?: VariantAvailabilityDef[];
 	overrides?: VariantOverrideDef[];
 }
 
@@ -314,7 +306,6 @@ export interface PetResult {
 
 export interface VariantInfo {
 	enabled: boolean;
-	availableBy: string[];
 }
 
 export interface EggResult {

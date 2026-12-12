@@ -340,7 +340,7 @@
 		"id": "nightmare-egg",
 		"name": "Nightmare Egg",
 		"world": "the-overworld",
-		"tags": ["riftable", "permanent-shrine", "xl-rotation"],
+		"tags": ["riftable", "permanent-shrine"],
 		"infinityPool": "the-overworld",
 		"pets": [
 			{
@@ -382,7 +382,7 @@
 		"id": "rainbow-egg",
 		"name": "Rainbow Egg",
 		"world": "the-overworld",
-		"tags": ["riftable", "permanent-shrine", "xl-rotation"],
+		"tags": ["riftable", "permanent-shrine"],
 		"infinityPool": "the-overworld",
 		"pets": [
 			{
@@ -522,7 +522,7 @@
 		"id": "neon-egg",
 		"name": "Neon Egg",
 		"world": "minigame-paradise",
-		"tags": ["riftable", "permanent-shrine", "xl-rotation"],
+		"tags": ["riftable", "permanent-shrine"],
 		"infinityPool": "minigame-paradise",
 		"pets": [
 			{
@@ -734,7 +734,7 @@
 		"id": "atlantis-egg",
 		"name": "Atlantis Egg",
 		"world": "seven-seas",
-		"tags": ["permanent-shrine", "xl-rotation"],
+		"tags": ["permanent-shrine"],
 		"infinityPool": "seven-seas",
 		"pets": [
 			{
@@ -772,7 +772,7 @@
 		"id": "classic-egg",
 		"name": "Classic Egg",
 		"world": "seven-seas",
-		"tags": ["permanent-shrine", "xl-rotation"],
+		"tags": ["permanent-shrine"],
 		"infinityPool": "seven-seas",
 		"pets": [
 			{
@@ -866,7 +866,7 @@
 	{
 		"id": "dark-rift-egg",
 		"name": "Dark Rift Egg",
-		"tags": ["riftable", "rift-potion", "xl-rotation"],
+		"tags": ["riftable", "rift-potion"],
 		"pets": [
 			{
 				"id": "dark-rift-doggy",
@@ -902,7 +902,7 @@
 	{
 		"id": "corrupt-dark-rift-egg",
 		"name": "Corrupt Dark Rift Egg",
-		"tags": ["riftable", "rift-potion", "xl-rotation"],
+		"tags": ["riftable", "rift-potion"],
 		"pets": [
 			{
 				"id": "dark-rift-doggy",

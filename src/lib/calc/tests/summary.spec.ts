@@ -41,6 +41,7 @@ function summary(selection: Selection = {}) {
 describe('stats summary', () => {
 	it('derives throughput from hatch speed, batch size, and configured base duration', () => {
 		const base = summary();
+		expect(base.applicable.xlChance).toBe(true);
 		const baseSeconds = engine.data.mechanics.hatch.baseSeconds;
 		expect(base.values.eggsPerSecond).toBe(base.values.hatchSpeed / 100 / baseSeconds);
 

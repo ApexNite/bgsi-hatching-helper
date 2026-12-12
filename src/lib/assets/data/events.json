@@ -70,10 +70,5 @@
 				"value": 2
 			}
 		]
-	},
-	{
-		"id": "xl-global-event",
-		"name": "XL",
-		"effects": []
 	}
 ]

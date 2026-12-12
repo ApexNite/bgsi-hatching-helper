@@ -48,34 +48,7 @@
 			"secret": 0.004
 		},
 		"eligible": "all",
-		"optIn": true,
-		"availability": [
-			{
-				"id": "global-event",
-				"name": "XL global event",
-				"when": {
-					"sourcesActive": ["xl-global-event"]
-				}
-			},
-			{
-				"id": "always",
-				"name": "Always XL egg",
-				"when": {
-					"eggs": {
-						"tags": ["xl-always"]
-					}
-				}
-			},
-			{
-				"id": "daily-rotation",
-				"name": "Daily XL rotation",
-				"when": {
-					"eggs": {
-						"tags": ["xl-rotation"]
-					}
-				}
-			}
-		]
+		"optIn": true
 	},
 	{
 		"id": "super",
