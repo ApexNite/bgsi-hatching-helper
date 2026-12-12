@@ -50,6 +50,16 @@
 		}
 	});
 	const canonicalUrl = $derived(`https://hatchinghelper.com${page.url.pathname}`);
+	const ldJson = JSON.stringify({
+		'@context': 'https://schema.org',
+		'@type': 'WebApplication',
+		name: 'Hatching Helper',
+		url: 'https://hatchinghelper.com/',
+		description: m.page_description(),
+		applicationCategory: 'UtilitiesApplication',
+		operatingSystem: 'Any',
+		isAccessibleForFree: true
+	});
 </script>
 
 <svelte:head>
@@ -71,18 +81,7 @@
 	<meta property="og:image" content="https://hatchinghelper.com/og-image.png" />
 	<meta property="og:locale" content={ogLocale[getLocale()]} />
 	<meta property="og:locale:alternate" content="en_US" />
-	<script type="application/ld+json">
-		{JSON.stringify({
-			'@context': 'https://schema.org',
-			'@type': 'WebApplication',
-			name: 'Hatching Helper',
-			url: 'https://hatchinghelper.com/',
-			description: m.page_description(),
-			applicationCategory: 'UtilitiesApplication',
-			operatingSystem: 'Any',
-			isAccessibleForFree: true
-		})}
-	</script>
+	<svelte:element this={'script'} type="application/ld+json">{ldJson}</svelte:element>
 </svelte:head>
 
 <div class="flex min-h-screen flex-col supports-[height:100dvh]:min-h-dvh">
