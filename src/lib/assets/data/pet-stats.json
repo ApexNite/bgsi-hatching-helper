@@ -6273,7 +6273,7 @@
 	{
 		"id": "the-infinity-gem",
 		"stats": {
-			"Bubbles": 200000,
+			"Bubbles": 250000,
 			"Coins": 20000,
 			"Gems": 300
 		}
@@ -14121,7 +14121,7 @@
 	{
 		"id": "the-blackhole",
 		"stats": {
-			"Bubbles": 233333,
+			"Bubbles": 255555,
 			"Coins": 55555,
 			"Gems": 555
 		}
