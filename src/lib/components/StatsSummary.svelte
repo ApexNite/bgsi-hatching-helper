@@ -4,6 +4,7 @@
 	import { m } from '#lib/paraglide/messages.js';
 	import { getLocale } from '#lib/paraglide/runtime.js';
 	import type { Engine } from '#lib/calc/engine.js';
+	import { formatSummaryNumber } from '#lib/calc/summary-format.js';
 	import {
 		calculateStatsSummary,
 		type SummaryStatId,
@@ -30,9 +31,6 @@
 	let { engine, selection, egg, result, manualMode }: Props = $props();
 	let view = $state<SummaryView>('total');
 	const summary = $derived(calculateStatsSummary(engine, selection, egg, result, view));
-	const numberFormat = $derived(
-		new Intl.NumberFormat(getLocale(), { maximumSignificantDigits: 6 })
-	);
 	const stats: { id: SummaryStatId; icons: Picture[] }[] = [
 		{ id: 'luck', icons: [image('icons/luck')] },
 		{ id: 'secretLuck', icons: [image('icons/secret-luck')] },
@@ -52,22 +50,24 @@
 			id === 'shinyMythic' ||
 			id === 'xlChance'
 		) {
-			return value === 0 ? '-' : m.format_fraction({ value: numberFormat.format(1 / value) });
+			return value === 0
+				? '-'
+				: m.format_fraction({
+						value: formatSummaryNumber(id, value, view, getLocale())
+					});
 		}
 		if (id === 'luck' || id === 'hatchSpeed')
-			return new Intl.NumberFormat(getLocale(), {
-				style: 'percent',
-				maximumSignificantDigits: 6
-			}).format(value / 100);
-		if (id === 'eggsPerSecond') return numberFormat.format(value);
-		return m.format_multiplier({ value: numberFormat.format(value) });
+			return formatSummaryNumber(id, value, view, getLocale());
+		const formatted = formatSummaryNumber(id, value, view, getLocale());
+		if (id === 'eggsPerSecond') return formatted;
+		return m.format_multiplier({ value: formatted });
 	}
 </script>
 
 <Card.Root role="listitem" class="w-full min-w-0 gap-2 py-3">
 	<Card.Header class="flex flex-wrap items-center justify-between gap-2 px-3">
 		<Card.Title><h2>{m.stats_current()}</h2></Card.Title>
-		<Card.Action>
+		<Card.Action class="flex flex-wrap justify-end gap-2">
 			<ToggleGroup.Root
 				type="single"
 				bind:value={
@@ -101,7 +101,7 @@
 					role="listitem"
 					class={['min-w-0 flex-nowrap gap-1 p-1.5', { 'opacity-50': reason }]}
 					title={reason}
-					aria-label={reason ? `${statLabel}: ${value}. ${reason}` : `${statLabel}: ${value}`}
+					aria-label={`${statLabel}: ${value}${reason ? `. ${reason}` : ''}`}
 				>
 					<Item.Media variant="icon" class="gap-1">
 						{#each stat.icons as icon, index (index)}
@@ -162,7 +162,7 @@
 								</Popover.Root>
 							{/if}
 						</div>
-						<Item.Actions class="min-w-0">
+						<Item.Actions class="min-w-0 flex-wrap">
 							<span class="font-medium tabular-nums">{value}</span>
 						</Item.Actions>
 					</Item.Content>

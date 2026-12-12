@@ -59,7 +59,7 @@ export function calculateStatsSummary(
 		xlChance: xlChances.find((entry) => entry.rarity === 'secret')!.chance,
 		hatchSpeed: stats.hatchSpeed * 100,
 		eggsPerSecond:
-			(stats.hatchSpeed * (selection.eggsPerHatch ?? 1)) / data.mechanics.hatch.baseSeconds
+			(result.stats.hatchSpeed * (selection.eggsPerHatch ?? 1)) / data.mechanics.hatch.baseSeconds
 	};
 
 	const rules = egg.infinity

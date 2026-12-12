@@ -51,6 +51,19 @@ describe('stats summary', () => {
 		expect(manualSpeed.values.eggsPerSecond).toBe((2 * 7) / baseSeconds);
 	});
 
+	it('uses the actual hatch speed for throughput in both views', () => {
+		const selection = { date: DATE, eggsPerHatch: 7 };
+		const egg = engine.data.eggs.find((entry) => entry.id === eggId)!;
+		const result = engine.calculateEgg(eggId, selection);
+		result.stats.hatchSpeed = 1.23456;
+		const total = calculateStatsSummary(engine, selection, egg, result, 'total');
+		const debug = calculateStatsSummary(engine, selection, egg, result, 'debug');
+
+		expect(debug.values.hatchSpeed).not.toBe(total.values.hatchSpeed);
+		expect(debug.values.eggsPerSecond).toBe(total.values.eggsPerSecond);
+		expect(debug.values.eggsPerSecond).toBe((1.23456 * 7) / data.mechanics.hatch.baseSeconds);
+	});
+
 	it('clamps variant probabilities before computing combined chances', () => {
 		const high = summary({
 			manualStats: { shinyChance: 2, mythicChance: 3, xlChance: 1_000_000 }
