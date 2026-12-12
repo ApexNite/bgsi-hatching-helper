@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import { createEngine, loadGameData, type EggDef } from '#lib/calc/index.js';
 import {
 	defaultSettings,
-	MAX_EGGS_PER_HATCH,
 	sanitizeEggsPerHatch,
 	sanitizeManualStat,
 	sectionRows,
@@ -29,7 +28,7 @@ describe('hatch settings', () => {
 		expect(sanitizeEggsPerHatch(0)).toBe(1);
 		expect(sanitizeEggsPerHatch(null)).toBe(1);
 		expect(sanitizeEggsPerHatch(7.9)).toBe(7);
-		expect(sanitizeEggsPerHatch(MAX_EGGS_PER_HATCH + 1)).toBe(MAX_EGGS_PER_HATCH);
+		expect(sanitizeEggsPerHatch(13)).toBe(13);
 		expect(sanitizeEggsPerHatch(Infinity)).toBe(1);
 		const settings = defaultSettings();
 		setPetAggregates(settings, ['infinity', 'unknown', 'infinity']);

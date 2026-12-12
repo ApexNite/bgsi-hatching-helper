@@ -11,7 +11,6 @@ import type { ChanceDisplayMode } from '#lib/results/chance-format.js';
 import type { HatchTimeMode } from '#lib/results/hatch-time-options.js';
 import { sanitizePetAggregates, type PetAggregateId } from '#lib/results/pet-aggregates.js';
 import { clamp } from '#lib/utils.js';
-import mechanics from '../assets/data/mechanics.json';
 
 export type SourceSetting = true | { level: string } | { count: number } | { options: string[] };
 
@@ -185,11 +184,9 @@ export function setCount(
 	settings.sources[source.id] = { count };
 }
 
-export const MAX_EGGS_PER_HATCH = mechanics.hatch.maxEggsPerHatch;
-
 export function sanitizeEggsPerHatch(value: number | null | undefined): number {
 	return value != null && Number.isFinite(value)
-		? clamp(Math.trunc(value), 1, MAX_EGGS_PER_HATCH)
+		? clamp(Math.trunc(value), 1, Number.MAX_SAFE_INTEGER)
 		: 1;
 }
 

@@ -50,7 +50,6 @@
 		enchantGroups,
 		getCount,
 		hasOption,
-		MAX_EGGS_PER_HATCH,
 		sanitizeEggsPerHatch,
 		sanitizeManualStat,
 		sectionRows,
@@ -623,7 +622,6 @@
 								type="number"
 								inputmode="numeric"
 								min={1}
-								max={MAX_EGGS_PER_HATCH}
 								step={1}
 								bind:value={
 									() => settings.eggsPerHatch,
