@@ -742,6 +742,13 @@ Locale configuration is in [project.inlang/settings.json](../project.inlang/sett
 Do not edit generated files under `src/lib/paraglide`; development and production builds
 compile them from the message files.
 
+The Inlang plugins are npm development dependencies loaded from `node_modules`, so translation
+compilation does not wait on CDN requests. Keep their local paths in
+[project.inlang/settings.json](../project.inlang/settings.json).
+Dev, tests, and builds use the same `locale-modules` output layout. Do not let them switch layouts
+in the shared output directory: a build could otherwise delete `messages/en.js` while a running
+dev server still imports it. Restart the dev server once after changing this configuration.
+
 ## Game evidence and limitations
 
 The supplied decompiled game code is **client-accessible evidence**, not a server specification.
