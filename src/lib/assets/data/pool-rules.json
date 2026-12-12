@@ -1,7 +1,7 @@
 [
 	{
 		"id": "epic-luck",
-		"name": "Epic luck (capped at 4x, taken from common/unique/rare)",
+		"name": "Epic luck",
 		"stat": "luck",
 		"cap": 4,
 		"pets": {
