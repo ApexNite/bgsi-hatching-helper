@@ -2,9 +2,8 @@ import { bountyPets, defaultSettings, sanitizeEggsPerHatch, setCount } from './h
 import { CHANCE_DISPLAY_MODES } from '../chance-format.js';
 import type { GameData } from '#lib/calc/index.js';
 import type { HatchSettings } from './hatch-settings';
-import { normalizeHatchTimeMode } from '#lib/hatch-time-options.js';
+import { isSessionMinutes, normalizeHatchTimeMode } from '#lib/hatch-time-options.js';
 import { sanitizePetAggregates } from '#lib/pet-aggregates.js';
-import { clamp } from '#lib/utils.js';
 
 export const SETTINGS_COOKIE_NAME = 'bgsi-hatching-helper-settings';
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
@@ -60,10 +59,8 @@ function sanitizeSettings(raw: Record<string, unknown>, data: GameData): HatchSe
 	if (egg && eggIds.has(egg)) settings.egg = egg;
 	const world = finiteString(raw.infinityWorld);
 	if (world && worldIds.has(world)) settings.infinityWorld = world;
-	const eggsPerHatch = finiteNumber(raw.eggsPerHatch);
-	if (eggsPerHatch !== undefined && eggsPerHatch <= Number.MAX_SAFE_INTEGER) {
-		settings.eggsPerHatch = sanitizeEggsPerHatch(clamp(eggsPerHatch, 1, Number.MAX_SAFE_INTEGER));
-	}
+	settings.eggsPerHatch = sanitizeEggsPerHatch(finiteNumber(raw.eggsPerHatch));
+	if (isSessionMinutes(raw.sessionMinutes)) settings.sessionMinutes = raw.sessionMinutes;
 	settings.chanceDisplay =
 		CHANCE_DISPLAY_MODES.find((mode) => mode === raw.chanceDisplay) ?? 'auto';
 	settings.petTable = normalizeHatchTimeMode(raw.petTable);

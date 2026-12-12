@@ -19,6 +19,9 @@ belong in JSON; change the engine only when the existing rules cannot express th
 ## Development and checks
 
 The application uses SvelteKit, TypeScript, npm, and Paraglide. Application imports use `#lib`.
+The [checks workflow](../.github/workflows/checks.yml) installs from the lockfile on Node 24,
+builds and tests the production preview in Chromium, then runs unit and maintenance tests,
+type checking and lint. It does not publish the build or deploy the inventory proxy.
 
 | Command                           | Purpose                                                     |
 | --------------------------------- | ----------------------------------------------------------- |
@@ -63,7 +66,7 @@ For custom data, use `loadGameData()`, `assertValidGameData(data)`, and `createE
 `createEngine` does not validate its argument.
 
 ```ts
-import { getEngine } from '#lib/calc';
+import { getEngine } from '#lib/calc/index.js';
 
 const engine = getEngine();
 const selection = {
@@ -130,9 +133,23 @@ For diagnostics, `evaluateStat(statId, selection, { egg?, state?, pet? })` retur
 source contributions. Supply a pet when inspecting pet-targeted effects.
 `activeSources(selection)` reports sources remaining after selection and overrides.
 
-`eggsPerSecond(selection, eggId?)` computes throughput from batch size, hatch speed, and base
-hatch time. `meanSecondsToHatch` and `secondsForConfidence` combine throughput with a per-egg
-chance; confidence is also a fraction. These are statistical estimates, not hatch guarantees.
+`eggsPerSecond(selection, eggId?)` is long-run throughput. For per-egg chance `p`, throughput `r`,
+and `b` eggs per batch, a cycle takes `T = b / r` seconds and succeeds with probability
+`q = 1 - (1 - p)^b`. The single-player settings screen accepts 1–12 eggs per batch, as in
+`StatsUtil.GetMaxEggHatches`.
+
+- `meanSecondsToHatch(p, r, b)` returns `T / q`: the expected time to the first successful
+  completed batch, **not** `1 / (p * r)` (long-run seconds per drop).
+- `secondsForConfidence(p, r, confidence, b)` returns the first whole cycle reaching the requested
+  confidence. Median is 50%; Range is 50%–90%. Both time helpers default to a batch of one if omitted.
+- `chanceWithinSeconds(p, r, b, seconds)` counts `floor(seconds / T)` completed cycles and returns
+  the probability of at least one success. Session chance in the UI takes positive whole minutes
+  (initially 60); an incomplete first batch has 0% success.
+
+All three start before the first batch completes, assume uninterrupted hatching and fixed
+independent per-egg odds, and ignore animation/network delays beyond the modeled cycle.
+Where the engine averages periodic mechanics these estimates use the averaged chance, not the
+player's unknown position in that cycle. Near-certain session estimates are not labelled as guarantees.
 
 ## Editing game data
 
@@ -191,7 +208,7 @@ handles review, downloads, and transactional writes.
 | Source files                            | Selectable or automatic bonuses and their effects.                                            |
 | `variants.json`                         | Variant eligibility, unlocks, chances, opt-in behavior, and fixed overrides.                  |
 | `slots.json`                            | Slot capacities and eligible eggs.                                                            |
-| `mechanics.json`                        | Base hatch duration and periodic bonuses.                                                     |
+| `mechanics.json`                        | Base hatch duration, single-player batch cap, and periodic bonuses.                           |
 | `injections.json`                       | Date- or weekday-specific additions to regular egg pools.                                     |
 | `true-luck.json`                        | Targeting and stacking for each True Luck type.                                               |
 | `super-enchants.json`                   | Enchant roll weights, incompatible families, and effect values.                               |
@@ -230,9 +247,16 @@ Santa, Hollygala, and Starlight Eggs accept Star and Ultra Infinity Elixirs. Sta
 also receive 0.025% additive luck per player hatching them.
 Inventory-only reward eggs are not in the hatch selector.
 
-The bundled catalog and supported egg pools were synchronized against the supplied Update81
-snapshot (2026-11-14). Preserve exact source pool weights rather than rounding common chances.
-Infinite Season caps at 2500 stars; Guild perks include levels 1-28.
+### Catalog and mechanic verification
+
+- **Catalog check:** The December 11, 2026 catalog review matched pet definitions, pet stats,
+  and existing API-backed egg pools to bgsi.io. The rolling bounty schedule was refreshed on
+  December 12 UTC; its last forecast date is December 30. A forecast is not an observation.
+- **Mechanic evidence:** The bundled `StatsUtil.luau` client snapshot is dated December 4, 2026.
+  Checking the API catalog does not verify formulas on live servers. See
+  [game evidence and limitations](#game-evidence-and-limitations) for reported and assumed rules.
+- Update the relevant date when reviewing its source, not just when rebuilding. Keep exact source
+  pool weights. Read current levels from the source catalog rather than a second list in this guide.
 
 ### Sources and effects
 
@@ -482,7 +506,7 @@ one record per pet, finite values, and valid Super Enchant references.
 ## Team Calculator
 
 [/team-calculator](../src/routes/team-calculator/+page.svelte) loads inventories from bgsi.io and
-picks the best team for Bubbles, Coins, Gems, Tickets, Pearls or Candycanes. Edit `TEAM_STATS`
+picks the best team for Bubbles or a supported currency. Edit `TEAM_STATS`
 in [team/evaluation.ts](../src/lib/team/evaluation.ts) to change the list (the first entry is the default);
 old event currencies are left out on purpose.
 
@@ -528,7 +552,8 @@ parsing from separate files:
   and reads the saved team sizes.
 
 The equip count defaults to the largest saved team across loaded accounts (15 if none).
-Accounts, stat and equip count persist in `localStorage`.
+Accounts, stat and equip count normally persist in `localStorage`. When storage is unavailable,
+the calculator warns that preferences cannot be restored or saved and still works in memory.
 Pet locks and ignores also persist per currency. A locked copy stays on that currency's team and
 is excluded from the other currencies; reset ignored pets restores only the selected currency's
 ignored copies. Locks are limited by the equip count and Super equip limit.
@@ -542,9 +567,8 @@ These game-authored text colors intentionally override semantic colors, even whe
 
 ### Comparing team totals with the game
 
-Team totals and the simplified pet-only notice are retained but disabled by
-`SHOW_TEAM_TOTALS` and `SHOW_PET_ESTIMATE_NOTICE` in the page; set either to `true` to restore it.
-Per-pet values and the Bubble speed badge remain visible.
+Team totals are retained but disabled by `SHOW_TEAM_TOTALS` in the page; set it to `true` to
+restore it. Per-pet values and the Bubble speed badge remain visible.
 Match the recommended normal enchants
 (not the inventory's current ones) and max-level assumption before testing. Actual Super
 enchants, including Bubble Machine and Faster Bubbling, are included.
@@ -629,14 +653,16 @@ Legendary, Secret), then Secret-only tag tier (regular, Celestial, Infinity, Voi
 then descending overall `pet.chance` within each group (rarest at the bottom).
 Multiple secret tags use the highest tier; nonsecret tags do not affect ordering.
 Equal tier and chance retain the engine's existing order. Engine ordering is unchanged.
-`formatChance` displays probabilities strictly above `0.001` (0.1%) as
-`Number((chance * 100).toPrecision(6))%`; positive probabilities at or below that boundary
-use `1 / N`, where `N` is `Math.round(1 / chance).toLocaleString('en-US')`.
+`formatChance` in Auto mode displays probabilities strictly above `0.001` (0.1%) as localized
+percentages. Positive probabilities at or below that boundary use a localized `1 / N`,
+where `N` is `Math.round(1 / chance)`. The Percent and Fraction settings override Auto.
 Each pet's decorative, lazy-loaded 40px normal image precedes its name, using the shared
 `PetImage` component for consistent rendering and deployment-aware image paths.
 Manual mode converts the entered menu values into `manualStats` while retaining settings
-for stages hidden by the game menu. Invalid or empty manual values hide the results and
-show validation feedback; calculated mode does not use manual values.
+for stages hidden by the game menu. Manual inputs accept only positive whole numbers, sanitized
+as you type like the enchant inputs: decimals are truncated and zero or negative values clear the
+field. An empty field represents zero (no chance for a one-in field); calculated mode does not use
+manual values.
 
 Fresh settings default Pets Mastery to level 6, unlocking Shiny (level 2) and Mythic
 (level 6) through the engine's existing gates; rarity and pet exclusions still apply.
@@ -777,9 +803,8 @@ provenance or repeat what the configuration already says.
 - Bounty dates and egg assignments come from bgsi.io. Pet identities and base chances agree with
   the supplied constants, but the client's egg list differs from the website. Treat the website's
   egg assignments as external evidence, not client-confirmed behavior.
-- The retained Black Sparkletime Tuesday and Queen Spitty Friday injections are legacy external
-  schedule data. Update81's Daily Perks definitions do not establish their current weekdays or
-  chances; they are not claimed as newly client-verified.
+- The retained Black Sparkletime Tuesday injection is legacy external schedule data; its weekday
+  and chance are not claimed as newly client-verified.
 
 ### Assumed or reported rules
 

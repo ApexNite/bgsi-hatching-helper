@@ -27,16 +27,27 @@ test('selecting an egg persists across reload', async ({ page }) => {
 	await expect(page.getByRole('table', { name: 'Pet Chances' })).toBeVisible();
 });
 
-test('invalid manual input is marked and hides results until corrected', async ({ page }) => {
+test('manual inputs only keep positive whole numbers', async ({ page }) => {
 	await page.goto('/');
 	await page.getByRole('tab', { name: 'Manual', exact: true }).click();
 
 	const luck = page.locator('#luck');
+	await luck.fill('12.5');
+	await expect(luck).toHaveValue('12');
 	await luck.fill('-1');
-	await expect(luck).toHaveAttribute('aria-invalid', 'true');
-	await expect(page.getByRole('table', { name: 'Pet Chances' })).toHaveCount(0);
-
-	await luck.fill('0');
-	await expect(luck).toHaveAttribute('aria-invalid', 'false');
+	await expect(luck).toHaveValue('');
+	const secretLuck = page.locator('#secretLuck');
+	await secretLuck.fill('0');
+	await expect(secretLuck).toHaveValue('');
 	await expect(page.getByRole('table', { name: 'Pet Chances' })).toBeVisible();
+});
+
+test('current stats view cannot be deselected', async ({ page }) => {
+	await page.goto('/');
+	const real = page.getByRole('radio', { name: 'Real' });
+	await real.click();
+	await expect(real).toBeChecked();
+	await page.getByRole('radio', { name: 'Debug' }).click();
+	await page.getByRole('radio', { name: 'Debug' }).click();
+	await expect(page.getByRole('radio', { name: 'Debug' })).toBeChecked();
 });

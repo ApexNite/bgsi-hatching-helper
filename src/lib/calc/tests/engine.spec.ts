@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
+	chanceWithinSeconds,
 	createEngine,
 	loadGameData,
 	meanSecondsToHatch,
 	secondsForConfidence,
+	superEnchantChances,
 	validateGameData,
 	type GameData,
 	type SourceDef
@@ -81,6 +83,18 @@ describe('game data validation', () => {
 		const danglingPet = structuredClone(data);
 		danglingPet.eggs[0].pets.push({ id: 'missing-pet', chance: 1 });
 		expect(validateGameData(danglingPet).join('\n')).toMatch(/unknown pet/);
+	});
+
+	it('rejects nonfinite stats, bad pool weights, and an unusable hatch duration before calculation', () => {
+		const bad = structuredClone(data);
+		bad.stats[0].initial = NaN;
+		bad.mechanics.hatch.baseSeconds = 0;
+		const entry = bad.eggs.find((egg) => egg.pets.length)!.pets[0];
+		entry.chance = Infinity;
+		const errors = validateGameData(bad).join('\n');
+		expect(errors).toContain(`stat ${bad.stats[0].id}: initial must be finite`);
+		expect(errors).toContain('baseSeconds');
+		expect(errors).toContain(`pet "${entry.id}" chance`);
 	});
 });
 
@@ -313,6 +327,108 @@ describe('egg probabilities', () => {
 			/no state/
 		);
 	});
+
+	it('averages a one-egg batch bonus and a variant guarantee without boosting ineligible pets', () => {
+		const testEngine = fixture((d) => {
+			d.eggs.find((egg) => egg.id === 't-egg')!.pets = [
+				{ id: 't-common', chance: 0.5 },
+				{ id: 't-legendary', chance: 0.5 }
+			];
+			d.stats.push({ id: 't-variant', name: 'Test', initial: 0.25, stages: [] });
+			d.variants = [
+				{
+					id: 't-special',
+					name: 'Special',
+					chanceStat: 't-variant',
+					eligible: { rarities: ['legendary'] }
+				}
+			];
+			d.poolRules = [
+				{ id: 't-boost', name: 'Boost', stat: 'luck', pets: { rarities: ['legendary'] } }
+			];
+			const when = { eggs: { ids: ['t-egg'] } };
+			d.mechanics.periodic = [
+				{
+					id: 't-burst',
+					name: 'Burst',
+					trigger: 'batch',
+					every: 4,
+					affects: 'oneEgg',
+					when,
+					effect: { type: 'multiplyStat', stat: 'luck', value: 3 }
+				},
+				{
+					id: 't-guarantee',
+					name: 'Guarantee',
+					trigger: 'egg',
+					every: 4,
+					when,
+					effect: { type: 'guaranteeVariant', variant: 't-special' }
+				}
+			];
+		});
+		const result = testEngine.calculateEgg('t-egg', { date: DATE, eggsPerHatch: 2 });
+		const legendary = petOf(result, 't-legendary');
+		expect(legendary.chance).toBeCloseTo((3 * 0.5 + 0.75) / 4);
+		expect(legendary.combos['t-special']).toBeCloseTo((legendary.chance * (1 + 3 * 0.25)) / 4);
+		expect(petOf(result, 't-common').combos['t-special']).toBe(0);
+	});
+
+	it('boosts an Infinity rarity once, then splits its share by pooled pet weights', () => {
+		const testEngine = fixture((d) => {
+			d.worlds.push({ id: 't-world', name: 'Test World' });
+			d.poolRules = [
+				{ id: 't-boost', name: 'Boost', stat: 'luck', pets: { rarities: ['secret'] } }
+			];
+			d.eggs.push(
+				{
+					id: 't-source',
+					name: 'Test Source',
+					tags: [],
+					infinityPool: 't-world',
+					pets: [
+						{ id: 't-common', chance: 0.6 },
+						{ id: 't-secret', chance: 0.1 },
+						{ id: 't-void', chance: 0.3 }
+					]
+				},
+				{
+					id: 't-infinity',
+					name: 'Test Infinity',
+					tags: [],
+					pets: [],
+					infinity: {
+						rarities: [
+							{ rarity: 'common', chance: 0.8 },
+							{ rarity: 'secret', chance: 0.2 }
+						],
+						rarityRules: ['t-boost']
+					}
+				}
+			);
+		});
+		const result = testEngine.calculateEgg('t-infinity', {
+			infinityWorld: 't-world',
+			date: DATE,
+			manualStats: { luck: 2 }
+		});
+		expect(chanceOf(result, 't-common')).toBeCloseTo(2 / 3);
+		expect(chanceOf(result, 't-secret')).toBeCloseTo(1 / 12);
+		expect(chanceOf(result, 't-void')).toBeCloseTo(1 / 4);
+	});
+});
+
+it('rolls a second Super enchant only from families not selected for the first slot', () => {
+	const enchants = [
+		{ id: 'a', family: 'a', weight: 2 },
+		{ id: 'a-plus', family: 'a', weight: 1 },
+		{ id: 'b', family: 'b', weight: 3 }
+	].map((e) => ({ ...e, name: e.id, effect: { stat: 't-stat', value: 1, unit: 'percent' } }));
+	expect(superEnchantChances(enchants, { shiny: false }).a.anySlot).toBeCloseTo(1 / 3);
+	const shiny = superEnchantChances(enchants, { shiny: true });
+	expect(shiny.a.firstSlot).toBeCloseTo(1 / 3);
+	expect(shiny.a.anySlot).toBeCloseTo(2 / 3);
+	expect(shiny.b.anySlot).toBeCloseTo(1);
 });
 
 describe('hatch timing', () => {
@@ -331,5 +447,23 @@ describe('hatch timing', () => {
 		expect(meanSecondsToHatch(0.01, 2)).toBe(50);
 		expect(secondsForConfidence(0.5, 1, 0.75)).toBe(2);
 		expect(meanSecondsToHatch(0, 1)).toBe(Infinity);
+	});
+
+	it('measures first success in completed batches rather than individual egg intervals', () => {
+		const rate = 6 / 4.5;
+		expect(meanSecondsToHatch(0.4, rate, 6)).toBeCloseTo(4.5 / (1 - 0.6 ** 6), 12);
+		expect(secondsForConfidence(0.4, rate, 0.5, 6)).toBe(4.5);
+		expect(secondsForConfidence(0.4, 1 / 4.5, 0.5)).toBe(9);
+		expect(secondsForConfidence(0.25, 1, 0.578125)).toBe(3);
+		expect(secondsForConfidence(0.23, 1, 0.23)).toBe(1);
+		expect(secondsForConfidence(1, rate, 1, 6)).toBe(4.5);
+		expect(secondsForConfidence(0.4, rate, 1, 6)).toBe(Infinity);
+	});
+
+	it('counts only full cycles within a session and preserves very rare probabilities', () => {
+		expect(chanceWithinSeconds(1, 6 / 4.5, 6, 4.49)).toBe(0);
+		expect(chanceWithinSeconds(0.4, 6 / 4.5, 6, 9)).toBeCloseTo(1 - 0.6 ** 12, 12);
+		expect(chanceWithinSeconds(1e-24, 6 / 4.5, 6, 9) / 1e-24).toBeCloseTo(12, 12);
+		expect(chanceWithinSeconds(1, 0, 6, 3600)).toBe(0);
 	});
 });

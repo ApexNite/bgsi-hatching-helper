@@ -24,7 +24,6 @@
 </script>
 
 <svelte:head>
-	<title>{m.page_title()}</title>
 	<link rel="icon" type="image/png" sizes="32x32" href={asset('favicon-32x32.png')} />
 	<link rel="icon" type="image/png" sizes="64x64" href={asset('favicon-64x64.png')} />
 	<link rel="apple-touch-icon" sizes="180x180" href={asset('apple-touch-icon-180x180.png')} />
@@ -94,7 +93,9 @@
 		</div>
 	</header>
 
-	{@render children()}
+	<main class="flex flex-1 flex-col">
+		{@render children()}
+	</main>
 
 	<div style="display:none">
 		{#each locales as locale (locale)}

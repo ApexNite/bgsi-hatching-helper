@@ -1,15 +1,24 @@
 <script lang="ts">
 	import SettingsIcon from '@lucide/svelte/icons/settings';
 	import { Button } from '#lib/components/ui/button/index.js';
+	import * as Field from '#lib/components/ui/field/index.js';
+	import { Input } from '#lib/components/ui/input/index.js';
 	import * as Popover from '#lib/components/ui/popover/index.js';
 	import * as ToggleGroup from '#lib/components/ui/toggle-group/index.js';
-	import { HATCH_TIME_OPTIONS, normalizeHatchTimeMode } from '#lib/hatch-time-options.js';
+	import {
+		HATCH_TIME_OPTIONS,
+		isSessionMinutes,
+		normalizeHatchTimeMode
+	} from '#lib/hatch-time-options.js';
 	import { PET_AGGREGATE_OPTIONS } from '#lib/pet-aggregates.js';
 	import { setPetAggregates, type HatchSettings } from '#lib/settings/hatch-settings.js';
 	import { petAggregateLabel } from '#lib/i18n/settings.js';
 	import { m } from '#lib/paraglide/messages.js';
 
-	let { settings = $bindable() }: { settings: HatchSettings } = $props();
+	let {
+		settings = $bindable(),
+		sessionMinutes = $bindable()
+	}: { settings: HatchSettings; sessionMinutes: number | undefined } = $props();
 </script>
 
 <Popover.Root>
@@ -80,6 +89,37 @@
 				</ToggleGroup.Item>
 			{/each}
 		</ToggleGroup.Root>
+		{#if settings.petTable === 'session'}
+			{@const invalid = !isSessionMinutes(sessionMinutes)}
+			<Field.Field data-invalid={invalid}>
+				<Field.Label for="session-minutes">{m.pet_session_minutes()}</Field.Label>
+				<Input
+					id="session-minutes"
+					type="number"
+					inputmode="numeric"
+					min={1}
+					step={1}
+					required
+					class="max-md:min-h-11"
+					aria-invalid={invalid}
+					aria-describedby={invalid ? 'session-minutes-error' : undefined}
+					bind:value={
+						() => sessionMinutes,
+						(value) => {
+							sessionMinutes = value ?? undefined;
+							if (isSessionMinutes(value)) settings.sessionMinutes = value;
+						}
+					}
+				/>
+				{#if invalid}
+					<Field.Error id="session-minutes-error">
+						{sessionMinutes !== undefined && sessionMinutes > Number.MAX_SAFE_INTEGER
+							? m.pet_session_too_large()
+							: m.pet_session_invalid()}
+					</Field.Error>
+				{/if}
+			</Field.Field>
+		{/if}
 		<h3 id="pet-aggregate-heading" class="text-sm font-medium">
 			{m.pet_aggregate_heading()}
 		</h3>

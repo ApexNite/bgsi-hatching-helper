@@ -192,7 +192,7 @@ export interface PeriodicDef {
 }
 
 export interface MechanicsDef {
-	hatch: { baseSeconds: number };
+	hatch: { baseSeconds: number; maxEggsPerHatch: number };
 	periodic: PeriodicDef[];
 }
 

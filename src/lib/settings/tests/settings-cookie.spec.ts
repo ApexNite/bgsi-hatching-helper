@@ -62,7 +62,8 @@ describe('settings cookie persistence', () => {
 		saved.settings.sources['aurora-elixir'] = true;
 		saved.settings.bounties['common-egg'] = null;
 		saved.settings.chanceDisplay = 'fraction';
-		saved.settings.petTable = 'range';
+		saved.settings.petTable = 'session';
+		saved.settings.sessionMinutes = 90;
 		saved.settings.petAggregates = ['secret', 'infinity'];
 		saved.settings.hideNonSpecialPets = true;
 		saved.settings.hideLegendaryPets = true;
@@ -88,7 +89,8 @@ describe('settings cookie persistence', () => {
 				},
 				bounties: { 'common-egg': null },
 				chanceDisplay: 'fraction',
-				petTable: 'range',
+				petTable: 'session',
+				sessionMinutes: 90,
 				petAggregates: ['secret', 'infinity'],
 				hideNonSpecialPets: true,
 				hideLegendaryPets: true
@@ -168,6 +170,7 @@ describe('settings cookie persistence', () => {
 				egg: 'not-an-egg',
 				infinityWorld: 'not-a-world',
 				eggsPerHatch: -2,
+				sessionMinutes: -1,
 				chanceDisplay: 'not-a-mode',
 				sources: {
 					'not-a-source': true,
@@ -193,6 +196,7 @@ describe('settings cookie persistence', () => {
 		expect(loaded.settings.egg).toBe(defaultSettings().egg);
 		expect(loaded.settings.infinityWorld).toBe(defaultSettings().infinityWorld);
 		expect(loaded.settings.eggsPerHatch).toBe(1);
+		expect(loaded.settings.sessionMinutes).toBe(defaultSettings().sessionMinutes);
 		expect(loaded.settings.chanceDisplay).toBe('auto');
 		expect(loaded.settings.sources['not-a-source']).toBeUndefined();
 		expect(loaded.settings.sources['pets-mastery']).toBeUndefined();

@@ -11,6 +11,7 @@ import type { ChanceDisplayMode } from '../chance-format.js';
 import type { HatchTimeMode } from '#lib/hatch-time-options.js';
 import { sanitizePetAggregates, type PetAggregateId } from '#lib/pet-aggregates.js';
 import { clamp } from '#lib/utils.js';
+import mechanics from '../assets/data/mechanics.json';
 
 export type SourceSetting = true | { level: string } | { count: number } | { options: string[] };
 
@@ -18,6 +19,7 @@ export interface HatchSettings {
 	egg: string;
 	infinityWorld: string;
 	eggsPerHatch: number;
+	sessionMinutes: number;
 	chanceDisplay: ChanceDisplayMode;
 	petTable: HatchTimeMode | '';
 	petAggregates: PetAggregateId[];
@@ -31,6 +33,7 @@ export const DEFAULT_SETTINGS: Readonly<HatchSettings> = {
 	egg: 'infinity-egg',
 	infinityWorld: 'the-overworld',
 	eggsPerHatch: 1,
+	sessionMinutes: 60,
 	chanceDisplay: 'auto',
 	petTable: 'range',
 	petAggregates: [],
@@ -179,8 +182,16 @@ export function setCount(
 	settings.sources[source.id] = { count };
 }
 
+export const MAX_EGGS_PER_HATCH = mechanics.hatch.maxEggsPerHatch;
+
 export function sanitizeEggsPerHatch(value: number | null | undefined): number {
-	return Math.max(1, Math.trunc(Number(value) || 1));
+	return value != null && Number.isFinite(value)
+		? clamp(Math.trunc(value), 1, MAX_EGGS_PER_HATCH)
+		: 1;
+}
+
+export function sanitizeManualStat(value: number | null | undefined): number | undefined {
+	return value != null && Number.isFinite(value) && value >= 1 ? Math.trunc(value) : undefined;
 }
 
 export function setPetAggregates(settings: HatchSettings, ids: readonly string[]) {

@@ -10,22 +10,28 @@
 </script>
 
 <Collapsible.Root bind:open>
-	<Collapsible.Trigger>
-		{#snippet child({ props })}
-			<Button
-				{...props}
-				class="w-full aria-expanded:bg-transparent aria-expanded:text-inherit"
-				variant="ghost"
-			>
-				<Marker.Root variant="separator">
-					<Marker.Content class="inline-flex items-center gap-3">
-						<span>{title}</span>
-						<span>{open ? '−' : '+'}</span>
-					</Marker.Content>
-				</Marker.Root>
-			</Button>
-		{/snippet}
-	</Collapsible.Trigger>
+	<h3>
+		<Collapsible.Trigger>
+			{#snippet child({ props })}
+				<Button
+					{...props}
+					class="w-full aria-expanded:bg-transparent aria-expanded:text-inherit"
+					variant="ghost"
+				>
+					<Marker.Root variant="separator">
+						{#snippet child({ props: markerProps })}
+							<span {...markerProps}>
+								<Marker.Content class="inline-flex items-center gap-3">
+									<span>{title}</span>
+									<span aria-hidden="true">{open ? '−' : '+'}</span>
+								</Marker.Content>
+							</span>
+						{/snippet}
+					</Marker.Root>
+				</Button>
+			{/snippet}
+		</Collapsible.Trigger>
+	</h3>
 	<Collapsible.Content class="flex flex-col gap-1 px-2 pb-2"
 		>{@render children?.()}</Collapsible.Content
 	>

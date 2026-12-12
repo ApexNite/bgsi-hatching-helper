@@ -2,6 +2,8 @@ import { RARITIES } from './types';
 import type { Condition, EggTarget, GameData, PetSelector, SourceDef, ValueSpec } from './types';
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const positive = (n: number) => Number.isFinite(n) && n > 0;
+const positiveChance = (n: number) => n > 0 && n <= 1;
 
 export function validateGameData(data: GameData): string[] {
 	const errors: string[] = [];
@@ -155,8 +157,11 @@ export function validateGameData(data: GameData): string[] {
 			}
 		} else if ('perCount' in value) {
 			if (!source.count) err(where, 'perCount requires the source to declare a count');
+			if (!Number.isFinite(value.perCount)) err(where, 'perCount must be finite');
 		} else if ('lerp' in value) {
 			if (!source.count) err(where, 'lerp requires the source to declare a count');
+			if (![...value.lerp.from, ...value.lerp.to].every(Number.isFinite))
+				err(where, 'lerp endpoints must be finite');
 			if (value.lerp.from[0] >= value.lerp.to[0])
 				err(where, 'lerp.from count must be below lerp.to count');
 		} else {
@@ -191,7 +196,7 @@ export function validateGameData(data: GameData): string[] {
 			err(where, `unknown world "${egg.infinityPool}"`);
 		for (const entry of egg.pets) {
 			if (!petIds.has(entry.id)) err(where, `unknown pet "${entry.id}"`);
-			if (!(entry.chance > 0)) err(where, `pet "${entry.id}" needs a positive chance`);
+			if (!positiveChance(entry.chance)) err(where, `pet "${entry.id}" chance must be in (0, 1]`);
 		}
 		if (egg.states) {
 			unique(
@@ -208,14 +213,17 @@ export function validateGameData(data: GameData): string[] {
 			if (state.pets.length === 0) err(at, 'state has no pets');
 			for (const entry of state.pets) {
 				if (!petIds.has(entry.id)) err(at, `unknown pet "${entry.id}"`);
-				if (!(entry.chance > 0)) err(at, `pet "${entry.id}" needs a positive chance`);
+				if (!positiveChance(entry.chance)) err(at, `pet "${entry.id}" chance must be in (0, 1]`);
 			}
 		}
 		if (egg.infinity) {
 			if (egg.pets.length)
 				err(where, 'an infinity egg builds its pool from other eggs; pets must be empty');
-			for (const r of egg.infinity.rarities)
+			for (const r of egg.infinity.rarities) {
 				if (!rarities.has(r.rarity)) err(where, `unknown rarity "${r.rarity}"`);
+				if (!(r.chance >= 0 && r.chance <= 1))
+					err(where, `Infinity rarity "${r.rarity}" chance must be in [0, 1]`);
+			}
 			for (const id of egg.infinity.rarityRules) {
 				const rule = ruleById.get(id);
 				if (!rule) err(where, `unknown pool rule "${id}"`);
@@ -229,11 +237,16 @@ export function validateGameData(data: GameData): string[] {
 	}
 
 	for (const stat of data.stats) {
+		if (!Number.isFinite(stat.initial)) err(`stat ${stat.id}`, 'initial must be finite');
+		if (stat.scale !== undefined && !positive(stat.scale))
+			err(`stat ${stat.id}`, 'scale must be finite and positive');
 		unique(
 			`stat ${stat.id} stages`,
 			stat.stages.map((s) => s.id)
 		);
 		for (const stage of stat.stages) {
+			if (stage.initial !== undefined && !Number.isFinite(stage.initial))
+				err(`stat ${stat.id} stage ${stage.id}`, 'initial must be finite');
 			if (!['add', 'multiply', 'divide', 'multiplyBySum', 'divideBySum'].includes(stage.op)) {
 				err(`stat ${stat.id}`, `unknown op "${stage.op}"`);
 			}
@@ -259,6 +272,7 @@ export function validateGameData(data: GameData): string[] {
 		checkIds(where, source.overrides, sourceIds, 'source');
 		for (const s of source.scales ?? []) {
 			if (!sourceIds.has(s.source)) err(where, `unknown scaled source "${s.source}"`);
+			if (!Number.isFinite(s.factor)) err(where, `scale factor for "${s.source}" must be finite`);
 		}
 		if (!Array.isArray(source.effects)) err(where, 'effects must be an array');
 		source.effects?.forEach((effect, i) => {
@@ -319,6 +333,13 @@ export function validateGameData(data: GameData): string[] {
 		if (!(slot.max >= 1)) err(`slot ${slot.id}`, 'max must be at least 1');
 	}
 
+	if (!positive(data.mechanics.hatch.baseSeconds))
+		err('mechanics.hatch', 'baseSeconds must be finite and positive');
+	if (
+		!Number.isSafeInteger(data.mechanics.hatch.maxEggsPerHatch) ||
+		data.mechanics.hatch.maxEggsPerHatch < 1
+	)
+		err('mechanics.hatch', 'maxEggsPerHatch must be a positive whole number');
 	for (const p of data.mechanics.periodic) {
 		const where = `periodic ${p.id}`;
 		if (!Number.isInteger(p.every) || p.every < 1) err(where, 'every must be a positive integer');
@@ -327,8 +348,10 @@ export function validateGameData(data: GameData): string[] {
 			err(where, 'batch mechanics need affects: "oneEgg" or "allEggs"');
 		if (p.trigger !== 'batch' && p.affects !== undefined)
 			err(where, 'affects is only for batch mechanics');
-		if (p.effect.type === 'multiplyStat' && !statIds.has(p.effect.stat))
-			err(where, `unknown stat "${p.effect.stat}"`);
+		if (p.effect.type === 'multiplyStat') {
+			if (!statIds.has(p.effect.stat)) err(where, `unknown stat "${p.effect.stat}"`);
+			if (!positive(p.effect.value)) err(where, 'stat multiplier must be finite and positive');
+		}
 		if (p.effect.type === 'guaranteeVariant' && !variantIds.has(p.effect.variant)) {
 			err(where, `unknown variant "${p.effect.variant}"`);
 		}
@@ -339,7 +362,10 @@ export function validateGameData(data: GameData): string[] {
 		const injected = new Set(inj.pets.map((p) => p.id));
 		checkIds(where, [...injected], petIds, 'pet');
 		checkIds(where, inj.exemptFrom, ruleIds, 'pool rule');
-		for (const p of inj.pets) checkIds(where, p.exemptFrom, ruleIds, 'pool rule');
+		for (const p of inj.pets) {
+			checkIds(where, p.exemptFrom, ruleIds, 'pool rule');
+			if (!positiveChance(p.chance)) err(where, `pet "${p.id}" chance must be in (0, 1]`);
+		}
 		inj.schedule.forEach((entry, i) => {
 			const at = `${where} schedule[${i}]`;
 			if (!injected.has(entry.pet)) err(at, `pet "${entry.pet}" is not listed in pets`);
@@ -365,7 +391,7 @@ export function validateGameData(data: GameData): string[] {
 
 	for (const e of data.superEnchants) {
 		const where = `super-enchant ${e.id}`;
-		if (!(e.weight > 0)) err(where, 'weight must be positive');
+		if (!positive(e.weight)) err(where, 'weight must be finite and positive');
 		if (!e.family) err(where, 'needs a family');
 		if (stats.has(e.effect.stat) && !sources.has(e.id))
 			err(where, `affects calc stat "${e.effect.stat}" but has no source with the same id`);

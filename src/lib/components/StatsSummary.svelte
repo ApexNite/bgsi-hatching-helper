@@ -21,17 +21,15 @@
 
 	interface Props {
 		engine: Engine;
-		selection: Selection | null;
+		selection: Selection;
 		egg: EggDef;
-		result: EggResult | null;
+		result: EggResult;
 		manualMode: boolean;
 	}
 
 	let { engine, selection, egg, result, manualMode }: Props = $props();
 	let view = $state<SummaryView>('total');
-	const summary = $derived(
-		selection && result ? calculateStatsSummary(engine, selection, egg, result, view) : null
-	);
+	const summary = $derived(calculateStatsSummary(engine, selection, egg, result, view));
 	const numberFormat = $derived(
 		new Intl.NumberFormat(getLocale(), { maximumSignificantDigits: 6 })
 	);
@@ -64,20 +62,20 @@
 		if (id === 'eggsPerSecond') return numberFormat.format(value);
 		return m.format_multiplier({ value: numberFormat.format(value) });
 	}
-
-	function onValueChange(value: string) {
-		if (value === 'debug' || value === 'total') view = value;
-	}
 </script>
 
 <Card.Root role="listitem" class="w-full min-w-0 gap-2 py-3">
 	<Card.Header class="flex flex-wrap items-center justify-between gap-2 px-3">
-		<Card.Title>{m.stats_current()}</Card.Title>
+		<Card.Title><h2>{m.stats_current()}</h2></Card.Title>
 		<Card.Action>
 			<ToggleGroup.Root
 				type="single"
-				value={view}
-				{onValueChange}
+				bind:value={
+					() => view,
+					(value) => {
+						if (value === 'debug' || value === 'total') view = value;
+					}
+				}
 				variant="outline"
 				size="sm"
 				aria-label={m.stats_current()}
@@ -97,9 +95,8 @@
 		>
 			{#each stats as stat (stat.id)}
 				{@const statLabel = label('stat', stat.id)}
-				{@const value = summary ? formatStat(stat.id, summary.values[stat.id]) : '-'}
-				{@const reason =
-					summary && !summary.applicable[stat.id] ? m.stats_not_applicable() : undefined}
+				{@const value = formatStat(stat.id, summary.values[stat.id])}
+				{@const reason = summary.applicable[stat.id] ? undefined : m.stats_not_applicable()}
 				<Item.Root
 					role="listitem"
 					class={['min-w-0 flex-nowrap gap-1 p-1.5', { 'opacity-50': reason }]}
@@ -123,8 +120,8 @@
 											<Button
 												{...props}
 												variant="ghost"
-												size="icon-xs"
-												class="size-4 cursor-pointer dark:hover:bg-muted"
+												size="icon-sm"
+												class="max-md:size-11"
 												aria-label={m.stats_xl_info()}
 												title={m.stats_xl_info()}
 											>
@@ -147,12 +144,7 @@
 										</Item.Group>
 										<Table.Root>
 											<Table.Body>
-												{@const xlChances =
-													summary?.xlChances ??
-													['common', 'unique', 'rare', 'epic', 'legendary', 'secret'].map(
-														(rarity) => ({ rarity, chance: null })
-													)}
-												{#each xlChances as entry (entry.rarity)}
+												{#each summary.xlChances as entry (entry.rarity)}
 													<Table.Row>
 														<Table.Cell
 															>{entry.rarity === 'secret'
@@ -160,7 +152,7 @@
 																: label('rarity', entry.rarity)}</Table.Cell
 														>
 														<Table.Cell class="text-right">
-															{entry.chance === null ? '-' : formatStat('xlChance', entry.chance)}
+															{formatStat('xlChance', entry.chance)}
 														</Table.Cell>
 													</Table.Row>
 												{/each}

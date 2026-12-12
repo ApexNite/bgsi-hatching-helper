@@ -1,9 +1,8 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, tick } from 'svelte';
 	import PlusIcon from '@lucide/svelte/icons/plus';
 	import RotateCcwIcon from '@lucide/svelte/icons/rotate-ccw';
 	import XIcon from '@lucide/svelte/icons/x';
-	import UsersIcon from '@lucide/svelte/icons/users';
 	import CircleAlertIcon from '@lucide/svelte/icons/circle-alert';
 	import { m } from '#lib/paraglide/messages.js';
 	import { getLocale } from '#lib/paraglide/runtime.js';
@@ -51,7 +50,6 @@
 	const FALLBACK_EQUIPS = 15;
 	const MAX_EQUIPS = 19;
 	const SHOW_TEAM_TOTALS = false;
-	const SHOW_PET_ESTIMATE_NOTICE = false;
 	const apiBase = import.meta.env.VITE_BGSI_API_BASE || DEFAULT_BGSI_API_BASE;
 
 	interface Account {
@@ -88,6 +86,7 @@
 	let errors = $state.raw<string[]>([]);
 	let loading = $state(false);
 	let ready = $state(false);
+	let storageWarning = $state(false);
 
 	const pool = $derived(accounts.flatMap((a) => a.inventory?.pets ?? []));
 	const active = $derived(activeConstraints(pool, constraints, MAX_EQUIPS));
@@ -99,16 +98,23 @@
 	const equips = $derived(Math.max(equipsOverride ?? defaultEquips, maxLockedCount));
 	const lockedKeys = $derived(new Set(active[stat].locked));
 	const ignoredCount = $derived(constraints[stat].ignored.length);
+	const excludedKeys = $derived([
+		...active[stat].ignored,
+		...TEAM_STATS.filter((s) => s !== stat).flatMap((s) => active[s].locked)
+	]);
 	const result = $derived(
 		pool.length
 			? optimizeTeam(pool, stat, equips, {
 					locked: active[stat].locked,
-					ignored: [
-						...active[stat].ignored,
-						...TEAM_STATS.filter((s) => s !== stat).flatMap((s) => active[s].locked)
-					]
+					ignored: excludedKeys
 				} satisfies TeamConstraints)
 			: null
+	);
+	// Compare actual teams, not base stats: a pet can contribute through another pet.
+	const blockedByExclusions = $derived(
+		result?.pets.length === 0 &&
+			excludedKeys.length > 0 &&
+			optimizeTeam(pool, stat, equips).pets.length > 0
 	);
 	const accountNames = $derived(
 		new Map(accounts.map((a) => [String(a.profile.user_id), a.profile.username]))
@@ -158,10 +164,6 @@
 		return m.team_error_network({ query });
 	}
 
-	function updateConstraints(saved: unknown) {
-		constraints = sanitizeTeamConstraints(saved);
-	}
-
 	function toggleLock(pet: TeamPet) {
 		if (lockedKeys.has(pet.key)) {
 			removeTeamConstraintKey(constraints, pet.key);
@@ -173,10 +175,14 @@
 		updated.locked = [...updated.locked, pet.key];
 	}
 
-	function toggleIgnore(pet: TeamPet) {
+	async function ignorePet(pet: TeamPet, index: number) {
 		const current = constraints[stat];
 		current.locked = current.locked.filter((key) => key !== pet.key);
 		if (!current.ignored.includes(pet.key)) current.ignored = [...current.ignored, pet.key];
+		await tick();
+		const count = result?.pets.length ?? 0;
+		const target = count ? `team-ignore-${Math.min(index, count - 1)}` : 'team-reset-ignored';
+		document.getElementById(target)?.focus();
 	}
 
 	function lockDisabled(pet: TeamPet): boolean {
@@ -221,34 +227,78 @@
 			Number.isFinite(n) && n > 0 ? Math.max(maxLockedCount, Math.min(n, MAX_EQUIPS)) : null;
 	}
 
+	function isRecord(value: unknown): value is Record<string, unknown> {
+		return typeof value === 'object' && value !== null && !Array.isArray(value);
+	}
+
+	function isStringArray(value: unknown): value is string[] {
+		return Array.isArray(value) && value.every((item) => typeof item === 'string');
+	}
+
+	function validConstraints(value: unknown): boolean {
+		return (
+			isRecord(value) &&
+			Object.entries(value).every(
+				([key, entry]) =>
+					TEAM_STATS.some((s) => s === key) &&
+					isRecord(entry) &&
+					isStringArray(entry.locked) &&
+					isStringArray(entry.ignored)
+			)
+		);
+	}
+
+	function restoreSettings(raw: string): boolean {
+		const saved: unknown = JSON.parse(raw);
+		if (!isRecord(saved) || !isStringArray(saved.queries) || !saved.queries.length) return false;
+		const savedStat = TEAM_STATS.find((s) => s === saved.stat);
+		if (saved.stat !== undefined && !savedStat) return false;
+		if (saved.constraints !== undefined && !validConstraints(saved.constraints)) return false;
+		if (
+			saved.equips != null &&
+			(typeof saved.equips !== 'number' ||
+				!Number.isInteger(saved.equips) ||
+				saved.equips < 1 ||
+				saved.equips > MAX_EQUIPS)
+		)
+			return false;
+
+		queries = saved.queries;
+		if (savedStat) stat = savedStat;
+		equipsOverride = saved.equips ?? null;
+		constraints = sanitizeTeamConstraints(saved.constraints);
+		return true;
+	}
+
 	onMount(() => {
 		try {
-			const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null');
-			if (Array.isArray(saved?.queries) && saved.queries.length)
-				queries = saved.queries.map(String);
-			if (TEAM_STATS.includes(saved?.stat)) stat = saved.stat;
-			updateConstraints(saved?.constraints);
-			if (typeof saved?.equips === 'number') setEquips(saved.equips);
+			const raw = localStorage.getItem(STORAGE_KEY);
+			if (raw !== null) storageWarning = !restoreSettings(raw);
 		} catch {
-			// Ignore corrupt saved state.
+			storageWarning = true;
 		}
 		ready = true;
 		if (queries.some((q) => q.trim())) load();
 	});
 
-	$effect(() => {
-		if (!ready) return;
-		localStorage.setItem(
-			STORAGE_KEY,
-			JSON.stringify({
-				queries: $state.snapshot(queries),
-				stat,
-				equips: equipsOverride,
-				constraints: $state.snapshot(constraints)
-			})
-		);
-	});
+	function persistSettings() {
+		if (!ready || storageWarning) return;
+		try {
+			localStorage.setItem(
+				STORAGE_KEY,
+				JSON.stringify({ queries, stat, equips: equipsOverride, constraints })
+			);
+		} catch {
+			storageWarning = true;
+		}
+	}
+
+	$effect(persistSettings);
 </script>
+
+<svelte:head>
+	<title>{m.nav_team_calculator()}</title>
+</svelte:head>
 
 {#if !ready}
 	<div class="flex justify-center p-16">
@@ -261,7 +311,7 @@
 		<div class="flex flex-col gap-4 self-start">
 			<Card.Root>
 				<Card.Header>
-					<Card.Title>{m.team_accounts()}</Card.Title>
+					<Card.Title><h2>{m.team_accounts()}</h2></Card.Title>
 					<Card.Description>{m.team_accounts_description()}</Card.Description>
 				</Card.Header>
 				<Card.Content>
@@ -325,6 +375,13 @@
 				</Card.Content>
 			</Card.Root>
 
+			{#if storageWarning}
+				<Alert.Root role="status">
+					<CircleAlertIcon />
+					<Alert.Description>{m.team_storage_warning()}</Alert.Description>
+				</Alert.Root>
+			{/if}
+
 			{#each errors as error (error)}
 				<Alert.Alert variant="destructive">
 					<CircleAlertIcon />
@@ -347,8 +404,10 @@
 								<Avatar.AvatarFallback>{initials(account.profile.username)}</Avatar.AvatarFallback>
 							</Avatar.Avatar>
 							<div class="flex min-w-0 flex-col">
-								<Card.Title class="truncate">
-									{account.profile.display_name || account.profile.username}
+								<Card.Title>
+									<h3 class="truncate">
+										{account.profile.display_name || account.profile.username}
+									</h3>
 								</Card.Title>
 								<Card.Description class="truncate">@{account.profile.username}</Card.Description>
 							</div>
@@ -376,7 +435,7 @@
 
 		<Card.Root class="min-w-0 self-start">
 			<Card.Header class="flex flex-wrap items-center justify-between gap-3">
-				<Card.Title>{m.team_best_team()}</Card.Title>
+				<Card.Title><h2>{m.team_best_team()}</h2></Card.Title>
 				{#if result}
 					<Card.Description class="flex flex-wrap items-center gap-x-4 gap-y-2 sm:ml-auto">
 						{#if SHOW_TEAM_TOTALS}
@@ -434,6 +493,7 @@
 								bind:value={() => equips, setEquips}
 							/>
 							<Button
+								id="team-reset-ignored"
 								variant="outline"
 								size="icon"
 								class="max-sm:size-11"
@@ -448,32 +508,38 @@
 					</Field.Field>
 				</div>
 
-				{#if !result}
-					{#if loading}
-						<div class="flex justify-center p-16">
-							<Spinner class="size-8 text-muted-foreground" aria-label={m.common_loading()} />
-						</div>
-					{:else}
-						<Empty.Empty class="border">
-							<Empty.EmptyHeader>
-								<Empty.EmptyMedia variant="icon"><UsersIcon /></Empty.EmptyMedia>
-								<Empty.EmptyTitle>{m.team_empty_title()}</Empty.EmptyTitle>
-								<Empty.EmptyDescription>{m.team_empty_description()}</Empty.EmptyDescription>
-							</Empty.EmptyHeader>
-						</Empty.Empty>
-					{/if}
-				{:else if !result.pets.length}
+				{#if !result && loading}
+					<div class="flex justify-center p-16">
+						<Spinner class="size-8 text-muted-foreground" aria-label={m.common_loading()} />
+					</div>
+				{:else if !result && !accounts.some((a) => a.inventory !== null)}
 					<Empty.Empty class="border">
 						<Empty.EmptyHeader>
-							<Empty.EmptyTitle>{m.team_no_pets()}</Empty.EmptyTitle>
+							<Empty.EmptyTitle>{m.team_empty_title()}</Empty.EmptyTitle>
+							<Empty.EmptyDescription>{m.team_empty_description()}</Empty.EmptyDescription>
+						</Empty.EmptyHeader>
+					</Empty.Empty>
+				{:else if !result || !result.pets.length}
+					<Empty.Empty class="border">
+						<Empty.EmptyHeader>
+							<Empty.EmptyTitle>
+								{#if !result}
+									{m.team_no_inventory_pets()}
+								{:else if blockedByExclusions}
+									{m.team_no_available_pets()}
+								{:else}
+									{m.team_no_pets()}
+								{/if}
+							</Empty.EmptyTitle>
 						</Empty.EmptyHeader>
 					</Empty.Empty>
 				{:else}
-					<Item.ItemGroup class="grid gap-2 xl:grid-cols-2">
-						{#each result.pets as pet, i (`${pet.key}:${i}`)}
+					<Item.ItemGroup aria-label={m.team_best_team()} class="grid gap-2 xl:grid-cols-2">
+						{#each result.pets as pet, i (pet.key)}
 							{@const tags = variants(pet)}
 							{@const gives = baseStats(pet.petId)[stat] !== undefined}
 							<Item.Item
+								role="listitem"
 								variant="outline"
 								class="min-w-0 max-sm:grid max-sm:grid-cols-[auto_minmax(0,1fr)]"
 							>
@@ -542,11 +608,12 @@
 											/>
 										</Button>
 										<Button
+											id="team-ignore-{i}"
 											variant="ghost"
 											size="icon-xs"
 											class="max-sm:size-11"
 											aria-label={m.team_ignore_pet({ name: pet.name, stat: statLabels[stat]() })}
-											onclick={() => toggleIgnore(pet)}
+											onclick={() => ignorePet(pet, i)}
 										>
 											<XIcon />
 										</Button>
@@ -555,15 +622,6 @@
 							</Item.Item>
 						{/each}
 					</Item.ItemGroup>
-				{/if}
-
-				{#if SHOW_PET_ESTIMATE_NOTICE}
-					<Alert.Root>
-						<CircleAlertIcon />
-						<Alert.Description>
-							<p>{m.team_estimate_notice()}</p>
-						</Alert.Description>
-					</Alert.Root>
 				{/if}
 			</Card.Content>
 		</Card.Root>

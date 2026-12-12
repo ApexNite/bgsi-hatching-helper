@@ -1,9 +1,12 @@
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
+	import type { Attachment } from 'svelte/attachments';
 	import type { Picture } from '@sveltejs/enhanced-img';
 	import { Spinner } from '#lib/components/ui/spinner/index.js';
 	import { m } from '#lib/paraglide/messages.js';
 	import * as Card from '#lib/components/ui/card/index.js';
+	import * as Alert from '#lib/components/ui/alert/index.js';
+	import * as Empty from '#lib/components/ui/empty/index.js';
 	import * as Tabs from '#lib/components/ui/tabs/index.js';
 	import * as Select from '#lib/components/ui/select/index.js';
 	import * as Command from '#lib/components/ui/command/index.js';
@@ -15,6 +18,7 @@
 	import { Toggle } from '#lib/components/ui/toggle/index.js';
 	import { Badge } from '#lib/components/ui/badge/index.js';
 	import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
+	import ArrowDownIcon from '@lucide/svelte/icons/arrow-down';
 	import FilterIcon from '@lucide/svelte/icons/filter';
 	import { Checkbox } from '#lib/components/ui/checkbox/index.js';
 	import { Input } from '#lib/components/ui/input/index.js';
@@ -22,7 +26,7 @@
 	import { label } from '#lib/i18n/labels.js';
 	import { petAggregateLabel, settingOptionLabel, settingSourceLabel } from '#lib/i18n/settings.js';
 	import { formatChance } from '#lib/chance-format.js';
-	import { HATCH_TIME_OPTIONS } from '#lib/hatch-time-options.js';
+	import { HATCH_TIME_OPTIONS, isSessionMinutes } from '#lib/hatch-time-options.js';
 	import { calculatePetAggregates, comparePetTableRows } from '#lib/pet-aggregates.js';
 	import { comparePets, petRarity } from '#lib/pet-order.js';
 	import PetImage from '#lib/components/PetImage.svelte';
@@ -46,7 +50,9 @@
 		enchantGroups,
 		getCount,
 		hasOption,
+		MAX_EGGS_PER_HATCH,
 		sanitizeEggsPerHatch,
+		sanitizeManualStat,
 		sectionRows,
 		selectOptions,
 		selectValue,
@@ -59,34 +65,66 @@
 		toSelection,
 		type SettingRow
 	} from '#lib/settings/hatch-settings.js';
-	import { readSettingsCookie, writeSettingsCookie } from '#lib/settings/settings-cookie.js';
+	import {
+		readSettingsCookie,
+		writeSettingsCookie,
+		type SettingsCookieLoad,
+		type SettingsCookieSave
+	} from '#lib/settings/settings-cookie.js';
 
 	const engine = getEngine();
 	const data = engine.data;
 	let today = $state(new Date());
 	let mode = $state<'calculated' | 'manual'>('calculated');
 	let settings = $state(defaultSettings());
-	let persistenceReady = $state(false);
+	let cookieLoadStatus = $state<SettingsCookieLoad['status']>();
+	let cookieSaveStatus = $state<SettingsCookieSave>();
+	const cookie = {
+		read: () => document.cookie,
+		write: (value: string) => (document.cookie = value)
+	};
+	const storageWarning = $derived(
+		cookieLoadStatus === 'unavailable' || cookieLoadStatus === 'invalid'
+			? m.settings_storage_read_failure()
+			: cookieSaveStatus === 'too-large'
+				? m.settings_storage_too_large()
+				: cookieSaveStatus === 'write-failed'
+					? m.settings_storage_write_failure()
+					: ''
+	);
+	let sessionMinutes = $derived<number | undefined>(settings.sessionMinutes);
 	let eggOpen = $state(false);
 	let openSingleSelect = $state<string>();
 	let eggTrigger = $state<HTMLButtonElement>(null!);
 	let showXl = $state(false);
 	let showSuper = $state(false);
+	let resultsInView = $state(true);
+
+	const watchResults: Attachment<HTMLElement> = (node) => {
+		const observer = new IntersectionObserver(([entry]) => (resultsInView = entry.isIntersecting), {
+			rootMargin: '0px 0px -40% 0px'
+		});
+		observer.observe(node);
+		return () => observer.disconnect();
+	};
+
+	function scrollToResults() {
+		const heading = document.getElementById('pet-chances-heading');
+		const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+		heading?.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+		heading?.focus({ preventScroll: true });
+	}
 
 	onMount(() => {
-		const restored = readSettingsCookie(
-			{ read: () => document.cookie, write: (value) => (document.cookie = value) },
-			data,
-			manualValues
-		);
+		const restored = readSettingsCookie(cookie, data, manualValues);
 		if (restored.status === 'loaded') {
 			settings = restored.settings;
 			mode = restored.mode;
-			manualValues = restored.manualValues;
+			manualValues = sanitizeManualValues(restored.manualValues);
 			showXl = restored.showXl === true;
 			showSuper = restored.showSuper === true;
 		}
-		persistenceReady = true;
+		cookieLoadStatus = restored.status;
 
 		let timeout: ReturnType<typeof setTimeout>;
 		const refreshAtNextUtcDay = () => {
@@ -146,36 +184,32 @@
 		{ id: 'hatchSpeed', unit: m.unit_percent(), oneIn: false, icon: 'icons/hatch-speed' }
 	] as const;
 	let manualValues = $state<Record<string, number | undefined>>(
-		Object.fromEntries(
-			manualFields.map((field) => {
-				const stat = data.stats.find((stat) => stat.id === field.id)!;
-				const line = data.menuDisplay.lines.find((line) => line.stat === field.id);
-				if (field.id === 'xlChance') {
-					return [field.id, Math.round(1 / baseSecretXlChance)];
-				}
-				return [
-					field.id,
-					line ? formatMenuValue(line.format, stat.initial, stat.scale).value : stat.initial
-				];
-			})
+		sanitizeManualValues(
+			Object.fromEntries(
+				manualFields.map((field) => {
+					const stat = data.stats.find((stat) => stat.id === field.id)!;
+					const line = data.menuDisplay.lines.find((line) => line.stat === field.id);
+					if (field.id === 'xlChance') {
+						return [field.id, Math.round(1 / baseSecretXlChance)];
+					}
+					return [
+						field.id,
+						line ? formatMenuValue(line.format, stat.initial, stat.scale).value : stat.initial
+					];
+				})
+			)
 		)
 	);
 
-	const invalidManualFields = $derived(
-		manualFields.filter((field) => {
-			const value = manualValues[field.id];
-			return (
-				value !== undefined &&
-				(!Number.isFinite(value) ||
-					value < (field.oneIn ? 1 : 0) ||
-					(field.oneIn && !Number.isInteger(value)))
-			);
-		})
-	);
+	function sanitizeManualValues(values: Record<string, number | undefined>) {
+		return Object.fromEntries(
+			manualFields.map((field) => [field.id, sanitizeManualStat(values[field.id])])
+		);
+	}
+
 	const selection = $derived.by(() => {
 		const selection = toSelection(data, settings, today);
 		if (mode === 'manual') {
-			if (invalidManualFields.length) return null;
 			selection.manualStats = Object.fromEntries(
 				manualFields.map((field) => {
 					const value = manualValues[field.id];
@@ -190,9 +224,9 @@
 		return selection;
 	});
 	const result = $derived(
-		selection ? engine.calculateEgg(settings.egg, selection, { variants: { xl: showXl } }) : null
+		engine.calculateEgg(settings.egg, selection, { variants: { xl: showXl } })
 	);
-	const sortedPets = $derived(result?.pets.toSorted(comparePets) ?? []);
+	const sortedPets = $derived(result.pets.toSorted(comparePets));
 	const aggregateRows = $derived(
 		calculatePetAggregates(sortedPets, settings.petAggregates, { xl: showXl, super: showSuper })
 	);
@@ -215,7 +249,12 @@
 				.map((aggregate) => ({ type: 'aggregate' as const, aggregate }))
 		].toSorted(comparePetTableRows);
 	});
-	const eggsPerSecond = $derived(selection ? engine.eggsPerSecond(selection, settings.egg) : 0);
+	const eggsPerSecond = $derived(engine.eggsPerSecond(selection, settings.egg));
+	const estimateOption = $derived(
+		settings.petTable === 'session' && !isSessionMinutes(sessionMinutes)
+			? undefined
+			: HATCH_TIME_OPTIONS.find((option) => option.id === settings.petTable)
+	);
 
 	function rarityBadgeClasses(rarity: ReturnType<typeof petRarity>) {
 		return [
@@ -230,14 +269,17 @@
 		];
 	}
 
-	$effect(() => {
-		if (!persistenceReady) return;
-
-		writeSettingsCookie(
-			{ read: () => document.cookie, write: (value) => (document.cookie = value) },
-			{ settings, mode, manualValues, showXl, showSuper }
-		);
-	});
+	function persistSettings() {
+		if (cookieLoadStatus !== 'loaded' && cookieLoadStatus !== 'missing') return;
+		cookieSaveStatus = writeSettingsCookie(cookie, {
+			settings,
+			mode,
+			manualValues,
+			showXl,
+			showSuper
+		});
+	}
+	$effect(persistSettings);
 
 	interface Option {
 		value: string;
@@ -245,6 +287,10 @@
 		icon?: Picture;
 	}
 </script>
+
+<svelte:head>
+	<title>{m.page_title()}</title>
+</svelte:head>
 
 {#snippet chanceCell(chance: number, columnLabel: string)}
 	<Table.Cell
@@ -256,19 +302,23 @@
 			>{#each formatChance(chance, undefined, settings.chanceDisplay).split(',') as group, index (index)}{#if index > 0},<wbr
 					/>{/if}{group}{/each}</span
 		>
-		{#if settings.petTable && chance > 0 && eggsPerSecond > 0}
-			{#each HATCH_TIME_OPTIONS as option (option.id)}
-				{#if settings.petTable === option.id}
-					{@const estimate = option.format(chance, eggsPerSecond)}
-					{#if estimate}
-						<div
-							class="mx-auto mt-1 max-w-32 text-center text-xs wrap-anywhere whitespace-normal text-muted-foreground"
-						>
-							<span>{estimate}</span>
-						</div>
-					{/if}
-				{/if}
-			{/each}
+		{#if estimateOption && Number.isFinite(eggsPerSecond) && (estimateOption.id === 'session' || (chance > 0 && eggsPerSecond > 0))}
+			{@const estimate = estimateOption.format(
+				chance,
+				eggsPerSecond,
+				settings.eggsPerHatch,
+				settings.sessionMinutes
+			)}
+			{#if estimate}
+				<div
+					class="mx-auto mt-1 max-w-32 text-center text-xs wrap-anywhere whitespace-normal text-muted-foreground"
+				>
+					{#if estimateOption.id === 'session'}<span class="sr-only"
+							>{m.pet_time_session()}:
+						</span>{/if}
+					<span>{estimate}</span>
+				</div>
+			{/if}
 		{/if}
 	</Table.Cell>
 {/snippet}
@@ -431,7 +481,12 @@
 	</SettingField>
 {/snippet}
 
-{#if !persistenceReady}
+{#if storageWarning}
+	<div class="px-3 pt-3 sm:px-4">
+		<Alert.Root role="status"><Alert.Description>{storageWarning}</Alert.Description></Alert.Root>
+	</div>
+{/if}
+{#if !cookieLoadStatus}
 	<div class="flex justify-center p-16">
 		<Spinner class="size-8 text-muted-foreground" aria-label={m.common_loading()} />
 	</div>
@@ -440,7 +495,7 @@
 		<Card.Root class="min-w-0 self-start">
 			<Tabs.Root bind:value={mode}>
 				<Card.Header class="flex flex-wrap items-center justify-between gap-2">
-					<Card.Title>{m.settings_title()}</Card.Title>
+					<Card.Title><h2>{m.settings_title()}</h2></Card.Title>
 					<Card.Action>
 						<Tabs.List class="group-data-horizontal/tabs:h-auto">
 							<Tabs.Trigger class="flex-none" value="calculated"
@@ -548,6 +603,7 @@
 								type="number"
 								inputmode="numeric"
 								min={1}
+								max={MAX_EGGS_PER_HATCH}
 								step={1}
 								bind:value={
 									() => settings.eggsPerHatch,
@@ -561,14 +617,10 @@
 						<Tabs.Root value={tabs[0].id}>
 							<Tabs.List class="grid w-full grid-cols-3 group-data-horizontal/tabs:h-auto">
 								{#each tabs as tab (tab.id)}
-									<Tabs.Trigger
-										class="h-auto min-h-11 min-w-0 text-center wrap-anywhere whitespace-normal md:min-h-8"
-										value={tab.id}>{tab.title()}</Tabs.Trigger
-									>
+									<Tabs.Trigger class="flex-none" value={tab.id}>{tab.title()}</Tabs.Trigger>
 								{/each}
-								<Tabs.Trigger
-									class="h-auto min-h-11 min-w-0 text-center wrap-anywhere whitespace-normal md:min-h-8"
-									value="enchants">{m.settings_enchants()}</Tabs.Trigger
+								<Tabs.Trigger class="flex-none" value="enchants"
+									>{m.settings_enchants()}</Tabs.Trigger
 								>
 							</Tabs.List>
 							{#each tabs as tab (tab.id)}
@@ -625,20 +677,14 @@
 										id={field.id}
 										class="max-md:min-h-11 max-md:text-base"
 										type="number"
-										inputmode="decimal"
-										min={field.oneIn ? 1 : 0}
-										step={field.oneIn ? 1 : 'any'}
+										inputmode="numeric"
+										min={1}
+										step={1}
 										placeholder="0"
-										aria-invalid={invalidManualFields.some((invalid) => invalid.id === field.id)}
-										value={Number.isFinite(manualValues[field.id]) ? manualValues[field.id] : null}
-										oninput={(event) => {
-											const input = event.currentTarget;
-											manualValues[field.id] = input.validity.badInput
-												? NaN
-												: input.value === ''
-													? undefined
-													: input.valueAsNumber;
-										}}
+										bind:value={
+											() => manualValues[field.id],
+											(v) => (manualValues[field.id] = sanitizeManualStat(v))
+										}
 									/>
 								</SettingField>
 							{/each}
@@ -649,9 +695,11 @@
 		</Card.Root>
 		<Item.Group class="self-start">
 			<StatsSummary {engine} {selection} {egg} {result} manualMode={mode === 'manual'} />
-			<Card.Root role="listitem" class="w-full min-w-0">
+			<Card.Root role="listitem" class="w-full min-w-0" {@attach watchResults}>
 				<Card.Header class="flex flex-wrap items-center justify-between gap-2">
-					<Card.Title id="pet-chances-heading">{m.pet_chances_title()}</Card.Title>
+					<Card.Title
+						><h2 id="pet-chances-heading" tabindex="-1">{m.pet_chances_title()}</h2></Card.Title
+					>
 					<Card.Action class="flex w-full items-center gap-1 md:w-auto md:justify-end md:gap-2">
 						<Toggle
 							class="max-md:min-h-11 max-md:min-w-11"
@@ -727,11 +775,17 @@
 								</ToggleGroup.Root>
 							</Popover.Content>
 						</Popover.Root>
-						<PetTableSettings bind:settings />
+						<PetTableSettings bind:settings bind:sessionMinutes />
 					</Card.Action>
 				</Card.Header>
 				<Card.Content>
-					{#if result}
+					{#if !petTableRows.length}
+						<Empty.Root role="status"
+							><Empty.Description>
+								{sortedPets.length ? m.pet_filtered_out() : m.pet_no_results()}
+							</Empty.Description></Empty.Root
+						>
+					{:else}
 						<div class="rarity-animation-clock">
 							<Table.Root
 								role="table"
@@ -842,6 +896,17 @@
 			</Card.Root>
 		</Item.Group>
 	</div>
+	{#if !resultsInView}
+		<Button
+			size="icon-lg"
+			class="fixed right-4 bottom-4 size-12 rounded-full shadow-lg"
+			aria-label={m.pet_results_jump()}
+			title={m.pet_results_jump()}
+			onclick={scrollToResults}
+		>
+			<ArrowDownIcon />
+		</Button>
+	{/if}
 {/if}
 
 <style>

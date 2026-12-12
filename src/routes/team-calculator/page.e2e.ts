@@ -14,7 +14,14 @@ const petWithBubbles = petStats.find((pet) => (pet.stats.Bubbles ?? 0) > 0);
 const petName = petWithBubbles && catalogPets.find((pet) => pet.id === petWithBubbles.id)?.name;
 if (!petName) throw new Error('No catalog pet with positive Bubble stats is available');
 
-test('loads an inventory and locks a catalog pet for Bubbles', async ({ page }) => {
+test('can load and manage a team in memory when preferences cannot be saved', async ({ page }) => {
+	await page.addInitScript(() => {
+		const setItem = Storage.prototype.setItem;
+		Storage.prototype.setItem = function (key, value) {
+			if (this === localStorage) throw new DOMException('Storage full', 'QuotaExceededError');
+			setItem.call(this, key, value);
+		};
+	});
 	await page.route('**/players/42', (route) =>
 		route.fulfill({
 			json: {
@@ -29,6 +36,7 @@ test('loads an inventory and locks a catalog pet for Bubbles', async ({ page }) 
 		})
 	);
 	await page.goto('/team-calculator');
+	await expect(page.getByRole('status').filter({ hasText: /settings.*saved/i })).toBeVisible();
 	await page.locator('#account-0').fill('42');
 	await page.getByRole('button', { name: 'Load inventories' }).click();
 
@@ -41,4 +49,20 @@ test('loads an inventory and locks a catalog pet for Bubbles', async ({ page }) 
 		'aria-pressed',
 		'true'
 	);
+	await page.getByRole('button', { name: `Unlock ${petName} for Bubbles` }).click();
+	await page.getByRole('button', { name: `Ignore ${petName} for Bubbles` }).press('Enter');
+	await expect(items).toHaveCount(0);
+	await expect(page.getByText('None of your pets have this stat.')).toHaveCount(0);
+	const reset = page.getByRole('button', { name: 'Reset ignored pets' });
+	await expect(reset).toBeFocused();
+	await reset.click();
+	await expect(items).toHaveCount(1);
+});
+
+test('does not overwrite unreadable saved preferences', async ({ page }) => {
+	await page.addInitScript(() => localStorage.setItem('team-calculator', 'unreadable'));
+	await page.goto('/team-calculator');
+	await expect(page.getByRole('status').filter({ hasText: /settings/i })).toBeVisible();
+	await page.locator('#account-0').fill('42');
+	expect(await page.evaluate(() => localStorage.getItem('team-calculator'))).toBe('unreadable');
 });

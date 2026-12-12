@@ -60,11 +60,19 @@
 		children,
 		...restProps
 	}: ButtonProps = $props();
+
+	function bindRef(node: HTMLElement) {
+		ref = node;
+		return () => {
+			if (ref === node) ref = null;
+		};
+	}
 </script>
 
 {#if href}
+	<!-- eslint-disable svelte/no-navigation-without-resolve -- Callers resolve app routes; external URLs and fragments must pass through unchanged. -->
 	<a
-		bind:this={ref}
+		{@attach bindRef}
 		data-slot="button"
 		class={cn(buttonVariants({ variant, size }), className)}
 		href={disabled ? undefined : href}
@@ -75,9 +83,10 @@
 	>
 		{@render children?.()}
 	</a>
+	<!-- eslint-enable svelte/no-navigation-without-resolve -->
 {:else}
 	<button
-		bind:this={ref}
+		{@attach bindRef}
 		data-slot="button"
 		class={cn(buttonVariants({ variant, size }), className)}
 		{type}

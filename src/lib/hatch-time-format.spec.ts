@@ -29,8 +29,15 @@ describe('formatHatchTime', () => {
 		const range = HATCH_TIME_OPTIONS.find((option) => option.id === 'range')!;
 
 		it('returns no estimate if a time is unavailable', () => {
-			expect(range.format(0, 1)).toBe('');
-			expect(range.format(Number.MIN_VALUE, 1)).toBe('');
+			expect(range.format(0, 1, 6)).toBe('');
+			expect(range.format(Number.MIN_VALUE, 1, 6)).toBe('');
 		});
+	});
+
+	it('does not present a rounded session estimate as a guarantee or an unfinished batch as a drop', () => {
+		const session = HATCH_TIME_OPTIONS.find((option) => option.id === 'session')!;
+		expect(session.format(0.5, 1, 1, 60)).toBe('>99.9%');
+		expect(session.format(1, 1, 1, 60)).toBe('100%');
+		expect(session.format(1, 1 / 61, 1, 1)).toBe('0%');
 	});
 });
