@@ -39,6 +39,24 @@ function summary(selection: Selection = {}) {
 }
 
 describe('stats summary', () => {
+	it('caps luck in the total view only, without changing raw stats', () => {
+		const selection = { date: DATE, manualStats: { luck: 8, secretLuck: 3 } };
+		const egg = data.eggs.find((entry) => entry.id === eggId)!;
+		const result = engine.calculateEgg(eggId, selection);
+		const capped = { ...egg, poolStatCaps: { luck: 5, secretLuck: 2 } };
+		const uncapped = { luck: 700, secretLuck: 3 };
+		expect(calculateStatsSummary(engine, selection, capped, result, 'total').values).toMatchObject({
+			luck: 400,
+			secretLuck: 2
+		});
+		expect(calculateStatsSummary(engine, selection, capped, result, 'debug').values).toMatchObject(
+			uncapped
+		);
+		expect(calculateStatsSummary(engine, selection, egg, result, 'total').values).toMatchObject(
+			uncapped
+		);
+	});
+
 	it('derives throughput from hatch speed, batch size, and configured base duration', () => {
 		const base = summary();
 		expect(base.applicable.xlChance).toBe(true);

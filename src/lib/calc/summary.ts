@@ -39,6 +39,10 @@ export function calculateStatsSummary(
 					? menuInputToStat(line, reading.value)
 					: engine.evaluateStatForEggDef(stat.id, selection, worldOnly).value);
 		}
+	} else {
+		for (const [stat, cap] of Object.entries(egg.poolStatCaps ?? {})) {
+			stats[stat] = Math.min(stats[stat], cap);
+		}
 	}
 
 	const shiny = clamp(stats.shinyChance, 0, 1);
