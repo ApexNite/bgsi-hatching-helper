@@ -5,5 +5,10 @@ yarn.lock
 bun.lock
 bun.lockb
 
+# Generated Inlang project files
+/project.inlang/.lix/
+/project.inlang/.meta.json
+/project.inlang/README.md
+
 # Miscellaneous
 /static/
