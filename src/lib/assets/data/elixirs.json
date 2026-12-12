@@ -205,19 +205,19 @@
 			{
 				"stat": "luck",
 				"stage": "add",
-				"eggs": { "ids": ["santa-egg", "starlight-egg", "hollygala-egg"] },
+				"eggs": { "ids": ["santa-egg", "starlight-egg", "hollygala-egg", "northern-egg"] },
 				"value": 2
 			},
 			{
 				"stat": "shinyChance",
 				"stage": "add",
-				"eggs": { "ids": ["santa-egg", "starlight-egg", "hollygala-egg"] },
+				"eggs": { "ids": ["santa-egg", "starlight-egg", "hollygala-egg", "northern-egg"] },
 				"value": 0.5
 			},
 			{
 				"stat": "mythicChance",
 				"stage": "add",
-				"eggs": { "ids": ["santa-egg", "starlight-egg", "hollygala-egg"] },
+				"eggs": { "ids": ["santa-egg", "starlight-egg", "hollygala-egg", "northern-egg"] },
 				"value": 0.5
 			}
 		]
