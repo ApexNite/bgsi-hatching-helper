@@ -812,7 +812,7 @@
 							>
 								<Table.Header role="rowgroup" class="max-md:sr-only">
 									<Table.Row role="row">
-										<Table.Head scope="col" class="w-[36%] whitespace-normal"
+										<Table.Head scope="col" class="w-1/4 whitespace-normal"
 											>{m.pet_name()}</Table.Head
 										>
 										<Table.Head scope="col" class="text-center wrap-anywhere whitespace-normal"
