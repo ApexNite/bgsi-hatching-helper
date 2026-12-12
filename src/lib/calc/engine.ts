@@ -46,7 +46,7 @@ export interface Engine {
 		statId: string,
 		selection: Selection,
 		egg: EggDef | undefined,
-		options?: EvaluateOptions
+		options?: EvaluateOptions & { rarityEgg?: EggDef }
 	): StatResult;
 	activeSources(selection: Selection): string[];
 	calculateEgg(eggId: string, selection: Selection, view?: CalculateView): EggResult;
@@ -413,7 +413,10 @@ export function createEngine(data: GameData): Engine {
 			return evaluateStat(getStat(statId), ctx);
 		},
 		evaluateStatForEggDef(statId, selection, egg, options) {
-			return evaluateStat(getStat(statId), baseContext(selection, egg), options);
+			const ctx = baseContext(selection, egg);
+			if (options?.rarityEgg)
+				ctx.eggRarities = baseContext(selection, options.rarityEgg).eggRarities;
+			return evaluateStat(getStat(statId), ctx, options);
 		},
 		activeSources(selection) {
 			return [...resolveSources(data, selection).keys()];

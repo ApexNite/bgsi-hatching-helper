@@ -29,7 +29,7 @@ export function calculateStatsSummary(
 	if (view === 'debug') {
 		const world = menuWorld(engine, selection, { egg: egg.id });
 		const worldOnly: EggDef = { id: '', name: '', world, tags: [], pets: [] };
-		const menu = calculateMenuDisplay(engine, selection, { egg: egg.id });
+		const menu = calculateMenuDisplay(engine, selection, { egg: egg.id, state: result.state });
 		for (const stat of data.stats) {
 			const line = data.menuDisplay.lines.find((line) => line.stat === stat.id);
 			const reading = menu.find((reading) => reading.stat === stat.id);

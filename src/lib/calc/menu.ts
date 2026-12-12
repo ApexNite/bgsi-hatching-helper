@@ -1,5 +1,6 @@
 import type { Engine } from './engine';
 import type { EggDef, MenuFormat, MenuLineDef, Selection } from './types';
+import { effectiveEgg } from './context';
 import { getLocale, isLocale } from '#lib/paraglide/runtime.js';
 import { m } from '#lib/paraglide/messages.js';
 
@@ -14,6 +15,7 @@ export interface MenuLineResult {
 
 export interface MenuContext {
 	egg?: string;
+	state?: string;
 	world?: string;
 }
 
@@ -95,6 +97,9 @@ export function calculateMenuDisplay(
 	const world = menuWorld(engine, selection, context);
 	const gameSelection: Selection = { ...selection, manualStats: undefined };
 	const worldOnly: EggDef = { id: '', name: '', world, tags: [], pets: [] };
+	const selectedEgg = context.egg ? data.eggs.find((e) => e.id === context.egg) : undefined;
+	if (context.egg && !selectedEgg) throw new Error(`Unknown egg "${context.egg}"`);
+	const rarityEgg = selectedEgg ? effectiveEgg(selectedEgg, context.state) : undefined;
 
 	return data.menuDisplay.lines.map((line) => {
 		const eggId = line.eggByWorld?.[world];
@@ -102,7 +107,8 @@ export function calculateMenuDisplay(
 		const stat = data.stats.find((s) => s.id === line.stat)!;
 		const { value: multiplier } = engine.evaluateStatForEggDef(line.stat, gameSelection, egg, {
 			excludeStages: line.excludeStages,
-			unscaled: true
+			unscaled: true,
+			rarityEgg
 		});
 		return {
 			id: line.id,

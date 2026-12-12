@@ -427,6 +427,8 @@ Its rules live in `menu-display.json`:
 
 - The menu receives no actual egg, so egg-specific buffs are normally absent and index bonuses
   use the player's world.
+- When a selected egg is supplied, rarity conditions use its hatchable pool (including its state,
+  Infinity world, and injections) without applying egg-specific menu buffs.
 - `fallbackWorld` supplies The Overworld for event eggs without a world. Callers with a known
   player world can pass `{ world }` explicitly.
 - `excludeStages` removes arguments the menu does not receive: rift/board luck uses `postAdd`.
@@ -437,7 +439,7 @@ Its rules live in `menu-display.json`:
 - Infinity Elixir doubles displayed Secret Luck. Its matching `debugCorrection` divide stage
   cancels that effect for hatch calculations and corrects manual readings; the menu excludes it.
 
-`calculateMenuDisplay(engine, selection, { egg?, world? })` returns numeric displayed values
+`calculateMenuDisplay(engine, selection, { egg?, state?, world? })` returns numeric displayed values
 and formatted text. It ignores manual overrides so the prediction still comes from selected buffs.
 
 **Convert menu inputs before setting `manualStats`.** The engine accepts final stat units,

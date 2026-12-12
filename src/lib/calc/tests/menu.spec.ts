@@ -4,10 +4,97 @@ import {
 	createEngine,
 	formatMenuValue,
 	loadGameData,
-	menuInputToStat
+	menuInputToStat,
+	type Selection
 } from '../index';
+import { calculateStatsSummary } from '../summary';
 
 describe('debug menu display', () => {
+	it('uses the selected hatchable pool for Lucky Streak without applying egg-specific buffs', () => {
+		const data = structuredClone(loadGameData());
+		data.sources = data.sources.filter((source) =>
+			['pets-mastery', 'lucky-streak'].includes(source.id)
+		);
+		data.sources.push({
+			id: 'test-egg-buff',
+			name: 'Test Egg Buff',
+			category: 'test',
+			automatic: true,
+			effects: [{ stat: 'luck', stage: 'add', eggs: { ids: ['test-egg'] }, value: 2 }]
+		});
+		data.pets.push(
+			{ id: 'test-common', name: 'Common', rarity: 'common', tags: [] },
+			{ id: 'test-legendary', name: 'Legendary', rarity: 'legendary', tags: [] },
+			{ id: 'test-injected', name: 'Injected', rarity: 'legendary', tags: [] }
+		);
+		data.eggs.push({
+			id: 'test-egg',
+			name: 'Test Egg',
+			tags: [],
+			pets: [
+				{ id: 'test-common', chance: 1 },
+				{ id: 'test-legendary', chance: 0 }
+			],
+			states: [
+				{
+					id: 'legendary',
+					name: 'Legendary',
+					tags: [],
+					matchesEggId: true,
+					pets: [{ id: 'test-legendary', chance: 1 }]
+				}
+			]
+		});
+		data.eggs.push(
+			{
+				id: 'test-infinity',
+				name: 'Test Infinity Egg',
+				tags: [],
+				pets: [],
+				infinity: { rarities: [{ rarity: 'legendary', chance: 1 }], rarityRules: [] }
+			},
+			{
+				id: 'test-infinity-source',
+				name: 'Test Infinity Source',
+				tags: [],
+				infinityPool: 'test-world',
+				pets: [{ id: 'test-legendary', chance: 1 }]
+			}
+		);
+		data.injections = [
+			{
+				id: 'test-injection',
+				name: 'Test Injection',
+				pets: [{ id: 'test-injected', chance: 0.01 }],
+				schedule: []
+			}
+		];
+		const engine = createEngine(data);
+		const selection = { sources: { 'pets-mastery': { level: 'level-11' } } };
+		const luck = (context: { egg?: string; state?: string }, selected: Selection = selection) =>
+			calculateMenuDisplay(engine, selected, context).find((line) => line.id === 'luck')!.value;
+
+		expect(luck({})).toBe(30);
+		expect(luck({ egg: 'test-egg' })).toBe(0);
+		expect(luck({ egg: 'test-egg', state: 'legendary' })).toBe(30);
+		expect(
+			luck(
+				{ egg: 'test-egg' },
+				{ ...selection, injections: { 'test-injection': ['test-injected'] } }
+			)
+		).toBe(30);
+		expect(luck({ egg: 'test-infinity' }, { ...selection, infinityWorld: 'test-world' })).toBe(30);
+		expect(luck({ egg: 'test-infinity' }, { ...selection, infinityWorld: 'other-world' })).toBe(0);
+
+		const egg = data.eggs.find((entry) => entry.id === 'test-egg')!;
+		const noLegendary = engine.calculateEgg(egg.id, selection);
+		expect(calculateStatsSummary(engine, selection, egg, noLegendary, 'debug').values.luck).toBe(0);
+		const result = engine.calculateEgg(egg.id, selection, { state: 'legendary' });
+		expect(calculateStatsSummary(engine, selection, egg, result, 'debug').values.luck).toBeCloseTo(
+			30
+		);
+	});
+
 	it('shows configured readings while excluding corrections from computed and manual stats', () => {
 		const data = structuredClone(loadGameData());
 		data.sources = [
