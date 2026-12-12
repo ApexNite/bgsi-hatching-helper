@@ -295,9 +295,8 @@
 	$effect(persistSettings);
 </script>
 
-<svelte:head>
-	<title>{m.nav_team_calculator()}</title>
-</svelte:head>
+<h1 class="sr-only">{m.team_calculator_h1()}</h1>
+<p class="sr-only">{m.team_calculator_seo_intro()}</p>
 
 {#if !ready}
 	<div class="flex justify-center p-16">

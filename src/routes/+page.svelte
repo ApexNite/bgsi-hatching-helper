@@ -294,10 +294,6 @@
 	}
 </script>
 
-<svelte:head>
-	<title>{m.page_title()}</title>
-</svelte:head>
-
 {#snippet chanceCell(chance: number, columnLabel: string)}
 	<Table.Cell
 		role="cell"
@@ -487,6 +483,9 @@
 		{/if}
 	</SettingField>
 {/snippet}
+
+<h1 class="sr-only">{m.hatching_calculator_h1()}</h1>
+<p class="sr-only">{m.hatching_calculator_seo_intro()}</p>
 
 {#if storageWarning}
 	<div class="px-3 pt-3 sm:px-4">

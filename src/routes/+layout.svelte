@@ -26,19 +26,63 @@
 		dateStyle: 'long',
 		timeZone: 'UTC'
 	}).format(new Date(`${buildDate}T00:00:00Z`));
+
+	const routeSeo = $derived.by(() => {
+		switch (page.route.id) {
+			case '/team-calculator':
+				return {
+					title: m.team_calculator_page_title(),
+					description: m.team_calculator_page_description(),
+					noindex: false
+				};
+			case '/macro':
+				return {
+					title: m.macro_page_title(),
+					description: m.macro_page_description(),
+					noindex: true
+				};
+			default:
+				return {
+					title: m.page_title(),
+					description: m.page_description(),
+					noindex: false
+				};
+		}
+	});
+	const canonicalUrl = $derived(`https://hatchinghelper.com${page.url.pathname}`);
 </script>
 
 <svelte:head>
+	<title>{routeSeo.title}</title>
+	<meta name="description" content={routeSeo.description} />
+	<link rel="canonical" href={canonicalUrl} />
 	<link rel="icon" type="image/png" sizes="32x32" href={asset('favicon-32x32.png')} />
 	<link rel="icon" type="image/png" sizes="64x64" href={asset('favicon-64x64.png')} />
 	<link rel="apple-touch-icon" sizes="180x180" href={asset('apple-touch-icon-180x180.png')} />
-	<meta property="og:title" content={m.page_title()} />
-	<meta property="og:description" content={m.page_description()} />
+	<meta name="robots" content={routeSeo.noindex ? 'noindex,follow' : 'index,follow'} />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content={routeSeo.title} />
+	<meta name="twitter:description" content={routeSeo.description} />
+	<meta name="twitter:image" content="https://hatchinghelper.com/og-image.png" />
+	<meta property="og:title" content={routeSeo.title} />
+	<meta property="og:description" content={routeSeo.description} />
 	<meta property="og:type" content="website" />
-	<meta property="og:url" content={page.url.href} />
+	<meta property="og:url" content={canonicalUrl} />
 	<meta property="og:image" content="https://hatchinghelper.com/og-image.png" />
 	<meta property="og:locale" content={ogLocale[getLocale()]} />
 	<meta property="og:locale:alternate" content="en_US" />
+	<script type="application/ld+json">
+		{JSON.stringify({
+			'@context': 'https://schema.org',
+			'@type': 'WebApplication',
+			name: 'Hatching Helper',
+			url: 'https://hatchinghelper.com/',
+			description: m.page_description(),
+			applicationCategory: 'UtilitiesApplication',
+			operatingSystem: 'Any',
+			isAccessibleForFree: true
+		})}
+	</script>
 </svelte:head>
 
 <div class="flex min-h-screen flex-col supports-[height:100dvh]:min-h-dvh">
