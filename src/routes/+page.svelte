@@ -840,7 +840,7 @@
 										</Table.Head>
 									</Table.Row>
 								</Table.Header>
-								<Table.Body role="rowgroup" class="max-md:block">
+								<Table.Body role="rowgroup" class="max-md:block max-md:[&_tr:last-child]:border">
 									{#each petTableRows as row (`${row.type}-${row.type === 'pet' ? row.pet.id : row.aggregate.id}`)}
 										{@const rarity = row.type === 'pet' ? petRarity(row.pet) : row.aggregate.id}
 										{#if row.type === 'pet'}
