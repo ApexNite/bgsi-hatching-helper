@@ -827,6 +827,7 @@
 		"id": "doodle-egg",
 		"name": "Doodle Egg",
 		"tags": ["riftable", "rift-potion"],
+		"disabled": true,
 		"pets": [
 			{
 				"id": "doodle-doggy",
