@@ -110,7 +110,6 @@
 				} satisfies TeamConstraints)
 			: null
 	);
-	// Compare actual teams, not base stats: a pet can contribute through another pet.
 	const blockedByExclusions = $derived(
 		result?.pets.length === 0 &&
 			excludedKeys.length > 0 &&
@@ -569,8 +568,9 @@
 												<Badge
 													variant="outline"
 													style={`color: ${enchantColor(enchant.id) ?? 'inherit'}`}
-													>{enchantLabel(enchant)}</Badge
 												>
+													{enchantLabel(enchant)}
+												</Badge>
 											{/each}
 										</div>
 									{/if}

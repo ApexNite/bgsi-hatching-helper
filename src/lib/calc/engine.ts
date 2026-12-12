@@ -262,7 +262,6 @@ export function createEngine(data: GameData): Engine {
 			trueLuck: 1,
 			exempt: new Set()
 		}));
-		// Injected pets sit beside the rarity rows and go through the same rarity rules.
 		const injected = injectedEntries(egg, ctx, new Set(weights.keys()));
 		const poolEntries = [...rowEntries, ...injected];
 		const ruleList = egg.infinity!.rarityRules.map((id) => rules.get(id)!);

@@ -116,7 +116,6 @@ describe('settings cookie persistence', () => {
 			manualValues: { luck: 12.5, shinyChance: undefined }
 		});
 
-		// A later edit to a nested setting is written and visible to a fresh page instance.
 		const countSetting = reloaded.settings.sources['luckier-together'];
 		if (typeof countSetting !== 'object' || !countSetting || !('count' in countSetting)) {
 			throw new Error('Expected the saved source count to be present');
