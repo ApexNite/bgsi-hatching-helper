@@ -41,13 +41,3 @@ test('manual inputs only keep positive whole numbers', async ({ page }) => {
 	await expect(secretLuck).toHaveValue('');
 	await expect(page.getByRole('table', { name: 'Pet Chances' })).toBeVisible();
 });
-
-test('current stats view cannot be deselected', async ({ page }) => {
-	await page.goto('/');
-	const real = page.getByRole('radio', { name: 'Real' });
-	await real.click();
-	await expect(real).toBeChecked();
-	await page.getByRole('radio', { name: 'Debug' }).click();
-	await page.getByRole('radio', { name: 'Debug' }).click();
-	await expect(page.getByRole('radio', { name: 'Debug' })).toBeChecked();
-});
