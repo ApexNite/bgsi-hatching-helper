@@ -9,7 +9,8 @@ describe('formatChance', () => {
 		[0.001234, '0.12%'],
 		[0.00100001, '0.1%'],
 		[0.001, '1 / 1,000'],
-		[0.000000001, '1 / 1,000,000,000']
+		[0.000000001, '1 / 1,000,000,000'],
+		[1 / 1_000_000_000_000, '1 / 1T']
 	])('formats probability %s as %s', (chance, expected) => {
 		expect(formatChance(chance)).toBe(expected);
 	});
@@ -24,6 +25,7 @@ describe('formatChance', () => {
 		expect(formatChance(0.095, 'de-DE')).toBe('9,5 %');
 		expect(formatChance(0.001234, 'de-DE')).toBe('0,12 %');
 		expect(formatChance(0.001, 'de-DE')).toBe('1 / 1.000');
+		expect(formatChance(1 / 12_345_678_901_234, 'de')).toBe('1 / 12,3 Bio.');
 	});
 
 	it('forces percent or fraction formatting when selected', () => {
@@ -33,7 +35,14 @@ describe('formatChance', () => {
 		expect(formatChance(0.123456789, 'en', 'percent')).toBe('12.3%');
 		expect(formatChance(0.1, 'en', 'fraction')).toBe('1 / 10');
 		expect(formatChance(1, 'en', 'fraction')).toBe('1 / 1');
+		expect(formatChance(1 / 12_345_678, 'en', 'fraction')).toBe('1 / 12,345,678');
 		expect(formatChance(0, 'en', 'percent')).toBe('-');
 		expect(formatChance(0, 'en', 'fraction')).toBe('-');
+	});
+
+	it('adds locale-aware compacting without changing the selected chance style', () => {
+		expect(formatChance(0.1, 'en', 'auto', true)).toBe('10%');
+		expect(formatChance(1 / 1_000_000, 'en', 'auto', true)).toBe('1 / 1M');
+		expect(formatChance(0.000000001, 'de', 'percent', true)).toBe('1E-7 %');
 	});
 });

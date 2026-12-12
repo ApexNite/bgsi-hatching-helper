@@ -23,6 +23,7 @@
 	"category_shrine_buffs": "Shrine Buffs",
 	"category_upgrades": "Upgrades",
 	"chance_display_auto": "Auto",
+	"chance_display_compact": "Compact",
 	"chance_display_fraction": "Fraction",
 	"chance_display_percent": "Percent",
 	"chance_one_in": "1 in",

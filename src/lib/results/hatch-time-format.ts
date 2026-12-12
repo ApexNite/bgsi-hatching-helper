@@ -39,12 +39,19 @@ export function formatHatchTime(seconds: number, locale: string = getLocale()): 
 	for (const [unit, size] of units) {
 		const count = Math.floor(seconds / size);
 		if (count > 0) {
+			const numberOptions: Intl.NumberFormatOptions =
+				count >= 1_000_000
+					? {
+							notation: count >= 1e15 ? 'scientific' : 'compact',
+							maximumSignificantDigits: 3
+						}
+					: { maximumFractionDigits: 0 };
 			parts.push(
 				new Intl.NumberFormat(locale, {
 					style: 'unit',
 					unit,
 					unitDisplay: 'narrow',
-					maximumFractionDigits: 0
+					...numberOptions
 				}).format(count)
 			);
 			seconds %= size;

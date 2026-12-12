@@ -11,7 +11,8 @@ interface HatchTimeOption {
 		chance: number,
 		eggsPerSecond: number,
 		eggsPerHatch: number,
-		sessionMinutes: number
+		sessionMinutes: number,
+		compactChances?: boolean
 	) => string;
 }
 
@@ -48,14 +49,14 @@ export const HATCH_TIME_OPTIONS = [
 	{
 		id: 'session',
 		label: m.pet_time_session,
-		format: (chance, rate, batch, minutes) => {
+		format: (chance, rate, batch, minutes, compactChances = false) => {
 			if (!isSessionMinutes(minutes)) return '';
 			const probability = chanceWithinSeconds(chance, rate, batch, minutes * 60);
 			const locale = getLocale();
 			if (probability === 0) return new Intl.NumberFormat(locale, { style: 'percent' }).format(0);
 			if (chance < 1 && probability > 0.999)
 				return m.format_above({ value: formatChance(0.999, locale, 'percent') });
-			return formatChance(probability, locale, 'percent');
+			return formatChance(probability, locale, 'percent', compactChances);
 		}
 	}
 ] as const satisfies readonly HatchTimeOption[];

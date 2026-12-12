@@ -302,7 +302,7 @@
 		data-label={columnLabel}
 	>
 		<span class={{ 'wrap-anywhere': settings.chanceDisplay === 'percent' }}
-			>{#each formatChance(chance, undefined, settings.chanceDisplay).split(',') as group, index (index)}{#if index > 0},<wbr
+			>{#each formatChance(chance, undefined, settings.chanceDisplay, settings.compactChances).split(',') as group, index (index)}{#if index > 0},<wbr
 					/>{/if}{group}{/each}</span
 		>
 		{#if estimateOption && Number.isFinite(eggsPerSecond) && (estimateOption.id === 'session' || (chance > 0 && eggsPerSecond > 0))}
@@ -310,7 +310,8 @@
 				chance,
 				eggsPerSecond,
 				settings.eggsPerHatch,
-				settings.sessionMinutes
+				settings.sessionMinutes,
+				settings.compactChances
 			)}
 			{#if estimate}
 				<div

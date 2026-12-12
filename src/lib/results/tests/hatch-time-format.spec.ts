@@ -21,6 +21,13 @@ describe('formatHatchTime', () => {
 		expect(formatHatchTime(90, 'fr')).toBe('1min 30s');
 	});
 
+	it('uses localized compact notation for unrealistically large estimates', () => {
+		const year = 31_536_000;
+		expect(formatHatchTime(999_999 * year, 'en')).toBe('999,999y');
+		expect(formatHatchTime(1_000_000 * year, 'en')).toBe('1My');
+		expect(formatHatchTime(12_345_678 * year, 'de')).toBe('12,3 Mio. J');
+	});
+
 	it('keeps very large finite durations finite', () => {
 		expect(formatHatchTime(Number.MAX_VALUE, 'en')).not.toContain('∞');
 	});
@@ -39,5 +46,11 @@ describe('formatHatchTime', () => {
 		expect(session.format(0.5, 1, 1, 60)).toBe('>99.9%');
 		expect(session.format(1, 1, 1, 60)).toBe('100%');
 		expect(session.format(1, 1 / 61, 1, 1)).toBe('0%');
+	});
+
+	it('compacts very small session percentages when enabled', () => {
+		const session = HATCH_TIME_OPTIONS.find((option) => option.id === 'session')!;
+		expect(session.format(1e-12, 1, 1, 1)).toBe('0.000000006%');
+		expect(session.format(1e-12, 1, 1, 1, true)).toBe('6E-9%');
 	});
 });

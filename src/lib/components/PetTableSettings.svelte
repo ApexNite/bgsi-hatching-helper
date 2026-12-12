@@ -1,6 +1,7 @@
 <script lang="ts">
 	import SettingsIcon from '@lucide/svelte/icons/settings';
 	import { Button } from '#lib/components/ui/button/index.js';
+	import { Checkbox } from '#lib/components/ui/checkbox/index.js';
 	import * as Field from '#lib/components/ui/field/index.js';
 	import { Input } from '#lib/components/ui/input/index.js';
 	import * as Popover from '#lib/components/ui/popover/index.js';
@@ -65,6 +66,15 @@
 				>{m.chance_display_fraction()}</ToggleGroup.Item
 			>
 		</ToggleGroup.Root>
+		<Field.Field orientation="horizontal" class="items-center gap-2">
+			<Field.Label for="pet-table-compact-chances">{m.chance_display_compact()}</Field.Label>
+			<Checkbox
+				id="pet-table-compact-chances"
+				bind:checked={
+					() => settings.compactChances, (checked) => (settings.compactChances = checked === true)
+				}
+			/>
+		</Field.Field>
 		<h3 id="hatching-time-heading" class="text-sm font-medium">
 			{m.pet_time_settings()}
 		</h3>

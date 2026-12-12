@@ -71,6 +71,7 @@ function sanitizeSettings(raw: Record<string, unknown>, data: GameData): HatchSe
 	if (isSessionMinutes(raw.sessionMinutes)) settings.sessionMinutes = raw.sessionMinutes;
 	settings.chanceDisplay =
 		CHANCE_DISPLAY_MODES.find((mode) => mode === raw.chanceDisplay) ?? 'auto';
+	settings.compactChances = raw.compactChances === true;
 	settings.petTable = normalizeHatchTimeMode(raw.petTable);
 	settings.petAggregates = sanitizePetAggregates(raw.petAggregates);
 	settings.hideNonSpecialPets = raw.hideNonSpecialPets === true;

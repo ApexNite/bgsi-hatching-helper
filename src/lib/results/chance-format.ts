@@ -7,7 +7,8 @@ export type ChanceDisplayMode = (typeof CHANCE_DISPLAY_MODES)[number];
 export function formatChance(
 	chance: number,
 	locale: string = getLocale(),
-	display: ChanceDisplayMode = 'auto'
+	display: ChanceDisplayMode = 'auto',
+	compact = false
 ): string {
 	if (!Number.isFinite(chance) || chance < 0 || chance > 1) {
 		throw new RangeError('Chance must be a finite probability between 0 and 1');
@@ -19,17 +20,27 @@ export function formatChance(
 	const formatPercent = (precise = false) => {
 		const numberFormat = new Intl.NumberFormat(locale, {
 			style: 'percent',
+			...(compact && percent < 0.001 ? { notation: 'scientific' } : {}),
 			...(precise
 				? { maximumSignificantDigits: 3 }
 				: { maximumFractionDigits: percent < 10 ? 2 : 1 })
 		});
 		return numberFormat.format(chance);
 	};
-	const formatFraction = () =>
-		m.format_fraction(
-			{ value: new Intl.NumberFormat(locale).format(Math.round(1 / chance)) },
-			{ locale: isLocale(locale) ? locale : getLocale() }
-		);
+	const compactThreshold = compact ? 1_000_000 : 1_000_000_000_000;
+	const formatFraction = () => {
+		const denominator = Math.round(1 / chance);
+		const value = new Intl.NumberFormat(
+			locale,
+			denominator >= compactThreshold
+				? {
+						notation: denominator >= 1e15 ? 'scientific' : 'compact',
+						maximumSignificantDigits: 3
+					}
+				: undefined
+		).format(denominator);
+		return m.format_fraction({ value }, { locale: isLocale(locale) ? locale : getLocale() });
+	};
 
 	if (display === 'percent') return formatPercent(true);
 	if (display === 'fraction') return formatFraction();

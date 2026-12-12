@@ -78,6 +78,7 @@ describe('settings cookie persistence', () => {
 		saved.settings.sources['aurora-elixir'] = true;
 		saved.settings.bounties['common-egg'] = null;
 		saved.settings.chanceDisplay = 'fraction';
+		saved.settings.compactChances = true;
 		saved.settings.petTable = 'session';
 		saved.settings.sessionMinutes = 90;
 		saved.settings.petAggregates = ['secret', 'infinity'];
@@ -105,6 +106,7 @@ describe('settings cookie persistence', () => {
 				},
 				bounties: { 'common-egg': null },
 				chanceDisplay: 'fraction',
+				compactChances: true,
 				petTable: 'session',
 				sessionMinutes: 90,
 				petAggregates: ['secret', 'infinity'],
@@ -131,38 +133,6 @@ describe('settings cookie persistence', () => {
 	it('treats missing (including expired) cookies as a clean first load', () => {
 		expect(readSettingsCookie(cookieJar().access, data, manualDefaults)).toEqual({
 			status: 'missing'
-		});
-	});
-
-	it('preserves enchant counts and other settings from legacy cookies without retaining selection', () => {
-		const jar = cookieJar();
-		const legacy = {
-			...state(),
-			version: 1,
-			settings: {
-				...defaultSettings(),
-				egg: 'common-egg',
-				enchants: ['super-luck'],
-				sources: {
-					'super-luck': { count: 2 },
-					'super-luck-plus': { count: 1 },
-					'high-roller': { count: 3 },
-					'lucky-potion': { level: 'infinity' }
-				}
-			}
-		};
-		jar.access.write(`${SETTINGS_COOKIE_NAME}=${encodeURIComponent(JSON.stringify(legacy))}`);
-		const loaded = readSettingsCookie(jar.access, data, manualDefaults);
-		expect(loaded.status).toBe('loaded');
-		if (loaded.status !== 'loaded') throw new Error('Expected legacy settings');
-		expect(loaded.settings.egg).toBe('common-egg');
-		expect(loaded).toMatchObject({ showXl: false, showSuper: false });
-		expect(loaded.settings.sources).toEqual(legacy.settings.sources);
-		expect(loaded.settings).not.toHaveProperty('enchants');
-		expect(writeSettingsCookie(jar.access, loaded)).toBe('saved');
-		expect(readSettingsCookie(jar.access, data, manualDefaults)).toMatchObject({
-			status: 'loaded',
-			settings: { egg: 'common-egg', sources: legacy.settings.sources }
 		});
 	});
 

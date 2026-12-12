@@ -22,6 +22,7 @@ export interface HatchSettings {
 	eggsPerHatch: number;
 	sessionMinutes: number;
 	chanceDisplay: ChanceDisplayMode;
+	compactChances: boolean;
 	petTable: HatchTimeMode | '';
 	petAggregates: PetAggregateId[];
 	hideNonSpecialPets: boolean;
@@ -36,6 +37,7 @@ export const DEFAULT_SETTINGS: Readonly<HatchSettings> = {
 	eggsPerHatch: 1,
 	sessionMinutes: 60,
 	chanceDisplay: 'auto',
+	compactChances: false,
 	petTable: 'range',
 	petAggregates: [],
 	hideNonSpecialPets: false,
