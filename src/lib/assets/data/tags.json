@@ -1,46 +1,36 @@
 {
 	"pets": [
 		{
-			"id": "infinity",
-			"description": "Boosted by the infinityLuck stat (pool rule \"infinity-luck\")."
+			"id": "infinity"
 		},
 		{
-			"id": "void",
-			"description": "Boosted by the voidLuck stat (pool rule \"void-luck\")."
+			"id": "void"
 		},
 		{
-			"id": "celestial",
-			"description": "Boosted by the celestialLuck stat (pool rule \"celestial-luck\")."
+			"id": "celestial"
 		},
 		{
-			"id": "no-mythic",
-			"description": "Legendary/secret pet without Mythic."
+			"id": "no-mythic"
 		},
 		{
-			"id": "ignored-mythics",
-			"description": "Constants.IgnoredMythics (mythic variant override)."
+			"id": "ignored-mythics"
 		}
 	],
 	"eggs": [
 		{
-			"id": "riftable",
-			"description": "Can spawn as a rift; rift luck applies."
+			"id": "riftable"
 		},
 		{
-			"id": "rift-potion",
-			"description": "Constants.RiftEggs: Rift Elixirs apply."
+			"id": "rift-potion"
 		},
 		{
-			"id": "ultra-infinity",
-			"description": "Constants.ULTRAINFEGGS: Ultra Infinity Elixir applies."
+			"id": "ultra-infinity"
 		},
 		{
-			"id": "star-elixir",
-			"description": "Constants.StarElixirEggs: Star Elixir applies."
+			"id": "star-elixir"
 		},
 		{
-			"id": "permanent-shrine",
-			"description": "Can be chosen as the Permanent Shrine egg."
+			"id": "permanent-shrine"
 		}
 	]
 }
