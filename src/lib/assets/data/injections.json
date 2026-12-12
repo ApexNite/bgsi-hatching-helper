@@ -31,13 +31,6 @@
 		"exemptFrom": ["secret-luck"],
 		"schedule": [
 			{
-				"date": "2026-12-11",
-				"pet": "og-xmas-bell",
-				"eggs": {
-					"ids": ["mining-egg"]
-				}
-			},
-			{
 				"date": "2026-12-12",
 				"pet": "og-peppermint-leviathan",
 				"eggs": {
@@ -161,6 +154,13 @@
 				"pet": "og-xmas-bell",
 				"eggs": {
 					"ids": ["neon-egg"]
+				}
+			},
+			{
+				"date": "2026-12-30",
+				"pet": "nightfall",
+				"eggs": {
+					"ids": ["crystal-egg"]
 				}
 			}
 		]

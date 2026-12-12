@@ -1,6 +1,7 @@
 {
 	"hatch": {
-		"baseSeconds": 4.5
+		"baseSeconds": 4.5,
+		"maxEggsPerHatch": 12
 	},
 	"periodic": [
 		{
