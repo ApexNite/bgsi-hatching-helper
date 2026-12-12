@@ -91,7 +91,7 @@
 	</Card.Header>
 	<Card.Content class="@container px-3">
 		<Item.Group
-			class="grid grid-cols-2 gap-1 @min-[500px]:grid-flow-col @min-[500px]:grid-rows-5 @min-[720px]:grid-cols-5 @min-[720px]:grid-rows-2"
+			class="grid grid-cols-2 gap-1 @min-[500px]:grid-flow-col @min-[500px]:grid-rows-5 @min-[720px]:grid-cols-5 @min-[720px]:grid-rows-2 @min-[1400px]:grid-cols-10 @min-[1400px]:grid-rows-1"
 		>
 			{#each stats as stat (stat.id)}
 				{@const statLabel = label('stat', stat.id)}
