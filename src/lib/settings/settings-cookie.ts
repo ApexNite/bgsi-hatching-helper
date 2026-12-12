@@ -57,6 +57,14 @@ function sanitizeSettings(raw: Record<string, unknown>, data: GameData): HatchSe
 
 	const egg = finiteString(raw.egg);
 	if (egg && eggIds.has(egg)) settings.egg = egg;
+	const eggState = finiteString(raw.eggState);
+	if (
+		eggState &&
+		data.eggs
+			.find((entry) => entry.id === settings.egg)
+			?.states?.some((state) => state.id === eggState)
+	)
+		settings.eggState = eggState;
 	const world = finiteString(raw.infinityWorld);
 	if (world && worldIds.has(world)) settings.infinityWorld = world;
 	settings.eggsPerHatch = sanitizeEggsPerHatch(finiteNumber(raw.eggsPerHatch));

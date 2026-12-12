@@ -224,7 +224,10 @@
 		return selection;
 	});
 	const result = $derived(
-		engine.calculateEgg(settings.egg, selection, { variants: { xl: showXl } })
+		engine.calculateEgg(settings.egg, selection, {
+			state: settings.eggState,
+			variants: { xl: showXl }
+		})
 	);
 	const sortedPets = $derived(result.pets.toSorted(comparePets));
 	const aggregateRows = $derived(
@@ -543,6 +546,7 @@
 														value={option.name}
 														data-checked={settings.egg === option.id}
 														onSelect={() => {
+															if (settings.egg !== option.id) settings.eggState = undefined;
 															settings.egg = option.id;
 															eggOpen = false;
 															tick().then(() => eggTrigger?.focus());
@@ -560,6 +564,19 @@
 								</Popover.Content>
 							</Popover.Root>
 						</SettingField>
+						{#if egg.states?.length}
+							<SettingField id="egg-state" label={m.egg_state()} icon={uiImage('events')}>
+								{@render singleSelect(
+									'egg-state',
+									[
+										{ value: '__normal_odds__', label: m.egg_state_default() },
+										...egg.states.map((state) => ({ value: state.id, label: state.name }))
+									],
+									settings.eggState ?? '__normal_odds__',
+									(state) => (settings.eggState = state === '__normal_odds__' ? undefined : state)
+								)}
+							</SettingField>
+						{/if}
 						{#if egg.infinity}
 							<SettingField
 								id="world"

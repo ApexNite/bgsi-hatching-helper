@@ -17,6 +17,7 @@ export type SourceSetting = true | { level: string } | { count: number } | { opt
 
 export interface HatchSettings {
 	egg: string;
+	eggState?: string;
 	infinityWorld: string;
 	eggsPerHatch: number;
 	sessionMinutes: number;

@@ -10,7 +10,23 @@ import {
 } from '../settings-cookie';
 
 const data = structuredClone(loadGameData());
-data.eggs = [{ id: 'common-egg', name: 'Test Egg', tags: [], pets: [] }];
+data.eggs = [
+	{
+		id: 'common-egg',
+		name: 'Test Egg',
+		tags: [],
+		pets: [],
+		states: [
+			{
+				id: '4x-luck',
+				name: '4x Luck',
+				tags: [],
+				matchesEggId: true,
+				pets: []
+			}
+		]
+	}
+];
 data.sources = [
 	{
 		id: 'lucky-potion',
@@ -213,6 +229,27 @@ describe('settings cookie persistence', () => {
 		expect(loaded.mode).toBe('calculated');
 		expect(loaded).toMatchObject({ showXl: false, showSuper: true });
 		expect(loaded.manualValues).toEqual({ luck: 1, shinyChance: 250 });
+	});
+
+	it('restores only a state defined for the selected egg', () => {
+		const jar = cookieJar();
+		const writePayload = (eggState: string) => {
+			jar.access.write(
+				`${SETTINGS_COOKIE_NAME}=${encodeURIComponent(
+					JSON.stringify({
+						version: 1,
+						settings: { ...defaultSettings(), egg: 'common-egg', eggState }
+					})
+				)}`
+			);
+			const loaded = readSettingsCookie(jar.access, data, manualDefaults);
+			expect(loaded.status).toBe('loaded');
+			return loaded.status === 'loaded' ? loaded.settings.eggState : undefined;
+		};
+
+		expect(writePayload('4x-luck')).toBe('4x-luck');
+		expect(writePayload('unknown-state')).toBeUndefined();
+		expect(writePayload('level-6')).toBeUndefined();
 	});
 
 	it('reports cookie size and write failures explicitly', () => {

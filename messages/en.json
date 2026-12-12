@@ -44,6 +44,8 @@
 	"egg_label": "Egg",
 	"egg_search_empty": "No eggs found.",
 	"egg_search_placeholder": "Search eggs...",
+	"egg_state": "Egg State",
+	"egg_state_default": "Normal Odds",
 	"egg_world": "World",
 	"format_above": ">{value}",
 	"format_bonus": "+{value}",
