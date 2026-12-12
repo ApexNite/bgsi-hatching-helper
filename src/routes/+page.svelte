@@ -98,6 +98,9 @@
 	let eggTrigger = $state<HTMLButtonElement>(null!);
 	let showXl = $state(false);
 	let showSuper = $state(false);
+	const activePetFilterCount = $derived(
+		Number(settings.hideNonSpecialPets) + Number(settings.hideLegendaryPets)
+	);
 	let resultsInView = $state(true);
 
 	const watchResults: Attachment<HTMLElement> = (node) => {
@@ -744,11 +747,19 @@
 										{...props}
 										variant="ghost"
 										size="icon-sm"
-										class="max-md:size-11"
-										aria-label={m.pet_table_filters()}
+										class="relative max-md:size-11"
+										aria-label={activePetFilterCount
+											? `${m.pet_table_filters()} (${activePetFilterCount})`
+											: m.pet_table_filters()}
 										title={m.pet_table_filters()}
 									>
 										<FilterIcon />
+										{#if activePetFilterCount}
+											<Badge
+												class="absolute -top-1 -right-1 size-4 p-0 text-[10px]"
+												aria-hidden="true">{activePetFilterCount}</Badge
+											>
+										{/if}
 									</Button>
 								{/snippet}
 							</Popover.Trigger>
