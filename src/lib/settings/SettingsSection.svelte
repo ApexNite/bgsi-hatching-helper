@@ -32,7 +32,7 @@
 			{/snippet}
 		</Collapsible.Trigger>
 	</h3>
-	<Collapsible.Content class="flex flex-col gap-1 px-2 pb-2"
-		>{@render children?.()}</Collapsible.Content
-	>
+	<Collapsible.Content class="flex flex-col gap-1 px-2 pb-2">
+		{@render children?.()}
+	</Collapsible.Content>
 </Collapsible.Root>

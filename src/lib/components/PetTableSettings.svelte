@@ -56,15 +56,15 @@
 			aria-labelledby="chance-display-heading"
 			bind:value={() => settings.chanceDisplay, (value) => (settings.chanceDisplay = value)}
 		>
-			<ToggleGroup.Item class="max-md:min-h-11" value="auto"
-				>{m.chance_display_auto()}</ToggleGroup.Item
-			>
-			<ToggleGroup.Item class="max-md:min-h-11" value="percent"
-				>{m.chance_display_percent()}</ToggleGroup.Item
-			>
-			<ToggleGroup.Item class="max-md:min-h-11" value="fraction"
-				>{m.chance_display_fraction()}</ToggleGroup.Item
-			>
+			<ToggleGroup.Item class="max-md:min-h-11" value="auto">
+				{m.chance_display_auto()}
+			</ToggleGroup.Item>
+			<ToggleGroup.Item class="max-md:min-h-11" value="percent">
+				{m.chance_display_percent()}
+			</ToggleGroup.Item>
+			<ToggleGroup.Item class="max-md:min-h-11" value="fraction">
+				{m.chance_display_fraction()}
+			</ToggleGroup.Item>
 		</ToggleGroup.Root>
 		<Field.Field orientation="horizontal" class="items-center gap-2">
 			<Field.Label for="pet-table-compact-chances">{m.chance_display_compact()}</Field.Label>

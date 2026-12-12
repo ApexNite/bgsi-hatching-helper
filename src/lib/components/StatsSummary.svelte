@@ -136,9 +136,9 @@
 										<Item.Group class="gap-2">
 											<Item.Root variant="muted" size="sm" role="listitem">
 												<Item.Content>
-													<Item.Title class="w-full justify-center text-center"
-														>{m.stats_xl_info()}</Item.Title
-													>
+													<Item.Title class="w-full justify-center text-center">
+														{m.stats_xl_info()}
+													</Item.Title>
 												</Item.Content>
 											</Item.Root>
 										</Item.Group>
@@ -146,11 +146,11 @@
 											<Table.Body>
 												{#each summary.xlChances as entry (entry.rarity)}
 													<Table.Row>
-														<Table.Cell
-															>{entry.rarity === 'secret'
+														<Table.Cell>
+															{entry.rarity === 'secret'
 																? m.variant_secret_plus()
-																: label('rarity', entry.rarity)}</Table.Cell
-														>
+																: label('rarity', entry.rarity)}
+														</Table.Cell>
 														<Table.Cell class="text-right">
 															{formatStat('xlChance', entry.chance)}
 														</Table.Cell>

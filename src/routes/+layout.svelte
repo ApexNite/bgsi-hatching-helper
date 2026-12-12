@@ -92,11 +92,11 @@
 		<div class="contents md:flex md:items-center md:gap-6">
 			<a class="flex items-center gap-2" href={resolve('/')}>
 				<enhanced:img class="size-8" src={uiImage('logo')} alt={m.app_egg_icon()} />
-				<span class="flex flex-col font-bold text-primary"
-					>{m.app_name()}<small class="text-xs font-light text-muted-foreground"
-						>{m.app_game_name()}</small
-					></span
-				>
+				<span class="flex flex-col font-bold text-primary">
+					{m.app_name()}<small class="text-xs font-light text-muted-foreground">
+						{m.app_game_name()}
+					</small>
+				</span>
 			</a>
 
 			<NavigationMenu.Root
@@ -110,8 +110,9 @@
 								href={resolve(item.href)}
 								active={page.route.id === item.href}
 								aria-current={page.route.id === item.href ? 'page' : undefined}
-								>{item.label}</NavigationMenu.Link
 							>
+								{item.label}
+							</NavigationMenu.Link>
 						</NavigationMenu.Item>
 					{/each}
 				</NavigationMenu.List>
@@ -127,8 +128,9 @@
 				class="size-11 md:size-8"
 				aria-label={m.social_discord()}
 				variant="ghost"
-				><enhanced:img class="size-6" src={uiImage('discord')} alt={m.social_discord()} /></Button
 			>
+				<enhanced:img class="size-6" src={uiImage('discord')} alt={m.social_discord()} />
+			</Button>
 			<Button
 				href="https://github.com/ApexNite/bgsi-hatching-helper"
 				target="_blank"
@@ -137,8 +139,9 @@
 				class="size-11 md:size-8"
 				aria-label={m.social_github()}
 				variant="ghost"
-				><enhanced:img class="size-6" src={uiImage('github')} alt={m.social_github()} /></Button
 			>
+				<enhanced:img class="size-6" src={uiImage('github')} alt={m.social_github()} />
+			</Button>
 		</div>
 	</header>
 

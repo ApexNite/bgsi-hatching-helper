@@ -29,8 +29,9 @@
 	{#if fallback && loadedSource !== src}
 		<span
 			class="fallback absolute inset-0 grid place-items-center text-[0.875rem] text-muted-foreground"
-			>{fallback}</span
 		>
+			{fallback}
+		</span>
 	{/if}
 	<img
 		class={['size-full object-contain', { '[transform:scale(2)]': xl }]}

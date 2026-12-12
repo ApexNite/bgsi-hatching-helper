@@ -300,10 +300,10 @@
 		class="min-w-0 text-center break-normal wrap-normal whitespace-normal max-md:before:block max-md:before:text-xs max-md:before:text-muted-foreground max-md:before:content-[attr(data-label)]"
 		data-label={columnLabel}
 	>
-		<span class={{ 'wrap-anywhere': settings.chanceDisplay === 'percent' }}
-			>{#each formatChance(chance, undefined, settings.chanceDisplay, settings.compactChances).split(',') as group, index (index)}{#if index > 0},<wbr
-					/>{/if}{group}{/each}</span
-		>
+		<span class={{ 'wrap-anywhere': settings.chanceDisplay === 'percent' }}>
+			{#each formatChance(chance, undefined, settings.chanceDisplay, settings.compactChances).split(',') as group, index (index)}{#if index > 0},<wbr
+					/>{/if}{group}{/each}
+		</span>
 		{#if estimateOption && Number.isFinite(eggsPerSecond) && (estimateOption.id === 'session' || (chance > 0 && eggsPerSecond > 0))}
 			{@const estimate = estimateOption.format(
 				chance,
@@ -316,8 +316,8 @@
 				<div
 					class="mx-auto mt-1 max-w-32 text-center text-xs wrap-anywhere whitespace-normal text-muted-foreground"
 				>
-					{#if estimateOption.id === 'session'}<span class="sr-only"
-							>{m.pet_time_session()}:
+					{#if estimateOption.id === 'session'}<span class="sr-only">
+							{m.pet_time_session()}:
 						</span>{/if}
 					<span>{estimate}</span>
 				</div>
@@ -349,9 +349,9 @@
 			{id}
 			class="w-full max-md:data-[size=default]:h-auto max-md:data-[size=default]:min-h-11 @max-[359px]:text-left @max-[359px]:whitespace-normal @max-[359px]:data-[size=default]:h-auto"
 		>
-			<span class="truncate @max-[359px]:wrap-anywhere @max-[359px]:whitespace-normal"
-				>{options.find((o) => o.value === value)?.label ?? placeholder}</span
-			>
+			<span class="truncate @max-[359px]:wrap-anywhere @max-[359px]:whitespace-normal">
+				{options.find((o) => o.value === value)?.label ?? placeholder}
+			</span>
 		</Select.Trigger>
 		<Select.Content>
 			{#each options as option (option.value)}
@@ -504,12 +504,12 @@
 					<Card.Title><h2>{m.settings_title()}</h2></Card.Title>
 					<Card.Action>
 						<Tabs.List class="group-data-horizontal/tabs:h-auto">
-							<Tabs.Trigger class="flex-none" value="calculated"
-								>{m.settings_mode_calculated()}</Tabs.Trigger
-							>
-							<Tabs.Trigger class="flex-none" value="manual"
-								>{m.settings_mode_manual()}</Tabs.Trigger
-							>
+							<Tabs.Trigger class="flex-none" value="calculated">
+								{m.settings_mode_calculated()}
+							</Tabs.Trigger>
+							<Tabs.Trigger class="flex-none" value="manual">
+								{m.settings_mode_manual()}
+							</Tabs.Trigger>
 						</Tabs.List>
 					</Card.Action>
 				</Card.Header>
@@ -539,9 +539,9 @@
 									<Command.Root label={m.egg_label()}>
 										<Command.Input placeholder={m.egg_search_placeholder()} />
 										<Command.List>
-											<Command.Empty class="py-6 text-center text-sm"
-												>{m.egg_search_empty()}</Command.Empty
-											>
+											<Command.Empty class="py-6 text-center text-sm">
+												{m.egg_search_empty()}
+											</Command.Empty>
 											<Command.Group>
 												{#each data.eggs.filter((e) => !e.disabled) as option (option.id)}
 													{@const optionImage = eggImage(option.id)}
@@ -639,9 +639,9 @@
 								{#each tabs as tab (tab.id)}
 									<Tabs.Trigger class="flex-none" value={tab.id}>{tab.title()}</Tabs.Trigger>
 								{/each}
-								<Tabs.Trigger class="flex-none" value="enchants"
-									>{m.settings_enchants()}</Tabs.Trigger
-								>
+								<Tabs.Trigger class="flex-none" value="enchants">
+									{m.settings_enchants()}
+								</Tabs.Trigger>
 							</Tabs.List>
 							{#each tabs as tab (tab.id)}
 								<Tabs.Content value={tab.id}>
@@ -717,9 +717,9 @@
 			<StatsSummary {engine} {selection} {egg} {result} manualMode={mode === 'manual'} />
 			<Card.Root role="listitem" class="w-full min-w-0" {@attach watchResults}>
 				<Card.Header class="flex flex-wrap items-center justify-between gap-2">
-					<Card.Title
-						><h2 id="pet-chances-heading" tabindex="-1">{m.pet_chances_title()}</h2></Card.Title
-					>
+					<Card.Title>
+						<h2 id="pet-chances-heading" tabindex="-1">{m.pet_chances_title()}</h2>
+					</Card.Title>
 					<Card.Action class="flex w-full items-center gap-1 md:w-auto md:justify-end md:gap-2">
 						<Toggle
 							class="max-md:min-h-11 max-md:min-w-11"
@@ -756,8 +756,10 @@
 										{#if activePetFilterCount}
 											<Badge
 												class="absolute -top-1 -right-1 size-4 p-0 text-[10px]"
-												aria-hidden="true">{activePetFilterCount}</Badge
+												aria-hidden="true"
 											>
+												{activePetFilterCount}
+											</Badge>
 										{/if}
 									</Button>
 								{/snippet}
@@ -808,11 +810,11 @@
 				</Card.Header>
 				<Card.Content>
 					{#if !petTableRows.length}
-						<Empty.Root role="status"
-							><Empty.Description>
+						<Empty.Root role="status">
+							<Empty.Description>
 								{sortedPets.length ? m.pet_filtered_out() : m.pet_no_results()}
-							</Empty.Description></Empty.Root
-						>
+							</Empty.Description>
+						</Empty.Root>
 					{:else}
 						<div class="rarity-animation-clock">
 							<Table.Root
@@ -822,18 +824,18 @@
 							>
 								<Table.Header role="rowgroup" class="max-md:sr-only">
 									<Table.Row role="row">
-										<Table.Head scope="col" class="w-1/4 whitespace-normal"
-											>{m.pet_name()}</Table.Head
-										>
-										<Table.Head scope="col" class="text-center wrap-anywhere whitespace-normal"
-											>{m.pet_variant_normal()}</Table.Head
-										>
-										<Table.Head scope="col" class="text-center wrap-anywhere whitespace-normal"
-											>{m.variant_shiny()}</Table.Head
-										>
-										<Table.Head scope="col" class="text-center wrap-anywhere whitespace-normal"
-											>{m.variant_mythic()}</Table.Head
-										>
+										<Table.Head scope="col" class="w-1/4 whitespace-normal">
+											{m.pet_name()}
+										</Table.Head>
+										<Table.Head scope="col" class="text-center wrap-anywhere whitespace-normal">
+											{m.pet_variant_normal()}
+										</Table.Head>
+										<Table.Head scope="col" class="text-center wrap-anywhere whitespace-normal">
+											{m.variant_shiny()}
+										</Table.Head>
+										<Table.Head scope="col" class="text-center wrap-anywhere whitespace-normal">
+											{m.variant_mythic()}
+										</Table.Head>
 										<Table.Head scope="col" class="text-center wrap-anywhere whitespace-normal">
 											{m.variant_shiny_mythic()}
 										</Table.Head>
@@ -899,8 +901,10 @@
 															class={[
 																`pet-rarity-badge--${rarity} grid size-10 shrink-0 place-items-center text-4xl leading-none`,
 																{ 'text-[#f700ff]': rarity === 'secret' }
-															]}>◯</span
+															]}
 														>
+															◯
+														</span>
 														<div class="flex min-w-0 flex-col items-start gap-1">
 															<span>{petAggregateLabel(aggregate.id)()}</span>
 															<Badge variant="outline" class={rarityBadgeClasses(rarity)}>
