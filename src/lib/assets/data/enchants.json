@@ -3,7 +3,7 @@
 		"id": "high-roller",
 		"name": "🎲 High Roller",
 		"count": {
-			"max": 20,
+			"max": 19,
 			"label": "Pets with this enchant"
 		},
 		"effects": [
@@ -21,7 +21,7 @@
 		"id": "ultra-roller",
 		"name": "🎲 Ultra Roller",
 		"count": {
-			"max": 20,
+			"max": 19,
 			"label": "Pets with this enchant"
 		},
 		"effects": [
@@ -39,7 +39,7 @@
 		"id": "secret-hunter",
 		"name": "🔮 Secret Hunter",
 		"count": {
-			"max": 20,
+			"max": 19,
 			"label": "Pets with this enchant"
 		},
 		"effects": [
@@ -57,7 +57,7 @@
 		"id": "shiny-seeker",
 		"name": "🌟 Shiny Seeker",
 		"count": {
-			"max": 20,
+			"max": 19,
 			"label": "Pets with this enchant"
 		},
 		"effects": [
@@ -75,7 +75,7 @@
 		"id": "super-luck",
 		"name": "🍀 Luck Boost",
 		"count": {
-			"max": 20,
+			"max": 19,
 			"label": "Pets with this enchant"
 		},
 		"effects": [
@@ -93,7 +93,7 @@
 		"id": "super-luck-plus",
 		"name": "🍀 Luck Boost+",
 		"count": {
-			"max": 20,
+			"max": 19,
 			"label": "Pets with this enchant"
 		},
 		"effects": [
@@ -111,7 +111,7 @@
 		"id": "super-speed",
 		"name": "⚡ Hatch Blessing",
 		"count": {
-			"max": 20,
+			"max": 19,
 			"label": "Pets with this enchant"
 		},
 		"effects": [
@@ -129,7 +129,7 @@
 		"id": "super-speed-plus",
 		"name": "⚡ Hatch Blessing+",
 		"count": {
-			"max": 20,
+			"max": 19,
 			"label": "Pets with this enchant"
 		},
 		"effects": [
@@ -147,7 +147,7 @@
 		"id": "super-shiny",
 		"name": "🌟 Shiny Blessing",
 		"count": {
-			"max": 20,
+			"max": 19,
 			"label": "Pets with this enchant"
 		},
 		"effects": [
@@ -165,7 +165,7 @@
 		"id": "super-shiny-plus",
 		"name": "🌟 Shiny Blessing+",
 		"count": {
-			"max": 20,
+			"max": 19,
 			"label": "Pets with this enchant"
 		},
 		"effects": [
@@ -183,7 +183,7 @@
 		"id": "super-mythic",
 		"name": "🔮 Mythic Blessing",
 		"count": {
-			"max": 20,
+			"max": 19,
 			"label": "Pets with this enchant"
 		},
 		"effects": [
@@ -201,7 +201,7 @@
 		"id": "super-mythic-plus",
 		"name": "🔮 Mythic Blessing+",
 		"count": {
-			"max": 20,
+			"max": 19,
 			"label": "Pets with this enchant"
 		},
 		"effects": [
@@ -219,7 +219,7 @@
 		"id": "super-infinity",
 		"name": "♾️ Infinity Blessing",
 		"count": {
-			"max": 20,
+			"max": 19,
 			"label": "Pets with this enchant"
 		},
 		"effects": [
@@ -237,7 +237,7 @@
 		"id": "super-infinity-plus",
 		"name": "♾️ Infinity Blessing+",
 		"count": {
-			"max": 20,
+			"max": 19,
 			"label": "Pets with this enchant"
 		},
 		"effects": [
@@ -255,7 +255,7 @@
 		"id": "super-void",
 		"name": "🌌 Void Luck",
 		"count": {
-			"max": 20,
+			"max": 19,
 			"label": "Pets with this enchant"
 		},
 		"effects": [
@@ -273,7 +273,7 @@
 		"id": "super-void-plus",
 		"name": "🌌 Void Luck+",
 		"count": {
-			"max": 20,
+			"max": 19,
 			"label": "Pets with this enchant"
 		},
 		"effects": [
@@ -291,7 +291,7 @@
 		"id": "super-xl",
 		"name": "📈 XL Luck",
 		"count": {
-			"max": 20,
+			"max": 19,
 			"label": "Pets with this enchant"
 		},
 		"effects": [
@@ -309,7 +309,7 @@
 		"id": "super-xl-plus",
 		"name": "📈 XL Luck+",
 		"count": {
-			"max": 20,
+			"max": 19,
 			"label": "Pets with this enchant"
 		},
 		"effects": [
