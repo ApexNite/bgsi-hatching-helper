@@ -1,5 +1,93 @@
 [
 	{
+		"id": "ice-shrine",
+		"name": "Ice Shrine",
+		"levels": [
+			{
+				"id": "luck",
+				"name": "+2.5x Luck"
+			},
+			{
+				"id": "shiny",
+				"name": "+1.5x Shiny"
+			},
+			{
+				"id": "mythic",
+				"name": "+1.5x Mythic"
+			},
+			{
+				"id": "secret",
+				"name": "+1.5x Secret"
+			},
+			{
+				"id": "infinity",
+				"name": "+1.5x Infinity"
+			}
+		],
+		"effects": [
+			{
+				"stat": "luck",
+				"stage": "add",
+				"eggs": {
+					"ids": ["santa-egg", "starlight-egg", "hollygala-egg", "northern-egg"]
+				},
+				"value": {
+					"byLevel": {
+						"luck": 1.5
+					}
+				}
+			},
+			{
+				"stat": "shinyChance",
+				"stage": "add",
+				"eggs": {
+					"ids": ["santa-egg", "starlight-egg", "hollygala-egg", "northern-egg"]
+				},
+				"value": {
+					"byLevel": {
+						"shiny": 0.5
+					}
+				}
+			},
+			{
+				"stat": "mythicChance",
+				"stage": "add",
+				"eggs": {
+					"ids": ["santa-egg", "starlight-egg", "hollygala-egg", "northern-egg"]
+				},
+				"value": {
+					"byLevel": {
+						"mythic": 0.5
+					}
+				}
+			},
+			{
+				"stat": "secretLuck",
+				"stage": "add",
+				"eggs": {
+					"ids": ["santa-egg", "starlight-egg", "hollygala-egg", "northern-egg"]
+				},
+				"value": {
+					"byLevel": {
+						"secret": 0.5
+					}
+				}
+			},
+			{
+				"stat": "infinityLuck",
+				"stage": "add",
+				"eggs": {
+					"ids": ["santa-egg", "starlight-egg", "hollygala-egg", "northern-egg"]
+				},
+				"value": {
+					"byLevel": {
+						"infinity": 0.5
+					}
+				}
+			}
+		]
+	},
+	{
 		"id": "permanent-shrine",
 		"name": "Permanent Shrine",
 		"levels": [
