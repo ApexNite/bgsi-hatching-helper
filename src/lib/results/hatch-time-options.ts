@@ -1,6 +1,6 @@
 import { chanceWithinSeconds, meanSecondsToHatch, secondsForConfidence } from '#lib/calc/hatch.js';
-import { formatChance } from '#lib/chance-format.js';
-import { formatHatchTime } from '#lib/hatch-time-format.js';
+import { formatChance } from '#lib/results/chance-format.js';
+import { formatHatchTime } from '#lib/results/hatch-time-format.js';
 import { m } from '#lib/paraglide/messages.js';
 import { getLocale } from '#lib/paraglide/runtime.js';
 

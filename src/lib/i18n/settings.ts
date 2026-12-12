@@ -1,6 +1,6 @@
 import { m } from '#lib/paraglide/messages.js';
 import { getLocale } from '#lib/paraglide/runtime.js';
-import type { PetAggregateId } from '#lib/pet-aggregates.js';
+import type { PetAggregateId } from '#lib/results/pet-aggregates.js';
 
 const milestoneTiers: Record<string, () => string> = {
 	bronze: m.milestone_bronze,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatChance } from './chance-format.js';
+import { formatChance } from '../chance-format.js';
 
 describe('formatChance', () => {
 	it.each([

@@ -204,6 +204,7 @@ describe('settings cookie persistence', () => {
 		expect(loaded.settings.sources['luckier-together']).toEqual({
 			count: 0
 		});
+
 		expect(loaded.settings.bounties).toEqual({});
 		expect(loaded.settings.petAggregates).toEqual(['secret']);
 		expect(loaded.settings.hideNonSpecialPets).toBe(false);

@@ -1,4 +1,4 @@
-import type { PetResult } from './calc/types';
+import type { PetResult } from '#lib/calc/types.js';
 import { comparePets, petRarity } from './pet-order';
 
 export const PET_AGGREGATE_OPTIONS = ['legendary', 'secret', 'celestial', 'infinity'] as const;

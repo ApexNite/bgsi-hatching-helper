@@ -25,10 +25,10 @@
 	import { formatMenuValue, getEngine, menuInputToStat, type SourceDef } from '#lib/calc/index.js';
 	import { label } from '#lib/i18n/labels.js';
 	import { petAggregateLabel, settingOptionLabel, settingSourceLabel } from '#lib/i18n/settings.js';
-	import { formatChance } from '#lib/chance-format.js';
-	import { HATCH_TIME_OPTIONS, isSessionMinutes } from '#lib/hatch-time-options.js';
-	import { calculatePetAggregates, comparePetTableRows } from '#lib/pet-aggregates.js';
-	import { comparePets, petRarity } from '#lib/pet-order.js';
+	import { formatChance } from '#lib/results/chance-format.js';
+	import { HATCH_TIME_OPTIONS, isSessionMinutes } from '#lib/results/hatch-time-options.js';
+	import { calculatePetAggregates, comparePetTableRows } from '#lib/results/pet-aggregates.js';
+	import { comparePets, petRarity } from '#lib/results/pet-order.js';
 	import PetImage from '#lib/components/PetImage.svelte';
 	import StatsSummary from '#lib/components/StatsSummary.svelte';
 	import PetTableSettings from '#lib/components/PetTableSettings.svelte';

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { formatHatchTime } from './hatch-time-format.js';
-import { HATCH_TIME_OPTIONS } from './hatch-time-options.js';
+import { formatHatchTime } from '../hatch-time-format.js';
+import { HATCH_TIME_OPTIONS } from '../hatch-time-options.js';
 
 describe('formatHatchTime', () => {
 	it.each([

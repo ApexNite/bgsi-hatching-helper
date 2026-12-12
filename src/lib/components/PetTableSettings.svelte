@@ -9,8 +9,8 @@
 		HATCH_TIME_OPTIONS,
 		isSessionMinutes,
 		normalizeHatchTimeMode
-	} from '#lib/hatch-time-options.js';
-	import { PET_AGGREGATE_OPTIONS } from '#lib/pet-aggregates.js';
+	} from '#lib/results/hatch-time-options.js';
+	import { PET_AGGREGATE_OPTIONS } from '#lib/results/pet-aggregates.js';
 	import { setPetAggregates, type HatchSettings } from '#lib/settings/hatch-settings.js';
 	import { petAggregateLabel } from '#lib/i18n/settings.js';
 	import { m } from '#lib/paraglide/messages.js';

@@ -1,9 +1,9 @@
 import { bountyPets, defaultSettings, sanitizeEggsPerHatch, setCount } from './hatch-settings';
-import { CHANCE_DISPLAY_MODES } from '../chance-format.js';
+import { CHANCE_DISPLAY_MODES } from '#lib/results/chance-format.js';
 import type { GameData } from '#lib/calc/index.js';
 import type { HatchSettings } from './hatch-settings';
-import { isSessionMinutes, normalizeHatchTimeMode } from '#lib/hatch-time-options.js';
-import { sanitizePetAggregates } from '#lib/pet-aggregates.js';
+import { isSessionMinutes, normalizeHatchTimeMode } from '#lib/results/hatch-time-options.js';
+import { sanitizePetAggregates } from '#lib/results/pet-aggregates.js';
 
 export const SETTINGS_COOKIE_NAME = 'bgsi-hatching-helper-settings';
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;

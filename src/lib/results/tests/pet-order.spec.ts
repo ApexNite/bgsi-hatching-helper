@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { PetResult, Rarity } from '#lib/calc/index.js';
-import { comparePets, petRarity } from './pet-order.js';
+import { comparePets, petRarity } from '../pet-order.js';
 
 function pet(id: string, rarity: Rarity, chance: number, tags: string[] = []) {
 	return { id, rarity, chance, tags } satisfies Pick<

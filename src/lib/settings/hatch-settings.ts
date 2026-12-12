@@ -7,9 +7,9 @@ import {
 	type Selection,
 	type SourceDef
 } from '#lib/calc/index.js';
-import type { ChanceDisplayMode } from '../chance-format.js';
-import type { HatchTimeMode } from '#lib/hatch-time-options.js';
-import { sanitizePetAggregates, type PetAggregateId } from '#lib/pet-aggregates.js';
+import type { ChanceDisplayMode } from '#lib/results/chance-format.js';
+import type { HatchTimeMode } from '#lib/results/hatch-time-options.js';
+import { sanitizePetAggregates, type PetAggregateId } from '#lib/results/pet-aggregates.js';
 import { clamp } from '#lib/utils.js';
 import mechanics from '../assets/data/mechanics.json';
 

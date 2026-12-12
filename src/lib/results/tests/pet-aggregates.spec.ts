@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { PetResult } from './calc/types';
-import { calculatePetAggregates, comparePetTableRows } from './pet-aggregates';
+import type { PetResult } from '#lib/calc/types.js';
+import { calculatePetAggregates, comparePetTableRows } from '../pet-aggregates';
 
 function pet(
 	id: string,
