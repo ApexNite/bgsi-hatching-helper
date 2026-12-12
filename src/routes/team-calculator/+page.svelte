@@ -323,7 +323,6 @@
 					>
 						<Field.FieldGroup>
 							<Field.Field>
-								<Field.FieldLabel for="account-0">{m.team_accounts()}</Field.FieldLabel>
 								{#each queries, i (i)}
 									<div class="flex gap-2 max-sm:min-w-0">
 										<Input
