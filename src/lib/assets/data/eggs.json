@@ -1055,7 +1055,7 @@
 		"id": "northern-egg",
 		"name": "Northern Egg",
 		"releaseDate": "2026-12-11",
-		"tags": [],
+		"tags": ["star-elixir", "ultra-infinity"],
 		"pets": [
 			{
 				"id": "aurora-fox",
@@ -1100,6 +1100,60 @@
 			{
 				"id": "winter-solstice",
 				"chance": 9.999999999999999e-14
+			}
+		],
+		"states": [
+			{
+				"id": "4x-luck",
+				"name": "4x Luck",
+				"tags": ["star-elixir", "ultra-infinity"],
+				"matchesEggId": true,
+				"pets": [
+					{
+						"id": "aurora-fox",
+						"chance": 0.65998
+					},
+					{
+						"id": "aurora-cube",
+						"chance": 0.3
+					},
+					{
+						"id": "aurora-golem",
+						"chance": 0.04
+					},
+					{
+						"id": "aurora-serpent",
+						"chance": 0.000048
+					},
+					{
+						"id": "auroraburst",
+						"chance": 8e-7
+					},
+					{
+						"id": "wintertide",
+						"chance": 8e-10
+					},
+					{
+						"id": "abyssmal-flake",
+						"chance": 1.6e-10
+					},
+					{
+						"id": "winter-s-vesper",
+						"chance": 5e-11
+					},
+					{
+						"id": "winter-solstice",
+						"chance": 4e-13
+					},
+					{
+						"id": "northernlight-leviathan",
+						"chance": 1.6e-13
+					},
+					{
+						"id": "void-seal",
+						"chance": 8e-13
+					}
+				]
 			}
 		]
 	}
