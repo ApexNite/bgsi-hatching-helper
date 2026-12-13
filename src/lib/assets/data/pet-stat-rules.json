@@ -21,7 +21,7 @@
 	"teamBubbleSuperEnchants": ["super-bubble", "super-bubble-plus"],
 	"bubbleSpeedSuperEnchants": ["super-bubble-speed", "super-bubble-speed-plus"],
 	"bubbleBlowInterval": 0.5,
-	"maxSupersEquipped": 3,
+	"defaultSuperEquips": 3,
 	"enchantSlots": {
 		"base": 1,
 		"shiny": 1

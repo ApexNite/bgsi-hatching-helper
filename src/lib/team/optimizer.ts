@@ -1,7 +1,7 @@
 import type { Rarity } from '../calc/types';
 import {
 	TEAM_STATS,
-	MAX_SUPERS_EQUIPPED,
+	DEFAULT_SUPER_EQUIPS,
 	baseStats,
 	bestEnchants,
 	bestTeamUp,
@@ -76,7 +76,8 @@ export function removeTeamConstraintKey(
 export function activeConstraints(
 	inventory: readonly TeamPet[],
 	constraints: Record<TeamStat, TeamConstraints>,
-	maxLocks: number
+	maxLocks: number,
+	maxSupers = DEFAULT_SUPER_EQUIPS
 ): Record<TeamStat, TeamConstraints> {
 	const byKey = new Map(inventory.map((pet) => [pet.key, pet]));
 	const find = (key: string) => findPetCopy(byKey, key)?.pet;
@@ -88,7 +89,7 @@ export function activeConstraints(
 		for (const key of constraints[stat].locked) {
 			const pet = find(key);
 			if (!pet || used.has(key) || locked.length >= maxLocks) continue;
-			if (pet.super && supers >= MAX_SUPERS_EQUIPPED) continue;
+			if (pet.super && supers >= maxSupers) continue;
 			locked.push(key);
 			used.add(key);
 			if (pet.super) supers++;
@@ -203,6 +204,7 @@ function optimizeTeamCore(
 	inventory: readonly TeamPet[],
 	stat: TeamStat,
 	size: number,
+	maxSupers: number,
 	locked: readonly TeamPet[] = []
 ): TeamResult {
 	const n = Math.max(0, Math.floor(size));
@@ -243,7 +245,7 @@ function optimizeTeamCore(
 
 	const fixedSupers = locked.filter((p) => p.super).map((p) => candidate(p, stat));
 	const fixedRegular = locked.filter((p) => !p.super);
-	const remainingSupers = Math.max(0, MAX_SUPERS_EQUIPPED - fixedSupers.length);
+	const remainingSupers = Math.max(0, maxSupers - fixedSupers.length);
 	for (const optionalSupers of superChoices(pool, stat, Math.min(remainingSupers, n))) {
 		const chosenSupers = [...fixedSupers, ...optionalSupers];
 		const ks = optionalSupers.length;
@@ -340,10 +342,11 @@ export function optimizeTeam(
 	inventory: readonly TeamPet[],
 	stat: TeamStat,
 	size: number,
-	constraints: TeamConstraints = { locked: [], ignored: [] }
+	constraints: TeamConstraints = { locked: [], ignored: [] },
+	maxSupers = DEFAULT_SUPER_EQUIPS
 ): TeamResult {
 	if (!constraints.locked.length && !constraints.ignored.length)
-		return optimizeTeamCore(inventory, stat, size);
+		return optimizeTeamCore(inventory, stat, size, maxSupers);
 
 	const counts = new Map<string, number>();
 	const matching = new Map<string, { pet: TeamPet; index: number }>();
@@ -368,7 +371,7 @@ export function optimizeTeam(
 	for (const key of constraints.locked) {
 		const match = matching.get(key);
 		if (!match || seenLocked.has(key) || locked.length >= teamSize) continue;
-		if (match.pet.super && lockedSupers >= MAX_SUPERS_EQUIPPED) continue;
+		if (match.pet.super && lockedSupers >= maxSupers) continue;
 		locked.push({ key, ...match });
 		seenLocked.add(key);
 		if (match.pet.super) lockedSupers++;
@@ -405,7 +408,7 @@ export function optimizeTeam(
 	}
 
 	const lockedPets = locked.map(({ key, pet }) => ({ ...pet, key, amount: 1 }));
-	const result = optimizeTeamCore(available, stat, teamSize - locked.length, lockedPets);
+	const result = optimizeTeamCore(available, stat, teamSize - locked.length, maxSupers, lockedPets);
 	const optimizedPets = result.pets.map((pet) => {
 		const [source, suffix] = pet.key.split('#');
 		const keys = availableKeys.get(source);

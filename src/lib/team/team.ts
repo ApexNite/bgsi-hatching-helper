@@ -1,6 +1,6 @@
 export {
 	TEAM_STATS,
-	MAX_SUPERS_EQUIPPED,
+	DEFAULT_SUPER_EQUIPS,
 	enchantColor,
 	enchantName,
 	enchantLabel,

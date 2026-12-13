@@ -6,7 +6,7 @@ import { loadPetStats } from '../pet-stats';
 import { fetchPlayer, resolveUserId, BgsiApiError } from '../bgsi-api';
 import {
 	TEAM_STATS,
-	MAX_SUPERS_EQUIPPED,
+	DEFAULT_SUPER_EQUIPS,
 	activeConstraints,
 	baseStats,
 	enchantColor,
@@ -68,7 +68,7 @@ function bruteForce(
 	let best = -Infinity;
 	const walk = (start: number, team: TeamPet[]) => {
 		if (
-			team.filter((entry) => entry.super).length <= MAX_SUPERS_EQUIPPED &&
+			team.filter((entry) => entry.super).length <= DEFAULT_SUPER_EQUIPS &&
 			locked.every((key) => team.some((entry) => entry.key === key))
 		)
 			best = Math.max(best, score(team));
@@ -175,7 +175,7 @@ describe('optimizer', () => {
 
 	it('resolves persisted locks to valid copies and prevents cross-stat reuse', () => {
 		const stack = pet(petIds[0], { amount: 2 });
-		const superPets = Array.from({ length: MAX_SUPERS_EQUIPPED + 1 }, () =>
+		const superPets = Array.from({ length: DEFAULT_SUPER_EQUIPS + 1 }, () =>
 			pet(petIds[1], { super: true })
 		);
 		const empty = () => ({ locked: [] as string[], ignored: [] as string[] });
@@ -193,9 +193,12 @@ describe('optimizer', () => {
 		const active = activeConstraints([stack, ...superPets], constraints, 99);
 		expect(active.Bubbles.locked).toEqual([
 			stack.key,
-			...superPets.slice(0, MAX_SUPERS_EQUIPPED).map((entry) => entry.key)
+			...superPets.slice(0, DEFAULT_SUPER_EQUIPS).map((entry) => entry.key)
 		]);
 		expect(active.Coins.locked).toEqual([`${stack.key}#1`]);
+		expect(activeConstraints([stack, ...superPets], constraints, 99, 0).Bubbles.locked).toEqual([
+			stack.key
+		]);
 	});
 
 	it('locks and ignores exact stack copies without duplicating their identities', () => {

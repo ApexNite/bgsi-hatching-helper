@@ -56,7 +56,7 @@ export interface TeamConstraints {
 }
 
 const { pets: statRecords, rules } = loadPetStats();
-export const MAX_SUPERS_EQUIPPED = rules.maxSupersEquipped;
+export const DEFAULT_SUPER_EQUIPS = rules.defaultSuperEquips;
 const catalog = pets as PetDef[];
 const statsById = new Map(statRecords.map((s) => [s.id, s.stats]));
 const tierById = new Map(statRecords.map((s) => [s.id, s.tier ?? 1]));
@@ -238,7 +238,7 @@ export function withBestEnchants(
 ): TeamPet[] {
 	return inventory.flatMap((pet) =>
 		Array.from(
-			{ length: Math.min(pet.amount, pet.super ? rules.maxSupersEquipped : maxCopies) },
+			{ length: Math.min(pet.amount, pet.super ? DEFAULT_SUPER_EQUIPS : maxCopies) },
 			(_, i) => ({
 				...pet,
 				key: i === 0 ? pet.key : `${pet.key}#${i}`,

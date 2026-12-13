@@ -29,7 +29,7 @@
 		type BgsiProfile
 	} from '#lib/team/bgsi-api.js';
 	import {
-		MAX_SUPERS_EQUIPPED,
+		DEFAULT_SUPER_EQUIPS,
 		TEAM_STATS,
 		activeConstraints,
 		baseStats,
@@ -49,6 +49,7 @@
 	const STORAGE_KEY = 'team-calculator';
 	const FALLBACK_EQUIPS = 15;
 	const MAX_EQUIPS = 19;
+	const MAX_SUPER_EQUIPS = DEFAULT_SUPER_EQUIPS + 1; // Milestone unlock.
 	const SHOW_TEAM_TOTALS = false;
 	const apiBase = import.meta.env.VITE_BGSI_API_BASE || DEFAULT_BGSI_API_BASE;
 
@@ -59,14 +60,15 @@
 	}
 
 	const statLabels: Record<TeamStat, () => string> = {
-		Coins: m.team_stat_coins,
+		Bubbles: m.team_stat_bubbles,
 		Gems: m.team_stat_gems,
+		Coins: m.team_stat_coins,
 		Tickets: m.team_stat_tickets,
 		Pearls: m.team_stat_pearls,
 		Candycanes: m.team_stat_candycanes,
-		Iceshards: m.team_stat_iceshards,
-		Bubbles: m.team_stat_bubbles
+		Iceshards: m.team_stat_iceshards
 	};
+	const statDisplayOrder = Object.keys(statLabels) as TeamStat[];
 
 	const statIcons: Record<TeamStat, Picture> = {
 		Coins: uiImage('coins'),
@@ -82,6 +84,7 @@
 	let stat = $state<TeamStat>(TEAM_STATS[0]);
 	let constraints = $state(emptyTeamConstraints());
 	let equipsOverride = $state<number | null>(null);
+	let superEquips = $state(DEFAULT_SUPER_EQUIPS);
 	let accounts = $state.raw<Account[]>([]);
 	let errors = $state.raw<string[]>([]);
 	let loading = $state(false);
@@ -89,7 +92,7 @@
 	let storageWarning = $state(false);
 
 	const pool = $derived(accounts.flatMap((a) => a.inventory?.pets ?? []));
-	const active = $derived(activeConstraints(pool, constraints, MAX_EQUIPS));
+	const active = $derived(activeConstraints(pool, constraints, MAX_EQUIPS, superEquips));
 	const maxLockedCount = $derived(Math.max(0, ...TEAM_STATS.map((s) => active[s].locked.length)));
 	const defaultEquips = $derived(
 		Math.min(MAX_EQUIPS, Math.max(0, ...accounts.map((a) => a.inventory?.largestTeam ?? 0))) ||
@@ -104,16 +107,19 @@
 	]);
 	const result = $derived(
 		pool.length
-			? optimizeTeam(pool, stat, equips, {
-					locked: active[stat].locked,
-					ignored: excludedKeys
-				} satisfies TeamConstraints)
+			? optimizeTeam(
+					pool,
+					stat,
+					equips,
+					{ locked: active[stat].locked, ignored: excludedKeys } satisfies TeamConstraints,
+					superEquips
+				)
 			: null
 	);
 	const blockedByExclusions = $derived(
 		result?.pets.length === 0 &&
 			excludedKeys.length > 0 &&
-			optimizeTeam(pool, stat, equips).pets.length > 0
+			optimizeTeam(pool, stat, equips, undefined, superEquips).pets.length > 0
 	);
 	const accountNames = $derived(
 		new Map(accounts.map((a) => [String(a.profile.user_id), a.profile.username]))
@@ -190,7 +196,7 @@
 		return (
 			pet.super &&
 			(result?.pets.filter((candidate) => lockedKeys.has(candidate.key) && candidate.super)
-				.length ?? 0) >= MAX_SUPERS_EQUIPPED
+				.length ?? 0) >= superEquips
 		);
 	}
 
@@ -224,6 +230,13 @@
 		const n = Math.round(Number(value));
 		equipsOverride =
 			Number.isFinite(n) && n > 0 ? Math.max(maxLockedCount, Math.min(n, MAX_EQUIPS)) : null;
+	}
+
+	function setSuperEquips(value: unknown) {
+		superEquips =
+			typeof value === 'number' && Number.isFinite(value)
+				? Math.max(0, Math.min(MAX_SUPER_EQUIPS, Math.round(value)))
+				: DEFAULT_SUPER_EQUIPS;
 	}
 
 	function isRecord(value: unknown): value is Record<string, unknown> {
@@ -261,10 +274,19 @@
 				saved.equips > MAX_EQUIPS)
 		)
 			return false;
+		if (
+			saved.superEquips !== undefined &&
+			(typeof saved.superEquips !== 'number' ||
+				!Number.isInteger(saved.superEquips) ||
+				saved.superEquips < 0 ||
+				saved.superEquips > MAX_SUPER_EQUIPS)
+		)
+			return false;
 
 		queries = saved.queries;
 		if (savedStat) stat = savedStat;
 		equipsOverride = saved.equips ?? null;
+		superEquips = saved.superEquips ?? DEFAULT_SUPER_EQUIPS;
 		constraints = sanitizeTeamConstraints(saved.constraints);
 		return true;
 	}
@@ -285,7 +307,7 @@
 		try {
 			localStorage.setItem(
 				STORAGE_KEY,
-				JSON.stringify({ queries, stat, equips: equipsOverride, constraints })
+				JSON.stringify({ queries, stat, equips: equipsOverride, superEquips, constraints })
 			);
 		} catch {
 			storageWarning = true;
@@ -457,8 +479,8 @@
 				{/if}
 			</Card.Header>
 			<Card.Content class="flex flex-col gap-4">
-				<div class="flex flex-wrap items-start gap-4 max-sm:grid max-sm:grid-cols-1">
-					<Field.Field class="w-auto min-w-0">
+				<div class="flex flex-wrap items-start gap-4 max-sm:grid max-sm:grid-cols-1 sm:flex-nowrap">
+					<Field.Field class="w-auto min-w-0 gap-1">
 						<Field.FieldLabel id="stat-label">{m.team_optimize_for()}</Field.FieldLabel>
 						<ToggleGroup.ToggleGroup
 							type="single"
@@ -468,7 +490,7 @@
 							aria-labelledby="stat-label"
 							bind:value={() => stat, (v) => v && (stat = v as TeamStat)}
 						>
-							{#each TEAM_STATS as s (s)}
+							{#each statDisplayOrder as s (s)}
 								<ToggleGroup.ToggleGroupItem value={s} class="max-sm:min-h-11">
 									<enhanced:img class="size-5" src={statIcons[s]} alt="" />
 									{statLabels[s]()}
@@ -476,9 +498,13 @@
 							{/each}
 						</ToggleGroup.ToggleGroup>
 					</Field.Field>
-					<Field.Field class="w-48 max-w-full">
-						<Field.FieldLabel for="equips">{m.team_pet_equips()}</Field.FieldLabel>
-						<div class="flex items-center gap-2">
+					<Field.FieldGroup
+						class="grid w-48 max-w-full min-w-0 grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] items-end gap-2 sm:flex-none"
+					>
+						<Field.Field class="min-w-0 gap-1">
+							<Field.FieldLabel for="equips">
+								{m.team_total_equips()}
+							</Field.FieldLabel>
 							<Input
 								id="equips"
 								class="max-sm:min-h-11 max-sm:min-w-0 max-sm:text-base"
@@ -487,22 +513,37 @@
 								min={1}
 								max={MAX_EQUIPS}
 								step={1}
+								aria-label="{m.team_total_equips()} {m.team_pet_equips()}"
 								bind:value={() => equips, setEquips}
 							/>
-							<Button
-								id="team-reset-ignored"
-								variant="outline"
-								size="icon"
-								class="max-sm:size-11"
-								aria-label="{m.team_reset_ignored()} ({ignoredCount})"
-								title="{m.team_reset_ignored()} ({ignoredCount})"
-								disabled={!ignoredCount}
-								onclick={() => (constraints[stat].ignored = [])}
-							>
-								<RotateCcwIcon />
-							</Button>
-						</div>
-					</Field.Field>
+						</Field.Field>
+						<Field.Field class="min-w-0 gap-1">
+							<Field.FieldLabel for="super-equips">{m.variant_super()}</Field.FieldLabel>
+							<Input
+								id="super-equips"
+								class="max-sm:min-h-11 max-sm:min-w-0 max-sm:text-base"
+								type="number"
+								inputmode="numeric"
+								min={0}
+								max={MAX_SUPER_EQUIPS}
+								step={1}
+								aria-label={m.team_super_pet_equips()}
+								bind:value={() => superEquips, setSuperEquips}
+							/>
+						</Field.Field>
+						<Button
+							id="team-reset-ignored"
+							variant="outline"
+							size="icon"
+							class="max-sm:size-11"
+							aria-label="{m.team_reset_ignored()} ({ignoredCount})"
+							title="{m.team_reset_ignored()} ({ignoredCount})"
+							disabled={!ignoredCount}
+							onclick={() => (constraints[stat].ignored = [])}
+						>
+							<RotateCcwIcon />
+						</Button>
+					</Field.FieldGroup>
 				</div>
 
 				{#if !result && loading}
