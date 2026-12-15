@@ -173,6 +173,15 @@ describe('optimizer', () => {
 		expect(constraints.Coins.locked).toEqual([]);
 	});
 
+	it('migrates legacy Ice Shards constraints without overriding Ice Crystal constraints', () => {
+		const legacy = { locked: ['ice:1'], ignored: ['ice:2'] };
+		expect(sanitizeTeamConstraints({ Iceshards: legacy }).IceCrystal).toEqual(legacy);
+		const current = { locked: ['ice:3'], ignored: [] };
+		expect(sanitizeTeamConstraints({ Iceshards: legacy, IceCrystal: current }).IceCrystal).toEqual(
+			current
+		);
+	});
+
 	it('resolves persisted locks to valid copies and prevents cross-stat reuse', () => {
 		const stack = pet(petIds[0], { amount: 2 });
 		const superPets = Array.from({ length: DEFAULT_SUPER_EQUIPS + 1 }, () =>

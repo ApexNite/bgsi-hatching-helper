@@ -66,7 +66,7 @@
 		Tickets: m.team_stat_tickets,
 		Pearls: m.team_stat_pearls,
 		Candycanes: m.team_stat_candycanes,
-		Iceshards: m.team_stat_iceshards
+		IceCrystal: m.team_stat_iceshards
 	};
 	const statDisplayOrder = Object.keys(statLabels) as TeamStat[];
 
@@ -76,7 +76,7 @@
 		Tickets: uiImage('tickets'),
 		Pearls: uiImage('pearls'),
 		Candycanes: uiImage('candycanes'),
-		Iceshards: uiImage('iceshards'),
+		IceCrystal: uiImage('iceshards'),
 		Bubbles: uiImage('bubbles')
 	};
 
@@ -252,7 +252,7 @@
 			isRecord(value) &&
 			Object.entries(value).every(
 				([key, entry]) =>
-					TEAM_STATS.some((s) => s === key) &&
+					(TEAM_STATS.some((s) => s === key) || key === 'Iceshards') &&
 					isRecord(entry) &&
 					isStringArray(entry.locked) &&
 					isStringArray(entry.ignored)
@@ -263,9 +263,12 @@
 	function restoreSettings(raw: string): boolean {
 		const saved: unknown = JSON.parse(raw);
 		if (!isRecord(saved) || !isStringArray(saved.queries) || !saved.queries.length) return false;
-		const savedStat = TEAM_STATS.find((s) => s === saved.stat);
+		const savedStat = TEAM_STATS.find(
+			(s) => s === (saved.stat === 'Iceshards' ? 'IceCrystal' : saved.stat)
+		);
 		if (saved.stat !== undefined && !savedStat) return false;
-		if (saved.constraints !== undefined && !validConstraints(saved.constraints)) return false;
+		const savedConstraints = saved.constraints;
+		if (savedConstraints !== undefined && !validConstraints(savedConstraints)) return false;
 		if (
 			saved.equips != null &&
 			(typeof saved.equips !== 'number' ||
@@ -287,7 +290,7 @@
 		if (savedStat) stat = savedStat;
 		equipsOverride = saved.equips ?? null;
 		superEquips = saved.superEquips ?? DEFAULT_SUPER_EQUIPS;
-		constraints = sanitizeTeamConstraints(saved.constraints);
+		constraints = sanitizeTeamConstraints(savedConstraints);
 		return true;
 	}
 

@@ -11,7 +11,7 @@ export const TEAM_STATS = [
 	'Tickets',
 	'Pearls',
 	'Candycanes',
-	'Iceshards'
+	'IceCrystal'
 ] as const;
 export type TeamStat = (typeof TEAM_STATS)[number];
 

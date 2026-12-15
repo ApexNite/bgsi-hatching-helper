@@ -28,7 +28,9 @@ export function sanitizeTeamConstraints(saved: unknown): Record<TeamStat, TeamCo
 	if (!saved || typeof saved !== 'object') return result;
 	const claimed = new Set<string>();
 	for (const stat of TEAM_STATS) {
-		const value = (saved as Record<string, unknown>)[stat];
+		const entries = saved as Record<string, unknown>;
+		const value =
+			stat === 'IceCrystal' && !Object.hasOwn(entries, stat) ? entries.Iceshards : entries[stat];
 		if (!value || typeof value !== 'object') continue;
 		const { locked, ignored } = value as Record<string, unknown>;
 		const lockedKeys: string[] = [];
