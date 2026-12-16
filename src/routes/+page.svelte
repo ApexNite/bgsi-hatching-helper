@@ -311,7 +311,176 @@
 		});
 	}
 	$effect(persistSettings);
+	const PRESETS_STORAGE_KEY = 'bgsiodds-user-presets-v2';
+	const LEGACY_PRESET_KEY = 'bgsiodds-user-preset-v1';
 
+	interface SavedPreset {
+		id: string;
+		name: string;
+		settings: ReturnType<typeof defaultSettings>;
+		mode: 'calculated' | 'manual';
+		manualValues: Record<string, number | undefined>;
+		showXl: boolean;
+		showSuper: boolean;
+		sessionMinutes: number | undefined;
+	}
+
+	let savedPresets = $state<SavedPreset[]>([]);
+	let selectedPresetId = $state<string>('');
+	let presetNameInput = $state<string>('Main Account');
+	let presetStatus = $state('');
+	let presetStatusTimer: ReturnType<typeof setTimeout> | undefined;
+
+	function showPresetFeedback(msg: string) {
+		presetStatus = msg;
+		clearTimeout(presetStatusTimer);
+		presetStatusTimer = setTimeout(() => {
+			presetStatus = '';
+		}, 2000);
+	}
+
+	function persistPresetsList(list: SavedPreset[]) {
+		savedPresets = list;
+		try {
+			localStorage.setItem(PRESETS_STORAGE_KEY, JSON.stringify(list));
+		} catch {
+			showPresetFeedback('Storage full');
+		}
+	}
+
+	onMount(() => {
+		try {
+			const rawList = localStorage.getItem(PRESETS_STORAGE_KEY);
+			if (rawList) {
+				const parsed = JSON.parse(rawList);
+				if (Array.isArray(parsed)) {
+					savedPresets = parsed;
+					if (parsed.length > 0) {
+						selectedPresetId = parsed[0].id;
+						presetNameInput = parsed[0].name;
+					}
+					return;
+				}
+			}
+			const legacyRaw = localStorage.getItem(LEGACY_PRESET_KEY);
+			if (legacyRaw) {
+				const legacy = JSON.parse(legacyRaw);
+				const migrated: SavedPreset = {
+					id: 'preset-1',
+					name: 'Main Account',
+					settings: legacy.settings ?? defaultSettings(),
+					mode: legacy.mode === 'manual' ? 'manual' : 'calculated',
+					manualValues: legacy.manualValues ?? {},
+					showXl: Boolean(legacy.showXl),
+					showSuper: Boolean(legacy.showSuper),
+					sessionMinutes: legacy.sessionMinutes
+				};
+				persistPresetsList([migrated]);
+				selectedPresetId = migrated.id;
+				presetNameInput = migrated.name;
+			}
+		} catch {
+			savedPresets = [];
+		}
+	});
+
+	function handleSelectPreset(id: string) {
+		selectedPresetId = id;
+		const found = savedPresets.find((p) => p.id === id);
+		if (found) {
+			presetNameInput = found.name;
+		}
+	}
+
+	function saveOrCreatePreset(asNew = false) {
+		const cleanName = presetNameInput.trim() || `Loadout ${savedPresets.length + 1}`;
+		const existingIndex = asNew ? -1 : savedPresets.findIndex((p) => p.id === selectedPresetId);
+
+		const entry: SavedPreset = {
+			id: existingIndex >= 0 ? savedPresets[existingIndex].id : `preset-${Date.now()}`,
+			name: cleanName,
+			settings: JSON.parse(JSON.stringify(settings)),
+			mode,
+			manualValues: { ...manualValues },
+			showXl,
+			showSuper,
+			sessionMinutes
+		};
+
+		const next = [...savedPresets];
+		if (existingIndex >= 0) {
+			next[existingIndex] = entry;
+			showPresetFeedback(`Updated "${cleanName}"!`);
+		} else {
+			next.push(entry);
+			showPresetFeedback(`Saved "${cleanName}"!`);
+		}
+
+		persistPresetsList(next);
+		selectedPresetId = entry.id;
+		presetNameInput = entry.name;
+	}
+
+	function loadSelectedPreset() {
+		const found = savedPresets.find((p) => p.id === selectedPresetId);
+		if (!found) return;
+		if (found.settings) {
+			settings = Object.assign(defaultSettings(), JSON.parse(JSON.stringify(found.settings)));
+		}
+		if (found.mode === 'calculated' || found.mode === 'manual') {
+			mode = found.mode;
+		}
+		if (found.manualValues) {
+			manualValues = sanitizeManualValues(found.manualValues);
+		}
+		if (typeof found.showXl === 'boolean') showXl = found.showXl;
+		if (typeof found.showSuper === 'boolean') showSuper = found.showSuper;
+		if (found.sessionMinutes !== undefined) sessionMinutes = found.sessionMinutes;
+		clearedSourceCounts = {};
+		clearedEggsPerHatch = false;
+		showPresetFeedback(`Loaded "${found.name}"!`);
+	}
+
+	function deleteSelectedPreset() {
+		if (!selectedPresetId) return;
+		const next = savedPresets.filter((p) => p.id !== selectedPresetId);
+		persistPresetsList(next);
+		if (next.length > 0) {
+			selectedPresetId = next[0].id;
+			presetNameInput = next[0].name;
+		} else {
+			selectedPresetId = '';
+			presetNameInput = 'Main Account';
+		}
+		showPresetFeedback('Deleted');
+	}
+
+	function resetAllSettings() {
+		const defaults = defaultSettings();
+		settings = defaults;
+		mode = 'calculated';
+		showXl = false;
+		showSuper = false;
+		sessionMinutes = defaults.sessionMinutes;
+		clearedSourceCounts = {};
+		clearedEggsPerHatch = false;
+		manualValues = sanitizeManualValues(
+			Object.fromEntries(
+				manualFields.map((field) => {
+					const stat = data.stats.find((s) => s.id === field.id)!;
+					const line = data.menuDisplay.lines.find((l) => l.stat === field.id);
+					if (field.id === 'xlChance') {
+						return [field.id, Math.round(1 / baseSecretXlChance)];
+					}
+					return [
+						field.id,
+						line ? formatMenuValue(line.format, stat.initial, stat.scale).value : undefined
+					];
+				})
+			)
+		);
+		showPresetFeedback('Reset!');
+	}
 	interface Option {
 		value: string;
 		label: string;
@@ -557,6 +726,65 @@
 						</Tabs.List>
 					</Card.Action>
 				</Card.Header>
+
+				<div class="flex flex-col gap-2 border-b border-border/60 px-6 py-3">
+					<div class="flex flex-wrap items-center gap-2">
+						{#if savedPresets.length > 0}
+							<select
+								aria-label="Select saved loadout"
+								class="h-8 rounded-md border border-input bg-background px-2.5 text-xs font-medium text-foreground focus:ring-1 focus:ring-ring focus:outline-none"
+								value={selectedPresetId}
+								onchange={(e) => handleSelectPreset(e.currentTarget.value)}
+							>
+								{#each savedPresets as preset (preset.id)}
+									<option value={preset.id}>{preset.name}</option>
+								{/each}
+							</select>
+							<Button size="sm" variant="outline" onclick={loadSelectedPreset}>Load</Button>
+						{/if}
+
+						<Input
+							type="text"
+							placeholder="Loadout name (e.g. Alt Account)"
+							class="h-8 w-40 text-xs"
+							bind:value={presetNameInput}
+						/>
+
+						{#if selectedPresetId}
+							<Button size="sm" variant="secondary" onclick={() => saveOrCreatePreset(false)}>
+								Update
+							</Button>
+						{/if}
+
+						<Button size="sm" variant="secondary" onclick={() => saveOrCreatePreset(true)}>
+							Save New
+						</Button>
+
+						{#if selectedPresetId}
+							<Button
+								size="sm"
+								variant="ghost"
+								class="text-muted-foreground hover:text-destructive"
+								onclick={deleteSelectedPreset}
+							>
+								Delete
+							</Button>
+						{/if}
+
+						<Button
+							size="sm"
+							variant="ghost"
+							class="ml-auto text-muted-foreground hover:text-destructive"
+							onclick={resetAllSettings}
+						>
+							Reset All
+						</Button>
+					</div>
+
+					{#if presetStatus}
+						<span class="text-xs font-medium text-emerald-400">{presetStatus}</span>
+					{/if}
+				</div>
 
 				<Card.Content>
 					<SettingsSection title={m.settings_egg_selection()}>
