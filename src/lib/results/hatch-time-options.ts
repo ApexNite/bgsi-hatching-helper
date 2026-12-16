@@ -50,7 +50,7 @@ export const HATCH_TIME_OPTIONS = [
 		id: 'session',
 		label: m.pet_time_session,
 		format: (chance, rate, batch, minutes, compactChances = false) => {
-			if (!isSessionMinutes(minutes)) return '';
+			if (!(chance > 0) || !isSessionMinutes(minutes)) return '';
 			const probability = chanceWithinSeconds(chance, rate, batch, minutes * 60);
 			const locale = getLocale();
 			if (probability === 0) return new Intl.NumberFormat(locale, { style: 'percent' }).format(0);
