@@ -33,6 +33,14 @@ test('session chance updates the results and remembers the chosen duration', asy
 	const shortSession = await table.innerText();
 	await settings.click();
 	await minutes.fill('180');
+	await minutes.fill('');
+	await expect(minutes).toHaveValue('');
+	await expect(minutes).toHaveAttribute('aria-invalid', 'true');
+	await page.reload();
+	await settings.click();
+	await expect(minutes).toHaveValue('');
+	await expect(minutes).toHaveAttribute('aria-invalid', 'true');
+	await minutes.fill('180');
 	await page.keyboard.press('Escape');
 	await expect.poll(() => table.innerText()).not.toBe(shortSession);
 	await page.reload();

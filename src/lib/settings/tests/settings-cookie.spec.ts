@@ -89,6 +89,11 @@ describe('settings cookie persistence', () => {
 		saved.manualValues.shinyChance = undefined;
 		saved.showXl = true;
 		saved.showSuper = true;
+		saved.clearedInputs = {
+			eggsPerHatch: true,
+			sourceCounts: ['high-roller'],
+			sessionMinutes: true
+		};
 
 		expect(writeSettingsCookie(jar.access, saved)).toBe('saved');
 		const reloaded = readSettingsCookie(jar.access, data, manualDefaults);
@@ -98,6 +103,7 @@ describe('settings cookie persistence', () => {
 			mode: 'manual',
 			showXl: true,
 			showSuper: true,
+			clearedInputs: { eggsPerHatch: true, sourceCounts: ['high-roller'], sessionMinutes: true },
 			settings: {
 				sources: {
 					'lucky-potion': { level: 'infinity' },
@@ -133,6 +139,37 @@ describe('settings cookie persistence', () => {
 		expect(readSettingsCookie(cookieJar().access, data, manualDefaults)).toEqual({
 			status: 'missing'
 		});
+	});
+
+	it('accepts legacy cookies and ignores invalid cleared input identifiers', () => {
+		const jar = cookieJar();
+		expect(writeSettingsCookie(jar.access, state())).toBe('saved');
+		const legacy = readSettingsCookie(jar.access, data, manualDefaults);
+		expect(legacy.status).toBe('loaded');
+		if (legacy.status === 'loaded') expect(legacy.clearedInputs).toBeUndefined();
+
+		jar.access.write(
+			`${SETTINGS_COOKIE_NAME}=${encodeURIComponent(
+				JSON.stringify({
+					version: 1,
+					settings: defaultSettings(),
+					clearedInputs: {
+						eggsPerHatch: 'true',
+						sessionMinutes: true,
+						sourceCounts: ['high-roller', 'high-roller', 'lucky-potion', 'unknown', 3]
+					}
+				})
+			)}`
+		);
+		const loaded = readSettingsCookie(jar.access, data, manualDefaults);
+		expect(loaded.status).toBe('loaded');
+		if (loaded.status === 'loaded') {
+			expect(loaded.clearedInputs).toEqual({
+				eggsPerHatch: false,
+				sessionMinutes: true,
+				sourceCounts: ['high-roller']
+			});
+		}
 	});
 
 	it('rejects malformed or unsupported cookie contents', () => {

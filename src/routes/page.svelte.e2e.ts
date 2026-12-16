@@ -34,6 +34,10 @@ test('manual inputs only keep positive whole numbers', async ({ page }) => {
 	const luck = page.locator('#luck');
 	await luck.fill('12.5');
 	await expect(luck).toHaveValue('12');
+	await luck.fill('');
+	await expect(luck).toHaveValue('');
+	await page.reload();
+	await expect(luck).toHaveValue('');
 	await luck.fill('-1');
 	await expect(luck).toHaveValue('');
 	const secretLuck = page.locator('#secretLuck');

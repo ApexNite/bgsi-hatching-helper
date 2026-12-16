@@ -20,6 +20,7 @@ export interface PersistedCalculatorState {
 	manualValues: Record<string, number | undefined>;
 	showXl?: boolean;
 	showSuper?: boolean;
+	clearedInputs?: { eggsPerHatch?: boolean; sourceCounts?: string[]; sessionMinutes?: boolean };
 }
 
 export type SettingsCookieLoad =
@@ -148,6 +149,7 @@ function isValidPayload(value: unknown): value is {
 	manualValues?: unknown;
 	showXl?: unknown;
 	showSuper?: unknown;
+	clearedInputs?: unknown;
 } {
 	return (
 		isRecord(value) &&
@@ -187,7 +189,24 @@ export function readSettingsCookie(
 		mode: payload.mode === 'manual' ? 'manual' : 'calculated',
 		manualValues: sanitizeManualValues(payload.manualValues, manualDefaults),
 		showXl: payload.showXl === true,
-		showSuper: payload.showSuper === true
+		showSuper: payload.showSuper === true,
+		clearedInputs: isRecord(payload.clearedInputs)
+			? {
+					eggsPerHatch: payload.clearedInputs.eggsPerHatch === true,
+					sessionMinutes: payload.clearedInputs.sessionMinutes === true,
+					sourceCounts: Array.isArray(payload.clearedInputs.sourceCounts)
+						? [
+								...new Set(
+									payload.clearedInputs.sourceCounts.filter(
+										(id): id is string =>
+											typeof id === 'string' &&
+											data.sources.some((source) => source.id === id && source.count)
+									)
+								)
+							]
+						: []
+				}
+			: undefined
 	};
 }
 
@@ -201,6 +220,7 @@ export function writeSettingsCookie(
 		mode: state.mode,
 		showXl: state.showXl === true,
 		showSuper: state.showSuper === true,
+		clearedInputs: state.clearedInputs,
 		manualValues: Object.fromEntries(
 			Object.entries(state.manualValues).map(([id, value]) => [id, value ?? null])
 		)

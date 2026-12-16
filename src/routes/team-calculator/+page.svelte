@@ -85,6 +85,8 @@
 	let constraints = $state(emptyTeamConstraints());
 	let equipsOverride = $state<number | null>(null);
 	let superEquips = $state(DEFAULT_SUPER_EQUIPS);
+	let clearedEquips = $state(false);
+	let clearedSuperEquips = $state(false);
 	let accounts = $state.raw<Account[]>([]);
 	let errors = $state.raw<string[]>([]);
 	let loading = $state(false);
@@ -227,12 +229,14 @@
 	}
 
 	function setEquips(value: unknown) {
+		clearedEquips = value == null;
 		const n = Math.round(Number(value));
 		equipsOverride =
 			Number.isFinite(n) && n > 0 ? Math.max(maxLockedCount, Math.min(n, MAX_EQUIPS)) : null;
 	}
 
 	function setSuperEquips(value: unknown) {
+		clearedSuperEquips = value == null;
 		superEquips =
 			typeof value === 'number' && Number.isFinite(value)
 				? Math.max(0, Math.min(MAX_SUPER_EQUIPS, Math.round(value)))
@@ -290,6 +294,8 @@
 		if (savedStat) stat = savedStat;
 		equipsOverride = saved.equips ?? null;
 		superEquips = saved.superEquips ?? DEFAULT_SUPER_EQUIPS;
+		clearedEquips = saved.clearedEquips === true && equipsOverride === null;
+		clearedSuperEquips = saved.clearedSuperEquips === true && superEquips === DEFAULT_SUPER_EQUIPS;
 		constraints = sanitizeTeamConstraints(savedConstraints);
 		return true;
 	}
@@ -310,7 +316,15 @@
 		try {
 			localStorage.setItem(
 				STORAGE_KEY,
-				JSON.stringify({ queries, stat, equips: equipsOverride, superEquips, constraints })
+				JSON.stringify({
+					queries,
+					stat,
+					equips: equipsOverride,
+					superEquips,
+					constraints,
+					clearedEquips,
+					clearedSuperEquips
+				})
 			);
 		} catch {
 			storageWarning = true;
@@ -517,7 +531,7 @@
 								max={MAX_EQUIPS}
 								step={1}
 								aria-label="{m.team_total_equips()} {m.team_pet_equips()}"
-								bind:value={() => equips, setEquips}
+								bind:value={() => (clearedEquips ? undefined : equips), setEquips}
 							/>
 						</Field.Field>
 						<Field.Field class="min-w-0 gap-1">
@@ -531,7 +545,7 @@
 								max={MAX_SUPER_EQUIPS}
 								step={1}
 								aria-label={m.team_super_pet_equips()}
-								bind:value={() => superEquips, setSuperEquips}
+								bind:value={() => (clearedSuperEquips ? undefined : superEquips), setSuperEquips}
 							/>
 						</Field.Field>
 						<Button

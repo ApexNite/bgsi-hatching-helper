@@ -76,6 +76,8 @@
 	let today = $state(new Date());
 	let mode = $state<'calculated' | 'manual'>('calculated');
 	let settings = $state(defaultSettings());
+	let clearedSourceCounts = $state<Record<string, boolean>>({});
+	let clearedEggsPerHatch = $state(false);
 	let cookieLoadStatus = $state<SettingsCookieLoad['status']>();
 	let cookieSaveStatus = $state<SettingsCookieSave>();
 	const cookie = {
@@ -91,7 +93,7 @@
 					? m.settings_storage_write_failure()
 					: ''
 	);
-	let sessionMinutes = $derived<number | undefined>(settings.sessionMinutes);
+	let sessionMinutes = $state<number | undefined>(defaultSettings().sessionMinutes);
 	let eggOpen = $state(false);
 	let openSingleSelect = $state<string>();
 	let eggTrigger = $state<HTMLButtonElement>(null!);
@@ -125,6 +127,14 @@
 			manualValues = sanitizeManualValues(restored.manualValues);
 			showXl = restored.showXl === true;
 			showSuper = restored.showSuper === true;
+			const cleared = restored.clearedInputs;
+			sessionMinutes = cleared?.sessionMinutes ? undefined : settings.sessionMinutes;
+			clearedEggsPerHatch = cleared?.eggsPerHatch === true && settings.eggsPerHatch === 1;
+			clearedSourceCounts = Object.fromEntries(
+				(cleared?.sourceCounts ?? [])
+					.filter((id) => getCount(settings, id) === 0)
+					.map((id) => [id, true])
+			);
 		}
 		cookieLoadStatus = restored.status;
 
@@ -276,12 +286,21 @@
 
 	function persistSettings() {
 		if (cookieLoadStatus !== 'loaded' && cookieLoadStatus !== 'missing') return;
+		const clearedCounts = Object.keys(clearedSourceCounts).filter((id) => clearedSourceCounts[id]);
 		cookieSaveStatus = writeSettingsCookie(cookie, {
 			settings,
 			mode,
 			manualValues,
 			showXl,
-			showSuper
+			showSuper,
+			clearedInputs:
+				clearedEggsPerHatch || clearedCounts.length || sessionMinutes === undefined
+					? {
+							eggsPerHatch: clearedEggsPerHatch || undefined,
+							sourceCounts: clearedCounts.length ? clearedCounts : undefined,
+							sessionMinutes: sessionMinutes === undefined || undefined
+						}
+					: undefined
 		});
 	}
 	$effect(persistSettings);
@@ -404,7 +423,13 @@
 			step={1}
 			placeholder="0"
 			title={label('data_label', source.count.label)}
-			bind:value={() => getCount(settings, source.id), (v) => setCount(settings, source, v)}
+			bind:value={
+				() => (clearedSourceCounts[source.id] ? undefined : getCount(settings, source.id)),
+				(v) => {
+					setCount(settings, source, v);
+					clearedSourceCounts[source.id] = v == null;
+				}
+			}
 		/>
 	{:else}
 		<Checkbox
@@ -447,7 +472,10 @@
 						]
 					: options,
 				isRift ? selectValue(settings, row) || noRiftValue : selectValue(settings, row),
-				(value) => setSelectValue(settings, row, isRift && value === noRiftValue ? '' : value),
+				(value) => {
+					if (row.other) delete clearedSourceCounts[row.other.id];
+					setSelectValue(settings, row, isRift && value === noRiftValue ? '' : value);
+				},
 				isRift
 					? undefined
 					: row.source.noneLabel
@@ -624,8 +652,11 @@
 								min={1}
 								step={1}
 								bind:value={
-									() => settings.eggsPerHatch,
-									(v) => (settings.eggsPerHatch = sanitizeEggsPerHatch(v))
+									() => (clearedEggsPerHatch ? undefined : settings.eggsPerHatch),
+									(v) => {
+										clearedEggsPerHatch = v == null;
+										settings.eggsPerHatch = sanitizeEggsPerHatch(v);
+									}
 								}
 							/>
 						</SettingField>
