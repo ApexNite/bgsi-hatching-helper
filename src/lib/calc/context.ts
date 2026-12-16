@@ -24,6 +24,7 @@ export interface PetContext {
 	rarity: Rarity;
 	tags: string[];
 	baseChance: number;
+	sourceBaseChance?: number;
 }
 
 export interface EvalContext {
@@ -160,6 +161,11 @@ export function matchPet(sel: PetSelector, pet: PetContext | undefined): boolean
 	if (sel.tags && !sel.tags.some((t) => pet.tags.includes(t))) return false;
 	if (sel.excludeTags && sel.excludeTags.some((t) => pet.tags.includes(t))) return false;
 	if (sel.maxBaseChance !== undefined && !(pet.baseChance <= sel.maxBaseChance)) return false;
+	if (
+		sel.maxSourceBaseChance !== undefined &&
+		!((pet.sourceBaseChance ?? pet.baseChance) <= sel.maxSourceBaseChance)
+	)
+		return false;
 	return true;
 }
 

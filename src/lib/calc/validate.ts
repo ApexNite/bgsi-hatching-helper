@@ -108,7 +108,16 @@ export function validateGameData(data: GameData): string[] {
 		const keys = Object.keys(sel);
 		if (keys.length === 0) err(where, 'empty pet selector; omit it to target every pet');
 		for (const key of keys) {
-			if (!['ids', 'rarities', 'tags', 'excludeTags', 'maxBaseChance'].includes(key)) {
+			if (
+				![
+					'ids',
+					'rarities',
+					'tags',
+					'excludeTags',
+					'maxBaseChance',
+					'maxSourceBaseChance'
+				].includes(key)
+			) {
 				err(where, `unknown pet selector key "${key}"`);
 			}
 		}

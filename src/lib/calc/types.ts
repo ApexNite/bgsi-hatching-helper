@@ -66,6 +66,7 @@ export interface PetSelector {
 	tags?: string[];
 	excludeTags?: string[];
 	maxBaseChance?: number;
+	maxSourceBaseChance?: number;
 }
 
 export interface Condition {

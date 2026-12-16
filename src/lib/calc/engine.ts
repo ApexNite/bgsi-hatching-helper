@@ -122,11 +122,12 @@ export function createEngine(data: GameData): Engine {
 		return ctx;
 	}
 
-	const petContext = (def: PetDef, baseChance: number): PetContext => ({
+	const petContext = (def: PetDef, baseChance: number, sourceBaseChance?: number): PetContext => ({
 		id: def.id,
 		rarity: def.rarity,
 		tags: def.tags,
-		baseChance
+		baseChance,
+		...(sourceBaseChance !== undefined ? { sourceBaseChance } : {})
 	});
 
 	function trueLuckFactor(pet: PetContext, injected: boolean, amounts: Record<string, number>) {
@@ -143,9 +144,14 @@ export function createEngine(data: GameData): Engine {
 		return product * (1 + sum);
 	}
 
-	function entryFor(def: PetDef, chance: number, extra: Partial<Entry> = {}): Entry {
+	function entryFor(
+		def: PetDef,
+		chance: number,
+		extra: Partial<Entry> = {},
+		sourceBaseChance?: number
+	): Entry {
 		return {
-			pet: petContext(def, chance),
+			pet: petContext(def, chance, sourceBaseChance),
 			weight: chance,
 			trueLuck: 1,
 			def,
@@ -244,15 +250,24 @@ export function createEngine(data: GameData): Engine {
 	function infinityPool(egg: EggDef, ctx: EvalContext, states: PeriodicState[]) {
 		const world = ctx.selection.infinityWorld;
 		if (!world) throw new Error(`Egg "${egg.id}" needs selection.infinityWorld`);
-		const weights = new Map<string, number>();
+		const weights = new Map<string, { weight: number; sourceBaseChance: number }>();
 		for (const source of data.eggs) {
 			if (source.infinityPool !== world) continue;
-			for (const e of source.pets) weights.set(e.id, (weights.get(e.id) ?? 0) + e.chance);
+			for (const e of source.pets) {
+				const current = weights.get(e.id);
+				weights.set(e.id, {
+					weight: (current?.weight ?? 0) + e.chance,
+					sourceBaseChance: Math.min(current?.sourceBaseChance ?? Infinity, e.chance)
+				});
+			}
 		}
-		const byRarity = new Map<Rarity, { def: PetDef; weight: number }[]>();
-		for (const [id, weight] of weights) {
+		const byRarity = new Map<Rarity, { def: PetDef; weight: number; sourceBaseChance: number }[]>();
+		for (const [id, { weight, sourceBaseChance }] of weights) {
 			const def = pets.get(id)!;
-			byRarity.set(def.rarity, [...(byRarity.get(def.rarity) ?? []), { def, weight }]);
+			byRarity.set(def.rarity, [
+				...(byRarity.get(def.rarity) ?? []),
+				{ def, weight, sourceBaseChance }
+			]);
 		}
 		const rows = egg.infinity!.rarities.filter((r) => byRarity.has(r.rarity));
 		const rowTotal = rows.reduce((a, r) => a + r.chance, 0);
@@ -272,8 +287,10 @@ export function createEngine(data: GameData): Engine {
 		rows.forEach((row, r) => {
 			const group = byRarity.get(row.rarity)!;
 			const groupTotal = group.reduce((a, p) => a + p.weight, 0);
-			for (const { def, weight } of group) {
-				entries.push(entryFor(def, (rowEntries[r].pet.baseChance * weight) / groupTotal));
+			for (const { def, weight, sourceBaseChance } of group) {
+				entries.push(
+					entryFor(def, (rowEntries[r].pet.baseChance * weight) / groupTotal, {}, sourceBaseChance)
+				);
 			}
 		});
 		entries.push(...injected);
