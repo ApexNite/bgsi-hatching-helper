@@ -246,21 +246,28 @@
 		calculatePetAggregates(sortedPets, settings.petAggregates, { xl: showXl, super: showSuper })
 	);
 	const petTableRows = $derived.by(() => {
+		const visiblePets = sortedPets
+			.map((pet) => ({
+				type: 'pet' as const,
+				pet,
+				isSuper: showSuper && pet.variantChances.super > 0
+			}))
+			.filter(
+				({ pet, isSuper }) =>
+					(!settings.hideNonSpecialPets ||
+						!['common', 'unique', 'rare', 'epic'].includes(pet.rarity)) &&
+					(!settings.hideLegendaryPets || pet.rarity !== 'legendary' || isSuper)
+			);
 		return [
-			...sortedPets
-				.map((pet) => ({
-					type: 'pet' as const,
-					pet,
-					isSuper: showSuper && pet.variantChances.super > 0
-				}))
-				.filter(
-					({ pet, isSuper }) =>
-						(!settings.hideNonSpecialPets ||
-							!['common', 'unique', 'rare', 'epic'].includes(pet.rarity)) &&
-						(!settings.hideLegendaryPets || pet.rarity !== 'legendary' || isSuper)
-				),
+			...visiblePets,
 			...aggregateRows
-				.filter((aggregate) => !settings.hideLegendaryPets || aggregate.id !== 'legendary')
+				.filter(
+					(aggregate) =>
+						!settings.hideLegendaryPets ||
+						aggregate.id !== 'legendary' ||
+						(showSuper &&
+							visiblePets.some(({ pet, isSuper }) => pet.rarity === 'legendary' && isSuper))
+				)
 				.map((aggregate) => ({ type: 'aggregate' as const, aggregate }))
 		].toSorted(comparePetTableRows);
 	});
@@ -936,7 +943,11 @@
 															◯
 														</span>
 														<div class="flex min-w-0 flex-col items-start gap-1">
-															<span>{petAggregateLabel(aggregate.id)()}</span>
+															<span>
+																{showSuper && aggregate.id === 'legendary'
+																	? m.pet_aggregate_super_legendary()
+																	: petAggregateLabel(aggregate.id)()}
+															</span>
 															<Badge variant="outline" class={rarityBadgeClasses(rarity)}>
 																{label('rarity', rarity, rarity[0].toUpperCase() + rarity.slice(1))}
 															</Badge>

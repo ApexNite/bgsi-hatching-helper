@@ -65,8 +65,9 @@ export function calculatePetAggregates(
 			shinyMythic: 0
 		};
 		for (const pet of members) {
-			total.sortChance += pet.chance;
-			const isSuper = variants.super && pet.variantChances.super > 0;
+			if (id !== 'legendary' || !variants.super || pet.variantChances.super > 0)
+				total.sortChance += pet.chance;
+			const isSuper = variants.super && (id === 'legendary' || pet.variantChances.super > 0);
 			const suffix = `${variants.xl ? '-xl' : ''}${isSuper ? '-super' : ''}`;
 			total.chance += suffix ? (pet.combos[suffix.slice(1)] ?? 0) : pet.chance;
 			total.shiny += pet.combos[`shiny${suffix}`] ?? 0;

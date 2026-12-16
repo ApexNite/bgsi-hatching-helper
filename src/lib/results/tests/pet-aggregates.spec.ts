@@ -25,7 +25,7 @@ function pet(
 }
 
 describe('pet aggregates', () => {
-	it('sums the displayed per-pet chances for each variant column', () => {
+	it('sums only super legendary chances when the super variant is selected', () => {
 		const pets = [
 			pet(
 				'legendary-a',
@@ -34,6 +34,7 @@ describe('pet aggregates', () => {
 				0.2,
 				{ super: 0.5 },
 				{
+					super: 0.01,
 					'xl-super': 0.002,
 					'shiny-xl-super': 0.0002,
 					'mythic-xl-super': 0.0004,
@@ -58,18 +59,27 @@ describe('pet aggregates', () => {
 		const [aggregate] = calculatePetAggregates(pets, ['legendary'], { xl: true, super: true });
 		expect(aggregate).toMatchObject({
 			id: 'legendary',
-			chance: 0.042,
-			shiny: 0.0042,
-			mythic: 0.0084,
-			shinyMythic: 0.00084
+			chance: 0.002,
+			shiny: 0.0002,
+			mythic: 0.0004,
+			shinyMythic: 0.00004
 		});
-		expect(aggregate.sortChance).toBeCloseTo(0.6);
+		expect(aggregate.sortChance).toBeCloseTo(0.2);
+
+		const [withoutXl] = calculatePetAggregates(pets, ['legendary'], { xl: false, super: true });
+		expect(withoutXl.chance).toBe(0.01);
+		const [withoutSuper] = calculatePetAggregates(pets, ['legendary'], {
+			xl: true,
+			super: false
+		});
+		expect(withoutSuper.chance).toBeCloseTo(0.04);
 	});
 
-	it('sorts aggregates by base summed chance within their rarity tier, independent of variants', () => {
+	it('sorts the super legendary aggregate among pets by its eligible members', () => {
 		const pets = [
-			pet('legendary-a', 'legendary', [], 0.2, { super: 0.5 }, { 'xl-super': 0.01 }, 0.02),
-			pet('legendary-b', 'legendary', [], 0.1, {}, { xl: 0.02 }, 0.01)
+			pet('regular', 'legendary', [], 0.5),
+			pet('super-a', 'legendary', [], 0.08, { super: 0.5 }, { 'xl-super': 0.01 }),
+			pet('super-b', 'legendary', [], 0.04, { super: 0.5 }, { 'xl-super': 0.005 })
 		];
 		const sortedNames = (variants: { xl: boolean; super: boolean }) => {
 			const [aggregate] = calculatePetAggregates(pets, ['legendary'], variants);
@@ -81,19 +91,27 @@ describe('pet aggregates', () => {
 				.map((row) => (row.type === 'pet' ? row.pet.id : 'aggregate'));
 		};
 
-		for (const variants of [
-			{ xl: false, super: false },
-			{ xl: true, super: false },
-			{ xl: false, super: true },
-			{ xl: true, super: true }
-		]) {
-			expect(sortedNames(variants)).toEqual(['aggregate', 'legendary-a', 'legendary-b']);
+		for (const xl of [false, true]) {
+			expect(sortedNames({ xl, super: false })).toEqual([
+				'aggregate',
+				'regular',
+				'super-a',
+				'super-b'
+			]);
+			expect(sortedNames({ xl, super: true })).toEqual([
+				'regular',
+				'aggregate',
+				'super-a',
+				'super-b'
+			]);
 		}
 		const [base] = calculatePetAggregates(pets, ['legendary'], { xl: false, super: false });
-		const [variants] = calculatePetAggregates(pets, ['legendary'], { xl: true, super: true });
-		expect(base.sortChance).toBeCloseTo(0.3);
-		expect(variants.sortChance).toBe(base.sortChance);
-		expect(variants.chance).not.toBe(base.chance);
+		const [superAggregate] = calculatePetAggregates(pets, ['legendary'], {
+			xl: true,
+			super: true
+		});
+		expect(base.sortChance).toBeCloseTo(0.62);
+		expect(superAggregate.sortChance).toBeCloseTo(0.12);
 	});
 
 	it('includes secret, celestial, infinity, and void according to rarity thresholds', () => {
@@ -113,6 +131,11 @@ describe('pet aggregates', () => {
 		expect(rows[0].chance).toBeCloseTo(0.1);
 		expect(rows[1].chance).toBeCloseTo(0.09);
 		expect(rows[2].chance).toBeCloseTo(0.07);
+		const superRows = calculatePetAggregates(pets, ['secret', 'celestial', 'infinity'], {
+			xl: false,
+			super: true
+		});
+		expect(superRows.map((row) => row.sortChance)).toEqual(rows.map((row) => row.sortChance));
 	});
 
 	it('deduplicates sets containing void at the lowest enabled threshold', () => {
