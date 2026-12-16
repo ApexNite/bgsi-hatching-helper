@@ -10,7 +10,7 @@ describe('formatChance', () => {
 		[0.00100001, '0.1%'],
 		[0.001, '1 / 1,000'],
 		[0.000000001, '1 / 1,000,000,000'],
-		[1 / 1_000_000_000_000, '1 / 1T']
+		[1 / 10_000_000_000_000, '1 / 10T']
 	])('formats probability %s as %s', (chance, expected) => {
 		expect(formatChance(chance)).toBe(expected);
 	});
