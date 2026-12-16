@@ -27,7 +27,7 @@ export function formatChance(
 		});
 		return numberFormat.format(chance);
 	};
-	const compactThreshold = compact ? 1_000_000 : 1_000_000_000_000;
+	const compactThreshold = compact ? 1_000_000 : 10_000_000_000_000;
 	const formatFraction = () => {
 		const denominator = Math.round(1 / chance);
 		const value = new Intl.NumberFormat(
