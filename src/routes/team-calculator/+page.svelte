@@ -524,6 +524,7 @@
 							</Field.FieldLabel>
 							<Input
 								id="equips"
+								placeholder="15"
 								class="max-sm:min-h-11 max-sm:min-w-0 max-sm:text-base"
 								type="number"
 								inputmode="numeric"
@@ -538,6 +539,7 @@
 							<Field.FieldLabel for="super-equips">{m.variant_super()}</Field.FieldLabel>
 							<Input
 								id="super-equips"
+								placeholder="3"
 								class="max-sm:min-h-11 max-sm:min-w-0 max-sm:text-base"
 								type="number"
 								inputmode="numeric"

@@ -646,6 +646,7 @@
 						>
 							<Input
 								id="eggs-per-hatch"
+								placeholder="1"
 								class="max-md:min-h-11 max-md:text-base"
 								type="number"
 								inputmode="numeric"
