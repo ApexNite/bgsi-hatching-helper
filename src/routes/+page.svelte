@@ -455,7 +455,17 @@
 		label={row.kind === 'multiselect'
 			? label('category', row.category)
 			: settingSourceLabel(row.source.category, row.id, row.source.name)}
-		icon={row.kind === 'multiselect' ? categoryImage(row.category) : sourceImage(row.id)}
+		icon={row.kind === 'multiselect'
+			? categoryImage(row.category)
+			: sourceImage(
+					row.id,
+					row.kind === 'select' &&
+						['lucky-potion', 'mythic-potion', 'speed-potion', 'luck-rune', 'secret-rune'].includes(
+							row.id
+						)
+						? selectValue(settings, row)
+						: undefined
+				)}
 	>
 		{#if row.kind === 'select'}
 			{@const isRift = row.id === 'rift'}
