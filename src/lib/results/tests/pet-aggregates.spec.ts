@@ -46,7 +46,7 @@ describe('pet aggregates', () => {
 				'legendary',
 				[],
 				0.4,
-				{},
+				{ super: 0.5 },
 				{
 					xl: 0.04,
 					'shiny-xl': 0.004,
@@ -64,7 +64,7 @@ describe('pet aggregates', () => {
 			mythic: 0.0004,
 			shinyMythic: 0.00004
 		});
-		expect(aggregate.sortChance).toBeCloseTo(0.2);
+		expect(aggregate.sortChance).toBeCloseTo(0.6);
 
 		const [withoutXl] = calculatePetAggregates(pets, ['legendary'], { xl: false, super: true });
 		expect(withoutXl.chance).toBe(0.01);
@@ -158,5 +158,17 @@ describe('pet aggregates', () => {
 				super: false
 			})
 		).toEqual([]);
+	});
+
+	it('requires two eligible super legendary pets for a super aggregate', () => {
+		const pets = [
+			pet('super-legendary', 'legendary', [], 0.1, { super: 0.5 }, { super: 0.02 }),
+			pet('regular-legendary', 'legendary', [], 0.2)
+		];
+
+		expect(calculatePetAggregates(pets, ['legendary'], { xl: false, super: true })).toEqual([]);
+		expect(calculatePetAggregates(pets, ['legendary'], { xl: false, super: false })).toHaveLength(
+			1
+		);
 	});
 });

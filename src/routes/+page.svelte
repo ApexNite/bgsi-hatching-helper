@@ -949,6 +949,9 @@
 																	: petAggregateLabel(aggregate.id)()}
 															</span>
 															<Badge variant="outline" class={rarityBadgeClasses(rarity)}>
+																{#if showSuper && aggregate.id === 'legendary'}<span>
+																		{m.variant_super()}
+																	</span>{/if}
 																{label('rarity', rarity, rarity[0].toUpperCase() + rarity.slice(1))}
 															</Badge>
 														</div>

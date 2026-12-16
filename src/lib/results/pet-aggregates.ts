@@ -46,7 +46,11 @@ export function calculatePetAggregates(
 
 	for (const id of PET_AGGREGATE_OPTIONS) {
 		if (!selectedIds.has(id)) continue;
-		const members = pets.filter((pet) => matchesAggregate(pet, id));
+		const members = pets.filter(
+			(pet) =>
+				matchesAggregate(pet, id) &&
+				(id !== 'legendary' || !variants.super || pet.variantChances.super > 0)
+		);
 		if (members.length < 2) continue;
 
 		const signature = members

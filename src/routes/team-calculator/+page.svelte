@@ -148,10 +148,10 @@
 
 	function variants(pet: TeamPet): string[] {
 		return [
-			pet.super && 'super',
 			pet.shiny && 'shiny',
 			pet.mythic && 'mythic',
-			pet.xl && 'xl'
+			pet.xl && 'xl',
+			pet.super && 'super'
 		].filter((v): v is string => !!v);
 	}
 

@@ -28,7 +28,7 @@ test('can load and manage a team in memory when preferences cannot be saved', as
 				profile: { user_id: 42, username: 'TeamTest' },
 				inventory: {
 					data: {
-						Pets: [{ Id: 'one', Name: petName }],
+						Pets: [{ Id: 'one', Name: petName, Shiny: true, Mythic: true, XL: true, Super: true }],
 						Teams: [{ Pets: ['one'] }]
 					}
 				}
@@ -42,7 +42,9 @@ test('can load and manage a team in memory when preferences cannot be saved', as
 
 	const items = page.locator('[data-slot="item"]');
 	await expect(items).toHaveCount(1);
-	await expect(items.locator('[data-slot="item-title"]')).toHaveText(petName);
+	await expect(items.locator('[data-slot="item-title"]')).toHaveText(
+		`Shiny Mythic XL Super ${petName}`
+	);
 
 	await page.getByRole('button', { name: `Lock ${petName} for Bubbles` }).click();
 	await expect(page.getByRole('button', { name: `Unlock ${petName} for Bubbles` })).toHaveAttribute(
