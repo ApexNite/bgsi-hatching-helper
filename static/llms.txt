@@ -1,0 +1,12 @@
+# Hatching Helper
+
+> A browser-based Bubble Gum Simulator Infinity calculator for estimating pet hatch chances and times, with a tool for optimizing pet teams.
+
+## Tools
+
+- [Hatching calculator](https://hatchinghelper.com/): Estimate pet chances and hatching times using game settings and boosts.
+- [Team calculator](https://hatchinghelper.com/team-calculator): Find a strong pet team for a selected stat using player account data.
+
+## Source
+
+- [GitHub repository](https://github.com/ApexNite/bgsi-hatching-helper): Source code and project information.
