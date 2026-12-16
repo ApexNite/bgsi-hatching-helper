@@ -1,7 +1,7 @@
 [
 	{
 		"id": "christmas-hatchers",
-		"name": "Egg hatchers",
+		"name": "Players hatching",
 		"count": {
 			"label": "Players hatching"
 		},

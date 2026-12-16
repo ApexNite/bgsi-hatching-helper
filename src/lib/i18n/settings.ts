@@ -22,7 +22,7 @@ const shrineStats: Record<string, () => string> = {
 };
 
 const sourceLabels: Record<string, () => string> = {
-	'christmas-hatchers': m.settings_egg_hatchers,
+	'christmas-hatchers': m.settings_players_hatching,
 	'fragment-set-bonus': m.settings_fragment_set_complete,
 	'pets-mastery': m.settings_pets_mastery,
 	'guild-perks': m.settings_guild_perks,
