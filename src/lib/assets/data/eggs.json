@@ -965,6 +965,10 @@
 			{
 				"id": "santa-skull",
 				"chance": 4.0000000000000004e-11
+			},
+			{
+				"id": "void-robot",
+				"chance": 2e-14
 			}
 		]
 	},
@@ -1013,6 +1017,10 @@
 			{
 				"id": "the-nutcracker",
 				"chance": 7.999999999999999e-13
+			},
+			{
+				"id": "void-robot",
+				"chance": 2e-14
 			}
 		]
 	},
@@ -1049,6 +1057,10 @@
 			{
 				"id": "the-northern-star",
 				"chance": 2.0000000000000002e-11
+			},
+			{
+				"id": "void-robot",
+				"chance": 2e-14
 			}
 		]
 	},
@@ -1095,12 +1107,20 @@
 				"chance": 4.0000000000000004e-11
 			},
 			{
+				"id": "wintersource",
+				"chance": 1.25e-13
+			},
+			{
 				"id": "winter-s-vesper",
 				"chance": 1.25e-11
 			},
 			{
 				"id": "winter-solstice",
 				"chance": 9.999999999999999e-14
+			},
+			{
+				"id": "void-robot",
+				"chance": 2e-14
 			}
 		],
 		"states": [
@@ -1143,6 +1163,10 @@
 						"chance": 5e-11
 					},
 					{
+						"id": "wintersource",
+						"chance": 5e-13
+					},
+					{
 						"id": "winter-solstice",
 						"chance": 4e-13
 					},
@@ -1153,6 +1177,10 @@
 					{
 						"id": "void-seal",
 						"chance": 8e-13
+					},
+					{
+						"id": "void-robot",
+						"chance": 8e-14
 					}
 				]
 			}
