@@ -9,7 +9,7 @@
 			{
 				"stat": "luck",
 				"stage": "add",
-				"eggs": { "ids": ["starlight-egg", "hollygala-egg"] },
+				"eggs": { "ids": ["starlight-egg", "hollygala-egg", "northern-egg"] },
 				"value": {
 					"perCount": 0.00025
 				}

@@ -232,5 +232,29 @@
 			}
 		],
 		"effects": []
+	},
+		{
+		"id": "santa-elixir",
+		"name": "Santa Elixir IV",
+		"effects": [
+			{
+				"stat": "infinityLuck",
+				"stage": "add",
+				"eggs": { "ids": ["santa-egg", "starlight-egg", "hollygala-egg", "northern-egg"] },
+				"value": 0.3
+			},
+			{
+				"stat": "celestialLuck",
+				"stage": "add",
+				"eggs": { "ids": ["santa-egg", "starlight-egg", "hollygala-egg", "northern-egg"] },
+				"value": 0.2
+			},
+			{
+				"stat": "voidLuck",
+				"stage": "add",
+				"eggs": { "ids": ["santa-egg", "starlight-egg", "hollygala-egg", "northern-egg"] },
+				"value": 0.1
+			}
+		]
 	}
 ]
