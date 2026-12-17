@@ -19125,5 +19125,91 @@
 			"Gems": 225,
 			"IceCrystal": 250
 		}
+	},
+	{
+		"id": "void-robot",
+		"stats": {
+			"Bubbles": 400000,
+			"Gems": 2000,
+			"IceCrystal": 2000
+		}
+	},
+	{
+		"id": "wintersource",
+		"stats": {
+			"Bubbles": 300000,
+			"Gems": 333,
+			"IceCrystal": 2500
+		}
+	},
+	{
+		"id": "choco-bat",
+		"stats": {
+			"Bubbles": 44,
+			"CandyCane": 6
+		}
+	},
+	{
+		"id": "choco-dragon",
+		"stats": {
+			"Bubbles": 100,
+			"CandyCane": 12
+		}
+	},
+	{
+		"id": "chocolate-marshmallow",
+		"stats": {
+			"Bubbles": 4500,
+			"CandyCane": 40,
+			"IceCrystal": 40
+		}
+	},
+	{
+		"id": "corrupt-marshmallow",
+		"stats": {
+			"Bubbles": 40000,
+			"CandyCane": 80,
+			"IceCrystal": 80
+		}
+	},
+	{
+		"id": "swirly-marshmallow",
+		"stats": {
+			"Bubbles": 140000,
+			"CandyCane": 200,
+			"IceCrystal": 200
+		}
+	},
+	{
+		"id": "sleigh-doggy",
+		"stats": {
+			"Bubbles": 35000,
+			"CandyCane": 100,
+			"IceCrystal": 100
+		}
+	},
+	{
+		"id": "timeless-winter",
+		"stats": {
+			"Bubbles": 333333,
+			"CandyCane": 777,
+			"IceCrystal": 777
+		}
+	},
+	{
+		"id": "giant-aurora-dragon",
+		"stats": {
+			"Bubbles": 50000,
+			"Gems": 225,
+			"IceCrystal": 250
+		}
+	},
+	{
+		"id": "santa-chocolate-chicken",
+		"stats": {
+			"Bubbles": 60000,
+			"CandyCane": 250,
+			"IceCrystal": 250
+		}
 	}
 ]
