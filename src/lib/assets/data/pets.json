@@ -14434,5 +14434,71 @@
 		"name": "Wintertide",
 		"rarity": "secret",
 		"tags": []
+	},
+	{
+		"id": "void-robot",
+		"name": "VOID ROBOT",
+		"rarity": "secret",
+		"tags": ["void", "no-mythic"]
+	},
+	{
+		"id": "wintersource",
+		"name": "Wintersource",
+		"rarity": "secret",
+		"tags": ["infinity"]
+	},
+	{
+		"id": "choco-bat",
+		"name": "Choco Bat",
+		"rarity": "common",
+		"tags": []
+	},
+	{
+		"id": "choco-dragon",
+		"name": "Choco Dragon",
+		"rarity": "epic",
+		"tags": []
+	},
+	{
+		"id": "chocolate-marshmallow",
+		"name": "Chocolate Marshmallow",
+		"rarity": "legendary",
+		"tags": []
+	},
+	{
+		"id": "corrupt-marshmallow",
+		"name": "Corrupt Marshmallow",
+		"rarity": "legendary",
+		"tags": []
+	},
+	{
+		"id": "swirly-marshmallow",
+		"name": "Swirly Marshmallow",
+		"rarity": "secret",
+		"tags": ["celestial"]
+	},
+	{
+		"id": "sleigh-doggy",
+		"name": "Sleigh Doggy",
+		"rarity": "legendary",
+		"tags": ["no-mythic"]
+	},
+	{
+		"id": "timeless-winter",
+		"name": "Timeless Winter",
+		"rarity": "secret",
+		"tags": ["infinity"]
+	},
+	{
+		"id": "giant-aurora-dragon",
+		"name": "Giant Aurora Dragon",
+		"rarity": "secret",
+		"tags": ["no-mythic"]
+	},
+	{
+		"id": "santa-chocolate-chicken",
+		"name": "Santa Chocolate Chicken",
+		"rarity": "secret",
+		"tags": ["celestial", "no-mythic"]
 	}
 ]
