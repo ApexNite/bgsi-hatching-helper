@@ -68,3 +68,23 @@ test('retains invalid PNGs and reports conversion errors', async (t) => {
 	await assert.rejects(optimizeImages([directory]), /unsupported image format/i);
 	assert.deepEqual(await readdir(directory), ['broken.png']);
 });
+
+test('resizes existing WebPs to 128x128 and skips correctly sized images', async (t) => {
+	const directory = await fixture(t);
+	await writeFile(
+		join(directory, 'large.webp'),
+		await png(256, 128).then((image) => sharp(image).webp().toBuffer())
+	);
+	await writeFile(
+		join(directory, 'square.webp'),
+		await png(128, 128).then((image) => sharp(image).webp().toBuffer())
+	);
+
+	assert.equal((await optimizeImages([directory])).count, 1);
+	for (const name of ['large.webp', 'square.webp']) {
+		const { width, height } = await sharp(await readFile(join(directory, name))).metadata();
+		assert.equal(width, 128);
+		assert.equal(height, 128);
+	}
+	assert.deepEqual(await optimizeImages([directory]), { count: 0, before: 0, after: 0 });
+});
