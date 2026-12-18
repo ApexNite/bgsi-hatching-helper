@@ -19131,7 +19131,8 @@
 		"stats": {
 			"Bubbles": 400000,
 			"Gems": 2000,
-			"IceCrystal": 2000
+			"IceCrystal": 2000,
+			"Candycanes": 2000
 		}
 	},
 	{
@@ -19146,14 +19147,16 @@
 		"id": "choco-bat",
 		"stats": {
 			"Bubbles": 44,
-			"CandyCane": 6
+			"CandyCane": 6,
+			"Candycanes": 6
 		}
 	},
 	{
 		"id": "choco-dragon",
 		"stats": {
 			"Bubbles": 100,
-			"CandyCane": 12
+			"CandyCane": 12,
+			"Candycanes": 12
 		}
 	},
 	{
@@ -19161,7 +19164,8 @@
 		"stats": {
 			"Bubbles": 4500,
 			"CandyCane": 40,
-			"IceCrystal": 40
+			"IceCrystal": 40,
+			"Candycanes": 40
 		}
 	},
 	{
@@ -19169,7 +19173,8 @@
 		"stats": {
 			"Bubbles": 40000,
 			"CandyCane": 80,
-			"IceCrystal": 80
+			"IceCrystal": 80,
+			"Candycanes": 80
 		}
 	},
 	{
@@ -19177,7 +19182,8 @@
 		"stats": {
 			"Bubbles": 140000,
 			"CandyCane": 200,
-			"IceCrystal": 200
+			"IceCrystal": 200,
+			"Candycanes": 200
 		}
 	},
 	{
@@ -19185,7 +19191,8 @@
 		"stats": {
 			"Bubbles": 35000,
 			"CandyCane": 100,
-			"IceCrystal": 100
+			"IceCrystal": 100,
+			"Candycanes": 100
 		}
 	},
 	{
@@ -19193,7 +19200,8 @@
 		"stats": {
 			"Bubbles": 333333,
 			"CandyCane": 777,
-			"IceCrystal": 777
+			"IceCrystal": 777,
+			"Candycanes": 777
 		}
 	},
 	{
@@ -19209,7 +19217,32 @@
 		"stats": {
 			"Bubbles": 60000,
 			"CandyCane": 250,
-			"IceCrystal": 250
+			"IceCrystal": 250,
+			"Candycanes": 250
+		}
+	},
+	{
+		"id": "glacier-guardian",
+		"stats": {
+			"Bubbles": 300000,
+			"Candycanes": 500,
+			"IceCrystal": 500
+		}
+	},
+	{
+		"id": "santa-elephant-plushie",
+		"stats": {
+			"Bubbles": 60000,
+			"Gems": 150,
+			"IceCrystal": 125
+		}
+	},
+	{
+		"id": "silent-knight",
+		"stats": {
+			"Bubbles": 175000,
+			"Candycanes": 300,
+			"IceCrystal": 300
 		}
 	}
 ]

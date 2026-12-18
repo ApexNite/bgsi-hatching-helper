@@ -31,20 +31,6 @@
 		"exemptFrom": ["secret-luck", "celestial-luck", "infinity-luck"],
 		"schedule": [
 			{
-				"date": "2026-12-16",
-				"pet": "snowflake-specter",
-				"eggs": {
-					"ids": ["lunar-egg"]
-				}
-			},
-			{
-				"date": "2026-12-17",
-				"pet": "og-xmas-bell",
-				"eggs": {
-					"ids": ["santa-egg"]
-				}
-			},
-			{
 				"date": "2026-12-18",
 				"pet": "og-peppermint-leviathan",
 				"eggs": {
@@ -161,6 +147,20 @@
 				"pet": "nightfall",
 				"eggs": {
 					"ids": ["atlantis-egg"]
+				}
+			},
+			{
+				"date": "2027-01-04",
+				"pet": "snowflake-specter",
+				"eggs": {
+					"ids": ["cyber-egg"]
+				}
+			},
+			{
+				"date": "2027-01-05",
+				"pet": "arctic-tundra",
+				"eggs": {
+					"ids": ["crystal-egg"]
 				}
 			}
 		]

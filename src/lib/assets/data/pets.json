@@ -14450,7 +14450,7 @@
 	{
 		"id": "choco-bat",
 		"name": "Choco Bat",
-		"rarity": "common",
+		"rarity": "rare",
 		"tags": []
 	},
 	{
@@ -14500,5 +14500,23 @@
 		"name": "Santa Chocolate Chicken",
 		"rarity": "secret",
 		"tags": ["celestial", "no-mythic"]
+	},
+	{
+		"id": "glacier-guardian",
+		"name": "Glacier Guardian",
+		"rarity": "secret",
+		"tags": ["infinity"]
+	},
+	{
+		"id": "santa-elephant-plushie",
+		"name": "Santa Elephant Plushie",
+		"rarity": "legendary",
+		"tags": ["no-mythic"]
+	},
+	{
+		"id": "silent-knight",
+		"name": "Silent Knight",
+		"rarity": "secret",
+		"tags": ["celestial"]
 	}
 ]
