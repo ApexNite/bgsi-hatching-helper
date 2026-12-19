@@ -940,7 +940,7 @@
 		"id": "santa-egg",
 		"name": "Santa Egg",
 		"releaseDate": "2026-11-28",
-		"tags": ["star-elixir", "ultra-infinity"],
+		"tags": ["ultra-infinity"],
 		"poolStatCaps": {
 			"luck": 20000,
 			"secretLuck": 3
@@ -967,6 +967,10 @@
 				"chance": 4.0000000000000004e-11
 			},
 			{
+				"id": "snowbot-2-0",
+				"chance": 8e-14
+			},
+			{
 				"id": "void-robot",
 				"chance": 2e-14
 			}
@@ -983,8 +987,16 @@
 				"chance": 0.65998
 			},
 			{
+				"id": "snowbot-2-0",
+				"chance": 8e-14
+			},
+			{
 				"id": "void-monster",
 				"chance": 2.5e-13
+			},
+			{
+				"id": "void-robot",
+				"chance": 2e-14
 			},
 			{
 				"id": "hollygala-deer",
@@ -1017,10 +1029,6 @@
 			{
 				"id": "the-nutcracker",
 				"chance": 7.999999999999999e-13
-			},
-			{
-				"id": "void-robot",
-				"chance": 2e-14
 			}
 		]
 	},
@@ -1059,6 +1067,10 @@
 				"chance": 2.0000000000000002e-11
 			},
 			{
+				"id": "snowbot-2-0",
+				"chance": 8e-14
+			},
+			{
 				"id": "void-robot",
 				"chance": 2e-14
 			}
@@ -1075,12 +1087,24 @@
 				"chance": 0.65998
 			},
 			{
+				"id": "wintersource",
+				"chance": 1.25e-13
+			},
+			{
+				"id": "snowbot-2-0",
+				"chance": 8e-14
+			},
+			{
 				"id": "northernlight-leviathan",
 				"chance": 4e-14
 			},
 			{
 				"id": "void-seal",
 				"chance": 1.9999999999999998e-13
+			},
+			{
+				"id": "void-robot",
+				"chance": 2e-14
 			},
 			{
 				"id": "aurora-cube",
@@ -1107,27 +1131,19 @@
 				"chance": 4.0000000000000004e-11
 			},
 			{
-				"id": "wintersource",
-				"chance": 1.25e-13
-			},
-			{
 				"id": "winter-s-vesper",
 				"chance": 1.25e-11
 			},
 			{
 				"id": "winter-solstice",
 				"chance": 9.999999999999999e-14
-			},
-			{
-				"id": "void-robot",
-				"chance": 2e-14
 			}
 		],
 		"states": [
 			{
 				"id": "4x-luck",
 				"name": "4x Luck",
-				"tags": ["star-elixir", "ultra-infinity"],
+				"tags": ["ultra-infinity"],
 				"matchesEggId": true,
 				"pets": [
 					{
