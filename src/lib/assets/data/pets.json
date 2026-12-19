@@ -14518,5 +14518,95 @@
 		"name": "Silent Knight",
 		"rarity": "secret",
 		"tags": ["celestial"]
+	},
+	{
+		"id": "bloodmoon-knight",
+		"name": "Bloodmoon Knight",
+		"rarity": "secret",
+		"tags": ["celestial", "no-mythic"]
+	},
+	{
+		"id": "cookie-overlord",
+		"name": "Cookie Overlord",
+		"rarity": "secret",
+		"tags": []
+	},
+	{
+		"id": "frostgrand-koi",
+		"name": "Frostgrand Koi",
+		"rarity": "secret",
+		"tags": ["celestial"]
+	},
+	{
+		"id": "frozen-demon",
+		"name": "Frozen Demon",
+		"rarity": "epic",
+		"tags": []
+	},
+	{
+		"id": "frozen-kitty",
+		"name": "Frozen Kitty",
+		"rarity": "common",
+		"tags": []
+	},
+	{
+		"id": "frozen-wolf",
+		"name": "Frozen Wolf",
+		"rarity": "rare",
+		"tags": []
+	},
+	{
+		"id": "glacier-defender",
+		"name": "Glacier Defender",
+		"rarity": "secret",
+		"tags": ["infinity"]
+	},
+	{
+		"id": "icy-dice-split",
+		"name": "Icy Dice Split",
+		"rarity": "legendary",
+		"tags": []
+	},
+	{
+		"id": "peppermidium",
+		"name": "Peppermidium",
+		"rarity": "secret",
+		"tags": ["celestial"]
+	},
+	{
+		"id": "polar-star",
+		"name": "Polar Star",
+		"rarity": "secret",
+		"tags": ["celestial"]
+	},
+	{
+		"id": "sleigh-bunny",
+		"name": "Sleigh Bunny",
+		"rarity": "secret",
+		"tags": ["celestial", "no-mythic"]
+	},
+	{
+		"id": "snowbot-2-0",
+		"name": "Snowbot 2.0",
+		"rarity": "secret",
+		"tags": ["infinity"]
+	},
+	{
+		"id": "the-glacier",
+		"name": "The Glacier",
+		"rarity": "secret",
+		"tags": []
+	},
+	{
+		"id": "the-ice-mage",
+		"name": "The Ice Mage",
+		"rarity": "legendary",
+		"tags": []
+	},
+	{
+		"id": "twilight-shard",
+		"name": "Twilight Shard",
+		"rarity": "secret",
+		"tags": ["no-mythic"]
 	}
 ]

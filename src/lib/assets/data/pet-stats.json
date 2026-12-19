@@ -19244,5 +19244,125 @@
 			"Candycanes": 300,
 			"IceCrystal": 300
 		}
+	},
+	{
+		"id": "bloodmoon-knight",
+		"stats": {
+			"Bubbles": 65000,
+			"Candycanes": 250,
+			"IceCrystal": 250
+		}
+	},
+	{
+		"id": "cookie-overlord",
+		"stats": {
+			"Bubbles": 50000,
+			"Gems": 185,
+			"IceCrystal": 125
+		}
+	},
+	{
+		"id": "frostgrand-koi",
+		"stats": {
+			"Bubbles": 175000,
+			"Gems": 225,
+			"IceCrystal": 400
+		}
+	},
+	{
+		"id": "frozen-demon",
+		"stats": {
+			"Bubbles": 24,
+			"Gems": 16,
+			"IceCrystal": 10
+		}
+	},
+	{
+		"id": "frozen-kitty",
+		"stats": {
+			"Bubbles": 10,
+			"Gems": 10,
+			"IceCrystal": 3
+		}
+	},
+	{
+		"id": "frozen-wolf",
+		"stats": {
+			"Bubbles": 16,
+			"Gems": 12,
+			"IceCrystal": 6
+		}
+	},
+	{
+		"id": "glacier-defender",
+		"stats": {
+			"Bubbles": 275000,
+			"Gems": 300,
+			"IceCrystal": 1200
+		}
+	},
+	{
+		"id": "icy-dice-split",
+		"stats": {
+			"Bubbles": 20000,
+			"Gems": 95,
+			"IceCrystal": 80
+		}
+	},
+	{
+		"id": "peppermidium",
+		"stats": {
+			"Bubbles": 80000,
+			"Gems": 225,
+			"IceCrystal": 225
+		}
+	},
+	{
+		"id": "polar-star",
+		"stats": {
+			"Bubbles": 200000,
+			"Gems": 250,
+			"IceCrystal": 699
+		}
+	},
+	{
+		"id": "sleigh-bunny",
+		"stats": {
+			"Bubbles": 50000,
+			"Candycanes": 150,
+			"IceCrystal": 150
+		}
+	},
+	{
+		"id": "snowbot-2-0",
+		"stats": {
+			"Bubbles": 325000,
+			"Gems": 333,
+			"IceCrystal": 2500
+		}
+	},
+	{
+		"id": "the-glacier",
+		"stats": {
+			"Bubbles": 150000,
+			"Gems": 225,
+			"IceCrystal": 275
+		}
+	},
+	{
+		"id": "the-ice-mage",
+		"stats": {
+			"Bubbles": 60000,
+			"Gems": 150,
+			"IceCrystal": 125
+		}
+	},
+	{
+		"id": "twilight-shard",
+		"stats": {
+			"Bubbles": 150000,
+			"Candycanes": 400,
+			"IceCrystal": 400
+		}
 	}
 ]
