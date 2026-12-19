@@ -286,5 +286,80 @@
 				}
 			}
 		]
+	},
+	{
+		"id": "christmas-milestone",
+		"name": "Christmas Milestone",
+		"levels": [
+			{
+				"id": "bronze-i",
+				"name": "Bronze I"
+			},
+			{
+				"id": "silver-i",
+				"name": "Silver I"
+			},
+			{
+				"id": "gold-i",
+				"name": "Gold I"
+			},
+			{
+				"id": "platinum-i",
+				"name": "Platinum I"
+			},
+			{
+				"id": "super-i",
+				"name": "Super I"
+			},
+			{
+				"id": "ultimate-i",
+				"name": "Ultimate I"
+			},
+			{
+				"id": "infinity-i",
+				"name": "Infinity I"
+			},
+			{
+				"id": "omega-i",
+				"name": "Omega I"
+			}
+		],
+		"effects": [
+			{
+				"stat": "luck",
+				"stage": "add",
+				"eggs": {
+					"ids": ["santa-egg", "starlight-egg", "hollygala-egg", "northern-egg", "glacial-egg"]
+				},
+				"value": {
+					"byLevel": {
+						"bronze-i": 0.1,
+						"silver-i": 0.2,
+						"gold-i": 0.3,
+						"platinum-i": 0.4,
+						"super-i": 0.5,
+						"ultimate-i": 0.6,
+						"infinity-i": 0.8,
+						"omega-i": 1
+					}
+				}
+			},
+			{
+				"stat": "secretLuck",
+				"stage": "add",
+				"eggs": {
+					"ids": ["santa-egg", "starlight-egg", "hollygala-egg", "northern-egg", "glacial-egg"]
+				},
+				"value": {
+					"byLevel": {
+						"platinum-i": 0.01,
+						"super-i": 0.02,
+						"ultimate-i": 0.03,
+						"infinity-i": 0.05,
+						"omega-i": 0.075
+					}
+				}
+			}
+		]
 	}
 ]

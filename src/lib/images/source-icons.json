@@ -70,6 +70,7 @@
 			"omega-iii": "icons/milestones/omega"
 		}
 	},
+	"christmas-milestone": "icons/present",
 	"lucky-potion": {
 		"default": "items/potions/lucky-evolved",
 		"levels": {
