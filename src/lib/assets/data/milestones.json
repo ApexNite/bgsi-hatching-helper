@@ -329,7 +329,16 @@
 				"stat": "luck",
 				"stage": "add",
 				"eggs": {
-					"ids": ["santa-egg", "starlight-egg", "hollygala-egg", "northern-egg", "glacial-egg"]
+					"ids": [
+						"santa-egg",
+						"starlight-egg",
+						"hollygala-egg",
+						"northern-egg",
+						"glacial-egg",
+						"naughty-egg",
+						"nice-egg",
+						"super-xmas-egg"
+					]
 				},
 				"value": {
 					"byLevel": {
@@ -348,7 +357,16 @@
 				"stat": "secretLuck",
 				"stage": "add",
 				"eggs": {
-					"ids": ["santa-egg", "starlight-egg", "hollygala-egg", "northern-egg", "glacial-egg"]
+					"ids": [
+						"santa-egg",
+						"starlight-egg",
+						"hollygala-egg",
+						"northern-egg",
+						"glacial-egg",
+						"naughty-egg",
+						"nice-egg",
+						"super-xmas-egg"
+					]
 				},
 				"value": {
 					"byLevel": {
