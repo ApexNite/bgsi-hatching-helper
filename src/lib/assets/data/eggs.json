@@ -1307,5 +1307,345 @@
 				]
 			}
 		]
+	},
+	{
+		"id": "naughty-egg",
+		"name": "Naughty Egg",
+		"releaseDate": "2026-12-24",
+		"tags": ["star-elixir", "ultra-infinity"],
+		"pets": [
+			{
+				"id": "naughty-bat",
+				"chance": 0.65998
+			},
+			{
+				"id": "snowbot-2-0",
+				"chance": 8e-14
+			},
+			{
+				"id": "void-robot",
+				"chance": 2e-14
+			},
+			{
+				"id": "naughty-demon",
+				"chance": 0.3
+			},
+			{
+				"id": "coal-boi",
+				"chance": 0.04
+			},
+			{
+				"id": "naughty-cube",
+				"chance": 0.000011999999999999999
+			},
+			{
+				"id": "naughty-list",
+				"chance": 2.5e-7
+			},
+			{
+				"id": "blizzshard",
+				"chance": 5e-11
+			},
+			{
+				"id": "snowgrave-paladin",
+				"chance": 1.25e-11
+			},
+			{
+				"id": "the-krampus",
+				"chance": 8e-14
+			},
+			{
+				"id": "void-titan",
+				"chance": 4e-14
+			}
+		]
+	},
+	{
+		"id": "nice-egg",
+		"name": "Nice Egg",
+		"releaseDate": "2026-12-24",
+		"tags": ["star-elixir", "ultra-infinity"],
+		"pets": [
+			{
+				"id": "nice-mouse",
+				"chance": 0.65998
+			},
+			{
+				"id": "void-robot",
+				"chance": 2e-14
+			},
+			{
+				"id": "nice-fox",
+				"chance": 0.3
+			},
+			{
+				"id": "gift-boi",
+				"chance": 0.04
+			},
+			{
+				"id": "nice-cube",
+				"chance": 0.000011999999999999999
+			},
+			{
+				"id": "nice-list",
+				"chance": 2.5e-7
+			},
+			{
+				"id": "aureate-stocking",
+				"chance": 5e-11
+			},
+			{
+				"id": "yuletide-bells",
+				"chance": 1.25e-11
+			},
+			{
+				"id": "the-klaus",
+				"chance": 8e-14
+			},
+			{
+				"id": "void-titan",
+				"chance": 4e-14
+			}
+		]
+	},
+	{
+		"id": "super-xmas-egg",
+		"name": "Super Xmas Egg",
+		"releaseDate": "2026-12-24",
+		"tags": ["riftable", "star-elixir", "ultra-infinity"],
+		"pets": [
+			{
+				"id": "starlight-doggy",
+				"chance": 0.08664999999999999
+			},
+			{
+				"id": "frozen-kitty",
+				"chance": 0.09664999999999999
+			},
+			{
+				"id": "frozen-wolf",
+				"chance": 0.05
+			},
+			{
+				"id": "frozen-demon",
+				"chance": 0.02
+			},
+			{
+				"id": "nice-mouse",
+				"chance": 0.09664999999999999
+			},
+			{
+				"id": "nice-fox",
+				"chance": 0.05
+			},
+			{
+				"id": "gift-boi",
+				"chance": 0.02
+			},
+			{
+				"id": "naughty-bat",
+				"chance": 0.09664999999999999
+			},
+			{
+				"id": "naughty-demon",
+				"chance": 0.05
+			},
+			{
+				"id": "coal-boi",
+				"chance": 0.02
+			},
+			{
+				"id": "octostar",
+				"chance": 0.00001
+			},
+			{
+				"id": "starlight-kitty",
+				"chance": 0.05
+			},
+			{
+				"id": "shinelight",
+				"chance": 8.000000000000001e-7
+			},
+			{
+				"id": "welcoming-wreath",
+				"chance": 0.000015
+			},
+			{
+				"id": "cozy-mellow",
+				"chance": 4.0000000000000003e-7
+			},
+			{
+				"id": "aurora-serpent",
+				"chance": 0.000011999999999999999
+			},
+			{
+				"id": "auroraburst",
+				"chance": 2.0000000000000002e-7
+			},
+			{
+				"id": "icy-dice-split",
+				"chance": 0.000011999999999999999
+			},
+			{
+				"id": "the-ice-mage",
+				"chance": 2.5e-7
+			},
+			{
+				"id": "nice-cube",
+				"chance": 0.000011999999999999999
+			},
+			{
+				"id": "nice-list",
+				"chance": 2.5e-7
+			},
+			{
+				"id": "naughty-cube",
+				"chance": 0.000011999999999999999
+			},
+			{
+				"id": "starlight-bunny",
+				"chance": 0.03
+			},
+			{
+				"id": "naughty-list",
+				"chance": 2.5e-7
+			},
+			{
+				"id": "lumina",
+				"chance": 9.999999999999999e-10
+			},
+			{
+				"id": "the-northern-star",
+				"chance": 2.0000000000000002e-11
+			},
+			{
+				"id": "hot-cocoa",
+				"chance": 4e-10
+			},
+			{
+				"id": "cozy-ornament",
+				"chance": 4.0000000000000004e-11
+			},
+			{
+				"id": "festive-bell",
+				"chance": 2.0000000000000002e-11
+			},
+			{
+				"id": "the-nutcracker",
+				"chance": 7.999999999999999e-13
+			},
+			{
+				"id": "void-monster",
+				"chance": 2.5e-13
+			},
+			{
+				"id": "wintertide",
+				"chance": 2e-10
+			},
+			{
+				"id": "abyssmal-flake",
+				"chance": 4.0000000000000004e-11
+			},
+			{
+				"id": "hollygala-wolf",
+				"chance": 0.09664999999999999
+			},
+			{
+				"id": "winter-s-vesper",
+				"chance": 1.25e-11
+			},
+			{
+				"id": "winter-solstice",
+				"chance": 9.999999999999999e-14
+			},
+			{
+				"id": "wintersource",
+				"chance": 1.25e-13
+			},
+			{
+				"id": "northernlight-leviathan",
+				"chance": 4e-14
+			},
+			{
+				"id": "void-seal",
+				"chance": 1.9999999999999998e-13
+			},
+			{
+				"id": "the-glacier",
+				"chance": 2e-10
+			},
+			{
+				"id": "polar-star",
+				"chance": 4.0000000000000004e-11
+			},
+			{
+				"id": "frostgrand-koi",
+				"chance": 1.5e-11
+			},
+			{
+				"id": "glacier-defender",
+				"chance": 1.5e-13
+			},
+			{
+				"id": "aureate-stocking",
+				"chance": 5e-11
+			},
+			{
+				"id": "hollygala-deer",
+				"chance": 0.05
+			},
+			{
+				"id": "yuletide-bells",
+				"chance": 1.25e-11
+			},
+			{
+				"id": "the-klaus",
+				"chance": 8e-14
+			},
+			{
+				"id": "blizzshard",
+				"chance": 5e-11
+			},
+			{
+				"id": "snowgrave-paladin",
+				"chance": 1.25e-11
+			},
+			{
+				"id": "the-krampus",
+				"chance": 8e-14
+			},
+			{
+				"id": "the-ghost-of-christmas-future",
+				"chance": 9.999999999999999e-14
+			},
+			{
+				"id": "snowbot-2-0",
+				"chance": 8e-14
+			},
+			{
+				"id": "void-titan",
+				"chance": 4e-14
+			},
+			{
+				"id": "void-robot",
+				"chance": 2e-14
+			},
+			{
+				"id": "hollygala-demon",
+				"chance": 0.02
+			},
+			{
+				"id": "aurora-fox",
+				"chance": 0.09664999999999999
+			},
+			{
+				"id": "aurora-cube",
+				"chance": 0.05
+			},
+			{
+				"id": "aurora-golem",
+				"chance": 0.02
+			}
+		]
 	}
 ]
