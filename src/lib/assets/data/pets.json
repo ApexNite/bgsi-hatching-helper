@@ -14001,7 +14001,7 @@
 		"id": "owo-s-gift",
 		"name": "OwO's Gift",
 		"rarity": "secret",
-		"tags": ["no-mythic"]
+		"tags": []
 	},
 	{
 		"id": "rainbow-dog-frog",
@@ -14608,5 +14608,227 @@
 		"name": "Twilight Shard",
 		"rarity": "secret",
 		"tags": ["no-mythic"]
+	},
+	{
+		"id": "aureate-stocking",
+		"name": "Aureate Stocking",
+		"rarity": "secret",
+		"tags": []
+	},
+	{
+		"id": "blizzshard",
+		"name": "Blizzshard",
+		"rarity": "secret",
+		"tags": []
+	},
+	{
+		"id": "coal-boi",
+		"name": "Coal Boi",
+		"rarity": "epic",
+		"tags": []
+	},
+	{
+		"id": "giant-gift-boi",
+		"name": "Giant Gift Boi",
+		"rarity": "secret",
+		"tags": ["infinity", "no-mythic"]
+	},
+	{
+		"id": "giant-merry-marshmallow",
+		"name": "Giant Merry Marshmallow",
+		"rarity": "secret",
+		"tags": ["infinity"]
+	},
+	{
+		"id": "giant-naughty-cube",
+		"name": "Giant Naughty Cube",
+		"rarity": "secret",
+		"tags": []
+	},
+	{
+		"id": "giant-nice-cube",
+		"name": "Giant Nice Cube",
+		"rarity": "secret",
+		"tags": []
+	},
+	{
+		"id": "gift-bell",
+		"name": "Gift Bell",
+		"rarity": "secret",
+		"tags": ["celestial", "no-mythic"]
+	},
+	{
+		"id": "gift-boi",
+		"name": "Gift Boi",
+		"rarity": "epic",
+		"tags": []
+	},
+	{
+		"id": "grinch-kitty",
+		"name": "Grinch Kitty",
+		"rarity": "epic",
+		"tags": []
+	},
+	{
+		"id": "infinity-knight",
+		"name": "Infinity Knight",
+		"rarity": "secret",
+		"tags": ["infinity", "no-mythic"]
+	},
+	{
+		"id": "jolliest-seal",
+		"name": "Jolliest Seal",
+		"rarity": "secret",
+		"tags": ["celestial", "no-mythic"]
+	},
+	{
+		"id": "jolly-doggy",
+		"name": "Jolly Doggy",
+		"rarity": "rare",
+		"tags": []
+	},
+	{
+		"id": "jolly-leviathan",
+		"name": "Jolly Leviathan",
+		"rarity": "secret",
+		"tags": ["infinity", "no-mythic"]
+	},
+	{
+		"id": "naughty-bat",
+		"name": "Naughty Bat",
+		"rarity": "common",
+		"tags": []
+	},
+	{
+		"id": "naughty-cube",
+		"name": "Naughty Cube",
+		"rarity": "legendary",
+		"tags": []
+	},
+	{
+		"id": "naughty-demon",
+		"name": "Naughty Demon",
+		"rarity": "rare",
+		"tags": []
+	},
+	{
+		"id": "naughty-list",
+		"name": "Naughty List",
+		"rarity": "legendary",
+		"tags": []
+	},
+	{
+		"id": "nice-cube",
+		"name": "Nice Cube",
+		"rarity": "legendary",
+		"tags": []
+	},
+	{
+		"id": "nice-fox",
+		"name": "Nice Fox",
+		"rarity": "rare",
+		"tags": []
+	},
+	{
+		"id": "nice-list",
+		"name": "Nice List",
+		"rarity": "legendary",
+		"tags": []
+	},
+	{
+		"id": "nice-mouse",
+		"name": "Nice Mouse",
+		"rarity": "common",
+		"tags": []
+	},
+	{
+		"id": "ornamentlord",
+		"name": "Ornamentlord",
+		"rarity": "secret",
+		"tags": ["celestial", "no-mythic"]
+	},
+	{
+		"id": "owo-bell",
+		"name": "OwO Bell",
+		"rarity": "secret",
+		"tags": ["no-mythic"]
+	},
+	{
+		"id": "peppermentor",
+		"name": "Peppermentor",
+		"rarity": "secret",
+		"tags": ["infinity"]
+	},
+	{
+		"id": "peppermint-owolord",
+		"name": "Peppermint OwOlord",
+		"rarity": "secret",
+		"tags": ["celestial"]
+	},
+	{
+		"id": "peppermint-shock",
+		"name": "Peppermint Shock",
+		"rarity": "secret",
+		"tags": ["celestial"]
+	},
+	{
+		"id": "powder-paladin",
+		"name": "Powder Paladin",
+		"rarity": "secret",
+		"tags": ["infinity"]
+	},
+	{
+		"id": "santa-elemental",
+		"name": "Santa Elemental",
+		"rarity": "legendary",
+		"tags": []
+	},
+	{
+		"id": "santa-serpent",
+		"name": "Santa Serpent",
+		"rarity": "legendary",
+		"tags": []
+	},
+	{
+		"id": "sleigh-trio",
+		"name": "Sleigh Trio",
+		"rarity": "secret",
+		"tags": ["infinity"]
+	},
+	{
+		"id": "snowgrave-paladin",
+		"name": "Snowgrave Paladin",
+		"rarity": "secret",
+		"tags": ["celestial"]
+	},
+	{
+		"id": "the-ghost-of-christmas-future",
+		"name": "The Ghost of Christmas Future",
+		"rarity": "secret",
+		"tags": ["infinity"]
+	},
+	{
+		"id": "the-klaus",
+		"name": "The Klaus",
+		"rarity": "secret",
+		"tags": ["infinity"]
+	},
+	{
+		"id": "the-krampus",
+		"name": "The Krampus",
+		"rarity": "secret",
+		"tags": ["infinity"]
+	},
+	{
+		"id": "void-titan",
+		"name": "VOID TITAN",
+		"rarity": "secret",
+		"tags": ["void", "no-mythic"]
+	},
+	{
+		"id": "yuletide-bells",
+		"name": "Yuletide Bells",
+		"rarity": "secret",
+		"tags": ["celestial"]
 	}
 ]

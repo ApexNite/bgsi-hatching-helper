@@ -19264,9 +19264,9 @@
 	{
 		"id": "frostgrand-koi",
 		"stats": {
-			"Bubbles": 175000,
-			"Gems": 225,
-			"IceCrystal": 400
+			"Bubbles": 220000,
+			"Gems": 250,
+			"IceCrystal": 700
 		}
 	},
 	{
@@ -19296,7 +19296,7 @@
 	{
 		"id": "glacier-defender",
 		"stats": {
-			"Bubbles": 275000,
+			"Bubbles": 350000,
 			"Gems": 300,
 			"IceCrystal": 1200
 		}
@@ -19321,8 +19321,8 @@
 		"id": "polar-star",
 		"stats": {
 			"Bubbles": 200000,
-			"Gems": 250,
-			"IceCrystal": 699
+			"Gems": 225,
+			"IceCrystal": 400
 		}
 	},
 	{
@@ -19344,7 +19344,7 @@
 	{
 		"id": "the-glacier",
 		"stats": {
-			"Bubbles": 150000,
+			"Bubbles": 170000,
 			"Gems": 225,
 			"IceCrystal": 275
 		}
@@ -19352,7 +19352,7 @@
 	{
 		"id": "the-ice-mage",
 		"stats": {
-			"Bubbles": 60000,
+			"Bubbles": 65000,
 			"Gems": 150,
 			"IceCrystal": 125
 		}
@@ -19363,6 +19363,300 @@
 			"Bubbles": 150000,
 			"Candycanes": 400,
 			"IceCrystal": 400
+		}
+	},
+	{
+		"id": "aureate-stocking",
+		"stats": {
+			"Bubbles": 170000,
+			"Gems": 225,
+			"HolidayBells": 275
+		}
+	},
+	{
+		"id": "blizzshard",
+		"stats": {
+			"Bubbles": 170000,
+			"Gems": 225,
+			"HolidayBells": 275
+		}
+	},
+	{
+		"id": "coal-boi",
+		"stats": {
+			"Bubbles": 24,
+			"Gems": 16,
+			"HolidayBells": 10
+		}
+	},
+	{
+		"id": "giant-gift-boi",
+		"stats": {
+			"Bubbles": 200000,
+			"Gems": 225,
+			"HolidayBells": 400
+		}
+	},
+	{
+		"id": "giant-merry-marshmallow",
+		"stats": {
+			"Bubbles": 165000,
+			"Candycanes": 500,
+			"Gems": 155
+		}
+	},
+	{
+		"id": "giant-naughty-cube",
+		"stats": {
+			"Bubbles": 170000,
+			"Gems": 225,
+			"HolidayBells": 275
+		}
+	},
+	{
+		"id": "giant-nice-cube",
+		"stats": {
+			"Bubbles": 170000,
+			"Gems": 225,
+			"HolidayBells": 275
+		}
+	},
+	{
+		"id": "gift-bell",
+		"stats": {
+			"Bubbles": 175000,
+			"Gifts": 1.5,
+			"HolidayBells": 100
+		}
+	},
+	{
+		"id": "gift-boi",
+		"stats": {
+			"Bubbles": 24,
+			"Gems": 16,
+			"HolidayBells": 10
+		}
+	},
+	{
+		"id": "grinch-kitty",
+		"stats": {
+			"Bubbles": 100,
+			"HolidayBells": 12
+		}
+	},
+	{
+		"id": "infinity-knight",
+		"stats": {
+			"Bubbles": 175000,
+			"Gifts": 4,
+			"HolidayBells": 750
+		}
+	},
+	{
+		"id": "jolliest-seal",
+		"stats": {
+			"Bubbles": 150000,
+			"Gems": 250,
+			"HolidayBells": 400
+		}
+	},
+	{
+		"id": "jolly-doggy",
+		"stats": {
+			"Bubbles": 44,
+			"HolidayBells": 6
+		}
+	},
+	{
+		"id": "jolly-leviathan",
+		"stats": {
+			"Bubbles": 150000,
+			"Gifts": 3,
+			"HolidayBells": 500
+		}
+	},
+	{
+		"id": "naughty-bat",
+		"stats": {
+			"Bubbles": 10,
+			"Gems": 10,
+			"HolidayBells": 3
+		}
+	},
+	{
+		"id": "naughty-cube",
+		"stats": {
+			"Bubbles": 20000,
+			"Gems": 95,
+			"HolidayBells": 80
+		}
+	},
+	{
+		"id": "naughty-demon",
+		"stats": {
+			"Bubbles": 16,
+			"Gems": 12,
+			"HolidayBells": 6
+		}
+	},
+	{
+		"id": "naughty-list",
+		"stats": {
+			"Bubbles": 65000,
+			"Gems": 150,
+			"HolidayBells": 125
+		}
+	},
+	{
+		"id": "nice-cube",
+		"stats": {
+			"Bubbles": 20000,
+			"Gems": 95,
+			"HolidayBells": 80
+		}
+	},
+	{
+		"id": "nice-fox",
+		"stats": {
+			"Bubbles": 16,
+			"Gems": 12,
+			"HolidayBells": 6
+		}
+	},
+	{
+		"id": "nice-list",
+		"stats": {
+			"Bubbles": 65000,
+			"Gems": 150,
+			"HolidayBells": 125
+		}
+	},
+	{
+		"id": "nice-mouse",
+		"stats": {
+			"Bubbles": 10,
+			"Gems": 10,
+			"HolidayBells": 3
+		}
+	},
+	{
+		"id": "ornamentlord",
+		"stats": {
+			"Bubbles": 50000,
+			"Gems": 225,
+			"HolidayBells": 150
+		}
+	},
+	{
+		"id": "owo-bell",
+		"stats": {
+			"Bubbles": 140000,
+			"Gems": 250,
+			"HolidayBells": 250
+		}
+	},
+	{
+		"id": "peppermentor",
+		"stats": {
+			"Bubbles": 125000,
+			"Gems": 225,
+			"HolidayBells": 400
+		}
+	},
+	{
+		"id": "peppermint-owolord",
+		"stats": {
+			"Bubbles": 80000,
+			"Gems": 185,
+			"HolidayBells": 225
+		}
+	},
+	{
+		"id": "peppermint-shock",
+		"stats": {
+			"Bubbles": 140000,
+			"Gems": 250,
+			"HolidayBells": 200
+		}
+	},
+	{
+		"id": "powder-paladin",
+		"stats": {
+			"Bubbles": 220000,
+			"Candycanes": 750,
+			"Gems": 225
+		}
+	},
+	{
+		"id": "santa-elemental",
+		"stats": {
+			"Bubbles": 40000,
+			"Gems": 165,
+			"HolidayBells": 80
+		}
+	},
+	{
+		"id": "santa-serpent",
+		"stats": {
+			"Bubbles": 4500,
+			"Gems": 80,
+			"HolidayBells": 40
+		}
+	},
+	{
+		"id": "sleigh-trio",
+		"stats": {
+			"Bubbles": 120000,
+			"Candycanes": 250,
+			"Gems": 145
+		}
+	},
+	{
+		"id": "snowgrave-paladin",
+		"stats": {
+			"Bubbles": 200000,
+			"Gems": 225,
+			"HolidayBells": 400
+		}
+	},
+	{
+		"id": "the-ghost-of-christmas-future",
+		"stats": {
+			"Bubbles": 350000,
+			"Gems": 300,
+			"HolidayBells": 1200
+		}
+	},
+	{
+		"id": "the-klaus",
+		"stats": {
+			"Bubbles": 350000,
+			"Gems": 300,
+			"HolidayBells": 1200
+		}
+	},
+	{
+		"id": "the-krampus",
+		"stats": {
+			"Bubbles": 350000,
+			"Gems": 300,
+			"HolidayBells": 1200
+		}
+	},
+	{
+		"id": "void-titan",
+		"stats": {
+			"Bubbles": 400000,
+			"Gems": 500,
+			"HolidayBells": 2000
+		}
+	},
+	{
+		"id": "yuletide-bells",
+		"stats": {
+			"Bubbles": 200000,
+			"Gems": 225,
+			"HolidayBells": 400
 		}
 	}
 ]
