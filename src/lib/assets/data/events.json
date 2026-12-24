@@ -70,5 +70,17 @@
 				"value": 2
 			}
 		]
+	},
+	{
+		"id": "super-legendary-global-event",
+		"name": "Super Legendary",
+		"effects": [
+			{
+				"stat": "superChance",
+				"stage": "multiply",
+				"eggs": "all",
+				"value": 2
+			}
+		]
 	}
 ]
