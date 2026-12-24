@@ -206,7 +206,16 @@
 				"stat": "luck",
 				"stage": "add",
 				"eggs": {
-					"ids": ["santa-egg", "starlight-egg", "hollygala-egg", "northern-egg", "glacial-egg"]
+					"ids": [
+						"santa-egg",
+						"starlight-egg",
+						"hollygala-egg",
+						"northern-egg",
+						"glacial-egg",
+						"naughty-egg",
+						"nice-egg",
+						"super-xmas-egg"
+					]
 				},
 				"value": 2
 			},
@@ -214,7 +223,16 @@
 				"stat": "shinyChance",
 				"stage": "add",
 				"eggs": {
-					"ids": ["santa-egg", "starlight-egg", "hollygala-egg", "northern-egg", "glacial-egg"]
+					"ids": [
+						"santa-egg",
+						"starlight-egg",
+						"hollygala-egg",
+						"northern-egg",
+						"glacial-egg",
+						"naughty-egg",
+						"nice-egg",
+						"super-xmas-egg"
+					]
 				},
 				"value": 0.5
 			},
@@ -222,7 +240,16 @@
 				"stat": "mythicChance",
 				"stage": "add",
 				"eggs": {
-					"ids": ["santa-egg", "starlight-egg", "hollygala-egg", "northern-egg", "glacial-egg"]
+					"ids": [
+						"santa-egg",
+						"starlight-egg",
+						"hollygala-egg",
+						"northern-egg",
+						"glacial-egg",
+						"naughty-egg",
+						"nice-egg",
+						"super-xmas-egg"
+					]
 				},
 				"value": 0.5
 			}
@@ -247,7 +274,16 @@
 				"stat": "infinityLuck",
 				"stage": "add",
 				"eggs": {
-					"ids": ["santa-egg", "starlight-egg", "hollygala-egg", "northern-egg", "glacial-egg"]
+					"ids": [
+						"santa-egg",
+						"starlight-egg",
+						"hollygala-egg",
+						"northern-egg",
+						"glacial-egg",
+						"naughty-egg",
+						"nice-egg",
+						"super-xmas-egg"
+					]
 				},
 				"value": 0.3
 			},
@@ -255,7 +291,16 @@
 				"stat": "celestialLuck",
 				"stage": "add",
 				"eggs": {
-					"ids": ["santa-egg", "starlight-egg", "hollygala-egg", "northern-egg", "glacial-egg"]
+					"ids": [
+						"santa-egg",
+						"starlight-egg",
+						"hollygala-egg",
+						"northern-egg",
+						"glacial-egg",
+						"naughty-egg",
+						"nice-egg",
+						"super-xmas-egg"
+					]
 				},
 				"value": 0.2
 			},
@@ -263,9 +308,78 @@
 				"stat": "voidLuck",
 				"stage": "add",
 				"eggs": {
-					"ids": ["santa-egg", "starlight-egg", "hollygala-egg", "northern-egg", "glacial-egg"]
+					"ids": [
+						"santa-egg",
+						"starlight-egg",
+						"hollygala-egg",
+						"northern-egg",
+						"glacial-egg",
+						"naughty-egg",
+						"nice-egg",
+						"super-xmas-egg"
+					]
 				},
 				"value": 0.1
+			}
+		]
+	},
+	{
+		"id": "coal-iv",
+		"name": "Coal IV",
+		"effects": [
+			{
+				"stat": "luck",
+				"stage": "add",
+				"eggs": {
+					"ids": ["naughty-egg"]
+				},
+				"value": 0.5
+			},
+			{
+				"stat": "shinyChance",
+				"stage": "add",
+				"eggs": {
+					"ids": ["naughty-egg"]
+				},
+				"value": 0.2
+			},
+			{
+				"stat": "mythicChance",
+				"stage": "add",
+				"eggs": {
+					"ids": ["naughty-egg"]
+				},
+				"value": 0.2
+			}
+		]
+	},
+	{
+		"id": "giftbag-iv",
+		"name": "Giftbag IV",
+		"effects": [
+			{
+				"stat": "luck",
+				"stage": "add",
+				"eggs": {
+					"ids": ["nice-egg"]
+				},
+				"value": 0.5
+			},
+			{
+				"stat": "shinyChance",
+				"stage": "add",
+				"eggs": {
+					"ids": ["nice-egg"]
+				},
+				"value": 0.2
+			},
+			{
+				"stat": "mythicChance",
+				"stage": "add",
+				"eggs": {
+					"ids": ["nice-egg"]
+				},
+				"value": 0.2
 			}
 		]
 	}

@@ -134,6 +134,8 @@
 	"rift-elixir": "items/event-potions/rift-elixir-iv",
 	"aurora-elixir": "items/event-potions/aurora-elixir-iv",
 	"aurora-infinity-elixir": "items/event-potions/aurora-infinity-elixir",
+	"coal-iv": "items/event-potions/coal-iv",
+	"giftbag-iv": "items/event-potions/giftbag-iv",
 	"santa-elixir": "items/event-potions/santa-elixir",
 	"christmas-hatchers": "icons/eggs",
 	"christmas-luck-upgrade": "icons/luck",
