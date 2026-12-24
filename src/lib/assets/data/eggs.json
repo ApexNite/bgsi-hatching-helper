@@ -1278,7 +1278,7 @@
 					},
 					{
 						"id": "the-ice-mage",
-						"chance": 1e-6
+						"chance": 0.000001
 					},
 					{
 						"id": "the-glacier",
