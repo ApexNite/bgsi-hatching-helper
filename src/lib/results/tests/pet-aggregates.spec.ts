@@ -120,18 +120,20 @@ describe('pet aggregates', () => {
 			pet('secret', 'secret', [], 0.01),
 			pet('celestial', 'secret', ['celestial'], 0.02),
 			pet('infinity', 'secret', ['infinity'], 0.03),
-			pet('void', 'secret', ['void'], 0.04)
+			pet('void-a', 'secret', ['void'], 0.04),
+			pet('void-b', 'secret', ['void'], 0.05)
 		];
 
-		const rows = calculatePetAggregates(pets, ['secret', 'celestial', 'infinity'], {
+		const rows = calculatePetAggregates(pets, ['secret', 'celestial', 'infinity', 'void'], {
 			xl: false,
 			super: false
 		});
-		expect(rows.map((row) => row.id)).toEqual(['secret', 'celestial', 'infinity']);
-		expect(rows[0].chance).toBeCloseTo(0.1);
-		expect(rows[1].chance).toBeCloseTo(0.09);
-		expect(rows[2].chance).toBeCloseTo(0.07);
-		const superRows = calculatePetAggregates(pets, ['secret', 'celestial', 'infinity'], {
+		expect(rows.map((row) => row.id)).toEqual(['secret', 'celestial', 'infinity', 'void']);
+		expect(rows[0].chance).toBeCloseTo(0.15);
+		expect(rows[1].chance).toBeCloseTo(0.14);
+		expect(rows[2].chance).toBeCloseTo(0.12);
+		expect(rows[3].chance).toBeCloseTo(0.09);
+		const superRows = calculatePetAggregates(pets, ['secret', 'celestial', 'infinity', 'void'], {
 			xl: false,
 			super: true
 		});
@@ -143,12 +145,34 @@ describe('pet aggregates', () => {
 			pet('infinity', 'secret', ['infinity'], 0.03),
 			pet('void', 'secret', ['void'], 0.04)
 		];
-		const rows = (selected: ('secret' | 'celestial' | 'infinity')[]) =>
+		const rows = (selected: ('secret' | 'celestial' | 'infinity' | 'void')[]) =>
 			calculatePetAggregates(pets, selected, { xl: false, super: false });
 
 		expect(rows(['secret', 'celestial', 'infinity']).map((row) => row.id)).toEqual(['secret']);
 		expect(rows(['celestial', 'infinity']).map((row) => row.id)).toEqual(['celestial']);
 		expect(rows(['infinity'])[0].chance).toBeCloseTo(0.07);
+	});
+
+	it('sums and sorts an exact void aggregate', () => {
+		const pets = [
+			pet('void-a', 'secret', ['void'], 0.04),
+			pet('void-b', 'secret', ['void'], 0.02),
+			pet('infinity', 'secret', ['infinity'], 0.03)
+		];
+
+		const [aggregate] = calculatePetAggregates(pets, ['void'], {
+			xl: false,
+			super: false
+		});
+		expect(aggregate).toMatchObject({ id: 'void', chance: 0.06, sortChance: 0.06 });
+
+		const sorted = [
+			...pets.map((pet) => ({ type: 'pet' as const, pet })),
+			{ type: 'aggregate' as const, aggregate }
+		]
+			.toSorted(comparePetTableRows)
+			.map((row) => (row.type === 'pet' ? row.pet.id : 'aggregate'));
+		expect(sorted).toEqual(['infinity', 'aggregate', 'void-a', 'void-b']);
 	});
 
 	it('omits aggregates with fewer than two matching pets', () => {

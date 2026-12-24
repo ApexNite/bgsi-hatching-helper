@@ -1,7 +1,13 @@
 import type { PetResult } from '#lib/calc/types.js';
 import { comparePets, petRarity } from './pet-order';
 
-export const PET_AGGREGATE_OPTIONS = ['legendary', 'secret', 'celestial', 'infinity'] as const;
+export const PET_AGGREGATE_OPTIONS = [
+	'legendary',
+	'secret',
+	'celestial',
+	'infinity',
+	'void'
+] as const;
 export type PetAggregateId = (typeof PET_AGGREGATE_OPTIONS)[number];
 
 export interface PetAggregate {
@@ -27,6 +33,8 @@ function matchesAggregate(pet: PetResult, id: PetAggregateId): boolean {
 			return rarity === 'celestial' || rarity === 'infinity' || rarity === 'void';
 		case 'infinity':
 			return rarity === 'infinity' || rarity === 'void';
+		case 'void':
+			return rarity === 'void';
 	}
 }
 
@@ -89,7 +97,14 @@ export function comparePetTableRows(a: PetTableRow, b: PetTableRow): number {
 		if (row.type === 'pet') return row.pet;
 		const { id } = row.aggregate;
 		const rarity: PetResult['rarity'] = id === 'legendary' ? 'legendary' : 'secret';
-		const tags = id === 'celestial' ? ['celestial'] : id === 'infinity' ? ['infinity'] : [];
+		const tags =
+			id === 'celestial'
+				? ['celestial']
+				: id === 'infinity'
+					? ['infinity']
+					: id === 'void'
+						? ['void']
+						: [];
 		return {
 			rarity,
 			tags,

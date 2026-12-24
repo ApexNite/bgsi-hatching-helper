@@ -36,7 +36,8 @@ const petAggregateLabels: Record<PetAggregateId, () => string> = {
 	legendary: m.pet_aggregate_legendary,
 	secret: m.pet_aggregate_secret,
 	celestial: m.pet_aggregate_celestial,
-	infinity: m.pet_aggregate_infinity
+	infinity: m.pet_aggregate_infinity,
+	void: m.pet_aggregate_void
 };
 
 export function petAggregateLabel(id: PetAggregateId): () => string {
