@@ -26,141 +26,153 @@
 			{
 				"id": "og-frosted-dreamer",
 				"chance": 4e-10
+			},
+			{
+				"id": "sleigh-trio",
+				"chance": 4e-11
+			},
+			{
+				"id": "powder-paladin",
+				"chance": 1e-11
+			},
+			{
+				"id": "giant-merry-marshmallow",
+				"chance": 2.5e-11
 			}
 		],
 		"exemptFrom": ["secret-luck", "celestial-luck", "infinity-luck"],
 		"schedule": [
 			{
-				"date": "2026-12-19",
-				"pet": "og-peppermint-leviathan",
-				"eggs": {
-					"ids": ["starlight-egg"]
-				}
-			},
-			{
-				"date": "2026-12-20",
-				"pet": "snowflake-specter",
-				"eggs": {
-					"ids": ["common-egg"]
-				}
-			},
-			{
-				"date": "2026-12-21",
-				"pet": "arctic-tundra",
-				"eggs": {
-					"ids": ["rainbow-egg"]
-				}
-			},
-			{
-				"date": "2026-12-22",
-				"pet": "og-xmas-bell",
-				"eggs": {
-					"ids": ["neon-egg"]
-				}
-			},
-			{
-				"date": "2026-12-23",
-				"pet": "og-frosted-dreamer",
-				"eggs": {
-					"ids": ["classic-egg"]
-				}
-			},
-			{
 				"date": "2026-12-24",
-				"pet": "arctic-tundra",
+				"pet": "sleigh-trio",
 				"eggs": {
 					"ids": ["starlight-egg"]
 				}
 			},
 			{
 				"date": "2026-12-25",
-				"pet": "og-peppermint-leviathan",
+				"pet": "powder-paladin",
 				"eggs": {
 					"ids": ["nightmare-egg"]
 				}
 			},
 			{
 				"date": "2026-12-26",
-				"pet": "og-frosted-dreamer",
+				"pet": "giant-merry-marshmallow",
 				"eggs": {
 					"ids": ["santa-egg"]
 				}
 			},
 			{
 				"date": "2026-12-27",
-				"pet": "nightfall",
+				"pet": "powder-paladin",
 				"eggs": {
 					"ids": ["void-egg"]
 				}
 			},
 			{
 				"date": "2026-12-28",
-				"pet": "og-frosted-dreamer",
+				"pet": "powder-paladin",
 				"eggs": {
 					"ids": ["rainbow-egg"]
 				}
 			},
 			{
 				"date": "2026-12-29",
-				"pet": "og-xmas-bell",
+				"pet": "powder-paladin",
 				"eggs": {
 					"ids": ["neon-egg"]
 				}
 			},
 			{
 				"date": "2026-12-30",
-				"pet": "nightfall",
+				"pet": "powder-paladin",
 				"eggs": {
 					"ids": ["crystal-egg"]
 				}
 			},
 			{
 				"date": "2026-12-31",
-				"pet": "og-frosted-dreamer",
+				"pet": "powder-paladin",
 				"eggs": {
 					"ids": ["common-egg"]
 				}
 			},
 			{
 				"date": "2027-01-01",
-				"pet": "og-frosted-dreamer",
+				"pet": "powder-paladin",
 				"eggs": {
 					"ids": ["hollygala-egg"]
 				}
 			},
 			{
 				"date": "2027-01-02",
-				"pet": "snowflake-specter",
+				"pet": "sleigh-trio",
 				"eggs": {
 					"ids": ["lunar-egg"]
 				}
 			},
 			{
 				"date": "2027-01-03",
-				"pet": "nightfall",
+				"pet": "giant-merry-marshmallow",
 				"eggs": {
 					"ids": ["atlantis-egg"]
 				}
 			},
 			{
 				"date": "2027-01-04",
-				"pet": "snowflake-specter",
+				"pet": "sleigh-trio",
 				"eggs": {
 					"ids": ["cyber-egg"]
 				}
 			},
 			{
 				"date": "2027-01-05",
-				"pet": "arctic-tundra",
+				"pet": "giant-merry-marshmallow",
 				"eggs": {
 					"ids": ["crystal-egg"]
 				}
 			},
 			{
 				"date": "2027-01-06",
-				"pet": "og-peppermint-leviathan",
+				"pet": "powder-paladin",
 				"eggs": {
 					"ids": ["starlight-egg"]
+				}
+			},
+			{
+				"date": "2027-01-07",
+				"pet": "sleigh-trio",
+				"eggs": {
+					"ids": ["mining-egg"]
+				}
+			},
+			{
+				"date": "2027-01-08",
+				"pet": "giant-merry-marshmallow",
+				"eggs": {
+					"ids": ["neon-egg"]
+				}
+			},
+			{
+				"date": "2027-01-09",
+				"pet": "powder-paladin",
+				"eggs": {
+					"ids": ["hell-egg"]
+				}
+			},
+			{
+				"date": "2027-01-10",
+				"pet": "sleigh-trio",
+				"eggs": {
+					"ids": ["atlantis-egg"]
+				}
+			},
+			{
+				"date": "2027-01-11",
+				"pet": "giant-merry-marshmallow",
+				"eggs": {
+					"ids": ["mining-egg"]
 				}
 			}
 		]
