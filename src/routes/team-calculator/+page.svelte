@@ -66,7 +66,8 @@
 		Tickets: m.team_stat_tickets,
 		Pearls: m.team_stat_pearls,
 		Candycanes: m.team_stat_candycanes,
-		IceCrystal: m.team_stat_iceshards
+		IceCrystal: m.team_stat_iceshards,
+		HolidayBells: m.team_stat_holidaybells
 	};
 	const statDisplayOrder = Object.keys(statLabels) as TeamStat[];
 
@@ -77,7 +78,8 @@
 		Pearls: uiImage('pearls'),
 		Candycanes: uiImage('candycanes'),
 		IceCrystal: uiImage('iceshards'),
-		Bubbles: uiImage('bubbles')
+		Bubbles: uiImage('bubbles'),
+		HolidayBells: uiImage('holidaybells')
 	};
 
 	let queries = $state<string[]>(['']);
