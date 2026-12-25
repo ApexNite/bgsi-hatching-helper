@@ -16,7 +16,18 @@
 			{
 				"stat": "luck",
 				"stage": "add",
-				"eggs": { "ids": ["santa-egg", "starlight-egg", "hollygala-egg", "northern-egg"] },
+				"eggs": {
+					"ids": [
+						"santa-egg",
+						"starlight-egg",
+						"hollygala-egg",
+						"northern-egg",
+						"glacial-egg",
+						"naughty-egg",
+						"nice-egg",
+						"super-xmas-egg"
+					]
+				},
 				"value": {
 					"byLevel": {
 						"level-1": 0.025,
@@ -48,7 +59,18 @@
 			{
 				"stat": "secretLuck",
 				"stage": "multiply",
-				"eggs": { "ids": ["santa-egg", "starlight-egg", "hollygala-egg", "northern-egg"] },
+				"eggs": {
+					"ids": [
+						"santa-egg",
+						"starlight-egg",
+						"hollygala-egg",
+						"northern-egg",
+						"glacial-egg",
+						"naughty-egg",
+						"nice-egg",
+						"super-xmas-egg"
+					]
+				},
 				"value": {
 					"byLevel": {
 						"level-1": 1.025,
@@ -79,7 +101,18 @@
 			{
 				"stat": "infinityLuck",
 				"stage": "eggUpgrade",
-				"eggs": { "ids": ["santa-egg", "starlight-egg", "hollygala-egg", "northern-egg"] },
+				"eggs": {
+					"ids": [
+						"santa-egg",
+						"starlight-egg",
+						"hollygala-egg",
+						"northern-egg",
+						"glacial-egg",
+						"naughty-egg",
+						"nice-egg",
+						"super-xmas-egg"
+					]
+				},
 				"value": {
 					"byLevel": {
 						"level-1": 1.025,
@@ -109,7 +142,18 @@
 			{
 				"stat": "luck",
 				"stage": "add",
-				"eggs": { "ids": ["santa-egg", "starlight-egg", "hollygala-egg", "northern-egg"] },
+				"eggs": {
+					"ids": [
+						"santa-egg",
+						"starlight-egg",
+						"hollygala-egg",
+						"northern-egg",
+						"glacial-egg",
+						"naughty-egg",
+						"nice-egg",
+						"super-xmas-egg"
+					]
+				},
 				"value": {
 					"byLevel": {
 						"level-1": 0.025,
@@ -137,7 +181,18 @@
 			{
 				"stat": "secretLuck",
 				"stage": "multiply",
-				"eggs": { "ids": ["santa-egg", "starlight-egg", "hollygala-egg", "northern-egg"] },
+				"eggs": {
+					"ids": [
+						"santa-egg",
+						"starlight-egg",
+						"hollygala-egg",
+						"northern-egg",
+						"glacial-egg",
+						"naughty-egg",
+						"nice-egg",
+						"super-xmas-egg"
+					]
+				},
 				"value": {
 					"byLevel": {
 						"level-1": 1.05,
@@ -164,7 +219,18 @@
 			{
 				"stat": "infinityLuck",
 				"stage": "eggUpgrade",
-				"eggs": { "ids": ["santa-egg", "starlight-egg", "hollygala-egg", "northern-egg"] },
+				"eggs": {
+					"ids": [
+						"santa-egg",
+						"starlight-egg",
+						"hollygala-egg",
+						"northern-egg",
+						"glacial-egg",
+						"naughty-egg",
+						"nice-egg",
+						"super-xmas-egg"
+					]
+				},
 				"value": {
 					"byLevel": {
 						"level-1": 1.025,
